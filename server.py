@@ -1,0 +1,645 @@
+"""
+REVIVE: The Séance Engine — Local Execution Server
+Kiroween 2026 · Resurrection Category
+
+Binds to 127.0.0.1 ONLY. Exposes:
+  GET  /           → seance.html (full UI)
+  GET  /health     → {"status": "ok", "cobol": bool, "python": bool}
+  POST /api/compare → Run real COBOL + Python on submitted invoice, return diff
+  POST /api/trace   → LIVE: raw 80-col records -> field-level diff + rule explanations
+  POST /api/demo    → LIVE: signature demonstration (fuzz/demo.py), bounded
+  GET  /api/evidence        → REPLAY: summary of saved evidence files + live hashes
+  GET  /api/counterexamples → REPLAY: saved counterexample list
+  GET  /api/counterexample?file=NAME.dat → REPLAY: one saved counterexample
+
+Safety:
+  - No shell=True anywhere
+  - Subprocess timeouts enforced
+  - Request body capped at 64 KB
+  - Inputs validated before touching the filesystem
+  - COBOL runs in a temp directory, cleaned up after each request
+  - All paths are constructed with os.path.join, never string concatenation
+"""
+
+from __future__ import annotations
+
+import glob
+import hashlib
+import json
+import os
+import re
+import shutil
+import subprocess
+import sys
+import tempfile
+import threading
+from http.server import BaseHTTPRequestHandler, HTTPServer
+from typing import Any
+from urllib.parse import parse_qs, urlparse
+
+# ── Paths ─────────────────────────────────────────────────────────────────────
+
+ROOT      = os.path.dirname(os.path.abspath(__file__))
+COBOL_DIR = os.path.join(ROOT, 'cobol')
+PYTHON_DIR = os.path.join(ROOT, 'python')
+UI_FILE   = os.path.join(ROOT, 'ui', 'seance.html')
+
+TOOLS_BIN  = r'C:\ProgramData\chocolatey\lib\gnucobol\tools\bin'
+TOOLS_CFG  = r'C:\ProgramData\chocolatey\lib\gnucobol\tools\config'
+TOOLS_COPY = r'C:\ProgramData\chocolatey\lib\gnucobol\tools\copy'
+TOOLS_LIB  = r'C:\ProgramData\chocolatey\lib\gnucobol\tools\lib'
+INVOICE_EXE = os.path.join(COBOL_DIR, 'invoice.exe')
+
+# ── Limits ────────────────────────────────────────────────────────────────────
+
+MAX_REQUEST_BYTES = 64 * 1024      # 64 KB
+COBOL_TIMEOUT_SEC = 10
+PYTHON_TIMEOUT_SEC = 10
+MAX_ITEMS = 20
+MAX_CUSTOMER_LEN = 30
+MAX_INVOICE_NUM = 999999
+MAX_TRACE_RECORDS = 200
+
+EVIDENCE_DIR = os.path.join(ROOT, 'evidence')
+CX_DIR = os.path.join(EVIDENCE_DIR, 'counterexamples')
+CX_NAME = re.compile(r'^[A-Za-z0-9_.-]{1,120}\.dat$')
+LOCAL_ORIGIN = re.compile(r'^http://(127\.0\.0\.1|localhost)(:\d{1,5})?$')
+_DEMO_LOCK = threading.Lock()
+
+if ROOT not in sys.path:
+    sys.path.insert(0, ROOT)
+
+# ── COBOL environment ─────────────────────────────────────────────────────────
+
+def _cobol_env() -> dict:
+    env = os.environ.copy()
+    env['COB_CONFIG_DIR']   = TOOLS_CFG
+    env['COB_COPY_DIR']     = TOOLS_COPY
+    env['COB_LIBRARY_PATH'] = TOOLS_LIB
+    # Prepend tools/bin so gcc.exe is found
+    env['PATH'] = TOOLS_BIN + os.pathsep + env.get('PATH', '')
+    return env
+
+
+def cobol_available() -> bool:
+    try:
+        r = subprocess.run(
+            [INVOICE_EXE, '--version'],
+            capture_output=True, timeout=5, env=_cobol_env()
+        )
+        # invoice.exe doesn't accept --version; just check it exists and is executable
+        return os.path.isfile(INVOICE_EXE)
+    except Exception:
+        return os.path.isfile(INVOICE_EXE)
+
+
+def python_available() -> bool:
+    invoice_py = os.path.join(PYTHON_DIR, 'invoice.py')
+    return os.path.isfile(invoice_py)
+
+
+# ── Record builders ───────────────────────────────────────────────────────────
+
+def _pad80(s: str) -> str:
+    return s.ljust(80)[:80]
+
+
+def build_records(invoice: dict) -> list[str]:
+    """
+    Convert validated invoice dict to COBOL fixed-width records.
+    invoice = {inv_num, customer, disc_int, tax_int, items: [{desc, qty, price_cents}]}
+    """
+    inv_num  = invoice['inv_num']
+    customer = invoice['customer'].ljust(30)[:30]
+    n_items  = len(invoice['items'])
+    disc_int = invoice['disc_int']
+    tax_int  = invoice['tax_int']
+
+    hdr = _pad80(
+        'H'
+        + str(inv_num).zfill(6)
+        + customer
+        + str(n_items).zfill(2)
+        + str(disc_int).zfill(4)
+        + str(tax_int).zfill(4)
+    )
+    recs = [hdr]
+    for it in invoice['items']:
+        desc        = it['desc'].ljust(20)[:20]
+        qty         = str(it['qty']).zfill(4)
+        price_cents = str(it['price_cents']).zfill(8)
+        recs.append(_pad80('I' + desc + qty + price_cents))
+    return recs
+
+
+# ── COBOL execution ───────────────────────────────────────────────────────────
+
+def run_cobol(records: list[str]) -> tuple[list[str], str | None]:
+    """
+    Write records to a temp dir, run invoice.exe, return (output_lines, error).
+    Cleans up temp dir regardless of outcome.
+    """
+    tmpdir = tempfile.mkdtemp(prefix='revive_cobol_')
+    try:
+        inp = os.path.join(tmpdir, 'input.dat')
+        out = os.path.join(tmpdir, 'output.txt')
+
+        with open(inp, 'w', encoding='ascii', errors='replace') as f:
+            for rec in records:
+                f.write(rec + '\n')
+
+        # Copy invoice.exe and required DLLs into tmpdir so it can find them
+        # Simpler: run from COBOL_DIR with overridden file paths via env vars
+        # GnuCOBOL uses hardcoded filenames "input.dat" / "output.txt" in CWD
+        # So copy exe + staged files to tmpdir and run there
+        shutil.copy2(INVOICE_EXE, tmpdir)
+
+        # Copy required DLLs (libcob-4.dll etc.) — they live in tools/bin
+        for dll in ['libcob-4.dll', 'libgcc_s_dw2-1.dll', 'libgmp-10.dll',
+                    'libdb-18.1.dll', 'pdcurses.dll']:
+            src = os.path.join(TOOLS_BIN, dll)
+            if os.path.isfile(src):
+                shutil.copy2(src, tmpdir)
+
+        result = subprocess.run(
+            [os.path.join(tmpdir, 'invoice.exe')],
+            capture_output=True, text=True,
+            timeout=COBOL_TIMEOUT_SEC,
+            cwd=tmpdir,
+            env=_cobol_env(),
+        )
+
+        if result.returncode != 0:
+            stderr = result.stderr.strip()
+            return [], f"COBOL exit {result.returncode}: {stderr}"
+
+        if not os.path.isfile(out):
+            return [], "COBOL produced no output file"
+
+        with open(out, encoding='ascii', errors='replace') as f:
+            lines = [l.rstrip('\r\n') for l in f]
+        return lines, None
+
+    except subprocess.TimeoutExpired:
+        return [], f"COBOL timed out after {COBOL_TIMEOUT_SEC}s"
+    except Exception as e:
+        return [], f"COBOL error: {e}"
+    finally:
+        shutil.rmtree(tmpdir, ignore_errors=True)
+
+
+# ── Python execution ──────────────────────────────────────────────────────────
+
+def run_python(records: list[str]) -> tuple[list[str], str | None]:
+    """
+    Run invoice.py process() on records, return (output_lines, error).
+    Imports in-process for speed; uses a fresh import to avoid state leakage.
+    """
+    try:
+        import importlib.util
+        spec = importlib.util.spec_from_file_location(
+            'invoice_fresh',
+            os.path.join(PYTHON_DIR, 'invoice.py')
+        )
+        module = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(module)
+        lines = module.process(records)
+        return lines, None
+    except Exception as e:
+        return [], f"Python error: {e}"
+
+
+# ── Diff ──────────────────────────────────────────────────────────────────────
+
+def diff_outputs(cobol: list[str], python: list[str]) -> dict:
+    """Compare two output line lists, return structured diff."""
+    maxlen   = max(len(cobol), len(python), 1)
+    diffs    = []
+    matches  = 0
+    for i in range(maxlen):
+        c = cobol[i]  if i < len(cobol)  else '<missing>'
+        p = python[i] if i < len(python) else '<missing>'
+        if c == p:
+            matches += 1
+        else:
+            diffs.append({'line': i + 1, 'cobol': c, 'python': p})
+    return {
+        'total_lines':  maxlen,
+        'matches':      matches,
+        'mismatches':   len(diffs),
+        'identical':    len(diffs) == 0,
+        'diff_lines':   diffs[:50],   # cap at 50 diff lines in response
+    }
+
+
+# ── Input validation ──────────────────────────────────────────────────────────
+
+def validate_invoice(data: Any) -> tuple[dict | None, str | None]:
+    """Validate and normalise incoming invoice JSON. Returns (invoice, error)."""
+    if not isinstance(data, dict):
+        return None, "Body must be a JSON object"
+
+    # Invoice number
+    inv_num = data.get('inv_num', 1)
+    if not isinstance(inv_num, int) or not (1 <= inv_num <= MAX_INVOICE_NUM):
+        return None, f"inv_num must be 1–{MAX_INVOICE_NUM}"
+
+    # Customer
+    customer = str(data.get('customer', '')).strip()
+    if len(customer) > MAX_CUSTOMER_LEN:
+        return None, f"customer max {MAX_CUSTOMER_LEN} chars"
+
+    # Rates: accept float percentage e.g. 10.0 -> disc_int = 1000
+    def to_rate_int(key: str) -> tuple[int | None, str | None]:
+        val = data.get(key, 0)
+        if not isinstance(val, (int, float)) or val < 0 or val > 99.99:
+            return None, f"{key} must be 0–99.99"
+        return round(float(val) * 100), None
+
+    disc_int, err = to_rate_int('disc_pct')
+    if err: return None, err
+    tax_int,  err = to_rate_int('tax_pct')
+    if err: return None, err
+
+    # Items
+    raw_items = data.get('items', [])
+    if not isinstance(raw_items, list) or len(raw_items) == 0:
+        return None, "items must be a non-empty list"
+    if len(raw_items) > MAX_ITEMS:
+        return None, f"max {MAX_ITEMS} items"
+
+    items = []
+    for idx, it in enumerate(raw_items):
+        if not isinstance(it, dict):
+            return None, f"item[{idx}] must be an object"
+        desc = str(it.get('desc', '')).strip()[:20]
+        qty  = it.get('qty', 0)
+        price = it.get('price', 0)   # float, e.g. 100.00
+
+        if not isinstance(qty, (int, float)) or int(qty) < 0 or int(qty) > 9999:
+            return None, f"item[{idx}].qty must be 0–9999"
+        if not isinstance(price, (int, float)) or price < 0 or price > 999999.99:
+            return None, f"item[{idx}].price must be 0–999999.99"
+
+        price_cents = round(float(price) * 100)
+        items.append({'desc': desc, 'qty': int(qty), 'price_cents': price_cents})
+
+    return {
+        'inv_num':  inv_num,
+        'customer': customer,
+        'disc_int': disc_int,
+        'tax_int':  tax_int,
+        'items':    items,
+    }, None
+
+
+# ── Séance Trace 2.0 helpers ──────────────────────────────────────────────────
+
+def validate_records(data: Any) -> tuple[list[str] | None, str | None]:
+    """Raw records for /api/trace: list of printable-ASCII strings, max 80 chars each."""
+    if not isinstance(data, dict) or not isinstance(data.get('records'), list):
+        return None, "body must be {\"records\": [string, ...]}"
+    recs = data['records']
+    if not 1 <= len(recs) <= MAX_TRACE_RECORDS:
+        return None, f"records must contain 1–{MAX_TRACE_RECORDS} entries"
+    out = []
+    for k, r in enumerate(recs, 1):
+        if not isinstance(r, str):
+            return None, f"record {k} must be a string"
+        r = r.rstrip('\r\n')
+        if len(r) > 80:
+            return None, f"record {k} is longer than 80 characters"
+        if any(not (32 <= ord(ch) <= 126) for ch in r):
+            return None, f"record {k} contains non-printable or non-ASCII characters"
+        out.append(r)
+    return out, None
+
+
+def trace_records(records: list[str]) -> dict:
+    """LIVE: run real COBOL and Python on raw records, classify every field."""
+    from fuzz.compare import classify
+    from fuzz.explain import explain, inspect_records
+    from fuzz.oracle import CobolOracle, load_module, run_python as run_mod
+
+    with CobolOracle() as oracle:
+        c = oracle.run(records)
+    p = run_mod(load_module(None, 'invoice_trace'), records)
+    res = classify(c, p)
+    res['python_lines'] = p['lines']
+    return {
+        'mode': 'LIVE LOCAL EXECUTION',
+        'verdict': res['verdict'],
+        'categories': res.get('categories', {}),
+        'diffs': res['diffs'][:60],
+        'diff_count': len(res['diffs']),
+        'cobol': {'output': c['lines'] or [], 'partial_output': c.get('partial_lines') or [],
+                  'error': c['error'], 'rc': c['rc']},
+        'python': {'output': p['lines'] or [], 'error': p['error']},
+        'records': records,
+        'inspect': inspect_records(records),
+        'explanation': explain(records, res),
+        'scope_note': 'Identical output proves agreement for THIS input only, not full equivalence.',
+    }
+
+
+def _sha(path: str) -> str | None:
+    if not os.path.isfile(path):
+        return None
+    h = hashlib.sha256()
+    with open(path, 'rb') as f:
+        h.update(f.read())
+    return h.hexdigest()
+
+
+def _load_json(path: str) -> dict | None:
+    try:
+        with open(path, encoding='utf-8') as f:
+            return json.load(f)
+    except (OSError, ValueError):
+        return None
+
+
+def _latest(pattern: str) -> str | None:
+    files = sorted(glob.glob(os.path.join(EVIDENCE_DIR, pattern)), key=os.path.getmtime)
+    return files[-1] if files else None
+
+
+def evidence_summary() -> dict:
+    """REPLAY: what the saved evidence files say. Hashes are computed now."""
+    from fuzz.explain import RULES
+
+    def fuzz_brief(path):
+        d = _load_json(path) if path else None
+        if not d:
+            return None
+        return {'file': os.path.relpath(path, ROOT), 'verdicts': d.get('verdict_counts'),
+                'comparisons': d.get('executed_comparisons'), 'passed': d.get('passed'),
+                'failed': d.get('failed'), 'duration_seconds': d.get('duration_seconds'),
+                'invoice_py_sha256': (d.get('hashes_sha256') or {}).get('python/invoice.py'),
+                'stop_reason': d.get('stop_reason'), 'min_free_mb_seen': d.get('min_free_mb_seen'),
+                'accounting': d.get('accounting'), 'reproduce': d.get('reproduce')}
+
+    def mut_brief(path):
+        d = _load_json(path) if path else None
+        if not d:
+            return None
+        return {'file': os.path.relpath(path, ROOT), 'counts': d.get('counts'),
+                'mutation_score': d.get('mutation_score'), 'corpus': d.get('corpus'),
+                'stop_reason': d.get('stop_reason'), 'invoice_py_sha256': d.get('invoice_py_sha256'),
+                'mutants': [{k: m.get(k) for k in ('id', 'name', 'status', 'killed_by_golden',
+                                                   'fuzz_cases_killing', 'footer_cases_killing',
+                                                   'contracts_failed', 'expected_equivalent')}
+                            for m in d.get('mutants', [])],
+                'reproduce': d.get('reproduce')}
+
+    muts = [p for p in sorted(glob.glob(os.path.join(EVIDENCE_DIR, 'mutations-*.json')), key=os.path.getmtime)
+            if (_load_json(p) or {}).get('stop_reason') == 'completed']
+    report = _load_json(os.path.join(EVIDENCE_DIR, 'report.json'))
+    return {
+        'mode': 'REPLAY',
+        'note': 'Values below are read from saved evidence files produced by real runs. '
+                'Nothing here was executed by this request except the SHA-256 hashes.',
+        'fuzz_valid': fuzz_brief(_latest('fuzz-valid-s*-n1000-*.json')),
+        'fuzz_adversarial': fuzz_brief(_latest('fuzz-adversarial-s*-n1000-*.json')),
+        'mutations': mut_brief(muts[-1] if muts else None),
+        'demo': _load_json(_latest('demo-signature-*.json')) if _latest('demo-signature-*.json') else None,
+        'report': {k: report.get(k) for k in ('generated_at', 'gates', 'tests')} if report else None,
+        'rules': RULES,
+        'hashes_now': {
+            'cobol/invoice.cob': _sha(os.path.join(COBOL_DIR, 'invoice.cob')),
+            'cobol/invoice.exe': _sha(INVOICE_EXE),
+            'python/invoice.py': _sha(os.path.join(PYTHON_DIR, 'invoice.py')),
+            **{f'golden/output_{s}.txt': _sha(os.path.join(ROOT, 'golden', f'output_{s}.txt'))
+               for s in ('basic', 'edge', 'invalid', 'rounding')},
+        },
+    }
+
+
+# Counterexample file -> register rule(s) it demonstrates (see tests/test_fuzz_smoke.py)
+CX_RULES = {
+    'cx-adversarial-s2026-i2-financial.dat': ['D1', 'D2'],
+    'cx-blank_or_unknown-s2026-i0-financial.dat': ['D1'],
+    'cx-count_more-s2026-i0-financial.dat': ['D2'],
+    'cx-truncated_eof-s2026-i0-cobol_fail.dat': ['D3'],
+    'manual-d4-line-total-wraps.dat': ['D4'],
+    'cx-wide_line_total-s2026-i0-financial.dat': ['D4', 'D4b', 'D5'],
+    'manual-d5-overflow-stale-footer.dat': ['D5'],
+    'cx-wide_grand_total-s2026-i0-financial.dat': ['D6'],
+    'cx-adversarial-s2026-i0-py_crash.dat': ['D7'],
+    'cx-junk_numeric-s2026-i19-financial.dat': ['D8'],
+    'cx-leading_space_text-s2026-i0-text.dat': ['D9'],
+    'mut-M8-s2026.dat': ['M8'],
+}
+
+
+def list_counterexamples() -> dict:
+    items = []
+    for path in sorted(glob.glob(os.path.join(CX_DIR, '*.dat'))):
+        name = os.path.basename(path)
+        meta = _load_json(path[:-4] + '.json') or {}
+        items.append({'file': name, 'rules': CX_RULES.get(name, []),
+                      'recorded_verdict': meta.get('verdict'), 'has_json': bool(meta)})
+    items.sort(key=lambda x: (not x['rules'], x['file']))
+    return {'mode': 'REPLAY', 'count': len(items), 'items': items}
+
+
+def load_counterexample(name: str) -> tuple[dict | None, str | None]:
+    if not CX_NAME.match(name or ''):
+        return None, 'invalid counterexample name'
+    path = os.path.join(CX_DIR, name)
+    if os.path.dirname(os.path.abspath(path)) != os.path.abspath(CX_DIR) or not os.path.isfile(path):
+        return None, 'counterexample not found'
+    with open(path, encoding='ascii', errors='replace') as f:
+        records = [ln.rstrip('\r\n') for ln in f]
+    meta = _load_json(path[:-4] + '.json')
+    return {'mode': 'REPLAY', 'file': name, 'rules': CX_RULES.get(name, []), 'records': records,
+            'recorded': meta, 'note': 'Recorded outputs come from the run that saved this file. '
+                                      'Use "Re-run live" to execute it again now.'}, None
+
+
+# ── HTTP handler ──────────────────────────────────────────────────────────────
+
+class SeanceHandler(BaseHTTPRequestHandler):
+
+    def log_message(self, fmt, *args):
+        # Quiet logging — only errors
+        pass
+
+    def _origin_ok(self) -> bool:
+        """No Origin (curl, tests, same-origin GET) or a local http origin only."""
+        origin = self.headers.get('Origin')
+        return origin is None or bool(LOCAL_ORIGIN.match(origin))
+
+    def _cors(self) -> None:
+        origin = self.headers.get('Origin')
+        if origin and LOCAL_ORIGIN.match(origin):
+            self.send_header('Access-Control-Allow-Origin', origin)
+            self.send_header('Vary', 'Origin')
+
+    def _send_json(self, code: int, body: dict) -> None:
+        data = json.dumps(body, default=str).encode('utf-8')
+        self.send_response(code)
+        self.send_header('Content-Type', 'application/json')
+        self.send_header('Content-Length', str(len(data)))
+        self._cors()
+        self.end_headers()
+        self.wfile.write(data)
+
+    def _send_html(self, code: int, path: str) -> None:
+        try:
+            with open(path, 'rb') as f:
+                data = f.read()
+            self.send_response(code)
+            self.send_header('Content-Type', 'text/html; charset=utf-8')
+            self.send_header('Content-Length', str(len(data)))
+            self.end_headers()
+            self.wfile.write(data)
+        except FileNotFoundError:
+            self._send_json(404, {'error': 'UI file not found'})
+
+    def do_OPTIONS(self):
+        self.send_response(204)
+        self._cors()
+        self.send_header('Access-Control-Allow-Methods', 'GET, POST, OPTIONS')
+        self.send_header('Access-Control-Allow-Headers', 'Content-Type')
+        self.end_headers()
+
+    def do_GET(self):
+        url = urlparse(self.path)
+        if url.path in ('/', '/index.html'):
+            self._send_html(200, UI_FILE)
+        elif url.path == '/health':
+            self._send_json(200, {
+                'status':  'ok',
+                'cobol':   cobol_available(),
+                'python':  python_available(),
+                'version': 'REVIVE 1.1 · Kiroween 2026',
+                'features': ['compare', 'trace', 'demo', 'evidence', 'counterexamples'],
+            })
+        elif url.path == '/api/evidence':
+            self._send_json(200, evidence_summary())
+        elif url.path == '/api/counterexamples':
+            self._send_json(200, list_counterexamples())
+        elif url.path == '/api/counterexample':
+            name = (parse_qs(url.query).get('file') or [''])[0]
+            body, err = load_counterexample(name)
+            self._send_json(200 if body else 404, body or {'error': err})
+        else:
+            self._send_json(404, {'error': 'not found'})
+
+    def _read_json(self):
+        """Return (data, sent_error). Enforces the 64 KB cap."""
+        try:
+            length = int(self.headers.get('Content-Length', 0))
+        except ValueError:
+            self._send_json(400, {'error': 'bad Content-Length'})
+            return None, True
+        if length > MAX_REQUEST_BYTES:
+            self._send_json(413, {'error': 'request too large'})
+            return None, True
+        raw = self.rfile.read(length)
+        try:
+            return json.loads(raw.decode('utf-8')), False
+        except (ValueError, UnicodeDecodeError) as e:
+            self._send_json(400, {'error': f'invalid JSON: {e}'})
+            return None, True
+
+    def do_POST(self):
+        path = urlparse(self.path).path
+        if not self._origin_ok():
+            self._send_json(403, {'error': 'cross-origin request refused'})
+            return
+        if path == '/api/trace':
+            data, sent = self._read_json()
+            if sent:
+                return
+            records, err = validate_records(data)
+            if err:
+                self._send_json(400, {'error': err})
+                return
+            try:
+                self._send_json(200, trace_records(records))
+            except Exception as e:  # noqa: BLE001
+                self._send_json(500, {'error': f'trace failed: {type(e).__name__}: {e}'})
+            return
+        if path == '/api/demo':
+            data, sent = self._read_json()
+            if sent:
+                return
+            if not _DEMO_LOCK.acquire(blocking=False):
+                self._send_json(409, {'error': 'a demonstration is already running'})
+                return
+            try:
+                from fuzz.demo import run_demo
+                self._send_json(200, run_demo(seed=2026, max_cases=40, shrink_budget=30))
+            except Exception as e:  # noqa: BLE001
+                self._send_json(500, {'error': f'demo failed: {type(e).__name__}: {e}'})
+            finally:
+                _DEMO_LOCK.release()
+            return
+        if path != '/api/compare':
+            self._send_json(404, {'error': 'not found'})
+            return
+
+        # Size limit
+        length = int(self.headers.get('Content-Length', 0))
+        if length > MAX_REQUEST_BYTES:
+            self._send_json(413, {'error': 'request too large'})
+            return
+
+        raw = self.rfile.read(length)
+        try:
+            data = json.loads(raw.decode('utf-8'))
+        except (ValueError, UnicodeDecodeError) as e:
+            self._send_json(400, {'error': f'invalid JSON: {e}'})
+            return
+
+        invoice, err = validate_invoice(data)
+        if err:
+            self._send_json(400, {'error': err})
+            return
+
+        records = build_records(invoice)
+
+        cobol_out,  cobol_err  = run_cobol(records)
+        python_out, python_err = run_python(records)
+
+        diff = diff_outputs(cobol_out, python_out)
+
+        self._send_json(200, {
+            'mode':        'LIVE LOCAL EXECUTION',
+            'cobol': {
+                'output': cobol_out,
+                'error':  cobol_err,
+                'lines':  len(cobol_out),
+            },
+            'python': {
+                'output': python_out,
+                'error':  python_err,
+                'lines':  len(python_out),
+            },
+            'diff': diff,
+            'records': records,   # raw COBOL-format input, for transparency
+        })
+
+
+# ── Entry point ───────────────────────────────────────────────────────────────
+
+def main(port: int = 7878) -> None:
+    server = HTTPServer(('127.0.0.1', port), SeanceHandler)
+    print(f"REVIVE Séance Engine")
+    print(f"Listening on http://127.0.0.1:{port}/")
+    print(f"COBOL available: {cobol_available()}")
+    print(f"Python available: {python_available()}")
+    print(f"Press Ctrl+C to stop.")
+    try:
+        server.serve_forever()
+    except KeyboardInterrupt:
+        pass
+    finally:
+        server.server_close()
+
+
+if __name__ == '__main__':
+    port = int(sys.argv[1]) if len(sys.argv) > 1 else 7878
+    main(port)

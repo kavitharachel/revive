@@ -1,0 +1,169 @@
+{
+  "tool": "REVIVE mutations/run_mutations.py",
+  "observed": true,
+  "seed": 2026,
+  "invoice_py_sha256": "8d8dc3322861697b025ca68b5f1b8b913f8084b6b781a43f490a82bc4abf39a3",
+  "corpus": {
+    "agreeing_cases": 112,
+    "excluded_known_divergence": {
+      "valid": 8,
+      "adversarial": 0
+    },
+    "footer_agreeing_cases": 8,
+    "requested": {
+      "valid": 300,
+      "adversarial": 300
+    }
+  },
+  "cobol_runs": 120,
+  "stop_reason": "memory below 700 MB during mutant M21",
+  "counts": {
+    "KILLED": 0,
+    "SURVIVED": 0,
+    "EQUIVALENT": 0,
+    "INVALID": 0,
+    "UNEXECUTED": 21
+  },
+  "mutation_score": {
+    "killed": 0,
+    "non_equivalent_valid": 0,
+    "percent": null,
+    "formula": "killed / (killed + survived) x 100",
+    "oracle_only": {
+      "killed": 0,
+      "non_equivalent_valid": 0,
+      "percent": null,
+      "note": "kills by golden, fuzz or footer COBOL oracle only; contract-only kills excluded"
+    }
+  },
+  "duration_seconds": 9.2,
+  "mutants": [
+    {
+      "id": "M1",
+      "name": "HALF_UP -> HALF_EVEN",
+      "status": "UNEXECUTED",
+      "reason": "memory below 700 MB during mutant M1"
+    },
+    {
+      "id": "M2",
+      "name": "Discount subtracted twice",
+      "status": "UNEXECUTED",
+      "reason": "memory below 700 MB during mutant M2"
+    },
+    {
+      "id": "M3",
+      "name": "Tax on gross subtotal (before discount)",
+      "status": "UNEXECUTED",
+      "reason": "memory below 700 MB during mutant M3"
+    },
+    {
+      "id": "M4",
+      "name": "Invoice total omits tax",
+      "status": "UNEXECUTED",
+      "reason": "memory below 700 MB during mutant M4"
+    },
+    {
+      "id": "M5",
+      "name": "Discount rate not divided by 100",
+      "status": "UNEXECUTED",
+      "reason": "memory below 700 MB during mutant M5"
+    },
+    {
+      "id": "M6",
+      "name": "HALF_UP -> ROUND_DOWN (truncate)",
+      "status": "UNEXECUTED",
+      "reason": "memory below 700 MB during mutant M6"
+    },
+    {
+      "id": "M7",
+      "name": "PIC overflow guard removed",
+      "status": "UNEXECUTED",
+      "reason": "memory below 700 MB during mutant M7"
+    },
+    {
+      "id": "M8",
+      "name": "Overflow guard > changed to >=",
+      "status": "UNEXECUTED",
+      "reason": "memory below 700 MB during mutant M8"
+    },
+    {
+      "id": "M9",
+      "name": "Empty-customer validation removed",
+      "status": "UNEXECUTED",
+      "reason": "memory below 700 MB during mutant M9"
+    },
+    {
+      "id": "M10",
+      "name": "Zero-quantity validation removed",
+      "status": "UNEXECUTED",
+      "reason": "memory below 700 MB during mutant M10"
+    },
+    {
+      "id": "M11",
+      "name": "Item count off by one (reads one fewer item)",
+      "status": "UNEXECUTED",
+      "reason": "memory below 700 MB during mutant M11"
+    },
+    {
+      "id": "M12",
+      "name": "Non-item record accepted as an item",
+      "status": "UNEXECUTED",
+      "reason": "memory below 700 MB during mutant M12"
+    },
+    {
+      "id": "M13",
+      "name": "Processing stops after an invalid invoice",
+      "status": "UNEXECUTED",
+      "reason": "memory below 700 MB during mutant M13"
+    },
+    {
+      "id": "M14",
+      "name": "Grand total overwritten instead of accumulated",
+      "status": "UNEXECUTED",
+      "reason": "memory below 700 MB during mutant M14"
+    },
+    {
+      "id": "M15",
+      "name": "Discount amount not rounded (intermediate precision)",
+      "status": "UNEXECUTED",
+      "reason": "memory below 700 MB during mutant M15"
+    },
+    {
+      "id": "M16",
+      "name": "Line total truncated instead of rounded",
+      "status": "UNEXECUTED",
+      "reason": "memory below 700 MB during mutant M16"
+    },
+    {
+      "id": "M17",
+      "name": "Implied decimal shifted (price / 10)",
+      "status": "UNEXECUTED",
+      "reason": "memory below 700 MB during mutant M17"
+    },
+    {
+      "id": "M18",
+      "name": "Discount > 100% validation removed",
+      "status": "UNEXECUTED",
+      "reason": "memory below 700 MB during mutant M18"
+    },
+    {
+      "id": "M19",
+      "name": "Invoice count not reduced on overflow",
+      "status": "UNEXECUTED",
+      "reason": "memory below 700 MB during mutant M19"
+    },
+    {
+      "id": "M20",
+      "name": "Signed numeric field accepted (sign check removed)",
+      "status": "UNEXECUTED",
+      "reason": "memory below 700 MB during mutant M20"
+    },
+    {
+      "id": "M21",
+      "name": "Header inside item block consumed (pre-Phase-A D2 behaviour)",
+      "status": "UNEXECUTED",
+      "reason": "memory below 700 MB during mutant M21"
+    }
+  ],
+  "reproduce": "python mutations\\run_mutations.py --seed 2026 --valid 300 --adversarial 300"
+}

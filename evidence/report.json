@@ -1,0 +1,1017 @@
+{
+  "title": "REVIVE: The S\u00e9ance Engine \u2014 verification report",
+  "generated_at": "2026-11-15T06:57:36Z",
+  "generator": "scripts/build_report.py",
+  "environment": {
+    "python": "3.11.9",
+    "cobc": "cobc (GnuCOBOL) 3.2.0"
+  },
+  "hashes_sha256_now": {
+    "cobol/invoice.cob": "c8287b7e539f71c620ae9fb63372621e889b9087ce5e7b7be41ddb9eb6250183",
+    "cobol/invoice.exe": "b3575ef5cf3d7f94fe21d89ae3c01d554ef6e0780b2fa6f0390e2c1e8b7cda12",
+    "python/invoice.py": "8d8dc3322861697b025ca68b5f1b8b913f8084b6b781a43f490a82bc4abf39a3",
+    "server.py": "f8dcea7f613461386cfa105c36b52852f8b46b8ecbd1408edb04710bf7c0da25",
+    "ui/seance.html": "b72b41d6b2e67840a00deebfdf15c2cac95272a3ffaa15e715f88a8838036618",
+    "golden/output_basic.txt": "aad096d56216caab88cab8e60da01601826b9a517dbc387d7d47340e1584d647",
+    "golden/output_edge.txt": "f62e8e448e7f419da5ee4ee901b55038bb8c2c43eab768112346bb96a3bf786d",
+    "golden/output_invalid.txt": "4f3a2efa143598e2ded5388f03af9d6d746163b99e8206c6835147b508a964eb",
+    "golden/output_rounding.txt": "cab095fbc34126445259adb88c758b874f3c62b6d64baef824ec9d8a68e54512"
+  },
+  "tests": {
+    "observed": true,
+    "source": "evidence\\test-results-20261115T065707Z.json",
+    "totals": {
+      "passed": 164,
+      "failed": 0,
+      "skipped": 0
+    },
+    "files": [
+      {
+        "file": "tests/test_differential.py",
+        "status": "PASS",
+        "summary": "12 passed in 0.65s",
+        "seconds": 4.22
+      },
+      {
+        "file": "tests/test_property.py",
+        "status": "PASS",
+        "summary": "5 passed in 0.42s",
+        "seconds": 3.33
+      },
+      {
+        "file": "tests/test_mutation.py",
+        "status": "PASS",
+        "summary": "10 passed in 0.32s",
+        "seconds": 3.29
+      },
+      {
+        "file": "tests/test_server.py",
+        "status": "PASS",
+        "summary": "25 passed in 2.17s",
+        "seconds": 5.57
+      },
+      {
+        "file": "tests/test_fuzz_smoke.py",
+        "status": "PASS",
+        "summary": "27 passed in 5.11s",
+        "seconds": 8.92
+      },
+      {
+        "file": "tests/test_mutation_engine.py",
+        "status": "PASS",
+        "summary": "29 passed in 0.59s",
+        "seconds": 3.43
+      },
+      {
+        "file": "tests/test_phaseA_corrections.py",
+        "status": "PASS",
+        "summary": "23 passed in 1.02s",
+        "seconds": 4.25
+      },
+      {
+        "file": "tests/test_trace_api.py",
+        "status": "PASS",
+        "summary": "33 passed in 3.60s",
+        "seconds": 7.14
+      }
+    ],
+    "protected_changed": [],
+    "utc": "2026-11-15T06:57:07Z"
+  },
+  "fuzz": {
+    "valid": {
+      "source": "evidence\\fuzz-valid-s2026-n1000-stop-none-r2.json",
+      "observed": true,
+      "profile": "valid",
+      "seed": 2026,
+      "comparisons": 1000,
+      "verdicts": {
+        "MATCH": 909,
+        "STRUCTURE": 91
+      },
+      "passed": 909,
+      "failed": 91,
+      "duration_seconds": 140.91,
+      "min_free_mb_seen": 585,
+      "accounting": {
+        "requested": 1000,
+        "executed": 1000,
+        "not_executed": 0,
+        "match": 909,
+        "non_match": 91,
+        "balanced": true,
+        "non_match_by_rule": {
+          "D5": 91
+        },
+        "unexplained": 0,
+        "genuine_python_crashes": 0,
+        "intended_python_rejections": 0
+      },
+      "invoice_py_sha256": "8d8dc3322861697b025ca68b5f1b8b913f8084b6b781a43f490a82bc4abf39a3",
+      "reproduce": "python fuzz\\run_fuzz.py --seed 2026 --count 1000 --profile valid --stop-on none"
+    },
+    "adversarial": {
+      "source": "evidence\\fuzz-adversarial-s2026-n1000-stop-none-r3.json",
+      "observed": true,
+      "profile": "adversarial",
+      "seed": 2026,
+      "comparisons": 1000,
+      "verdicts": {
+        "MATCH": 547,
+        "STRUCTURE": 42,
+        "FINANCIAL": 164,
+        "PY_REJECT": 109,
+        "COBOL_FAIL": 138
+      },
+      "passed": 547,
+      "failed": 453,
+      "duration_seconds": 117.12,
+      "min_free_mb_seen": 616,
+      "accounting": {
+        "requested": 1000,
+        "executed": 1000,
+        "not_executed": 0,
+        "match": 547,
+        "non_match": 453,
+        "balanced": true,
+        "non_match_by_rule": {
+          "D7": 44,
+          "D6": 44,
+          "D4+D4b+D5": 43,
+          "D2": 39,
+          "D8": 37,
+          "D5": 36,
+          "D3": 31,
+          "D2+D4+D4b+D5": 28,
+          "D3+D4+D4b+D5": 25,
+          "D2+D3+D4+D4b+D5": 7,
+          "D4+D5": 7,
+          "D3+D9": 6,
+          "D3+D8": 5,
+          "D6+D9": 5,
+          "D5+D9": 5,
+          "D2+D9": 5,
+          "D1+D3": 5,
+          "D3+D6": 4,
+          "D7+D8": 4,
+          "D4+D4b+D5+D9": 4,
+          "D2+D4+D4b+D5+D9": 4,
+          "D2+D6": 4,
+          "D3+D7": 4,
+          "D3+D4+D4b+D5+D6": 3,
+          "D5+D8": 3,
+          "D4+D4b+D5+D7": 3,
+          "D5+D7": 3,
+          "D4+D4b+D5+D8": 3,
+          "D3+D4+D4b+D5+D8": 3,
+          "D2+D5": 3,
+          "D5+D6": 3,
+          "D2+D3": 3,
+          "D2+D8": 2,
+          "D2+D4+D4b+D5+D7": 2,
+          "D1+D7": 2,
+          "D1+D6": 2,
+          "D1+D2": 2,
+          "D2+D4+D4b+D5+D8": 2,
+          "D2+D7": 2,
+          "D4+D5+D8": 1,
+          "D5+D7+D9": 1,
+          "D8+D9": 1,
+          "D1+D3+D4+D4b+D5": 1,
+          "D3+D5": 1,
+          "D2+D7+D8": 1,
+          "D1+D5": 1,
+          "D1+D3+D6": 1,
+          "D2+D3+D4+D4b+D5+D8": 1,
+          "D2+D6+D9": 1,
+          "D3+D6+D9": 1,
+          "D1+D7+D8": 1,
+          "D7+D9": 1,
+          "D3+D4+D4b+D5+D6+D9": 1,
+          "D3+D4+D4b+D5+D7": 1,
+          "D1+D2+D3+D4+D4b+D5": 1
+        },
+        "unexplained": 0,
+        "genuine_python_crashes": 0,
+        "intended_python_rejections": 109
+      },
+      "invoice_py_sha256": "8d8dc3322861697b025ca68b5f1b8b913f8084b6b781a43f490a82bc4abf39a3",
+      "reproduce": "python fuzz\\run_fuzz.py --seed 2026 --count 1000 --profile adversarial --stop-on none"
+    },
+    "targeted_runs": [
+      {
+        "source": "evidence\\fuzz-adversarial-blank_or_unknown-s2026-n20-stop-none.json",
+        "strategy": "blank_or_unknown",
+        "verdicts": {
+          "FINANCIAL": 20
+        },
+        "stop_reason": "completed",
+        "invoice_py_sha256": "dce78070c4b2572f1b66642a1ac50c1647a621d7080e85466ed317adb58d5c05"
+      },
+      {
+        "source": "evidence\\fuzz-adversarial-boundary_subtotal-s2026-n20-stop-none.json",
+        "strategy": "boundary_subtotal",
+        "verdicts": {
+          "MATCH": 4,
+          "STRUCTURE": 16
+        },
+        "stop_reason": "completed",
+        "invoice_py_sha256": "dce78070c4b2572f1b66642a1ac50c1647a621d7080e85466ed317adb58d5c05"
+      },
+      {
+        "source": "evidence\\fuzz-adversarial-count_less-s2026-n20-stop-none.json",
+        "strategy": "count_less",
+        "verdicts": {
+          "MATCH": 20
+        },
+        "stop_reason": "completed",
+        "invoice_py_sha256": "dce78070c4b2572f1b66642a1ac50c1647a621d7080e85466ed317adb58d5c05"
+      },
+      {
+        "source": "evidence\\fuzz-adversarial-count_more-s2026-n20-stop-none.json",
+        "strategy": "count_more",
+        "verdicts": {
+          "FINANCIAL": 20
+        },
+        "stop_reason": "completed",
+        "invoice_py_sha256": "dce78070c4b2572f1b66642a1ac50c1647a621d7080e85466ed317adb58d5c05"
+      },
+      {
+        "source": "evidence\\fuzz-adversarial-empty_customer_recovery-s2026-n20-stop-none.json",
+        "strategy": "empty_customer_recovery",
+        "verdicts": {
+          "MATCH": 20
+        },
+        "stop_reason": "completed",
+        "invoice_py_sha256": "dce78070c4b2572f1b66642a1ac50c1647a621d7080e85466ed317adb58d5c05"
+      },
+      {
+        "source": "evidence\\fuzz-adversarial-halfcent_disc-s2026-n20-stop-none.json",
+        "strategy": "halfcent_disc",
+        "verdicts": {
+          "MATCH": 20
+        },
+        "stop_reason": "completed",
+        "invoice_py_sha256": "dce78070c4b2572f1b66642a1ac50c1647a621d7080e85466ed317adb58d5c05"
+      },
+      {
+        "source": "evidence\\fuzz-adversarial-halfcent_tax-s2026-n20-stop-none.json",
+        "strategy": "halfcent_tax",
+        "verdicts": {
+          "MATCH": 20
+        },
+        "stop_reason": "completed",
+        "invoice_py_sha256": "dce78070c4b2572f1b66642a1ac50c1647a621d7080e85466ed317adb58d5c05"
+      },
+      {
+        "source": "evidence\\fuzz-adversarial-junk_numeric-s2026-n20-stop-none.json",
+        "strategy": "junk_numeric",
+        "verdicts": {
+          "FINANCIAL": 1,
+          "PY_CRASH": 15,
+          "COBOL_FAIL": 4
+        },
+        "stop_reason": "completed",
+        "invoice_py_sha256": "dce78070c4b2572f1b66642a1ac50c1647a621d7080e85466ed317adb58d5c05"
+      },
+      {
+        "source": "evidence\\fuzz-adversarial-leading_space_text-s2026-n20-stop-none.json",
+        "strategy": "leading_space_text",
+        "verdicts": {
+          "TEXT": 20
+        },
+        "stop_reason": "completed",
+        "invoice_py_sha256": "dce78070c4b2572f1b66642a1ac50c1647a621d7080e85466ed317adb58d5c05"
+      },
+      {
+        "source": "evidence\\fuzz-adversarial-max_fields-s2026-n20-stop-none.json",
+        "strategy": "max_fields",
+        "verdicts": {
+          "COBOL_FAIL": 20
+        },
+        "stop_reason": "completed",
+        "invoice_py_sha256": "dce78070c4b2572f1b66642a1ac50c1647a621d7080e85466ed317adb58d5c05"
+      },
+      {
+        "source": "evidence\\fuzz-adversarial-max_values-s2026-n20-stop-none-r2.json",
+        "strategy": "max_values",
+        "verdicts": {
+          "FINANCIAL": 20
+        },
+        "stop_reason": "completed",
+        "invoice_py_sha256": "dce78070c4b2572f1b66642a1ac50c1647a621d7080e85466ed317adb58d5c05"
+      },
+      {
+        "source": "evidence\\fuzz-adversarial-max_values-s2026-n20-stop-none.json",
+        "strategy": "max_values",
+        "verdicts": {},
+        "stop_reason": "memory: 689 MB free < 700 MB",
+        "invoice_py_sha256": "dce78070c4b2572f1b66642a1ac50c1647a621d7080e85466ed317adb58d5c05"
+      },
+      {
+        "source": "evidence\\fuzz-adversarial-short_record-s2026-n20-stop-none.json",
+        "strategy": "short_record",
+        "verdicts": {
+          "MATCH": 20
+        },
+        "stop_reason": "completed",
+        "invoice_py_sha256": "dce78070c4b2572f1b66642a1ac50c1647a621d7080e85466ed317adb58d5c05"
+      },
+      {
+        "source": "evidence\\fuzz-adversarial-truncated_eof-s2026-n20-stop-none.json",
+        "strategy": "truncated_eof",
+        "verdicts": {
+          "COBOL_FAIL": 20
+        },
+        "stop_reason": "completed",
+        "invoice_py_sha256": "dce78070c4b2572f1b66642a1ac50c1647a621d7080e85466ed317adb58d5c05"
+      },
+      {
+        "source": "evidence\\fuzz-adversarial-valid_random-s2026-n20-stop-none.json",
+        "strategy": "valid_random",
+        "verdicts": {
+          "MATCH": 20
+        },
+        "stop_reason": "completed",
+        "invoice_py_sha256": "dce78070c4b2572f1b66642a1ac50c1647a621d7080e85466ed317adb58d5c05"
+      },
+      {
+        "source": "evidence\\fuzz-adversarial-wide_grand_total-s2026-n20-stop-none.json",
+        "strategy": "wide_grand_total",
+        "verdicts": {
+          "FINANCIAL": 20
+        },
+        "stop_reason": "completed",
+        "invoice_py_sha256": "dce78070c4b2572f1b66642a1ac50c1647a621d7080e85466ed317adb58d5c05"
+      },
+      {
+        "source": "evidence\\fuzz-adversarial-wide_line_total-s2026-n20-stop-none.json",
+        "strategy": "wide_line_total",
+        "verdicts": {
+          "FINANCIAL": 20
+        },
+        "stop_reason": "completed",
+        "invoice_py_sha256": "dce78070c4b2572f1b66642a1ac50c1647a621d7080e85466ed317adb58d5c05"
+      },
+      {
+        "source": "evidence\\fuzz-adversarial-zero_count-s2026-n20-stop-none.json",
+        "strategy": "zero_count",
+        "verdicts": {
+          "MATCH": 20
+        },
+        "stop_reason": "completed",
+        "invoice_py_sha256": "dce78070c4b2572f1b66642a1ac50c1647a621d7080e85466ed317adb58d5c05"
+      },
+      {
+        "source": "evidence\\fuzz-adversarial-zero_price-s2026-n20-stop-none.json",
+        "strategy": "zero_price",
+        "verdicts": {
+          "MATCH": 20
+        },
+        "stop_reason": "completed",
+        "invoice_py_sha256": "dce78070c4b2572f1b66642a1ac50c1647a621d7080e85466ed317adb58d5c05"
+      },
+      {
+        "source": "evidence\\fuzz-adversarial-zero_qty-s2026-n20-stop-none.json",
+        "strategy": "zero_qty",
+        "verdicts": {
+          "MATCH": 20
+        },
+        "stop_reason": "completed",
+        "invoice_py_sha256": "dce78070c4b2572f1b66642a1ac50c1647a621d7080e85466ed317adb58d5c05"
+      }
+    ]
+  },
+  "mutations": {
+    "observed": true,
+    "source": "evidence\\mutations-s2026-v300-a300-phaseA-r3.json",
+    "corpus": {
+      "agreeing_cases": 435,
+      "excluded_known_divergence": {
+        "valid": 27,
+        "adversarial": 138
+      },
+      "footer_agreeing_cases": 61,
+      "requested": {
+        "valid": 300,
+        "adversarial": 300
+      }
+    },
+    "counts": {
+      "KILLED": 19,
+      "SURVIVED": 0,
+      "EQUIVALENT": 2,
+      "INVALID": 0,
+      "UNEXECUTED": 0
+    },
+    "score": {
+      "killed": 19,
+      "non_equivalent_valid": 19,
+      "percent": 100.0,
+      "formula": "killed / (killed + survived) x 100",
+      "oracle_only": {
+        "killed": 17,
+        "non_equivalent_valid": 19,
+        "percent": 89.5,
+        "note": "kills by golden, fuzz or footer COBOL oracle only; contract-only kills excluded"
+      }
+    },
+    "invoice_py_sha256": "8d8dc3322861697b025ca68b5f1b8b913f8084b6b781a43f490a82bc4abf39a3",
+    "mutants": [
+      {
+        "id": "M1",
+        "family": "rounding",
+        "name": "HALF_UP -> HALF_EVEN",
+        "status": "KILLED",
+        "killed_by_golden": [
+          "rounding"
+        ],
+        "fuzz_cases_killing": 146,
+        "footer_cases_killing": 16,
+        "contracts_failed": [],
+        "expected_equivalent": null
+      },
+      {
+        "id": "M2",
+        "family": "discount",
+        "name": "Discount subtracted twice",
+        "status": "KILLED",
+        "killed_by_golden": [
+          "basic",
+          "edge",
+          "invalid",
+          "rounding"
+        ],
+        "fuzz_cases_killing": 424,
+        "footer_cases_killing": 44,
+        "contracts_failed": [],
+        "expected_equivalent": null
+      },
+      {
+        "id": "M3",
+        "family": "tax",
+        "name": "Tax on gross subtotal (before discount)",
+        "status": "KILLED",
+        "killed_by_golden": [
+          "basic",
+          "edge",
+          "invalid"
+        ],
+        "fuzz_cases_killing": 418,
+        "footer_cases_killing": 44,
+        "contracts_failed": [],
+        "expected_equivalent": null
+      },
+      {
+        "id": "M4",
+        "family": "total",
+        "name": "Invoice total omits tax",
+        "status": "KILLED",
+        "killed_by_golden": [
+          "basic",
+          "edge",
+          "invalid"
+        ],
+        "fuzz_cases_killing": 418,
+        "footer_cases_killing": 44,
+        "contracts_failed": [],
+        "expected_equivalent": null
+      },
+      {
+        "id": "M5",
+        "family": "scaling",
+        "name": "Discount rate not divided by 100",
+        "status": "KILLED",
+        "killed_by_golden": [
+          "basic",
+          "edge",
+          "invalid",
+          "rounding"
+        ],
+        "fuzz_cases_killing": 424,
+        "footer_cases_killing": 44,
+        "contracts_failed": [],
+        "expected_equivalent": null
+      },
+      {
+        "id": "M6",
+        "family": "rounding",
+        "name": "HALF_UP -> ROUND_DOWN (truncate)",
+        "status": "KILLED",
+        "killed_by_golden": [
+          "basic",
+          "edge",
+          "rounding"
+        ],
+        "fuzz_cases_killing": 381,
+        "footer_cases_killing": 36,
+        "contracts_failed": [],
+        "expected_equivalent": null
+      },
+      {
+        "id": "M7",
+        "family": "overflow",
+        "name": "PIC overflow guard removed",
+        "status": "KILLED",
+        "killed_by_golden": [],
+        "fuzz_cases_killing": 0,
+        "footer_cases_killing": 61,
+        "contracts_failed": [],
+        "expected_equivalent": null
+      },
+      {
+        "id": "M8",
+        "family": "boundary",
+        "name": "Overflow guard > changed to >=",
+        "status": "KILLED",
+        "killed_by_golden": [],
+        "fuzz_cases_killing": 35,
+        "footer_cases_killing": 2,
+        "contracts_failed": [],
+        "expected_equivalent": null
+      },
+      {
+        "id": "M9",
+        "family": "validation",
+        "name": "Empty-customer validation removed",
+        "status": "KILLED",
+        "killed_by_golden": [
+          "invalid"
+        ],
+        "fuzz_cases_killing": 45,
+        "footer_cases_killing": 3,
+        "contracts_failed": [],
+        "expected_equivalent": null
+      },
+      {
+        "id": "M10",
+        "family": "validation",
+        "name": "Zero-quantity validation removed",
+        "status": "KILLED",
+        "killed_by_golden": [
+          "invalid"
+        ],
+        "fuzz_cases_killing": 56,
+        "footer_cases_killing": 0,
+        "contracts_failed": [],
+        "expected_equivalent": null
+      },
+      {
+        "id": "M11",
+        "family": "record-count",
+        "name": "Item count off by one (reads one fewer item)",
+        "status": "KILLED",
+        "killed_by_golden": [
+          "basic",
+          "edge",
+          "invalid",
+          "rounding"
+        ],
+        "fuzz_cases_killing": 431,
+        "footer_cases_killing": 61,
+        "contracts_failed": [
+          {
+            "contract": "c_d2_resync",
+            "reason": "grand total line differs"
+          },
+          {
+            "contract": "c_d8_refuse_negative_price",
+            "reason": "input accepted, expected RecordFormatError"
+          },
+          {
+            "contract": "c_d8_refuse_plus_sign",
+            "reason": "input accepted, expected RecordFormatError"
+          }
+        ],
+        "expected_equivalent": null
+      },
+      {
+        "id": "M12",
+        "family": "record-type",
+        "name": "Non-item record accepted as an item",
+        "status": "KILLED",
+        "killed_by_golden": [],
+        "fuzz_cases_killing": 11,
+        "footer_cases_killing": 0,
+        "contracts_failed": [],
+        "expected_equivalent": null
+      },
+      {
+        "id": "M13",
+        "family": "recovery",
+        "name": "Processing stops after an invalid invoice",
+        "status": "KILLED",
+        "killed_by_golden": [
+          "invalid"
+        ],
+        "fuzz_cases_killing": 45,
+        "footer_cases_killing": 3,
+        "contracts_failed": [],
+        "expected_equivalent": null
+      },
+      {
+        "id": "M14",
+        "family": "accumulator",
+        "name": "Grand total overwritten instead of accumulated",
+        "status": "KILLED",
+        "killed_by_golden": [
+          "basic",
+          "edge",
+          "invalid",
+          "rounding"
+        ],
+        "fuzz_cases_killing": 244,
+        "footer_cases_killing": 20,
+        "contracts_failed": [
+          {
+            "contract": "c_d2_resync",
+            "reason": "grand total line differs"
+          }
+        ],
+        "expected_equivalent": null
+      },
+      {
+        "id": "M15",
+        "family": "rounding",
+        "name": "Discount amount not rounded (intermediate precision)",
+        "status": "KILLED",
+        "killed_by_golden": [
+          "rounding"
+        ],
+        "fuzz_cases_killing": 140,
+        "footer_cases_killing": 12,
+        "contracts_failed": [],
+        "expected_equivalent": null
+      },
+      {
+        "id": "M16",
+        "family": "truncation",
+        "name": "Line total truncated instead of rounded",
+        "status": "EQUIVALENT",
+        "killed_by_golden": [],
+        "fuzz_cases_killing": 0,
+        "footer_cases_killing": 0,
+        "contracts_failed": [],
+        "expected_equivalent": "qty is an integer and unit_price = price_int/100 has at most 2 decimal places, so qty*unit_price is always exact to the cent; rounding mode cannot change it."
+      },
+      {
+        "id": "M17",
+        "family": "implied-decimal",
+        "name": "Implied decimal shifted (price / 10)",
+        "status": "KILLED",
+        "killed_by_golden": [
+          "basic",
+          "edge",
+          "invalid",
+          "rounding"
+        ],
+        "fuzz_cases_killing": 424,
+        "footer_cases_killing": 44,
+        "contracts_failed": [
+          {
+            "contract": "c_d2_resync",
+            "reason": "grand total line differs"
+          }
+        ],
+        "expected_equivalent": null
+      },
+      {
+        "id": "M18",
+        "family": "validation",
+        "name": "Discount > 100% validation removed",
+        "status": "EQUIVALENT",
+        "killed_by_golden": [],
+        "fuzz_cases_killing": 0,
+        "footer_cases_killing": 0,
+        "contracts_failed": [],
+        "expected_equivalent": "The discount field is 4 characters, so int() yields at most 9999 and disc_rate at most 99.99; the > 100 branch is unreachable for any record."
+      },
+      {
+        "id": "M19",
+        "family": "control-total",
+        "name": "Invoice count not reduced on overflow",
+        "status": "KILLED",
+        "killed_by_golden": [],
+        "fuzz_cases_killing": 0,
+        "footer_cases_killing": 61,
+        "contracts_failed": [],
+        "expected_equivalent": null
+      },
+      {
+        "id": "M20",
+        "family": "signed-value",
+        "name": "Signed numeric field accepted (sign check removed)",
+        "status": "KILLED",
+        "killed_by_golden": [],
+        "fuzz_cases_killing": 0,
+        "footer_cases_killing": 0,
+        "contracts_failed": [
+          {
+            "contract": "c_d8_refuse_negative_price",
+            "reason": "input accepted, expected RecordFormatError"
+          },
+          {
+            "contract": "c_d8_refuse_plus_sign",
+            "reason": "input accepted, expected RecordFormatError"
+          }
+        ],
+        "expected_equivalent": null
+      },
+      {
+        "id": "M21",
+        "family": "record-type",
+        "name": "Header inside item block consumed (pre-Phase-A D2 behaviour)",
+        "status": "KILLED",
+        "killed_by_golden": [],
+        "fuzz_cases_killing": 0,
+        "footer_cases_killing": 0,
+        "contracts_failed": [
+          {
+            "contract": "c_d2_resync",
+            "reason": "second invoice lost"
+          }
+        ],
+        "expected_equivalent": null
+      }
+    ],
+    "reproduce": "python mutations\\run_mutations.py --seed 2026 --valid 300 --adversarial 300"
+  },
+  "demo": {
+    "observed": true,
+    "source": "evidence\\demo-signature-s2026.json",
+    "found": true,
+    "duration_seconds": 2.57,
+    "cobol_runs": 16,
+    "steps": [
+      {
+        "step": 1,
+        "name": "Flawed translation vs golden files",
+        "flaw": {
+          "id": "M8",
+          "name": "Overflow guard > changed to >=",
+          "patch": [
+            {
+              "old": "if subtotal > Decimal(\"999999.99\"):",
+              "new": "if subtotal >= Decimal(\"999999.99\"):"
+            }
+          ]
+        },
+        "golden_pass": {
+          "basic": true,
+          "edge": true,
+          "invalid": true,
+          "rounding": true
+        },
+        "passed_all": true
+      },
+      {
+        "step": 2,
+        "name": "Seeded verification against real GnuCOBOL",
+        "profile": "valid",
+        "seed": 2026,
+        "cases_run": 1,
+        "cobol_runs": 1
+      },
+      {
+        "step": 3,
+        "name": "Discrepancy found",
+        "found": true,
+        "case": "valid seed 2026 index 0",
+        "records": 6,
+        "verdict": "FINANCIAL"
+      },
+      {
+        "step": 4,
+        "name": "Counterexample minimised",
+        "from_records": 6,
+        "to_records": 2,
+        "oracle_runs": 12,
+        "records": [
+          "H204072CUSTOMER                      0141539772                                 ",
+          "IITEM                000333333333                                               "
+        ]
+      },
+      {
+        "step": 5,
+        "name": "Precise discrepancy",
+        "verdict": "FINANCIAL",
+        "categories": [
+          "STATUS",
+          "STRUCTURE",
+          "FINANCIAL"
+        ],
+        "diffs": [
+          {
+            "cobol_line_no": 11,
+            "python_line_no": 11,
+            "cobol": "  Subtotal:         999999.99",
+            "python": "  OVERFLOW INV#204072: SUBTOTAL EXCEEDS MAX",
+            "kind": "subtotal|overflow",
+            "fields": {},
+            "category": "STRUCTURE"
+          },
+          {
+            "cobol_line_no": 12,
+            "python_line_no": null,
+            "cobol": "  Discount amount:  415300.00",
+            "python": null,
+            "kind": "discount_amount",
+            "fields": {},
+            "category": "STRUCTURE"
+          },
+          {
+            "cobol_line_no": 13,
+            "python_line_no": null,
+            "cobol": "  After discount:   584699.99",
+            "python": null,
+            "kind": "after_discount",
+            "fields": {},
+            "category": "STRUCTURE"
+          },
+          {
+            "cobol_line_no": 14,
+            "python_line_no": null,
+            "cobol": "  Tax amount:       571368.83",
+            "python": null,
+            "kind": "tax_amount",
+            "fields": {},
+            "category": "STRUCTURE"
+          },
+          {
+            "cobol_line_no": 15,
+            "python_line_no": null,
+            "cobol": "  TOTAL:           1156068.82",
+            "python": null,
+            "kind": "total",
+            "fields": {},
+            "category": "STRUCTURE"
+          },
+          {
+            "cobol_line_no": 17,
+            "python_line_no": 13,
+            "cobol": "  GRAND TOTAL (   1 invoices): 1156068.82",
+            "python": "  GRAND TOTAL (   0 invoices):       0.00",
+            "kind": "grand",
+            "fields": {
+              "grand_total": {
+                "cobol": "1156068.82",
+                "python": "      0.00",
+                "category": "FINANCIAL",
+                "delta_python_minus_cobol": "-1156068.82"
+              },
+              "invoice_count": {
+                "cobol": "   1",
+                "python": "   0",
+                "category": "FINANCIAL",
+                "delta_python_minus_cobol": "-1"
+              }
+            },
+            "category": "FINANCIAL"
+          },
+          {
+            "cobol_line_no": 18,
+            "python_line_no": 14,
+            "cobol": "  Errors/warnings:    0",
+            "python": "  Errors/warnings:    1",
+            "kind": "error_count",
+            "fields": {
+              "error_count": {
+                "cobol": "   0",
+                "python": "   1",
+                "category": "STATUS",
+                "delta_python_minus_cobol": "1"
+              }
+            },
+            "category": "STATUS"
+          }
+        ],
+        "source_attribution": {
+          "cobol": "invoice.cob:253 `IF WS-INV-SUBTOTAL > 999999.99`",
+          "python_flaw": "overflow guard written as `>=` (mutant M8)"
+        },
+        "register_rules_triggered": []
+      },
+      {
+        "step": 6,
+        "name": "Corrected implementation re-verified",
+        "golden_pass": {
+          "basic": true,
+          "edge": true,
+          "invalid": true,
+          "rounding": true
+        },
+        "counterexample_matches_cobol": true,
+        "agreeing_seeded_cases_rechecked": 1,
+        "all_rechecked_match": true,
+        "passed_all": true
+      }
+    ],
+    "reproduce": "python fuzz\\demo.py --seed 2026"
+  },
+  "discrepancies": {
+    "inferred": true,
+    "note": "Classification and decisions are engineering judgement based on observed runs; see evidence/discrepancy-register.md and docs/CHANGES-phaseA.md.",
+    "rules": {
+      "D1": {
+        "title": "Non-item record inside an item block",
+        "cls": "Python defect",
+        "status": "FIXED in Phase A (Python now matches COBOL)",
+        "cobol": "invoice.cob:137-146 (loop reads WS-ITEM-COUNT records; line 143 `IF WS-RTYPE = \"I\"`)",
+        "why": "COBOL uses up one item slot for any record and keeps reading. The old port stopped the invoice.",
+        "action": "Preserve legacy behaviour (done)."
+      },
+      "D2": {
+        "title": "Next invoice header inside a declared item block",
+        "cls": "COBOL limitation",
+        "status": "INTENTIONAL Python correctness improvement: Python resyncs, COBOL merges (docs/D2-DECISION.md)",
+        "cobol": "invoice.cob:137-146 (header read as an item slot and ignored)",
+        "why": "COBOL swallows the next header and bills its items to the previous customer.",
+        "action": "Do not copy. Python ends the block at the header. Needs a business decision."
+      },
+      "D3": {
+        "title": "End of file before the declared items",
+        "cls": "COBOL limitation",
+        "status": "OPEN: COBOL crashes, no oracle",
+        "cobol": "invoice.cob:139-141 then 149 (9000-READ after EOF -> status 46)",
+        "why": "COBOL reads again after end of file and libcob stops the run.",
+        "action": "Keep Python (finishes the report). Fix COBOL if it is ever maintained."
+      },
+      "D4": {
+        "title": "Line total of 100,000,000.00 or more",
+        "cls": "COBOL limitation",
+        "status": "OPEN: COBOL silently loses high digits",
+        "cobol": "invoice.cob:63 `WS-LINE-TOTAL PIC 9(8)V99`, 237-238 COMPUTE without ON SIZE ERROR",
+        "why": "The amount is cut to 8 integer digits. 100,000,010.00 is billed as 10.00.",
+        "action": "Never copy. Python flags OVERFLOW."
+      },
+      "D4b": {
+        "title": "Line total of 10,000,000.00 to 99,999,999.99",
+        "cls": "COBOL limitation",
+        "status": "OPEN: display only",
+        "cobol": "invoice.cob:79 `WS-OUT-AMT PIC ZZZZZZ9.99` (7 integer digits)",
+        "why": "The printed amount drops its first digit. The invoice overflows anyway.",
+        "action": "Keep Python (prints the full value)."
+      },
+      "D5": {
+        "title": "Invoice subtotal above 999,999.99 (overflow)",
+        "cls": "COBOL limitation",
+        "status": "OPEN: COBOL prints a stale footer",
+        "cobol": "invoice.cob:147-148 (4100 runs after 4000 exits), 253-264",
+        "why": "After OVERFLOW, COBOL still prints a footer with the previous invoice's discount and tax.",
+        "action": "Keep Python (no footer). Grand totals agree."
+      },
+      "D6": {
+        "title": "Grand total of 10,000,000.00 or more",
+        "cls": "COBOL limitation",
+        "status": "OPEN: report understates the total",
+        "cobol": "invoice.cob:69 `9(10)V99` printed via 79 `ZZZZZZ9.99` (line 317)",
+        "why": "The leading digit is lost when printing. 11,999,399.88 shows as 1,999,399.88.",
+        "action": "Keep Python (prints the true value)."
+      },
+      "D7": {
+        "title": "Letters or inner spaces in a numeric field",
+        "cls": "Input-domain mismatch",
+        "status": "HANDLED in Phase A: Python refuses the record",
+        "cobol": "invoice.cob:158-161, 221-222 `FUNCTION NUMVAL` (lenient)",
+        "why": "COBOL guesses a number (\"1 2\" -> 12). Guessing money is unsafe.",
+        "action": "Python raises RecordFormatError naming the record and field."
+      },
+      "D8": {
+        "title": "Sign in a numeric field",
+        "cls": "Input-domain mismatch",
+        "status": "HANDLED in Phase A: Python refuses the record",
+        "cobol": "invoice.cob:59 `WS-PRICE-INT PIC 9(8)` (unsigned; NUMVAL sign dropped)",
+        "why": "COBOL drops the minus sign and bills a positive amount. The old port billed a negative amount.",
+        "action": "Python raises RecordFormatError."
+      },
+      "D9": {
+        "title": "Leading spaces in customer or description",
+        "cls": "Python defect",
+        "status": "FIXED in Phase A (Python now trims like COBOL)",
+        "cobol": "invoice.cob:196, 229, 244 `FUNCTION TRIM`",
+        "why": "COBOL trims both sides. The old port trimmed only the right side.",
+        "action": "Preserve legacy behaviour (done)."
+      }
+    }
+  },
+  "staleness": {
+    "note": "Evidence produced with a different invoice.py hash than today is flagged.",
+    "current_invoice_py": "8d8dc3322861697b025ca68b5f1b8b913f8084b6b781a43f490a82bc4abf39a3"
+  },
+  "limitations": [
+    "Agreement is shown only for executed, seeded cases; it is not a proof of equivalence.",
+    "Evidence files written before the PY_REJECT split (2026-11-15) count intended RecordFormatError refusals under PY_CRASH; the latest runs separate them.",
+    "D2, D3, D4, D5, D6 remain intentional differences (COBOL defects not copied).",
+    "D3 inputs have no COBOL reference output (COBOL crashes).",
+    "Kiro IDE hook execution was not observed in this environment.",
+    "Official 2026 hackathon rules page returned HTTP 403; requirements are unverified."
+  ],
+  "reproduce": [
+    "python scripts\\verify_all.py",
+    "python fuzz\\run_fuzz.py --profile valid --count 1000 --stop-on none",
+    "python fuzz\\run_fuzz.py --profile adversarial --count 1000 --stop-on none",
+    "python mutations\\run_mutations.py --seed 2026 --valid 300 --adversarial 300 --tag phaseA",
+    "python fuzz\\demo.py",
+    "python scripts\\build_report.py"
+  ]
+}

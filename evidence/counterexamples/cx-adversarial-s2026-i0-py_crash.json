@@ -1,0 +1,48 @@
+{
+  "category": "PY_CRASH",
+  "seed": 2026,
+  "case_index": 0,
+  "profile": "adversarial",
+  "strategy_tags": [
+    "junk_numeric",
+    "boundary_subtotal",
+    "halfcent_disc"
+  ],
+  "original_record_count": 6,
+  "shrunk_record_count": 2,
+  "shrink_oracle_runs": 11,
+  "input_records": [
+    "H204071CUSTOMER                      0159341 2                                  ",
+    "IITEM                001200073835                                               "
+  ],
+  "verdict": "PY_CRASH",
+  "differing_fields": [],
+  "cobol_output": [
+    "--------------------------------------------------------------------------------",
+    "  REVIVE INVOICE PROCESSING SYSTEM",
+    "  Kiroween 2026 -- Resurrection Category",
+    "--------------------------------------------------------------------------------",
+    "--------------------------------------------------------------------------------",
+    "  Invoice: 204071  Customer: CUSTOMER",
+    "  Discount: 59.34%",
+    "  Tax rate:  0.12%",
+    "  Items:",
+    "    ITEM  qty=0012  total=   8860.20",
+    "  Subtotal:           8860.20",
+    "  Discount amount:    5257.64",
+    "  After discount:     3602.56",
+    "  Tax amount:            4.32",
+    "  TOTAL:              3606.88",
+    "--------------------------------------------------------------------------------",
+    "  GRAND TOTAL (   1 invoices):    3606.88",
+    "  Errors/warnings:    0",
+    "--------------------------------------------------------------------------------"
+  ],
+  "python_output": null,
+  "cobol_error": null,
+  "python_error": "ValueError: invalid literal for int() with base 10: '1 2'",
+  "original_verdict": "PY_CRASH",
+  "replay": "python fuzz\\replay.py evidence\\counterexamples\\cx-adversarial-s2026-i0-py_crash.dat",
+  "regenerate": "python fuzz\\run_fuzz.py --seed 2026 --profile adversarial --only-index 0",
+  "dat_file": "evidence\\counterexamples\\cx-adversarial-s2026-i0-py_crash.dat"
+}

@@ -1,0 +1,1208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>REVIVE: The Séance Engine — Kiroween 2026</title>
+<style>
+  /* ── Base ────────────────────────────────────────────────────── */
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg:        #0a0608;
+    --panel:     #130d10;
+    --border:    #3a1f2a;
+    --accent:    #c4783b;
+    --ghost:     #6b9e8a;
+    --python:    #7eb8d4;
+    --gold:      #e8c96d;
+    --warn:      #d46b4f;
+    --text:      #d4c9c0;
+    --muted:     #7a6e68;
+    --candle:    #f5c842;
+    --font-mono: 'Courier New', Courier, monospace;
+    --font-serif:'Georgia', serif;
+  }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--font-mono);
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* ── Animated background candles ─────────────────────────────── */
+  .bg-glow {
+    position: fixed; inset: 0; pointer-events: none; z-index: 0;
+    background:
+      radial-gradient(ellipse 600px 400px at 10% 80%, rgba(196,120,59,0.06) 0%, transparent 70%),
+      radial-gradient(ellipse 400px 300px at 90% 20%, rgba(107,158,138,0.05) 0%, transparent 70%),
+      radial-gradient(ellipse 800px 600px at 50% 110%, rgba(196,120,59,0.04) 0%, transparent 60%);
+    animation: breathe 8s ease-in-out infinite alternate;
+  }
+  @media (prefers-reduced-motion: reduce) { .bg-glow { animation: none; } }
+  @keyframes breathe {
+    from { opacity: 0.7; }
+    to   { opacity: 1.0; }
+  }
+
+  /* ── Layout ───────────────────────────────────────────────────── */
+  .container {
+    position: relative; z-index: 1;
+    max-width: 1100px; margin: 0 auto; padding: 2rem 1.5rem;
+  }
+
+  /* ── Header ───────────────────────────────────────────────────── */
+  .header {
+    text-align: center; padding: 2.5rem 1rem 2rem;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 2rem;
+  }
+  .header .eyebrow {
+    font-size: 0.7rem; letter-spacing: 0.3em;
+    color: var(--muted); text-transform: uppercase; margin-bottom: 0.5rem;
+  }
+  .header h1 {
+    font-family: var(--font-serif);
+    font-size: clamp(1.6rem, 4vw, 2.8rem);
+    color: var(--gold);
+    text-shadow: 0 0 30px rgba(232,201,109,0.4);
+    margin-bottom: 0.4rem;
+    letter-spacing: 0.05em;
+  }
+  .header .subtitle {
+    font-size: 0.8rem; color: var(--muted); letter-spacing: 0.15em;
+  }
+  .candle-row {
+    display: flex; justify-content: center; gap: 2rem;
+    margin: 1.2rem 0 0;
+  }
+  .candle { font-size: 1.4rem; animation: flicker 3s ease-in-out infinite; }
+  .candle:nth-child(2) { animation-delay: 1.1s; }
+  .candle:nth-child(3) { animation-delay: 2.2s; }
+  @media (prefers-reduced-motion: reduce) { .candle { animation: none; } }
+  @keyframes flicker {
+    0%,100% { opacity: 1;   transform: scale(1)   rotate(-1deg); }
+    33%      { opacity: 0.85; transform: scale(1.05) rotate(1deg); }
+    66%      { opacity: 0.95; transform: scale(0.98) rotate(0deg); }
+  }
+
+  /* ── Panels ───────────────────────────────────────────────────── */
+  .panel {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 1.5rem;
+    margin-bottom: 1.5rem;
+  }
+  .panel-title {
+    font-size: 0.65rem; letter-spacing: 0.25em;
+    text-transform: uppercase; color: var(--accent);
+    margin-bottom: 1rem; display: flex; align-items: center; gap: 0.5rem;
+  }
+  .panel-title::after {
+    content: ''; flex: 1; height: 1px; background: var(--border);
+  }
+
+  /* ── Form ─────────────────────────────────────────────────────── */
+  .form-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1rem;
+  }
+  .field { display: flex; flex-direction: column; gap: 0.4rem; }
+  label {
+    font-size: 0.65rem; letter-spacing: 0.15em;
+    text-transform: uppercase; color: var(--muted);
+  }
+  input, select {
+    background: #1a1015; border: 1px solid var(--border);
+    color: var(--text); font-family: var(--font-mono);
+    font-size: 0.85rem; padding: 0.5rem 0.7rem;
+    border-radius: 3px; width: 100%;
+    transition: border-color 0.2s;
+  }
+  input:focus, select:focus {
+    outline: none; border-color: var(--accent);
+    box-shadow: 0 0 0 2px rgba(196,120,59,0.15);
+  }
+  input.error { border-color: var(--warn); }
+
+  /* ── Item rows ────────────────────────────────────────────────── */
+  .items-section { margin-top: 1.2rem; }
+  .item-row {
+    display: grid;
+    grid-template-columns: 2fr 80px 110px 28px;
+    gap: 0.5rem; align-items: end; margin-bottom: 0.5rem;
+  }
+  .item-row .remove-btn {
+    background: none; border: 1px solid var(--border);
+    color: var(--muted); cursor: pointer; border-radius: 3px;
+    font-size: 0.9rem; height: 34px; width: 28px;
+    display: flex; align-items: center; justify-content: center;
+    transition: color 0.2s, border-color 0.2s;
+  }
+  .item-row .remove-btn:hover { color: var(--warn); border-color: var(--warn); }
+
+  /* ── Buttons ──────────────────────────────────────────────────── */
+  .btn-row { display: flex; gap: 0.75rem; flex-wrap: wrap; margin-top: 1.2rem; }
+  .btn {
+    padding: 0.55rem 1.2rem; border-radius: 3px;
+    font-family: var(--font-mono); font-size: 0.8rem;
+    letter-spacing: 0.1em; cursor: pointer;
+    border: 1px solid; transition: all 0.2s;
+  }
+  .btn-primary {
+    background: var(--accent); color: #0a0608;
+    border-color: var(--accent); font-weight: bold;
+  }
+  .btn-primary:hover { background: #d98f4e; border-color: #d98f4e; }
+  .btn-ghost {
+    background: transparent; color: var(--ghost);
+    border-color: var(--ghost);
+  }
+  .btn-ghost:hover { background: rgba(107,158,138,0.08); }
+  .btn-muted {
+    background: transparent; color: var(--muted);
+    border-color: var(--border);
+  }
+  .btn-muted:hover { color: var(--text); border-color: var(--muted); }
+
+  /* ── Séance ritual bar ────────────────────────────────────────── */
+  .ritual-bar {
+    text-align: center; padding: 1rem;
+    border: 1px solid var(--border); border-radius: 6px;
+    margin-bottom: 1.5rem; display: none;
+    background: linear-gradient(135deg, #130d10 0%, #0f1a15 100%);
+  }
+  .ritual-bar.visible { display: block; }
+  .ritual-text {
+    font-size: 0.75rem; letter-spacing: 0.2em;
+    color: var(--ghost); animation: pulse 2s ease-in-out infinite;
+  }
+  @media (prefers-reduced-motion: reduce) { .ritual-text { animation: none; } }
+  @keyframes pulse {
+    0%,100% { opacity: 0.6; } 50% { opacity: 1; }
+  }
+
+  /* ── Output area ──────────────────────────────────────────────── */
+  .output-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem;
+    margin-bottom: 1.5rem;
+  }
+  @media (max-width: 700px) { .output-grid { grid-template-columns: 1fr; } }
+
+  .output-panel {
+    background: #0d0a0c; border-radius: 6px; overflow: hidden;
+  }
+  .output-header {
+    padding: 0.6rem 1rem; font-size: 0.6rem;
+    letter-spacing: 0.25em; text-transform: uppercase;
+    display: flex; align-items: center; gap: 0.5rem;
+  }
+  .output-header.cobol {
+    background: rgba(107,158,138,0.12); color: var(--ghost);
+    border-bottom: 1px solid rgba(107,158,138,0.2);
+  }
+  .output-header.python {
+    background: rgba(126,184,212,0.10); color: var(--python);
+    border-bottom: 1px solid rgba(126,184,212,0.2);
+  }
+  .output-pre {
+    padding: 1rem; margin: 0; overflow-x: auto;
+    font-size: 0.72rem; line-height: 1.6;
+    white-space: pre; min-height: 120px;
+    max-height: 480px; overflow-y: auto;
+  }
+  .output-pre.ghost-text { color: var(--ghost); opacity: 0.85; }
+  .output-pre.python-text { color: var(--python); }
+  .line-match  { }
+  .line-diff   { background: rgba(212,107,79,0.15); color: var(--warn); }
+  .line-add    { background: rgba(126,184,212,0.10); color: var(--python); }
+
+  /* ── Verification badge strip ─────────────────────────────────── */
+  .badge-strip {
+    display: flex; gap: 0.75rem; flex-wrap: wrap;
+    margin-bottom: 1.5rem;
+  }
+  .badge {
+    padding: 0.35rem 0.8rem; border-radius: 20px;
+    font-size: 0.65rem; letter-spacing: 0.15em;
+    text-transform: uppercase; border: 1px solid;
+    display: flex; align-items: center; gap: 0.4rem;
+  }
+  .badge.pass  { color: #74c99e; border-color: rgba(116,201,158,0.4); background: rgba(116,201,158,0.08); }
+  .badge.fail  { color: var(--warn); border-color: rgba(212,107,79,0.4); background: rgba(212,107,79,0.08); }
+  .badge.info  { color: var(--gold); border-color: rgba(232,201,109,0.3); background: rgba(232,201,109,0.06); }
+
+  /* ── Diff summary ─────────────────────────────────────────────── */
+  .diff-summary {
+    padding: 1rem 1.2rem; border-radius: 6px;
+    font-size: 0.78rem; line-height: 1.7;
+    background: #0d0a0c; border: 1px solid var(--border);
+    margin-bottom: 1.5rem; display: none;
+  }
+  .diff-summary.visible { display: block; }
+  .diff-summary h3 { font-size: 0.7rem; letter-spacing: 0.2em; color: var(--accent); margin-bottom: 0.6rem; text-transform: uppercase; }
+  .diff-summary .ok    { color: #74c99e; }
+  .diff-summary .mismatch { color: var(--warn); }
+
+  /* ── Raw record view ──────────────────────────────────────────── */
+  .raw-toggle { font-size: 0.65rem; color: var(--muted); cursor: pointer; background: none; border: none; letter-spacing: 0.1em; text-decoration: underline; }
+  .raw-toggle:hover { color: var(--text); }
+  .raw-pre { display: none; }
+  .raw-pre.visible { display: block; }
+
+  /* ── Footer ───────────────────────────────────────────────────── */
+  .footer {
+    text-align: center; padding: 2rem 1rem;
+    font-size: 0.65rem; letter-spacing: 0.15em;
+    color: var(--muted); border-top: 1px solid var(--border);
+    margin-top: 1rem;
+  }
+  .footer span { color: var(--accent); }
+
+  /* ── Séance Trace 2.0 ─────────────────────────────────────────── */
+  .mode-tag { display:inline-block; padding:.1rem .5rem; border-radius:3px; font-size:.62rem;
+              letter-spacing:.15em; font-weight:bold; border:1px solid; vertical-align:middle; }
+  .mode-tag.live   { color:#74c99e; border-color:rgba(116,201,158,.5); background:rgba(116,201,158,.08); }
+  .mode-tag.replay { color:var(--python); border-color:rgba(126,184,212,.5); background:rgba(126,184,212,.08); }
+  .mode-tag.sim    { color:var(--gold); border-color:rgba(232,201,109,.5); background:rgba(232,201,109,.06); }
+  .verdict { display:inline-block; padding:.15rem .6rem; border-radius:3px; font-weight:bold; font-size:.72rem; }
+  .verdict.MATCH { color:#74c99e; background:rgba(116,201,158,.1); }
+  .verdict.TEXT, .verdict.STATUS, .verdict.PY_REJECT { color:var(--gold); background:rgba(232,201,109,.08); }
+  .verdict.STRUCTURE, .verdict.FINANCIAL, .verdict.PY_CRASH, .verdict.COBOL_FAIL { color:var(--warn); background:rgba(212,107,79,.12); }
+  textarea.records { width:100%; min-height:150px; background:#1a1015; color:var(--text);
+                     border:1px solid var(--border); border-radius:3px; font-family:var(--font-mono);
+                     font-size:.72rem; padding:.6rem; white-space:pre; overflow-x:auto; resize:vertical; }
+  .ruler { font-size:.62rem; color:var(--muted); white-space:pre; overflow-x:auto; padding:0 .6rem; }
+  table.t { width:100%; border-collapse:collapse; font-size:.72rem; }
+  table.t th { text-align:left; color:var(--muted); font-weight:normal; letter-spacing:.1em;
+               border-bottom:1px solid var(--border); padding:.35rem .5rem; text-transform:uppercase; font-size:.6rem; }
+  table.t td { border-bottom:1px solid rgba(58,31,42,.6); padding:.35rem .5rem; vertical-align:top; }
+  table.t td.num { text-align:right; font-variant-numeric:tabular-nums; }
+  td.c { color:var(--ghost); } td.p { color:var(--python); } td.bad { color:var(--warn); }
+  .rule-card { border:1px solid var(--border); border-left:3px solid var(--accent); border-radius:4px;
+               padding:.7rem .9rem; margin:.6rem 0; font-size:.74rem; line-height:1.6; }
+  .rule-card .rid { color:var(--gold); font-weight:bold; }
+  .rule-card .k { color:var(--muted); }
+  .steps { list-style:none; counter-reset:s; }
+  .steps li { counter-increment:s; border:1px solid var(--border); border-radius:4px; padding:.6rem .8rem;
+              margin:.5rem 0; font-size:.74rem; line-height:1.6; }
+  .steps li::before { content:counter(s) ". "; color:var(--accent); font-weight:bold; }
+  .ok-txt { color:#74c99e; } .bad-txt { color:var(--warn); } .muted { color:var(--muted); }
+  .stat-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(170px,1fr)); gap:.8rem; margin-bottom:1rem; }
+  .stat { border:1px solid var(--border); border-radius:4px; padding:.7rem; }
+  .stat .v { font-size:1.3rem; color:var(--gold); } .stat .l { font-size:.6rem; color:var(--muted); letter-spacing:.12em; text-transform:uppercase; }
+  details summary { cursor:pointer; color:var(--muted); font-size:.7rem; margin:.4rem 0; }
+</style>
+</head>
+<body>
+<div class="bg-glow" aria-hidden="true"></div>
+
+<div class="container">
+
+  <!-- ── Header ──────────────────────────────────────────────────── -->
+  <header class="header">
+    <div class="eyebrow">Kiroween 2026 · Resurrection Category</div>
+    <h1>REVIVE: The Séance Engine</h1>
+    <div class="subtitle">We do not rewrite the dead &mdash; we summon them</div>
+    <div class="candle-row" aria-hidden="true">
+      <span class="candle">🕯️</span>
+      <span class="candle">🕯️</span>
+      <span class="candle">🕯️</span>
+    </div>
+  </header>
+
+  <!-- ── Verification badge strip ────────────────────────────────── -->
+  <div class="badge-strip" id="badge-strip" role="status" aria-label="Verification status">
+    <div class="badge info">Evidence not loaded — start <code>python server.py</code> and open http://127.0.0.1:7878/</div>
+  </div>
+
+  <!-- ── Invoice input ───────────────────────────────────────────── -->
+  <section class="panel" aria-labelledby="input-title">
+    <div class="panel-title" id="input-title">☽ Summon an Invoice</div>
+
+    <div class="form-grid">
+      <div class="field">
+        <label for="inv-num">Invoice #</label>
+        <input type="number" id="inv-num" value="1" min="1" max="999999">
+      </div>
+      <div class="field">
+        <label for="customer">Customer name</label>
+        <input type="text" id="customer" value="Acme Corporation" maxlength="30" placeholder="max 30 chars">
+      </div>
+      <div class="field">
+        <label for="disc-rate">Discount %</label>
+        <input type="number" id="disc-rate" value="10.00" min="0" max="99.99" step="0.01">
+      </div>
+      <div class="field">
+        <label for="tax-rate">Tax rate %</label>
+        <input type="number" id="tax-rate" value="8.50" min="0" max="99.99" step="0.01">
+      </div>
+    </div>
+
+    <div class="items-section">
+      <label style="display:block;margin-bottom:0.6rem">Line items</label>
+      <div id="items-container"></div>
+      <div class="btn-row">
+        <button class="btn btn-ghost" onclick="addItem()">+ Add item</button>
+      </div>
+    </div>
+
+    <div class="btn-row">
+      <button class="btn btn-primary" onclick="runSeance()">🕯️ Perform the Séance</button>
+      <button class="btn btn-muted" onclick="loadDemo('basic')">Load demo: basic</button>
+      <button class="btn btn-muted" onclick="loadDemo('edge')">Load demo: edge cases</button>
+      <button class="btn btn-muted" onclick="clearAll()">Clear</button>
+    </div>
+  </section>
+
+  <!-- ── Ritual animation ────────────────────────────────────────── -->
+  <div class="ritual-bar" id="ritual-bar" aria-live="polite">
+    <div class="ritual-text" id="ritual-text">Reaching through the veil…</div>
+  </div>
+
+  <!-- ── Output ──────────────────────────────────────────────────── -->
+  <div id="output-section" style="display:none">
+
+    <div class="output-grid">
+      <div class="output-panel">
+        <div class="output-header cobol">
+          <span>👻</span> <span id="cobol-head">The Ghost — original COBOL</span>
+        </div>
+        <pre class="output-pre ghost-text" id="cobol-out" aria-label="COBOL output"></pre>
+      </div>
+      <div class="output-panel">
+        <div class="output-header python">
+          <span>🐍</span> <span id="python-head">The Resurrection — Python</span>
+        </div>
+        <pre class="output-pre python-text" id="python-out" aria-label="Python output"></pre>
+      </div>
+    </div>
+
+    <div class="diff-summary" id="diff-summary">
+      <h3>Differential analysis</h3>
+      <div id="diff-detail"></div>
+    </div>
+
+    <div class="panel">
+      <div class="panel-title">Financial breakdown</div>
+      <div id="financial-table"></div>
+    </div>
+
+    <div style="margin-bottom:1rem">
+      <button class="raw-toggle" onclick="toggleRaw()">View raw COBOL-format records</button>
+      <pre class="output-pre raw-pre" id="raw-records" style="color:var(--muted);font-size:0.65rem;margin-top:0.5rem;background:#0d0a0c;border:1px solid var(--border);border-radius:4px;padding:0.8rem"></pre>
+    </div>
+
+  </div><!-- /output-section -->
+
+  <!-- ── Séance Trace 2.0: record inspector + live trace + replay ─────── -->
+  <section class="panel" aria-labelledby="trace-title">
+    <div class="panel-title" id="trace-title">☽ Séance Trace — inspect any input</div>
+    <p class="muted" style="font-size:.72rem;margin-bottom:.7rem">
+      Paste raw 80-column records (H = invoice header, I = item), or load a saved counterexample.
+      <b>Run live</b> executes the real GnuCOBOL binary and invoice.py now. Loading a file first shows its
+      <span class="mode-tag replay">REPLAY</span> evidence from the run that saved it.
+    </p>
+    <div class="form-grid" style="margin-bottom:.6rem">
+      <div class="field">
+        <label for="cx-select">Saved counterexample</label>
+        <select id="cx-select"><option value="">— start the server to list files —</option></select>
+      </div>
+    </div>
+    <div class="ruler" aria-hidden="true">         1         2         3         4         5         6         7         8
+12345678901234567890123456789012345678901234567890123456789012345678901234567890</div>
+    <textarea class="records" id="trace-input" spellcheck="false" aria-label="Raw input records"></textarea>
+    <div class="btn-row">
+      <button class="btn btn-primary" onclick="runTraceFromInput()">🔮 Run live trace</button>
+      <button class="btn btn-ghost" onclick="loadCx()">Load counterexample (REPLAY)</button>
+      <button class="btn btn-muted" onclick="exportEvidence('trace')">Export trace JSON</button>
+    </div>
+    <div id="trace-out" style="margin-top:1rem"></div>
+  </section>
+
+  <!-- ── Signature demonstration ─────────────────────────────────────── -->
+  <section class="panel" aria-labelledby="demo-title">
+    <div class="panel-title" id="demo-title">☽ Signature demonstration — the flaw golden tests miss</div>
+    <p class="muted" style="font-size:.72rem;margin-bottom:.7rem">
+      A deliberately flawed translation (one character: <code>&gt;</code> written as <code>&gt;=</code> in the
+      overflow guard) is checked against the real COBOL binary. Every step below comes from an actual run.
+    </p>
+    <div class="btn-row" style="margin-top:0">
+      <button class="btn btn-primary" onclick="runDemo()">⚡ Run demonstration live (~10–40 s)</button>
+      <button class="btn btn-ghost" onclick="showSavedDemo()">Show last saved run (REPLAY)</button>
+      <button class="btn btn-muted" onclick="exportEvidence('demo')">Export demo JSON</button>
+    </div>
+    <div id="demo-out" style="margin-top:1rem"></div>
+  </section>
+
+  <!-- ── Evidence ────────────────────────────────────────────────────── -->
+  <section class="panel" aria-labelledby="ev-title">
+    <div class="panel-title" id="ev-title">☽ Evidence ledger <span class="mode-tag replay">REPLAY</span></div>
+    <div id="evidence-out" class="muted" style="font-size:.74rem">Start the server to read saved evidence.</div>
+    <div class="btn-row"><button class="btn btn-muted" onclick="exportEvidence('evidence')">Export evidence JSON</button></div>
+  </section>
+
+  <footer class="footer">
+    <p>REVIVE · <span>Kiroween 2026</span> · Resurrection Category</p>
+    <p style="margin-top:0.4rem">Test counts and scores are read from saved evidence files, never typed into this page.</p>
+  </footer>
+
+</div><!-- /container -->
+
+<script>
+// ── Decimal arithmetic matching invoice.py ──────────────────────────────────
+// Uses integer cent arithmetic to avoid float rounding issues.
+// Matches ROUND_HALF_UP (verified against real GnuCOBOL output).
+
+function roundHalfUp(value) {
+  // value is a float; round to 2dp using half-up
+  return Math.floor(value * 100 + 0.5) / 100;
+}
+
+function fmtAmt(v) {
+  // PIC ZZZZZZ9.99 -- right-justified in 10 chars
+  return v.toFixed(2).padStart(10);
+}
+function fmtRate(v) {
+  // PIC Z9.99 -- right-justified in 5 chars
+  return v.toFixed(2).padStart(5);
+}
+function fmtCount(n) {
+  return String(n).padStart(4);
+}
+function fmtInv(n) {
+  return String(n).padStart(6, '0');
+}
+
+const SEP = '-'.repeat(80);
+
+// ── State ───────────────────────────────────────────────────────────────────
+let itemCount = 0;
+
+function addItem(desc='', qty=1, price=100.00) {
+  itemCount++;
+  const id = `item-${itemCount}`;
+  const div = document.createElement('div');
+  div.className = 'item-row';
+  div.id = id;
+  div.innerHTML = `
+    <div class="field">
+      <label>Description</label>
+      <input type="text" placeholder="Item description" value="${esc(desc)}" maxlength="20">
+    </div>
+    <div class="field">
+      <label>Qty</label>
+      <input type="number" value="${qty}" min="0" max="9999" step="1">
+    </div>
+    <div class="field">
+      <label>Unit price</label>
+      <input type="number" value="${price.toFixed(2)}" min="0" max="999999.99" step="0.01">
+    </div>
+    <button class="remove-btn" onclick="removeItem('${id}')" aria-label="Remove item">✕</button>
+  `;
+  document.getElementById('items-container').appendChild(div);
+}
+
+function removeItem(id) {
+  const el = document.getElementById(id);
+  if (el) el.remove();
+}
+
+function clearAll() {
+  document.getElementById('items-container').innerHTML = '';
+  itemCount = 0;
+  document.getElementById('output-section').style.display = 'none';
+  document.getElementById('ritual-bar').classList.remove('visible');
+}
+
+function esc(s) {
+  return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+}
+
+// ── Demo presets ─────────────────────────────────────────────────────────────
+function loadDemo(name) {
+  clearAll();
+  if (name === 'basic') {
+    document.getElementById('inv-num').value = 1;
+    document.getElementById('customer').value = 'Acme Corporation';
+    document.getElementById('disc-rate').value = '10.00';
+    document.getElementById('tax-rate').value = '8.50';
+    addItem('Widget Pro', 10, 100.00);
+    addItem('Support Package', 5, 500.00);
+    addItem('Gadget Deluxe', 2, 25.00);
+  } else if (name === 'edge') {
+    document.getElementById('inv-num').value = 4;
+    document.getElementById('customer').value = 'Rounding Test Co';
+    document.getElementById('disc-rate').value = '33.33';
+    document.getElementById('tax-rate').value = '7.00';
+    addItem('Precision Part', 3, 333.33);
+    addItem('Half-Penny Item', 7, 1.43);
+  }
+}
+
+// ── Core invoice engine (mirrors invoice.py) ─────────────────────────────────
+function processInvoice(invNum, customer, discPct, taxPct, items) {
+  const lines = [];
+  let subtotal = 0;
+  const itemLines = [];
+  let hasError = false;
+  let errorMsg = null;
+  let warnCount = 0;
+
+  // Validate
+  if (!customer.trim()) {
+    return {
+      error: true,
+      errorLine: `  ERROR INV#${fmtInv(invNum)}: EMPTY CUSTOMER NAME -- SKIPPED`,
+      lines: [`  ERROR INV#${fmtInv(invNum)}: EMPTY CUSTOMER NAME -- SKIPPED`]
+    };
+  }
+  if (discPct > 100) {
+    return {
+      error: true,
+      errorLine: `  ERROR INV#${fmtInv(invNum)}: DISCOUNT > 100% -- SKIPPED`,
+      lines: [`  ERROR INV#${fmtInv(invNum)}: DISCOUNT > 100% -- SKIPPED`]
+    };
+  }
+
+  lines.push(SEP);
+  lines.push(`  Invoice: ${fmtInv(invNum)}  Customer: ${customer.trimEnd()}`);
+  lines.push(`  Discount: ${fmtRate(discPct)}%`);
+  lines.push(`  Tax rate: ${fmtRate(taxPct)}%`);
+  lines.push(`  Items:`);
+
+  for (const item of items) {
+    const desc     = item.desc.padEnd(20).slice(0,20);
+    const rawQty   = String(Math.round(item.qty)).padStart(4,'0');
+    if (item.qty === 0) {
+      itemLines.push(`    WARN: '${item.desc.trimEnd()}' QTY=0, SKIPPED`);
+      warnCount++;
+      continue;
+    }
+    const lineTotal = roundHalfUp(item.qty * item.price);
+    subtotal = Math.round((subtotal + lineTotal) * 100) / 100;
+    itemLines.push(`    ${item.desc.trimEnd()}  qty=${rawQty}  total=${fmtAmt(lineTotal)}`);
+  }
+
+  lines.push(...itemLines);
+
+  // Overflow check
+  if (subtotal > 999999.99) {
+    lines.push(`  OVERFLOW INV#${fmtInv(invNum)}: SUBTOTAL EXCEEDS MAX`);
+    return { error: true, lines, overflow: true };
+  }
+
+  const discAmount   = roundHalfUp(subtotal * discPct / 100);
+  const discSubtotal = roundHalfUp(subtotal - discAmount);
+  const taxAmount    = roundHalfUp(discSubtotal * taxPct / 100);
+  const invTotal     = Math.round((discSubtotal + taxAmount) * 100) / 100;
+
+  lines.push(`  Subtotal:        ${fmtAmt(subtotal)}`);
+  lines.push(`  Discount amount: ${fmtAmt(discAmount)}`);
+  lines.push(`  After discount:  ${fmtAmt(discSubtotal)}`);
+  lines.push(`  Tax amount:      ${fmtAmt(taxAmount)}`);
+  lines.push(`  TOTAL:           ${fmtAmt(invTotal)}`);
+
+  return {
+    error: false, lines, warnCount,
+    subtotal, discAmount, discSubtotal, taxAmount, invTotal, discPct, taxPct
+  };
+}
+
+// ── Build raw COBOL-format records ────────────────────────────────────────────
+function buildRawRecords(invNum, customer, discInt, taxInt, items) {
+  const hdr = ('H' + String(invNum).padStart(6,'0')
+    + customer.padEnd(30).slice(0,30)
+    + String(items.length).padStart(2,'0')
+    + String(discInt).padStart(4,'0')
+    + String(taxInt).padStart(4,'0')).padEnd(80);
+  const recs = [hdr];
+  for (const item of items) {
+    const priceCents = Math.round(item.price * 100);
+    const rec = ('I'
+      + item.desc.padEnd(20).slice(0,20)
+      + String(Math.round(item.qty)).padStart(4,'0')
+      + String(priceCents).padStart(8,'0')).padEnd(80);
+    recs.push(rec);
+  }
+  return recs;
+}
+
+// ── Diff two string arrays ────────────────────────────────────────────────────
+function diffLines(a, b) {
+  const maxLen = Math.max(a.length, b.length);
+  const result = [];
+  let mismatches = 0;
+  for (let i = 0; i < maxLen; i++) {
+    const la = a[i] ?? '';
+    const lb = b[i] ?? '';
+    if (la === lb) {
+      result.push({ type: 'match', text: la });
+    } else {
+      result.push({ type: 'diff', a: la, b: lb });
+      mismatches++;
+    }
+  }
+  return { result, mismatches };
+}
+
+// ── Main séance ───────────────────────────────────────────────────────────────
+function runSeance() {
+  const invNum   = parseInt(document.getElementById('inv-num').value) || 1;
+  const customer = document.getElementById('customer').value.slice(0, 30);
+  const discPct  = parseFloat(document.getElementById('disc-rate').value) || 0;
+  const taxPct   = parseFloat(document.getElementById('tax-rate').value)  || 0;
+
+  const itemRows = document.querySelectorAll('#items-container .item-row');
+  const items    = Array.from(itemRows).map(row => {
+    const inputs = row.querySelectorAll('input');
+    return {
+      desc:  inputs[0].value.slice(0, 20),
+      qty:   Math.max(0, parseInt(inputs[1].value) || 0),
+      price: Math.max(0, parseFloat(inputs[2].value) || 0),
+    };
+  });
+
+  if (items.length === 0) { addItem(); return runSeance(); }
+
+  // Show ritual animation
+  const bar = document.getElementById('ritual-bar');
+  bar.classList.add('visible');
+  const ritualPhrases = [
+    'Reaching through the veil…',
+    'Summoning the COBOL spirit…',
+    'Translating the dead tongue…',
+    'Python receives the message…',
+    'Comparing across dimensions…',
+  ];
+  let phraseIdx = 0;
+  const ritualEl = document.getElementById('ritual-text');
+  const ritualInterval = setInterval(() => {
+    phraseIdx = (phraseIdx + 1) % ritualPhrases.length;
+    ritualEl.textContent = ritualPhrases[phraseIdx];
+  }, 400);
+
+  setTimeout(() => {
+    clearInterval(ritualInterval);
+    bar.classList.remove('visible');
+    renderOutput(invNum, customer, discPct, taxPct, items);
+  }, 1600);
+}
+
+function renderOutput(invNum, customer, discPct, taxPct, items) {
+  const result = processInvoice(invNum, customer, discPct, taxPct, items);
+
+  // Build "COBOL" report (simulation of what invoice.exe would produce)
+  const cobolLines = [
+    SEP,
+    '  REVIVE INVOICE PROCESSING SYSTEM',
+    '  Kiroween 2026 -- Resurrection Category',
+    SEP,
+    ...result.lines,
+    SEP,
+    `  GRAND TOTAL (${fmtCount(result.error ? 0 : 1)} invoices): ${fmtAmt(result.error ? 0 : result.invTotal)}`,
+    `  Errors/warnings: ${fmtCount(result.error ? 1 : (result.warnCount || 0))}`,
+    SEP,
+  ];
+
+  // SIMULATION: only a JavaScript preview exists. Neither COBOL nor Python ran,
+  // so nothing is compared and no parity claim is made.
+  document.getElementById('cobol-head').textContent = 'SIMULATION — JavaScript preview (COBOL not executed)';
+  document.getElementById('python-head').textContent = 'The Resurrection — Python (not executed)';
+  document.getElementById('cobol-out').textContent = cobolLines.join('\n');
+  document.getElementById('python-out').textContent =
+    'Python was not executed.\nStart the local server (python server.py) and open\nhttp://127.0.0.1:7878/ for LIVE execution.';
+
+  const diffSummary = document.getElementById('diff-summary');
+  const diffDetail  = document.getElementById('diff-detail');
+  diffSummary.classList.add('visible');
+  diffDetail.innerHTML = `<span class="mode-tag sim">SIMULATION</span> <span class="mismatch">JavaScript arithmetic preview only. ` +
+    `No COBOL or Python code ran and no comparison was made. This is not evidence of parity.</span>`;
+
+  // Financial table
+  if (!result.error) {
+    const rows = [
+      ['Subtotal',         result.subtotal],
+      [`Discount (${discPct.toFixed(2)}%)`, result.discAmount],
+      ['After discount',   result.discSubtotal],
+      [`Tax (${taxPct.toFixed(2)}%)`,       result.taxAmount],
+      ['TOTAL',            result.invTotal],
+    ];
+    document.getElementById('financial-table').innerHTML = `
+      <table style="width:100%;border-collapse:collapse;font-size:0.8rem">
+        ${rows.map(([label, val], i) => `
+          <tr style="border-bottom:1px solid var(--border)${i===rows.length-1?';font-weight:bold;color:var(--gold)':''}">
+            <td style="padding:0.4rem 0.8rem;color:var(--muted)">${label}</td>
+            <td style="padding:0.4rem 0.8rem;text-align:right;font-variant-numeric:tabular-nums">
+              ${val.toFixed(2)}
+            </td>
+          </tr>
+        `).join('')}
+      </table>`;
+  } else {
+    document.getElementById('financial-table').innerHTML =
+      `<p style="color:var(--warn);padding:0.5rem">${esc(result.errorLine || 'Invoice skipped due to validation error.')}</p>`;
+  }
+
+  // Raw records
+  const discInt = Math.round(discPct * 100);
+  const taxInt  = Math.round(taxPct * 100);
+  const rawRecs = buildRawRecords(invNum, customer, discInt, taxInt, items);
+  document.getElementById('raw-records').textContent = rawRecs.join('\n');
+  document.getElementById('raw-records').classList.remove('visible');
+
+  // Show output section
+  document.getElementById('output-section').style.display = 'block';
+  document.getElementById('output-section').scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+function toggleRaw() {
+  const el = document.getElementById('raw-records');
+  el.classList.toggle('visible');
+}
+
+// ── Backend integration ───────────────────────────────────────────────────────
+const API = location.protocol.startsWith('http') ? location.origin : 'http://127.0.0.1:7878';
+let backendMode = false;   // updated by probe
+
+async function probeBackend() {
+  try {
+    const r = await fetch(API + '/health', {signal: AbortSignal.timeout(800)});
+    if (r.ok) {
+      const h = await r.json();
+      backendMode = h.cobol && h.python;
+      updateModeIndicator(backendMode, h);
+    }
+  } catch (_) {
+    backendMode = false;
+    updateModeIndicator(false, null);
+  }
+}
+
+function updateModeIndicator(live, health) {
+  const existing = document.getElementById('mode-indicator');
+  if (existing) existing.remove();
+  const div = document.createElement('div');
+  div.id = 'mode-indicator';
+  div.style.cssText = 'text-align:center;padding:.5rem;margin-bottom:1rem;border-radius:4px;font-size:.68rem;letter-spacing:.15em;text-transform:uppercase;border:1px solid;';
+  if (live) {
+    div.style.color = '#74c99e';
+    div.style.borderColor = 'rgba(116,201,158,.4)';
+    div.style.background = 'rgba(116,201,158,.07)';
+    div.textContent = '🟢 LIVE LOCAL EXECUTION — Real GnuCOBOL + Python · ' + API;
+  } else {
+    div.style.color = 'var(--gold)';
+    div.style.borderColor = 'rgba(232,201,109,.3)';
+    div.style.background = 'rgba(232,201,109,.05)';
+    div.textContent = '🟡 JS SIMULATION MODE — Start server.py for live execution';
+  }
+  const panel = document.querySelector('.panel');
+  panel.parentNode.insertBefore(div, panel);
+}
+
+async function callBackend(invNum, customer, discPct, taxPct, items) {
+  const payload = {
+    inv_num:  invNum,
+    customer: customer,
+    disc_pct: discPct,
+    tax_pct:  taxPct,
+    items: items.map(it => ({
+      desc:  it.desc,
+      qty:   it.qty,
+      price: it.price,
+    })),
+  };
+  const r = await fetch(API + '/api/compare', {
+    method: 'POST',
+    headers: {'Content-Type': 'application/json'},
+    body: JSON.stringify(payload),
+    signal: AbortSignal.timeout(12000),
+  });
+  if (!r.ok) {
+    const e = await r.json();
+    throw new Error(e.error || `HTTP ${r.status}`);
+  }
+  return await r.json();
+}
+
+function renderBackendResult(resp) {
+  const { cobol, python, diff, records } = resp;
+
+  // Fill output panels with REAL execution results
+  document.getElementById('cobol-out').textContent = cobol.output.join('\n');
+  const pyPre = document.getElementById('python-out');
+  if (diff.identical) {
+    pyPre.textContent = python.output.join('\n');
+  } else {
+    // Highlight mismatching lines
+    const pyLines = python.output;
+    const lineSet = new Set(diff.diff_lines.map(d => d.line - 1));
+    pyPre.innerHTML = pyLines.map((l, i) =>
+      lineSet.has(i)
+        ? `<span style="background:rgba(212,107,79,.18);color:var(--warn)">${esc(l)}</span>`
+        : esc(l)
+    ).join('\n');
+  }
+
+  // Diff summary
+  const ds = document.getElementById('diff-summary');
+  ds.classList.add('visible');
+  document.getElementById('cobol-head').textContent = 'The Ghost — original COBOL (LIVE)';
+  document.getElementById('python-head').textContent = 'The Resurrection — Python (LIVE)';
+  if (diff.identical) {
+    document.getElementById('diff-detail').innerHTML =
+      `<span class="mode-tag live">LIVE</span> <span class="ok">✓ ${diff.total_lines} lines identical for this input. ` +
+      `This shows agreement for this invoice only, not full equivalence.</span>`;
+  } else {
+    document.getElementById('diff-detail').innerHTML =
+      `<span class="mismatch">⚠ LIVE EXECUTION: ${diff.mismatches} line(s) differ between real COBOL output and Python port.</span>` +
+      diff.diff_lines.slice(0,5).map(d =>
+        `<br><span style="font-size:.68rem;color:var(--muted)">Line ${d.line} — COBOL: <code style="color:var(--ghost)">${esc(d.cobol)}</code> · Python: <code style="color:var(--python)">${esc(d.python)}</code></span>`
+      ).join('');
+  }
+
+  // Financial table — parse from real Python output
+  const pyOut = python.output.join('\n');
+  const extract = (label) => {
+    const m = new RegExp(label + '\\s+([\\d.]+)').exec(pyOut);
+    return m ? parseFloat(m[1]) : null;
+  };
+  const sub  = extract('Subtotal:');
+  const da   = extract('Discount amount:');
+  const ds2  = extract('After discount:');
+  const ta   = extract('Tax amount:');
+  const tot  = extract('TOTAL:');
+  if (tot !== null) {
+    const rows = [
+      ['Subtotal', sub], ['Discount amount', da], ['After discount', ds2],
+      ['Tax amount', ta], ['TOTAL', tot],
+    ];
+    document.getElementById('financial-table').innerHTML =
+      `<table style="width:100%;border-collapse:collapse;font-size:.8rem">` +
+      rows.map(([l,v],i,a) =>
+        `<tr style="border-bottom:1px solid var(--border)${i===a.length-1?';font-weight:bold;color:var(--gold)':''}">
+          <td style="padding:.4rem .8rem;color:var(--muted)">${l}</td>
+          <td style="padding:.4rem .8rem;text-align:right">${v !== null ? v.toFixed(2) : '—'}</td>
+        </tr>`
+      ).join('') + `</table>`;
+  } else if (cobol.error || python.error) {
+    document.getElementById('financial-table').innerHTML =
+      `<p style="color:var(--warn);padding:.5rem">${esc(cobol.error || python.error || 'Execution error')}</p>`;
+  }
+
+  // Raw records
+  document.getElementById('raw-records').textContent = records.join('\n');
+  document.getElementById('raw-records').classList.remove('visible');
+  document.getElementById('output-section').style.display = 'block';
+  document.getElementById('output-section').scrollIntoView({behavior:'smooth',block:'start'});
+}
+
+// ── Patched runSeance: try backend, fall back to JS ───────────────────────────
+const _origRunSeance = runSeance;
+window.runSeance = async function() {
+  const invNum   = parseInt(document.getElementById('inv-num').value) || 1;
+  const customer = document.getElementById('customer').value.slice(0, 30);
+  const discPct  = parseFloat(document.getElementById('disc-rate').value) || 0;
+  const taxPct   = parseFloat(document.getElementById('tax-rate').value)  || 0;
+  const itemRows = document.querySelectorAll('#items-container .item-row');
+  const items    = Array.from(itemRows).map(row => {
+    const inputs = row.querySelectorAll('input');
+    return {desc: inputs[0].value.slice(0,20), qty: Math.max(0,parseInt(inputs[1].value)||0), price: Math.max(0,parseFloat(inputs[2].value)||0)};
+  });
+  if (items.length === 0) { addItem(); return window.runSeance(); }
+
+  // Ritual animation
+  const bar = document.getElementById('ritual-bar');
+  bar.classList.add('visible');
+  const ritualPhrases = backendMode
+    ? ['Invoking GnuCOBOL…','Running invoice.exe…','Running invoice.py…','Comparing outputs…','Séance complete.']
+    : ['Reaching through the veil…','Summoning the COBOL spirit…','Translating the dead tongue…','Python receives the message…'];
+  let pi = 0;
+  const rel = document.getElementById('ritual-text');
+  const iv = setInterval(() => { rel.textContent = ritualPhrases[(++pi)%ritualPhrases.length]; }, 400);
+
+  if (backendMode) {
+    try {
+      const resp = await callBackend(invNum, customer, discPct, taxPct, items);
+      clearInterval(iv); bar.classList.remove('visible');
+      renderBackendResult(resp);
+      document.getElementById('trace-input').value = resp.records.join('\n');
+      runTrace(resp.records);   // field-level explanation of the same input (LIVE)
+      return;
+    } catch(e) {
+      // Backend failed mid-request — fall through to JS mode
+      console.warn('Backend call failed, falling back to JS:', e.message);
+      backendMode = false;
+      updateModeIndicator(false, null);
+    }
+  }
+
+  // JS fallback
+  setTimeout(() => { clearInterval(iv); bar.classList.remove('visible'); renderOutput(invNum, customer, discPct, taxPct, items); }, 1600);
+};
+
+// ── Séance Trace 2.0 ──────────────────────────────────────────────────────────
+// LIVE    = this request ran GnuCOBOL + Python on the server now.
+// REPLAY  = values read from evidence files saved by earlier real runs.
+// SIMULATION = JavaScript only; never presented as a comparison.
+const SAVED = { trace: null, demo: null, evidence: null };
+const modeTag = m => `<span class="mode-tag ${m === 'LIVE' ? 'live' : m === 'REPLAY' ? 'replay' : 'sim'}">${m}</span>`;
+const verdictTag = v => `<span class="verdict ${esc(v)}">${esc(v)}</span>`;
+
+async function api(path, body) {
+  const opt = body === undefined ? {} : {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify(body)};
+  const r = await fetch(API + path, {...opt, signal: AbortSignal.timeout(body && path === '/api/demo' ? 120000 : 20000)});
+  const j = await r.json().catch(() => ({error: `HTTP ${r.status}`}));
+  if (!r.ok) throw new Error(j.error || `HTTP ${r.status}`);
+  return j;
+}
+
+function needServer(el) {
+  document.getElementById(el).innerHTML = `${modeTag('SIMULATION')} <span class="bad-txt">This needs the local server. ` +
+    `Run <code>python server.py</code> and open http://127.0.0.1:7878/. Nothing was executed.</span>`;
+}
+
+function readTraceInput() {
+  const lines = document.getElementById('trace-input').value.replace(/\r/g, '').split('\n');
+  while (lines.length && lines[lines.length - 1] === '') lines.pop();
+  return lines;
+}
+
+async function runTraceFromInput() {
+  if (!backendMode) return needServer('trace-out');
+  const recs = readTraceInput();
+  if (!recs.length) { document.getElementById('trace-out').innerHTML = '<span class="bad-txt">Enter at least one record.</span>'; return; }
+  await runTrace(recs);
+}
+
+async function runTrace(records) {
+  const out = document.getElementById('trace-out');
+  out.innerHTML = `${modeTag('LIVE')} <span class="muted">Running invoice.exe and invoice.py…</span>`;
+  try {
+    const r = await api('/api/trace', {records});
+    SAVED.trace = r;
+    renderTrace(r);
+  } catch (e) {
+    out.innerHTML = `<span class="bad-txt">Trace failed: ${esc(e.message)}</span>`;
+  }
+}
+
+function linesWithMarks(lines, marked, cls) {
+  return lines.map((l, i) => marked.has(i + 1) ? `<span class="${cls}">${esc(l)}</span>` : esc(l)).join('\n');
+}
+
+function fieldRows(diffs) {
+  const rows = [];
+  for (const d of diffs) {
+    const fields = Object.entries(d.fields || {});
+    if (!fields.length) {
+      rows.push(`<tr><td>${d.cobol_line_no ?? '—'} / ${d.python_line_no ?? '—'}</td><td>${esc(d.kind)}</td>
+        <td>${esc(d.category)}</td><td class="c">${esc(d.cobol ?? '(no line)')}</td><td class="p">${esc(d.python ?? '(no line)')}</td><td></td></tr>`);
+    }
+    for (const [name, f] of fields) {
+      rows.push(`<tr><td>${d.cobol_line_no ?? '—'} / ${d.python_line_no ?? '—'}</td><td>${esc(name)}</td>
+        <td class="${f.category === 'FINANCIAL' ? 'bad' : ''}">${esc(f.category)}</td>
+        <td class="c num">${esc(String(f.cobol ?? '').trim())}</td><td class="p num">${esc(String(f.python ?? '').trim())}</td>
+        <td class="num bad">${f.delta_python_minus_cobol != null ? esc(f.delta_python_minus_cobol) : ''}</td></tr>`);
+    }
+  }
+  return rows.join('');
+}
+
+function ruleCards(expl) {
+  if (!expl) return '';
+  let h = '';
+  for (const r of expl.rules || []) {
+    h += `<div class="rule-card"><span class="rid">${esc(r.rule)}</span> — <b>${esc(r.title)}</b>
+      <br><span class="k">Class:</span> ${esc(r.cls)} · <span class="k">Status:</span> ${esc(r.status)}
+      <br><span class="k">Where in COBOL:</span> <code>${esc(r.cobol)}</code>
+      <br><span class="k">Why:</span> ${esc(r.why)}
+      <br><span class="k">Decision:</span> ${esc(r.action)}
+      ${r.records && r.records.length ? `<br><span class="k">Input records:</span> ${r.records.join(', ')} — ${esc(r.detail)}` : `<br><span class="k">Detail:</span> ${esc(r.detail)}`}</div>`;
+  }
+  if (expl.unexplained) {
+    h += `<div class="rule-card" style="border-left-color:var(--warn)"><span class="rid bad-txt">NEW</span> —
+      <b>No known rule explains this difference.</b> Treat it as a new discrepancy and investigate.</div>`;
+  }
+  if (!h) h = '<p class="muted">No register rule is triggered by this input.</p>';
+  return h + `<p class="muted" style="font-size:.64rem">Method: ${esc(expl.method || '')}</p>`;
+}
+
+function inspectorTable(rows) {
+  return `<table class="t"><tr><th>#</th><th>Type</th><th>Len</th><th>Fields (cols = raw)</th></tr>` +
+    rows.map(r => `<tr><td>${r.n}</td><td>${esc(r.type)}</td><td>${r.length}</td><td>${
+      r.fields.map(f => `<span class="${f.issue ? 'bad-txt' : ''}">${esc(f.name)} [${f.cols}] = <code>"${esc(f.raw)}"</code>${f.issue ? ' ⚠ ' + esc(f.issue) : ''}</span>`).join('<br>') || '<span class="muted">ignored by both programs outside an item block</span>'
+    }</td></tr>`).join('') + `</table>`;
+}
+
+function renderTrace(r) {
+  const cMarks = new Set(r.diffs.map(d => d.cobol_line_no).filter(Boolean));
+  const pMarks = new Set(r.diffs.map(d => d.python_line_no).filter(Boolean));
+  const cobolText = r.cobol.output.length ? linesWithMarks(r.cobol.output, cMarks, 'line-diff')
+    : `<span class="bad-txt">${esc(r.cobol.error || 'no output')}</span>` +
+      (r.cobol.partial_output.length ? `\n\n<span class="muted">Partial report written before the failure:</span>\n${esc(r.cobol.partial_output.join('\n'))}` : '');
+  const pyText = r.python.output.length ? linesWithMarks(r.python.output, pMarks, 'line-diff')
+    : `<span class="bad-txt">${esc(r.python.error || 'no output')}</span>`;
+  document.getElementById('trace-out').innerHTML = `
+    <p>${modeTag('LIVE')} Verdict: ${verdictTag(r.verdict)} · ${r.diff_count} differing line(s)
+       <span class="muted"> · ${esc(r.scope_note)}</span></p>
+    <div class="output-grid" style="margin-top:.8rem">
+      <div class="output-panel"><div class="output-header cobol">👻 The Ghost — original COBOL</div>
+        <pre class="output-pre ghost-text">${cobolText}</pre></div>
+      <div class="output-panel"><div class="output-header python">🐍 The Resurrection — Python</div>
+        <pre class="output-pre python-text">${pyText}</pre></div>
+    </div>
+    ${r.diffs.length ? `<h4 class="muted" style="font-size:.66rem;letter-spacing:.2em">EXACT DIFFERENCES (line COBOL / Python)</h4>
+      <table class="t"><tr><th>Line</th><th>Field</th><th>Category</th><th>COBOL</th><th>Python</th><th>Δ Py−COBOL</th></tr>${fieldRows(r.diffs)}</table>` : ''}
+    <h4 class="muted" style="font-size:.66rem;letter-spacing:.2em;margin-top:1rem">EXPLANATION</h4>${ruleCards(r.explanation)}
+    <details><summary>Record inspector (${r.inspect.length} records)</summary>${inspectorTable(r.inspect)}</details>`;
+}
+
+async function loadCxList() {
+  try {
+    const r = await api('/api/counterexamples');
+    const sel = document.getElementById('cx-select');
+    sel.innerHTML = '<option value="">— choose a saved counterexample —</option>' + r.items.map(it =>
+      `<option value="${esc(it.file)}">${it.rules.length ? esc(it.rules.join('+')) + ' — ' : ''}${esc(it.file)}${it.recorded_verdict ? ' (' + esc(it.recorded_verdict) + ')' : ''}</option>`).join('');
+  } catch (_) { /* server not running */ }
+}
+
+async function loadCx() {
+  if (!backendMode) return needServer('trace-out');
+  const name = document.getElementById('cx-select').value;
+  if (!name) return;
+  try {
+    const r = await api('/api/counterexample?file=' + encodeURIComponent(name));
+    document.getElementById('trace-input').value = r.records.join('\n');
+    const rec = r.recorded;
+    let h = `<p>${modeTag('REPLAY')} <b>${esc(r.file)}</b> ${r.rules.length ? '· demonstrates ' + esc(r.rules.join(', ')) : ''}</p>
+      <p class="muted" style="font-size:.7rem">${esc(r.note)} Recordings made before the Phase A Python
+      corrections can differ from today's Python. Press <b>Run live trace</b> to see the current behaviour.</p>`;
+    if (rec) {
+      h += `<p>Recorded verdict: ${verdictTag(rec.verdict)}</p>
+        <div class="output-grid"><div class="output-panel"><div class="output-header cobol">👻 COBOL (recorded)</div>
+          <pre class="output-pre ghost-text">${esc((rec.cobol_output || [rec.cobol_error || '']).join('\n'))}</pre></div>
+        <div class="output-panel"><div class="output-header python">🐍 Python (recorded)</div>
+          <pre class="output-pre python-text">${esc((rec.python_output || [rec.python_error || '']).join('\n'))}</pre></div></div>
+        <p class="muted" style="font-size:.66rem">Replay command: <code>${esc(rec.replay || '')}</code></p>`;
+    } else {
+      h += '<p class="muted">No recorded output was saved for this file. Run it live.</p>';
+    }
+    document.getElementById('trace-out').innerHTML = h;
+  } catch (e) {
+    document.getElementById('trace-out').innerHTML = `<span class="bad-txt">${esc(e.message)}</span>`;
+  }
+}
+
+async function runDemo() {
+  if (!backendMode) return needServer('demo-out');
+  const out = document.getElementById('demo-out');
+  out.innerHTML = `${modeTag('LIVE')} <span class="muted">Running golden tests, seeded cases and minimisation against GnuCOBOL…</span>`;
+  try {
+    const r = await api('/api/demo', {});
+    SAVED.demo = r;
+    renderDemo(r, 'LIVE');
+  } catch (e) {
+    out.innerHTML = `<span class="bad-txt">Demonstration failed: ${esc(e.message)}</span>`;
+  }
+}
+
+function showSavedDemo() {
+  const d = SAVED.evidence && SAVED.evidence.demo;
+  if (!d) { document.getElementById('demo-out').innerHTML = '<span class="muted">No saved demonstration run found in evidence/.</span>'; return; }
+  SAVED.demo = d;
+  renderDemo(d, 'REPLAY');
+}
+
+function renderDemo(r, mode) {
+  const s = Object.fromEntries((r.steps || []).map(x => [x.step + (x.name === 'stopped' ? 's' : ''), x]));
+  const gl = g => Object.entries(g || {}).map(([k, v]) => `${esc(k)} ${v ? '<span class="ok-txt">pass</span>' : '<span class="bad-txt">FAIL</span>'}`).join(' · ');
+  let h = `<p>${modeTag(mode)} ${r.duration_seconds}s · ${r.cobol_runs} COBOL runs · seed ${r.seed}</p><ol class="steps">`;
+  if (s[1]) h += `<li><b>Flawed translation passes golden tests?</b> ${s[1].passed_all ? '<span class="bad-txt">Yes — all four pass</span>' : 'No'}<br>
+      <span class="muted">Flaw ${esc(s[1].flaw.id)}: ${esc(s[1].flaw.name)} — <code>${esc(s[1].flaw.patch[0].old)}</code> → <code>${esc(s[1].flaw.patch[0].new)}</code></span><br>${gl(s[1].golden_pass)}</li>`;
+  if (s[2]) h += `<li><b>Seeded verification against real GnuCOBOL</b>: ${s[2].cases_run} case(s), ${s[2].cobol_runs} COBOL runs.</li>`;
+  if (s['2s']) h += `<li class="bad-txt">Stopped: ${esc(s['2s'].reason)}</li>`;
+  if (s[3]) h += `<li><b>Discrepancy found:</b> ${s[3].found ? `${esc(s[3].case)} (${s[3].records} records) — ${verdictTag(s[3].verdict)}` : 'none within the bound'}</li>`;
+  if (s[4]) h += `<li><b>Minimised:</b> ${s[4].from_records} → ${s[4].to_records} record(s) in ${s[4].oracle_runs} oracle runs
+      <pre class="output-pre" style="min-height:0;color:var(--muted)">${esc(s[4].records.join('\n'))}</pre></li>`;
+  if (s[5]) h += `<li><b>Precise discrepancy</b> ${verdictTag(s[5].verdict)}
+      <table class="t"><tr><th>Line</th><th>Field</th><th>Category</th><th>COBOL</th><th>Flawed Python</th><th>Δ</th></tr>${fieldRows(s[5].diffs)}</table>
+      <span class="muted">COBOL rule: <code>${esc(s[5].source_attribution.cobol)}</code> · Flaw: ${esc(s[5].source_attribution.python_flaw)}</span></li>`;
+  if (s[6]) h += `<li><b>Corrected implementation re-verified:</b> ${s[6].passed_all ? '<span class="ok-txt">passes</span>' : '<span class="bad-txt">FAILS</span>'}<br>
+      golden: ${gl(s[6].golden_pass)} · counterexample matches COBOL: ${s[6].counterexample_matches_cobol ? '<span class="ok-txt">yes</span>' : '<span class="bad-txt">no</span>'}
+      · ${s[6].agreeing_seeded_cases_rechecked} seeded case(s) rechecked: ${s[6].all_rechecked_match ? '<span class="ok-txt">all match</span>' : '<span class="bad-txt">mismatch</span>'}</li>`;
+  h += `</ol><p class="muted" style="font-size:.66rem">Reproduce: <code>${esc(r.reproduce || '')}</code></p>`;
+  document.getElementById('demo-out').innerHTML = h;
+}
+
+async function loadEvidence() {
+  try {
+    const e = await api('/api/evidence');
+    SAVED.evidence = e;
+    renderEvidence(e);
+  } catch (_) { /* server not running */ }
+}
+
+function renderEvidence(e) {
+  const cur = e.hashes_now['python/invoice.py'];
+  const stale = h => h && cur && h !== cur ? ' <span class="bad-txt">(recorded with an older invoice.py)</span>' : '';
+  const acct = f => !f.accounting ? '<br><span class="bad-txt">older run: rejections not yet separated from crashes</span>'
+    : `<br>genuine Python crashes: <b class="${f.accounting.genuine_python_crashes ? 'bad-txt' : 'ok-txt'}">${f.accounting.genuine_python_crashes}</b>
+       · intended rejections (PY_REJECT): ${f.accounting.intended_python_rejections}
+       · unexplained: <b class="${f.accounting.unexplained ? 'bad-txt' : 'ok-txt'}">${f.accounting.unexplained}</b>
+       · accounted ${f.accounting.match + f.accounting.non_match}/${f.accounting.requested}`;
+  const fz = (label, f) => !f ? '' : `<div class="stat"><div class="v">${f.passed}/${f.comparisons}</div>
+      <div class="l">${label} matched</div><div class="muted" style="font-size:.62rem">${esc(JSON.stringify(f.verdicts))}${acct(f)}${stale(f.invoice_py_sha256)}</div></div>`;
+  const m = e.mutations;
+  const ms = m && m.mutation_score;
+  let h = `<p style="margin-bottom:.6rem">${esc(e.note)}</p><div class="stat-grid">
+    ${fz('Valid-profile fuzz', e.fuzz_valid)}${fz('Adversarial fuzz', e.fuzz_adversarial)}
+    ${ms ? `<div class="stat"><div class="v">${ms.percent}%</div><div class="l">Mutation score (${ms.killed}/${ms.non_equivalent_valid})</div>
+      <div class="muted" style="font-size:.62rem">oracle-only ${ms.oracle_only ? ms.oracle_only.percent + '%' : 'n/a'}${stale(m.invoice_py_sha256)}</div></div>` : ''}
+    </div>`;
+  if (m) {
+    h += `<details><summary>Mutants (${esc(m.file)})</summary><table class="t"><tr><th>ID</th><th>Mutation</th><th>Status</th><th>Golden</th><th>Fuzz</th><th>Footer</th><th>Contract</th></tr>` +
+      m.mutants.map(x => `<tr><td>${esc(x.id)}</td><td>${esc(x.name)}</td><td class="${x.status === 'SURVIVED' ? 'bad' : ''}">${esc(x.status)}</td>
+        <td>${esc((x.killed_by_golden || []).join(', ') || '—')}</td><td class="num">${x.fuzz_cases_killing ?? '—'}</td>
+        <td class="num">${x.footer_cases_killing ?? '—'}</td><td>${(x.contracts_failed || []).length || '—'}</td></tr>`).join('') + '</table></details>';
+  }
+  h += `<details><summary>Discrepancy register (${Object.keys(e.rules).length} rules)</summary><table class="t"><tr><th>ID</th><th>Title</th><th>Class</th><th>Status</th></tr>` +
+    Object.entries(e.rules).map(([k, r]) => `<tr><td>${esc(k)}</td><td>${esc(r.title)}</td><td>${esc(r.cls)}</td><td>${esc(r.status)}</td></tr>`).join('') + '</table></details>';
+  h += `<details><summary>SHA-256 hashes (computed now)</summary><table class="t">` +
+    Object.entries(e.hashes_now).map(([k, v]) => `<tr><td>${esc(k)}</td><td><code>${esc(v || 'missing')}</code></td></tr>`).join('') + '</table></details>';
+  document.getElementById('evidence-out').innerHTML = h;
+  const b = [];
+  if (e.fuzz_valid) b.push(`<div class="badge pass">${modeTag('REPLAY')} valid fuzz ${e.fuzz_valid.passed}/${e.fuzz_valid.comparisons} match</div>`);
+  if (e.fuzz_adversarial) b.push(`<div class="badge info">adversarial fuzz ${e.fuzz_adversarial.passed}/${e.fuzz_adversarial.comparisons} match</div>`);
+  if (ms) b.push(`<div class="badge info">mutation score ${ms.percent}% (${ms.killed}/${ms.non_equivalent_valid})</div>`);
+  b.push(`<div class="badge info">${Object.keys(e.rules).length} documented discrepancies</div>`);
+  document.getElementById('badge-strip').innerHTML = b.join('');
+}
+
+function exportEvidence(kind) {
+  const data = SAVED[kind];
+  if (!data) { alert('Nothing to export yet: run or load it first.'); return; }
+  const blob = new Blob([JSON.stringify({exported_at: new Date().toISOString(), kind, data}, null, 2)], {type: 'application/json'});
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = `revive-${kind}-${Date.now()}.json`;
+  a.click();
+  URL.revokeObjectURL(a.href);
+}
+
+// ── Init ──────────────────────────────────────────────────────────────────────
+loadDemo('basic');
+document.getElementById('trace-input').value = [
+  'H000101TRUNCATION TEST CO            0100000000'.padEnd(80),
+  'IBIG ORDER           100010000001'.padEnd(80),
+].join('\n');
+probeBackend().then(() => { if (backendMode) { loadEvidence(); loadCxList(); } });
+</script>
+</body>
+</html>

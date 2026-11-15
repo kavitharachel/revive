@@ -1,0 +1,44 @@
+--------------------------------------------------------------------------------
+  REVIVE INVOICE PROCESSING SYSTEM
+  Kiroween 2026 -- Resurrection Category
+--------------------------------------------------------------------------------
+--------------------------------------------------------------------------------
+  Invoice: 000001  Customer: Acme Corporation
+  Discount: 10.00%
+  Tax rate:  8.50%
+  Items:
+    Widget Pro  qty=0010  total=   1000.00
+    Support Package  qty=0005  total=   2500.00
+    Gadget Deluxe  qty=0002  total=     50.00
+  Subtotal:           3550.00
+  Discount amount:     355.00
+  After discount:     3195.00
+  Tax amount:          271.58
+  TOTAL:              3466.58
+--------------------------------------------------------------------------------
+  Invoice: 000002  Customer: Globex Industries
+  Discount:  5.00%
+  Tax rate: 10.00%
+  Items:
+    Premium Service  qty=0001  total=   5000.00
+    Standard Unit  qty=0004  total=    500.00
+  Subtotal:           5500.00
+  Discount amount:     275.00
+  After discount:     5225.00
+  Tax amount:          522.50
+  TOTAL:              5747.50
+--------------------------------------------------------------------------------
+  Invoice: 000003  Customer: Initech Solutions
+  Discount:  0.00%
+  Tax rate:  0.00%
+  Items:
+    Basic Component  qty=0100  total=   1000.00
+  Subtotal:           1000.00
+  Discount amount:       0.00
+  After discount:     1000.00
+  Tax amount:            0.00
+  TOTAL:              1000.00
+--------------------------------------------------------------------------------
+  GRAND TOTAL (   3 invoices):   10214.08
+  Errors/warnings:    0
+--------------------------------------------------------------------------------

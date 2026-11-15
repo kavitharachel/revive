@@ -1,0 +1,41 @@
+--------------------------------------------------------------------------------
+  REVIVE INVOICE PROCESSING SYSTEM
+  Kiroween 2026 -- Resurrection Category
+--------------------------------------------------------------------------------
+--------------------------------------------------------------------------------
+  Invoice: 000011  Customer: Rounding Probe Even
+  Discount:  2.50%
+  Tax rate:  0.00%
+  Items:
+    Tiny Item  qty=0002  total=      0.20
+  Subtotal:              0.20
+  Discount amount:       0.01
+  After discount:        0.19
+  Tax amount:            0.00
+  TOTAL:                 0.19
+--------------------------------------------------------------------------------
+  Invoice: 000012  Customer: Rounding Probe Ctrl
+  Discount:  2.50%
+  Tax rate:  0.00%
+  Items:
+    Control Item  qty=0003  total=      0.30
+  Subtotal:              0.30
+  Discount amount:       0.01
+  After discount:        0.29
+  Tax amount:            0.00
+  TOTAL:                 0.29
+--------------------------------------------------------------------------------
+  Invoice: 000013  Customer: Rounding Probe 025
+  Discount: 12.50%
+  Tax rate:  0.00%
+  Items:
+    Quarter-Cent Item  qty=0002  total=      0.20
+  Subtotal:              0.20
+  Discount amount:       0.03
+  After discount:        0.17
+  Tax amount:            0.00
+  TOTAL:                 0.17
+--------------------------------------------------------------------------------
+  GRAND TOTAL (   3 invoices):       0.65
+  Errors/warnings:    0
+--------------------------------------------------------------------------------

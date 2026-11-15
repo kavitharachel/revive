@@ -1,0 +1,221 @@
+{
+  "ok": true,
+  "mode": "LIVE LOCAL EXECUTION",
+  "observed": true,
+  "found": true,
+  "seed": 2026,
+  "steps": [
+    {
+      "step": 1,
+      "name": "Flawed translation vs golden files",
+      "flaw": {
+        "id": "M8",
+        "name": "Overflow guard > changed to >=",
+        "patch": [
+          {
+            "old": "if subtotal > Decimal(\"999999.99\"):",
+            "new": "if subtotal >= Decimal(\"999999.99\"):"
+          }
+        ]
+      },
+      "golden_pass": {
+        "basic": true,
+        "edge": true,
+        "invalid": true,
+        "rounding": true
+      },
+      "passed_all": true
+    },
+    {
+      "step": 2,
+      "name": "Seeded verification against real GnuCOBOL",
+      "profile": "valid",
+      "seed": 2026,
+      "cases_run": 1,
+      "cobol_runs": 1
+    },
+    {
+      "step": 3,
+      "name": "Discrepancy found",
+      "found": true,
+      "case": "valid seed 2026 index 0",
+      "records": 6,
+      "verdict": "FINANCIAL"
+    },
+    {
+      "step": 4,
+      "name": "Counterexample minimised",
+      "from_records": 6,
+      "to_records": 2,
+      "oracle_runs": 12,
+      "records": [
+        "H204072CUSTOMER                      0141539772                                 ",
+        "IITEM                000333333333                                               "
+      ]
+    },
+    {
+      "step": 5,
+      "name": "Precise discrepancy",
+      "verdict": "FINANCIAL",
+      "categories": [
+        "STATUS",
+        "STRUCTURE",
+        "FINANCIAL"
+      ],
+      "diffs": [
+        {
+          "cobol_line_no": 11,
+          "python_line_no": 11,
+          "cobol": "  Subtotal:         999999.99",
+          "python": "  OVERFLOW INV#204072: SUBTOTAL EXCEEDS MAX",
+          "kind": "subtotal|overflow",
+          "fields": {},
+          "category": "STRUCTURE"
+        },
+        {
+          "cobol_line_no": 12,
+          "python_line_no": null,
+          "cobol": "  Discount amount:  415300.00",
+          "python": null,
+          "kind": "discount_amount",
+          "fields": {},
+          "category": "STRUCTURE"
+        },
+        {
+          "cobol_line_no": 13,
+          "python_line_no": null,
+          "cobol": "  After discount:   584699.99",
+          "python": null,
+          "kind": "after_discount",
+          "fields": {},
+          "category": "STRUCTURE"
+        },
+        {
+          "cobol_line_no": 14,
+          "python_line_no": null,
+          "cobol": "  Tax amount:       571368.83",
+          "python": null,
+          "kind": "tax_amount",
+          "fields": {},
+          "category": "STRUCTURE"
+        },
+        {
+          "cobol_line_no": 15,
+          "python_line_no": null,
+          "cobol": "  TOTAL:           1156068.82",
+          "python": null,
+          "kind": "total",
+          "fields": {},
+          "category": "STRUCTURE"
+        },
+        {
+          "cobol_line_no": 17,
+          "python_line_no": 13,
+          "cobol": "  GRAND TOTAL (   1 invoices): 1156068.82",
+          "python": "  GRAND TOTAL (   0 invoices):       0.00",
+          "kind": "grand",
+          "fields": {
+            "grand_total": {
+              "cobol": "1156068.82",
+              "python": "      0.00",
+              "category": "FINANCIAL",
+              "delta_python_minus_cobol": "-1156068.82"
+            },
+            "invoice_count": {
+              "cobol": "   1",
+              "python": "   0",
+              "category": "FINANCIAL",
+              "delta_python_minus_cobol": "-1"
+            }
+          },
+          "category": "FINANCIAL"
+        },
+        {
+          "cobol_line_no": 18,
+          "python_line_no": 14,
+          "cobol": "  Errors/warnings:    0",
+          "python": "  Errors/warnings:    1",
+          "kind": "error_count",
+          "fields": {
+            "error_count": {
+              "cobol": "   0",
+              "python": "   1",
+              "category": "STATUS",
+              "delta_python_minus_cobol": "1"
+            }
+          },
+          "category": "STATUS"
+        }
+      ],
+      "cobol_output": [
+        "--------------------------------------------------------------------------------",
+        "  REVIVE INVOICE PROCESSING SYSTEM",
+        "  Kiroween 2026 -- Resurrection Category",
+        "--------------------------------------------------------------------------------",
+        "--------------------------------------------------------------------------------",
+        "  Invoice: 204072  Customer: CUSTOMER",
+        "  Discount: 41.53%",
+        "  Tax rate: 97.72%",
+        "  Items:",
+        "    ITEM  qty=0003  total= 999999.99",
+        "  Subtotal:         999999.99",
+        "  Discount amount:  415300.00",
+        "  After discount:   584699.99",
+        "  Tax amount:       571368.83",
+        "  TOTAL:           1156068.82",
+        "--------------------------------------------------------------------------------",
+        "  GRAND TOTAL (   1 invoices): 1156068.82",
+        "  Errors/warnings:    0",
+        "--------------------------------------------------------------------------------"
+      ],
+      "flawed_output": [
+        "--------------------------------------------------------------------------------",
+        "  REVIVE INVOICE PROCESSING SYSTEM",
+        "  Kiroween 2026 -- Resurrection Category",
+        "--------------------------------------------------------------------------------",
+        "--------------------------------------------------------------------------------",
+        "  Invoice: 204072  Customer: CUSTOMER",
+        "  Discount: 41.53%",
+        "  Tax rate: 97.72%",
+        "  Items:",
+        "    ITEM  qty=0003  total= 999999.99",
+        "  OVERFLOW INV#204072: SUBTOTAL EXCEEDS MAX",
+        "--------------------------------------------------------------------------------",
+        "  GRAND TOTAL (   0 invoices):       0.00",
+        "  Errors/warnings:    1",
+        "--------------------------------------------------------------------------------"
+      ],
+      "source_attribution": {
+        "cobol": "invoice.cob:253 `IF WS-INV-SUBTOTAL > 999999.99`",
+        "python_flaw": "overflow guard written as `>=` (mutant M8)"
+      },
+      "register_rules_triggered": []
+    },
+    {
+      "step": 6,
+      "name": "Corrected implementation re-verified",
+      "golden_pass": {
+        "basic": true,
+        "edge": true,
+        "invalid": true,
+        "rounding": true
+      },
+      "counterexample_matches_cobol": true,
+      "agreeing_seeded_cases_rechecked": 1,
+      "all_rechecked_match": true,
+      "passed_all": true
+    }
+  ],
+  "cobol_runs": 16,
+  "duration_seconds": 2.57,
+  "environment": {
+    "cobc": "cobc (GnuCOBOL) 3.2.0",
+    "python": "3.11.9"
+  },
+  "hashes": {
+    "invoice.cob": "c8287b7e539f71c620ae9fb63372621e889b9087ce5e7b7be41ddb9eb6250183",
+    "invoice.exe": "b3575ef5cf3d7f94fe21d89ae3c01d554ef6e0780b2fa6f0390e2c1e8b7cda12",
+    "invoice.py": "8d8dc3322861697b025ca68b5f1b8b913f8084b6b781a43f490a82bc4abf39a3"
+  },
+  "reproduce": "python fuzz\\demo.py --seed 2026"
+}

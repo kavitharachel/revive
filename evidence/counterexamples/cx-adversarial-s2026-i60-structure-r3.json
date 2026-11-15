@@ -1,0 +1,112 @@
+{
+  "category": "STRUCTURE",
+  "seed": 2026,
+  "case_index": 60,
+  "profile": "adversarial",
+  "strategy_tags": [
+    "boundary_subtotal"
+  ],
+  "original_record_count": 3,
+  "shrunk_record_count": 3,
+  "shrink_oracle_runs": 13,
+  "input_records": [
+    "H559560CUSTOMER                      0233585674                                 ",
+    "IITEM                000199999999                                               ",
+    "IITEM                000100000001                                               "
+  ],
+  "verdict": "STRUCTURE",
+  "differing_fields": [
+    {
+      "cobol_line_no": 13,
+      "python_line_no": null,
+      "cobol": "  Subtotal:        1000000.00",
+      "python": null,
+      "kind": "subtotal",
+      "fields": {},
+      "category": "STRUCTURE"
+    },
+    {
+      "cobol_line_no": 14,
+      "python_line_no": null,
+      "cobol": "  Discount amount:       0.00",
+      "python": null,
+      "kind": "discount_amount",
+      "fields": {},
+      "category": "STRUCTURE"
+    },
+    {
+      "cobol_line_no": 15,
+      "python_line_no": null,
+      "cobol": "  After discount:        0.00",
+      "python": null,
+      "kind": "after_discount",
+      "fields": {},
+      "category": "STRUCTURE"
+    },
+    {
+      "cobol_line_no": 16,
+      "python_line_no": null,
+      "cobol": "  Tax amount:            0.00",
+      "python": null,
+      "kind": "tax_amount",
+      "fields": {},
+      "category": "STRUCTURE"
+    },
+    {
+      "cobol_line_no": 17,
+      "python_line_no": null,
+      "cobol": "  TOTAL:                 0.00",
+      "python": null,
+      "kind": "total",
+      "fields": {},
+      "category": "STRUCTURE"
+    }
+  ],
+  "cobol_output": [
+    "--------------------------------------------------------------------------------",
+    "  REVIVE INVOICE PROCESSING SYSTEM",
+    "  Kiroween 2026 -- Resurrection Category",
+    "--------------------------------------------------------------------------------",
+    "--------------------------------------------------------------------------------",
+    "  Invoice: 559560  Customer: CUSTOMER",
+    "  Discount: 33.58%",
+    "  Tax rate: 56.74%",
+    "  Items:",
+    "    ITEM  qty=0001  total= 999999.99",
+    "    ITEM  qty=0001  total=      0.01",
+    "  OVERFLOW INV#559560: SUBTOTAL EXCEEDS MAX",
+    "  Subtotal:        1000000.00",
+    "  Discount amount:       0.00",
+    "  After discount:        0.00",
+    "  Tax amount:            0.00",
+    "  TOTAL:                 0.00",
+    "--------------------------------------------------------------------------------",
+    "  GRAND TOTAL (   0 invoices):       0.00",
+    "  Errors/warnings:    1",
+    "--------------------------------------------------------------------------------"
+  ],
+  "python_output": [
+    "--------------------------------------------------------------------------------",
+    "  REVIVE INVOICE PROCESSING SYSTEM",
+    "  Kiroween 2026 -- Resurrection Category",
+    "--------------------------------------------------------------------------------",
+    "--------------------------------------------------------------------------------",
+    "  Invoice: 559560  Customer: CUSTOMER",
+    "  Discount: 33.58%",
+    "  Tax rate: 56.74%",
+    "  Items:",
+    "    ITEM  qty=0001  total= 999999.99",
+    "    ITEM  qty=0001  total=      0.01",
+    "  OVERFLOW INV#559560: SUBTOTAL EXCEEDS MAX",
+    "--------------------------------------------------------------------------------",
+    "  GRAND TOTAL (   0 invoices):       0.00",
+    "  Errors/warnings:    1",
+    "--------------------------------------------------------------------------------"
+  ],
+  "cobol_error": null,
+  "python_error": null,
+  "original_verdict": "STRUCTURE",
+  "replay": "python fuzz\\replay.py evidence\\counterexamples\\cx-adversarial-s2026-i60-structure-r3.dat",
+  "regenerate": "python fuzz\\run_fuzz.py --seed 2026 --profile adversarial --only-index 60 --no-save",
+  "dat_file": "evidence\\counterexamples\\cx-adversarial-s2026-i60-structure-r3.dat"
+}

@@ -1,0 +1,32 @@
+--------------------------------------------------------------------------------
+  REVIVE INVOICE PROCESSING SYSTEM
+  Kiroween 2026 -- Resurrection Category
+--------------------------------------------------------------------------------
+  ERROR INV#000008: EMPTY CUSTOMER NAME -- SKIPPED
+--------------------------------------------------------------------------------
+  Invoice: 000009  Customer: Zero Qty Test Co
+  Discount:  0.00%
+  Tax rate:  5.00%
+  Items:
+    WARN: 'Zero Quantity Item' QTY=0, SKIPPED
+    After Warning  qty=0001  total=     20.00
+  Subtotal:             20.00
+  Discount amount:       0.00
+  After discount:       20.00
+  Tax amount:            1.00
+  TOTAL:                21.00
+--------------------------------------------------------------------------------
+  Invoice: 000010  Customer: Recovery Test Co
+  Discount: 10.00%
+  Tax rate:  5.00%
+  Items:
+    Recovery Item  qty=0002  total=    100.00
+  Subtotal:            100.00
+  Discount amount:      10.00
+  After discount:       90.00
+  Tax amount:            4.50
+  TOTAL:                94.50
+--------------------------------------------------------------------------------
+  GRAND TOTAL (   2 invoices):     115.50
+  Errors/warnings:    1
+--------------------------------------------------------------------------------

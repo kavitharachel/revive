@@ -1,0 +1,29 @@
+{
+  "_status": "SUPERSEDED 2026-11-15 by revive-verify.kiro.hook. This file used an unofficial schema (event/matcher) that Kiro does not read, and its command ran tests/test_differential.py in place, which rewrites cobol/input.dat and cobol/output.txt. Kept disabled for history. Absolute user paths were replaced with project-relative ones.",
+  "hooks": [
+    {
+      "name": "REVIVE: auto-verify differential tests",
+      "description": "After any Python file write, run Layer 1 differential tests. Non-zero exit surfaces as a warning in the session. Does not block the write (PostToolUse is informational).",
+      "event": "PostToolUse",
+      "matcher": {
+        "toolName": ["fs_write", "str_replace"],
+        "pathPattern": "**/python/*.py"
+      },
+      "command": "python -m pytest tests\\test_differential.py -q --tb=short 2>&1",
+      "timeout": 30,
+      "enabled": false
+    },
+    {
+      "name": "REVIVE: verify on Python invoice change",
+      "description": "Alias using PowerShell for Windows compatibility.",
+      "event": "PostToolUse",
+      "matcher": {
+        "toolName": ["fs_write", "str_replace"],
+        "pathPattern": "revive/python/invoice.py"
+      },
+      "command": "powershell -Command \"python -m pytest tests\\test_differential.py tests\\test_property.py -q --tb=short\"",
+      "timeout": 60,
+      "enabled": false
+    }
+  ]
+}

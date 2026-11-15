@@ -1,0 +1,4 @@
+# Store and check out every file byte-for-byte. The COBOL inputs, golden
+# reports and evidence are compared by SHA-256, so no line-ending conversion.
+* -text
+*.exe binary

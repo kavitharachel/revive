@@ -1,0 +1,127 @@
+{
+  "category": "FINANCIAL",
+  "seed": 2026,
+  "case_index": 0,
+  "profile": "adversarial",
+  "strategy_tags": [
+    "wide_line_total",
+    "wide_line_total",
+    "wide_line_total"
+  ],
+  "original_record_count": 6,
+  "shrunk_record_count": 2,
+  "shrink_oracle_runs": 16,
+  "input_records": [
+    "H204073CUSTOMER                      0100000000                                 ",
+    "IITEM                425494681371                                               "
+  ],
+  "verdict": "FINANCIAL",
+  "differing_fields": [
+    {
+      "cobol_line_no": 10,
+      "python_line_no": 10,
+      "cobol": "    ITEM  qty=4254  total=7745522.34",
+      "python": "    ITEM  qty=4254  total=4027745522.34",
+      "kind": "item",
+      "fields": {
+        "line_total": {
+          "cobol": "7745522.34",
+          "python": "4027745522.34",
+          "category": "FINANCIAL",
+          "delta_python_minus_cobol": "4020000000.00"
+        }
+      },
+      "category": "FINANCIAL"
+    },
+    {
+      "cobol_line_no": 12,
+      "python_line_no": null,
+      "cobol": "  Subtotal:        7745522.34",
+      "python": null,
+      "kind": "subtotal",
+      "fields": {},
+      "category": "STRUCTURE"
+    },
+    {
+      "cobol_line_no": 13,
+      "python_line_no": null,
+      "cobol": "  Discount amount:       0.00",
+      "python": null,
+      "kind": "discount_amount",
+      "fields": {},
+      "category": "STRUCTURE"
+    },
+    {
+      "cobol_line_no": 14,
+      "python_line_no": null,
+      "cobol": "  After discount:        0.00",
+      "python": null,
+      "kind": "after_discount",
+      "fields": {},
+      "category": "STRUCTURE"
+    },
+    {
+      "cobol_line_no": 15,
+      "python_line_no": null,
+      "cobol": "  Tax amount:            0.00",
+      "python": null,
+      "kind": "tax_amount",
+      "fields": {},
+      "category": "STRUCTURE"
+    },
+    {
+      "cobol_line_no": 16,
+      "python_line_no": null,
+      "cobol": "  TOTAL:                 0.00",
+      "python": null,
+      "kind": "total",
+      "fields": {},
+      "category": "STRUCTURE"
+    }
+  ],
+  "cobol_output": [
+    "--------------------------------------------------------------------------------",
+    "  REVIVE INVOICE PROCESSING SYSTEM",
+    "  Kiroween 2026 -- Resurrection Category",
+    "--------------------------------------------------------------------------------",
+    "--------------------------------------------------------------------------------",
+    "  Invoice: 204073  Customer: CUSTOMER",
+    "  Discount:  0.00%",
+    "  Tax rate:  0.00%",
+    "  Items:",
+    "    ITEM  qty=4254  total=7745522.34",
+    "  OVERFLOW INV#204073: SUBTOTAL EXCEEDS MAX",
+    "  Subtotal:        7745522.34",
+    "  Discount amount:       0.00",
+    "  After discount:        0.00",
+    "  Tax amount:            0.00",
+    "  TOTAL:                 0.00",
+    "--------------------------------------------------------------------------------",
+    "  GRAND TOTAL (   0 invoices):       0.00",
+    "  Errors/warnings:    1",
+    "--------------------------------------------------------------------------------"
+  ],
+  "python_output": [
+    "--------------------------------------------------------------------------------",
+    "  REVIVE INVOICE PROCESSING SYSTEM",
+    "  Kiroween 2026 -- Resurrection Category",
+    "--------------------------------------------------------------------------------",
+    "--------------------------------------------------------------------------------",
+    "  Invoice: 204073  Customer: CUSTOMER",
+    "  Discount:  0.00%",
+    "  Tax rate:  0.00%",
+    "  Items:",
+    "    ITEM  qty=4254  total=4027745522.34",
+    "  OVERFLOW INV#204073: SUBTOTAL EXCEEDS MAX",
+    "--------------------------------------------------------------------------------",
+    "  GRAND TOTAL (   0 invoices):       0.00",
+    "  Errors/warnings:    1",
+    "--------------------------------------------------------------------------------"
+  ],
+  "cobol_error": null,
+  "python_error": null,
+  "original_verdict": "FINANCIAL",
+  "replay": "python fuzz\\replay.py evidence\\counterexamples\\cx-wide_line_total-s2026-i0-financial.dat",
+  "regenerate": "python fuzz\\run_fuzz.py --seed 2026 --profile adversarial --strategy wide_line_total --only-index 0 --no-save",
+  "dat_file": "evidence\\counterexamples\\cx-wide_line_total-s2026-i0-financial.dat"
+}

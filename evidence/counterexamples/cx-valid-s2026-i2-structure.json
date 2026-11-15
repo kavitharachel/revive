@@ -1,0 +1,111 @@
+{
+  "category": "STRUCTURE",
+  "seed": 2026,
+  "case_index": 2,
+  "profile": "valid",
+  "strategy_tags": [
+    "boundary_subtotal",
+    "boundary_subtotal",
+    "empty_customer_recovery"
+  ],
+  "original_record_count": 8,
+  "shrunk_record_count": 2,
+  "shrink_oracle_runs": 8,
+  "input_records": [
+    "H295125CUSTOMER                      0165819473                                 ",
+    "IITEM                000250000000                                               "
+  ],
+  "verdict": "STRUCTURE",
+  "differing_fields": [
+    {
+      "cobol_line_no": 12,
+      "python_line_no": null,
+      "cobol": "  Subtotal:        1000000.00",
+      "python": null,
+      "kind": "subtotal",
+      "fields": {},
+      "category": "STRUCTURE"
+    },
+    {
+      "cobol_line_no": 13,
+      "python_line_no": null,
+      "cobol": "  Discount amount:       0.00",
+      "python": null,
+      "kind": "discount_amount",
+      "fields": {},
+      "category": "STRUCTURE"
+    },
+    {
+      "cobol_line_no": 14,
+      "python_line_no": null,
+      "cobol": "  After discount:        0.00",
+      "python": null,
+      "kind": "after_discount",
+      "fields": {},
+      "category": "STRUCTURE"
+    },
+    {
+      "cobol_line_no": 15,
+      "python_line_no": null,
+      "cobol": "  Tax amount:            0.00",
+      "python": null,
+      "kind": "tax_amount",
+      "fields": {},
+      "category": "STRUCTURE"
+    },
+    {
+      "cobol_line_no": 16,
+      "python_line_no": null,
+      "cobol": "  TOTAL:                 0.00",
+      "python": null,
+      "kind": "total",
+      "fields": {},
+      "category": "STRUCTURE"
+    }
+  ],
+  "cobol_output": [
+    "--------------------------------------------------------------------------------",
+    "  REVIVE INVOICE PROCESSING SYSTEM",
+    "  Kiroween 2026 -- Resurrection Category",
+    "--------------------------------------------------------------------------------",
+    "--------------------------------------------------------------------------------",
+    "  Invoice: 295125  Customer: CUSTOMER",
+    "  Discount: 65.81%",
+    "  Tax rate: 94.73%",
+    "  Items:",
+    "    ITEM  qty=0002  total=1000000.00",
+    "  OVERFLOW INV#295125: SUBTOTAL EXCEEDS MAX",
+    "  Subtotal:        1000000.00",
+    "  Discount amount:       0.00",
+    "  After discount:        0.00",
+    "  Tax amount:            0.00",
+    "  TOTAL:                 0.00",
+    "--------------------------------------------------------------------------------",
+    "  GRAND TOTAL (   0 invoices):       0.00",
+    "  Errors/warnings:    1",
+    "--------------------------------------------------------------------------------"
+  ],
+  "python_output": [
+    "--------------------------------------------------------------------------------",
+    "  REVIVE INVOICE PROCESSING SYSTEM",
+    "  Kiroween 2026 -- Resurrection Category",
+    "--------------------------------------------------------------------------------",
+    "--------------------------------------------------------------------------------",
+    "  Invoice: 295125  Customer: CUSTOMER",
+    "  Discount: 65.81%",
+    "  Tax rate: 94.73%",
+    "  Items:",
+    "    ITEM  qty=0002  total=1000000.00",
+    "  OVERFLOW INV#295125: SUBTOTAL EXCEEDS MAX",
+    "--------------------------------------------------------------------------------",
+    "  GRAND TOTAL (   0 invoices):       0.00",
+    "  Errors/warnings:    1",
+    "--------------------------------------------------------------------------------"
+  ],
+  "cobol_error": null,
+  "python_error": null,
+  "original_verdict": "STRUCTURE",
+  "replay": "python fuzz\\replay.py evidence\\counterexamples\\cx-valid-s2026-i2-structure.dat",
+  "regenerate": "python fuzz\\run_fuzz.py --seed 2026 --profile valid --only-index 2 --no-save",
+  "dat_file": "evidence\\counterexamples\\cx-valid-s2026-i2-structure.dat"
+}

@@ -1,0 +1,45 @@
+{
+  "category": "COBOL_FAIL",
+  "seed": 2026,
+  "case_index": 4,
+  "profile": "adversarial",
+  "strategy_tags": [
+    "halfcent_tax",
+    "truncated_eof"
+  ],
+  "original_record_count": 4,
+  "shrunk_record_count": 1,
+  "shrink_oracle_runs": 4,
+  "input_records": [
+    "H616402CUSTOMER                      0305000500                                 "
+  ],
+  "verdict": "COBOL_FAIL",
+  "differing_fields": [],
+  "cobol_output": null,
+  "python_output": [
+    "--------------------------------------------------------------------------------",
+    "  REVIVE INVOICE PROCESSING SYSTEM",
+    "  Kiroween 2026 -- Resurrection Category",
+    "--------------------------------------------------------------------------------",
+    "--------------------------------------------------------------------------------",
+    "  Invoice: 616402  Customer: CUSTOMER",
+    "  Discount:  5.00%",
+    "  Tax rate:  5.00%",
+    "  Items:",
+    "  Subtotal:              0.00",
+    "  Discount amount:       0.00",
+    "  After discount:        0.00",
+    "  Tax amount:            0.00",
+    "  TOTAL:                 0.00",
+    "--------------------------------------------------------------------------------",
+    "  GRAND TOTAL (   1 invoices):       0.00",
+    "  Errors/warnings:    0",
+    "--------------------------------------------------------------------------------"
+  ],
+  "cobol_error": "exit 1: libcob: error: READ after unsuccessful READ/START (status = 46) for file INPUT-FILE ('input_dat' => input.dat)\nlibcob: warning: implicit CLOSE of REPORT-FILE ('output.txt')\nlibcob: warning: implicit CLOSE of INPUT-FILE ('input.dat')",
+  "python_error": null,
+  "original_verdict": "COBOL_FAIL",
+  "replay": "python fuzz\\replay.py evidence\\counterexamples\\cx-adversarial-s2026-i4-cobol_fail-r3.dat",
+  "regenerate": "python fuzz\\run_fuzz.py --seed 2026 --profile adversarial --only-index 4 --no-save",
+  "dat_file": "evidence\\counterexamples\\cx-adversarial-s2026-i4-cobol_fail-r3.dat"
+}

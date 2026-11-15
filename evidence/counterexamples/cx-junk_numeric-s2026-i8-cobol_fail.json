@@ -1,0 +1,27 @@
+{
+  "category": "COBOL_FAIL",
+  "seed": 2026,
+  "case_index": 8,
+  "profile": "adversarial",
+  "strategy_tags": [
+    "junk_numeric",
+    "junk_numeric",
+    "junk_numeric"
+  ],
+  "original_record_count": 6,
+  "shrunk_record_count": 1,
+  "shrink_oracle_runs": 4,
+  "input_records": [
+    "H----  CUSTOMER                      0176707265                                 "
+  ],
+  "verdict": "COBOL_FAIL",
+  "differing_fields": [],
+  "cobol_output": null,
+  "python_output": null,
+  "cobol_error": "exit 1: libcob: error: READ after unsuccessful READ/START (status = 46) for file INPUT-FILE ('input_dat' => input.dat)\nlibcob: warning: implicit CLOSE of REPORT-FILE ('output.txt')\nlibcob: warning: implicit CLOSE of INPUT-FILE ('input.dat')",
+  "python_error": "ValueError: invalid literal for int() with base 10: '----'",
+  "original_verdict": "COBOL_FAIL",
+  "replay": "python fuzz\\replay.py evidence\\counterexamples\\cx-junk_numeric-s2026-i8-cobol_fail.dat",
+  "regenerate": "python fuzz\\run_fuzz.py --seed 2026 --profile adversarial --strategy junk_numeric --only-index 8 --no-save",
+  "dat_file": "evidence\\counterexamples\\cx-junk_numeric-s2026-i8-cobol_fail.dat"
+}

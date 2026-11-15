@@ -1,0 +1,127 @@
+{
+  "category": "FINANCIAL",
+  "seed": 2026,
+  "case_index": 0,
+  "profile": "adversarial",
+  "strategy_tags": [
+    "max_values",
+    "max_values",
+    "max_values"
+  ],
+  "original_record_count": 6,
+  "shrunk_record_count": 2,
+  "shrink_oracle_runs": 16,
+  "input_records": [
+    "H999999CUSTOMER                      0199999999                                 ",
+    "IITEM                999999999999                                               "
+  ],
+  "verdict": "FINANCIAL",
+  "differing_fields": [
+    {
+      "cobol_line_no": 10,
+      "python_line_no": 10,
+      "cobol": "    ITEM  qty=9999  total=8999900.01",
+      "python": "    ITEM  qty=9999  total=9998999900.01",
+      "kind": "item",
+      "fields": {
+        "line_total": {
+          "cobol": "8999900.01",
+          "python": "9998999900.01",
+          "category": "FINANCIAL",
+          "delta_python_minus_cobol": "9990000000.00"
+        }
+      },
+      "category": "FINANCIAL"
+    },
+    {
+      "cobol_line_no": 12,
+      "python_line_no": null,
+      "cobol": "  Subtotal:        8999900.01",
+      "python": null,
+      "kind": "subtotal",
+      "fields": {},
+      "category": "STRUCTURE"
+    },
+    {
+      "cobol_line_no": 13,
+      "python_line_no": null,
+      "cobol": "  Discount amount:       0.00",
+      "python": null,
+      "kind": "discount_amount",
+      "fields": {},
+      "category": "STRUCTURE"
+    },
+    {
+      "cobol_line_no": 14,
+      "python_line_no": null,
+      "cobol": "  After discount:        0.00",
+      "python": null,
+      "kind": "after_discount",
+      "fields": {},
+      "category": "STRUCTURE"
+    },
+    {
+      "cobol_line_no": 15,
+      "python_line_no": null,
+      "cobol": "  Tax amount:            0.00",
+      "python": null,
+      "kind": "tax_amount",
+      "fields": {},
+      "category": "STRUCTURE"
+    },
+    {
+      "cobol_line_no": 16,
+      "python_line_no": null,
+      "cobol": "  TOTAL:                 0.00",
+      "python": null,
+      "kind": "total",
+      "fields": {},
+      "category": "STRUCTURE"
+    }
+  ],
+  "cobol_output": [
+    "--------------------------------------------------------------------------------",
+    "  REVIVE INVOICE PROCESSING SYSTEM",
+    "  Kiroween 2026 -- Resurrection Category",
+    "--------------------------------------------------------------------------------",
+    "--------------------------------------------------------------------------------",
+    "  Invoice: 999999  Customer: CUSTOMER",
+    "  Discount: 99.99%",
+    "  Tax rate: 99.99%",
+    "  Items:",
+    "    ITEM  qty=9999  total=8999900.01",
+    "  OVERFLOW INV#999999: SUBTOTAL EXCEEDS MAX",
+    "  Subtotal:        8999900.01",
+    "  Discount amount:       0.00",
+    "  After discount:        0.00",
+    "  Tax amount:            0.00",
+    "  TOTAL:                 0.00",
+    "--------------------------------------------------------------------------------",
+    "  GRAND TOTAL (   0 invoices):       0.00",
+    "  Errors/warnings:    1",
+    "--------------------------------------------------------------------------------"
+  ],
+  "python_output": [
+    "--------------------------------------------------------------------------------",
+    "  REVIVE INVOICE PROCESSING SYSTEM",
+    "  Kiroween 2026 -- Resurrection Category",
+    "--------------------------------------------------------------------------------",
+    "--------------------------------------------------------------------------------",
+    "  Invoice: 999999  Customer: CUSTOMER",
+    "  Discount: 99.99%",
+    "  Tax rate: 99.99%",
+    "  Items:",
+    "    ITEM  qty=9999  total=9998999900.01",
+    "  OVERFLOW INV#999999: SUBTOTAL EXCEEDS MAX",
+    "--------------------------------------------------------------------------------",
+    "  GRAND TOTAL (   0 invoices):       0.00",
+    "  Errors/warnings:    1",
+    "--------------------------------------------------------------------------------"
+  ],
+  "cobol_error": null,
+  "python_error": null,
+  "original_verdict": "FINANCIAL",
+  "replay": "python fuzz\\replay.py evidence\\counterexamples\\cx-max_values-s2026-i0-financial.dat",
+  "regenerate": "python fuzz\\run_fuzz.py --seed 2026 --profile adversarial --strategy max_values --only-index 0 --no-save",
+  "dat_file": "evidence\\counterexamples\\cx-max_values-s2026-i0-financial.dat"
+}

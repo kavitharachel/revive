@@ -1,0 +1,42 @@
+--------------------------------------------------------------------------------
+  REVIVE INVOICE PROCESSING SYSTEM
+  Kiroween 2026 -- Resurrection Category
+--------------------------------------------------------------------------------
+--------------------------------------------------------------------------------
+  Invoice: 000004  Customer: Rounding Test Co
+  Discount: 33.33%
+  Tax rate:  7.00%
+  Items:
+    Precision Part  qty=0003  total=    999.99
+    Half-Penny Item  qty=0007  total=     10.01
+  Subtotal:           1010.00
+  Discount amount:     336.63
+  After discount:      673.37
+  Tax amount:           47.14
+  TOTAL:               720.51
+--------------------------------------------------------------------------------
+  Invoice: 000005  Customer: Zero Discount Co
+  Discount:  0.00%
+  Tax rate: 99.99%
+  Items:
+    Tax Nightmare  qty=0001  total=    100.00
+  Subtotal:            100.00
+  Discount amount:       0.00
+  After discount:      100.00
+  Tax amount:           99.99
+  TOTAL:               199.99
+--------------------------------------------------------------------------------
+  Invoice: 000006  Customer: Max Discount Co
+  Discount: 99.99%
+  Tax rate: 10.00%
+  Items:
+    Nearly Free Item  qty=0001  total=   1000.00
+  Subtotal:           1000.00
+  Discount amount:     999.90
+  After discount:        0.10
+  Tax amount:            0.01
+  TOTAL:                 0.11
+--------------------------------------------------------------------------------
+  GRAND TOTAL (   3 invoices):     920.61
+  Errors/warnings:    0
+--------------------------------------------------------------------------------

@@ -1,0 +1,275 @@
+{
+  "category": "FINANCIAL",
+  "seed": 2026,
+  "case_index": 5,
+  "profile": "adversarial",
+  "strategy_tags": [
+    "zero_price",
+    "count_more",
+    "zero_count"
+  ],
+  "original_record_count": 9,
+  "shrunk_record_count": 4,
+  "shrink_oracle_runs": 30,
+  "input_records": [
+    "H553656CUSTOMER                      0339996439                                 ",
+    "IITEM                000100001000                                               ",
+    "H553657CUSTOMER                      0200000000                                 ",
+    "IITEM                000200002500                                               "
+  ],
+  "verdict": "FINANCIAL",
+  "differing_fields": [
+    {
+      "cobol_line_no": null,
+      "python_line_no": 11,
+      "cobol": null,
+      "python": "  Subtotal:             10.00",
+      "kind": "subtotal",
+      "fields": {},
+      "category": "STRUCTURE"
+    },
+    {
+      "cobol_line_no": null,
+      "python_line_no": 12,
+      "cobol": null,
+      "python": "  Discount amount:       4.00",
+      "kind": "discount_amount",
+      "fields": {},
+      "category": "STRUCTURE"
+    },
+    {
+      "cobol_line_no": null,
+      "python_line_no": 13,
+      "cobol": null,
+      "python": "  After discount:        6.00",
+      "kind": "after_discount",
+      "fields": {},
+      "category": "STRUCTURE"
+    },
+    {
+      "cobol_line_no": null,
+      "python_line_no": 14,
+      "cobol": null,
+      "python": "  Tax amount:            3.86",
+      "kind": "tax_amount",
+      "fields": {},
+      "category": "STRUCTURE"
+    },
+    {
+      "cobol_line_no": null,
+      "python_line_no": 15,
+      "cobol": null,
+      "python": "  TOTAL:                 9.86",
+      "kind": "total",
+      "fields": {},
+      "category": "STRUCTURE"
+    },
+    {
+      "cobol_line_no": null,
+      "python_line_no": 16,
+      "cobol": null,
+      "python": "--------------------------------------------------------------------------------",
+      "kind": "sep",
+      "fields": {},
+      "category": "STRUCTURE"
+    },
+    {
+      "cobol_line_no": null,
+      "python_line_no": 17,
+      "cobol": null,
+      "python": "  Invoice: 553657  Customer: CUSTOMER",
+      "kind": "invoice",
+      "fields": {},
+      "category": "STRUCTURE"
+    },
+    {
+      "cobol_line_no": null,
+      "python_line_no": 18,
+      "cobol": null,
+      "python": "  Discount:  0.00%",
+      "kind": "disc_rate",
+      "fields": {},
+      "category": "STRUCTURE"
+    },
+    {
+      "cobol_line_no": null,
+      "python_line_no": 19,
+      "cobol": null,
+      "python": "  Tax rate:  0.00%",
+      "kind": "tax_rate",
+      "fields": {},
+      "category": "STRUCTURE"
+    },
+    {
+      "cobol_line_no": null,
+      "python_line_no": 20,
+      "cobol": null,
+      "python": "  Items:",
+      "kind": "items_hdr",
+      "fields": {},
+      "category": "STRUCTURE"
+    },
+    {
+      "cobol_line_no": 12,
+      "python_line_no": 22,
+      "cobol": "  Subtotal:             60.00",
+      "python": "  Subtotal:             50.00",
+      "kind": "subtotal",
+      "fields": {
+        "subtotal": {
+          "cobol": "     60.00",
+          "python": "     50.00",
+          "category": "FINANCIAL",
+          "delta_python_minus_cobol": "-10.00"
+        }
+      },
+      "category": "FINANCIAL"
+    },
+    {
+      "cobol_line_no": 13,
+      "python_line_no": 23,
+      "cobol": "  Discount amount:      23.99",
+      "python": "  Discount amount:       0.00",
+      "kind": "discount_amount",
+      "fields": {
+        "discount_amount": {
+          "cobol": "     23.99",
+          "python": "      0.00",
+          "category": "FINANCIAL",
+          "delta_python_minus_cobol": "-23.99"
+        }
+      },
+      "category": "FINANCIAL"
+    },
+    {
+      "cobol_line_no": 14,
+      "python_line_no": 24,
+      "cobol": "  After discount:       36.01",
+      "python": "  After discount:       50.00",
+      "kind": "after_discount",
+      "fields": {
+        "after_discount": {
+          "cobol": "     36.01",
+          "python": "     50.00",
+          "category": "FINANCIAL",
+          "delta_python_minus_cobol": "13.99"
+        }
+      },
+      "category": "FINANCIAL"
+    },
+    {
+      "cobol_line_no": 15,
+      "python_line_no": 25,
+      "cobol": "  Tax amount:           23.19",
+      "python": "  Tax amount:            0.00",
+      "kind": "tax_amount",
+      "fields": {
+        "tax_amount": {
+          "cobol": "     23.19",
+          "python": "      0.00",
+          "category": "FINANCIAL",
+          "delta_python_minus_cobol": "-23.19"
+        }
+      },
+      "category": "FINANCIAL"
+    },
+    {
+      "cobol_line_no": 16,
+      "python_line_no": 26,
+      "cobol": "  TOTAL:                59.20",
+      "python": "  TOTAL:                50.00",
+      "kind": "total",
+      "fields": {
+        "total": {
+          "cobol": "     59.20",
+          "python": "     50.00",
+          "category": "FINANCIAL",
+          "delta_python_minus_cobol": "-9.20"
+        }
+      },
+      "category": "FINANCIAL"
+    },
+    {
+      "cobol_line_no": 18,
+      "python_line_no": 28,
+      "cobol": "  GRAND TOTAL (   1 invoices):      59.20",
+      "python": "  GRAND TOTAL (   2 invoices):      59.86",
+      "kind": "grand",
+      "fields": {
+        "grand_total": {
+          "cobol": "     59.20",
+          "python": "     59.86",
+          "category": "FINANCIAL",
+          "delta_python_minus_cobol": "0.66"
+        },
+        "invoice_count": {
+          "cobol": "   1",
+          "python": "   2",
+          "category": "FINANCIAL",
+          "delta_python_minus_cobol": "1"
+        }
+      },
+      "category": "FINANCIAL"
+    }
+  ],
+  "cobol_output": [
+    "--------------------------------------------------------------------------------",
+    "  REVIVE INVOICE PROCESSING SYSTEM",
+    "  Kiroween 2026 -- Resurrection Category",
+    "--------------------------------------------------------------------------------",
+    "--------------------------------------------------------------------------------",
+    "  Invoice: 553656  Customer: CUSTOMER",
+    "  Discount: 39.99%",
+    "  Tax rate: 64.39%",
+    "  Items:",
+    "    ITEM  qty=0001  total=     10.00",
+    "    ITEM  qty=0002  total=     50.00",
+    "  Subtotal:             60.00",
+    "  Discount amount:      23.99",
+    "  After discount:       36.01",
+    "  Tax amount:           23.19",
+    "  TOTAL:                59.20",
+    "--------------------------------------------------------------------------------",
+    "  GRAND TOTAL (   1 invoices):      59.20",
+    "  Errors/warnings:    0",
+    "--------------------------------------------------------------------------------"
+  ],
+  "python_output": [
+    "--------------------------------------------------------------------------------",
+    "  REVIVE INVOICE PROCESSING SYSTEM",
+    "  Kiroween 2026 -- Resurrection Category",
+    "--------------------------------------------------------------------------------",
+    "--------------------------------------------------------------------------------",
+    "  Invoice: 553656  Customer: CUSTOMER",
+    "  Discount: 39.99%",
+    "  Tax rate: 64.39%",
+    "  Items:",
+    "    ITEM  qty=0001  total=     10.00",
+    "  Subtotal:             10.00",
+    "  Discount amount:       4.00",
+    "  After discount:        6.00",
+    "  Tax amount:            3.86",
+    "  TOTAL:                 9.86",
+    "--------------------------------------------------------------------------------",
+    "  Invoice: 553657  Customer: CUSTOMER",
+    "  Discount:  0.00%",
+    "  Tax rate:  0.00%",
+    "  Items:",
+    "    ITEM  qty=0002  total=     50.00",
+    "  Subtotal:             50.00",
+    "  Discount amount:       0.00",
+    "  After discount:       50.00",
+    "  Tax amount:            0.00",
+    "  TOTAL:                50.00",
+    "--------------------------------------------------------------------------------",
+    "  GRAND TOTAL (   2 invoices):      59.86",
+    "  Errors/warnings:    0",
+    "--------------------------------------------------------------------------------"
+  ],
+  "cobol_error": null,
+  "python_error": null,
+  "original_verdict": "FINANCIAL",
+  "replay": "python fuzz\\replay.py evidence\\counterexamples\\cx-adversarial-s2026-i5-financial-r2.dat",
+  "regenerate": "python fuzz\\run_fuzz.py --seed 2026 --profile adversarial --only-index 5 --no-save",
+  "dat_file": "evidence\\counterexamples\\cx-adversarial-s2026-i5-financial-r2.dat"
+}

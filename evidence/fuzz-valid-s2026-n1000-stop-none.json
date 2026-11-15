@@ -1,0 +1,1227 @@
+{
+  "tool": "REVIVE fuzz/run_fuzz.py",
+  "observed": true,
+  "environment": {
+    "python": "3.11.9",
+    "gnucobol": "cobc (GnuCOBOL) 3.2.0",
+    "platform": "Windows-10-10.0.26200-SP0"
+  },
+  "hashes_sha256": {
+    "cobol/invoice.cob": "c8287b7e539f71c620ae9fb63372621e889b9087ce5e7b7be41ddb9eb6250183",
+    "cobol/invoice.exe": "b3575ef5cf3d7f94fe21d89ae3c01d554ef6e0780b2fa6f0390e2c1e8b7cda12",
+    "python/invoice.py": "8d8dc3322861697b025ca68b5f1b8b913f8084b6b781a43f490a82bc4abf39a3"
+  },
+  "seed": 2026,
+  "profile": "valid",
+  "strategy": null,
+  "requested_count": 1000,
+  "executed_comparisons": 1000,
+  "cobol_runs_total_incl_shrinking": 1009,
+  "verdict_counts": {
+    "MATCH": 909,
+    "STRUCTURE": 91
+  },
+  "passed": 909,
+  "failed": 91,
+  "duration_seconds": 99.78,
+  "stop_reason": "completed",
+  "min_free_mb_seen": 638,
+  "memory_pauses": [
+    {
+      "before_index": 70,
+      "waited_s": 5,
+      "free_mb_after": 826
+    },
+    {
+      "before_index": 200,
+      "waited_s": 5,
+      "free_mb_after": 941
+    }
+  ],
+  "strategy_coverage": {
+    "valid_random": {
+      "cases": 442,
+      "match": 411,
+      "differ": 31
+    },
+    "halfcent_disc": {
+      "cases": 348,
+      "match": 325,
+      "differ": 23
+    },
+    "halfcent_tax": {
+      "cases": 361,
+      "match": 339,
+      "differ": 22
+    },
+    "boundary_subtotal": {
+      "cases": 224,
+      "match": 133,
+      "differ": 91
+    },
+    "zero_qty": {
+      "cases": 136,
+      "match": 123,
+      "differ": 13
+    },
+    "zero_price": {
+      "cases": 129,
+      "match": 124,
+      "differ": 5
+    },
+    "empty_customer_recovery": {
+      "cases": 106,
+      "match": 99,
+      "differ": 7
+    }
+  },
+  "not_applicable": {
+    "comp3_packed_decimal": "invoice.cob declares no COMP-3 fields",
+    "signed_fields": "invoice.cob declares no PIC S fields; NUMVAL results are moved to unsigned fields",
+    "on_size_error": "invoice.cob has no ON SIZE ERROR clauses"
+  },
+  "failing_cases": [
+    {
+      "index": 2,
+      "verdict": "STRUCTURE",
+      "categories": [
+        "STRUCTURE"
+      ],
+      "tags": [
+        "boundary_subtotal",
+        "boundary_subtotal",
+        "empty_customer_recovery"
+      ]
+    },
+    {
+      "index": 27,
+      "verdict": "STRUCTURE",
+      "categories": [
+        "STRUCTURE"
+      ],
+      "tags": [
+        "boundary_subtotal",
+        "boundary_subtotal",
+        "boundary_subtotal"
+      ]
+    },
+    {
+      "index": 31,
+      "verdict": "STRUCTURE",
+      "categories": [
+        "STRUCTURE"
+      ],
+      "tags": [
+        "boundary_subtotal"
+      ]
+    },
+    {
+      "index": 60,
+      "verdict": "STRUCTURE",
+      "categories": [
+        "STRUCTURE"
+      ],
+      "tags": [
+        "boundary_subtotal"
+      ]
+    },
+    {
+      "index": 80,
+      "verdict": "STRUCTURE",
+      "categories": [
+        "STRUCTURE"
+      ],
+      "tags": [
+        "boundary_subtotal",
+        "halfcent_disc",
+        "halfcent_disc"
+      ]
+    },
+    {
+      "index": 97,
+      "verdict": "STRUCTURE",
+      "categories": [
+        "STRUCTURE"
+      ],
+      "tags": [
+        "halfcent_tax",
+        "boundary_subtotal"
+      ]
+    },
+    {
+      "index": 106,
+      "verdict": "STRUCTURE",
+      "categories": [
+        "STRUCTURE"
+      ],
+      "tags": [
+        "boundary_subtotal",
+        "halfcent_disc",
+        "valid_random"
+      ]
+    },
+    {
+      "index": 109,
+      "verdict": "STRUCTURE",
+      "categories": [
+        "STRUCTURE"
+      ],
+      "tags": [
+        "boundary_subtotal",
+        "halfcent_disc",
+        "halfcent_disc"
+      ]
+    },
+    {
+      "index": 120,
+      "verdict": "STRUCTURE",
+      "categories": [
+        "STRUCTURE"
+      ],
+      "tags": [
+        "boundary_subtotal"
+      ]
+    },
+    {
+      "index": 125,
+      "verdict": "STRUCTURE",
+      "categories": [
+        "STRUCTURE"
+      ],
+      "tags": [
+        "valid_random",
+        "boundary_subtotal",
+        "halfcent_disc"
+      ]
+    },
+    {
+      "index": 126,
+      "verdict": "STRUCTURE",
+      "categories": [
+        "STRUCTURE"
+      ],
+      "tags": [
+        "boundary_subtotal"
+      ]
+    },
+    {
+      "index": 128,
+      "verdict": "STRUCTURE",
+      "categories": [
+        "STRUCTURE"
+      ],
+      "tags": [
+        "halfcent_disc",
+        "boundary_subtotal"
+      ]
+    },
+    {
+      "index": 129,
+      "verdict": "STRUCTURE",
+      "categories": [
+        "STRUCTURE"
+      ],
+      "tags": [
+        "boundary_subtotal",
+        "halfcent_disc",
+        "zero_qty"
+      ]
+    },
+    {
+      "index": 133,
+      "verdict": "STRUCTURE",
+      "categories": [
+        "STRUCTURE"
+      ],
+      "tags": [
+        "halfcent_disc",
+        "zero_qty",
+        "boundary_subtotal"
+      ]
+    },
+    {
+      "index": 134,
+      "verdict": "STRUCTURE",
+      "categories": [
+        "STRUCTURE"
+      ],
+      "tags": [
+        "boundary_subtotal",
+        "zero_qty"
+      ]
+    },
+    {
+      "index": 136,
+      "verdict": "STRUCTURE",
+      "categories": [
+        "STRUCTURE"
+      ],
+      "tags": [
+        "boundary_subtotal",
+        "halfcent_tax"
+      ]
+    },
+    {
+      "index": 152,
+      "verdict": "STRUCTURE",
+      "categories": [
+        "STRUCTURE"
+      ],
+      "tags": [
+        "halfcent_tax",
+        "boundary_subtotal"
+      ]
+    },
+    {
+      "index": 153,
+      "verdict": "STRUCTURE",
+      "categories": [
+        "STRUCTURE"
+      ],
+      "tags": [
+        "boundary_subtotal"
+      ]
+    },
+    {
+      "index": 165,
+      "verdict": "STRUCTURE",
+      "categories": [
+        "STRUCTURE"
+      ],
+      "tags": [
+        "boundary_subtotal",
+        "empty_customer_recovery",
+        "zero_qty"
+      ]
+    },
+    {
+      "index": 196,
+      "verdict": "STRUCTURE",
+      "categories": [
+        "STRUCTURE"
+      ],
+      "tags": [
+        "halfcent_tax",
+        "boundary_subtotal"
+      ]
+    },
+    {
+      "index": 221,
+      "verdict": "STRUCTURE",
+      "categories": [
+        "STRUCTURE"
+      ],
+      "tags": [
+        "valid_random",
+        "boundary_subtotal"
+      ]
+    },
+    {
+      "index": 227,
+      "verdict": "STRUCTURE",
+      "categories": [
+        "STRUCTURE"
+      ],
+      "tags": [
+        "boundary_subtotal"
+      ]
+    },
+    {
+      "index": 228,
+      "verdict": "STRUCTURE",
+      "categories": [
+        "STRUCTURE"
+      ],
+      "tags": [
+        "boundary_subtotal",
+        "valid_random"
+      ]
+    },
+    {
+      "index": 271,
+      "verdict": "STRUCTURE",
+      "categories": [
+        "STRUCTURE"
+      ],
+      "tags": [
+        "valid_random",
+        "halfcent_tax",
+        "boundary_subtotal"
+      ]
+    },
+    {
+      "index": 289,
+      "verdict": "STRUCTURE",
+      "categories": [
+        "STRUCTURE"
+      ],
+      "tags": [
+        "halfcent_tax",
+        "boundary_subtotal",
+        "boundary_subtotal"
+      ]
+    },
+    {
+      "index": 296,
+      "verdict": "STRUCTURE",
+      "categories": [
+        "STRUCTURE"
+      ],
+      "tags": [
+        "zero_qty",
+        "boundary_subtotal"
+      ]
+    },
+    {
+      "index": 298,
+      "verdict": "STRUCTURE",
+      "categories": [
+        "STRUCTURE"
+      ],
+      "tags": [
+        "boundary_subtotal"
+      ]
+    },
+    {
+      "index": 303,
+      "verdict": "STRUCTURE",
+      "categories": [
+        "STRUCTURE"
+      ],
+      "tags": [
+        "halfcent_tax",
+        "boundary_subtotal",
+        "halfcent_disc"
+      ]
+    },
+    {
+      "index": 309,
+      "verdict": "STRUCTURE",
+      "categories": [
+        "STRUCTURE"
+      ],
+      "tags": [
+        "halfcent_tax",
+        "halfcent_disc",
+        "boundary_subtotal"
+      ]
+    },
+    {
+      "index": 339,
+      "verdict": "STRUCTURE",
+      "categories": [
+        "STRUCTURE"
+      ],
+      "tags": [
+        "halfcent_tax",
+        "boundary_subtotal",
+        "valid_random"
+      ]
+    },
+    {
+      "index": 347,
+      "verdict": "STRUCTURE",
+      "categories": [
+        "STRUCTURE"
+      ],
+      "tags": [
+        "zero_price",
+        "boundary_subtotal"
+      ]
+    },
+    {
+      "index": 355,
+      "verdict": "STRUCTURE",
+      "categories": [
+        "STRUCTURE"
+      ],
+      "tags": [
+        "boundary_subtotal",
+        "valid_random",
+        "boundary_subtotal"
+      ]
+    },
+    {
+      "index": 365,
+      "verdict": "STRUCTURE",
+      "categories": [
+        "STRUCTURE"
+      ],
+      "tags": [
+        "boundary_subtotal",
+        "halfcent_tax"
+      ]
+    },
+    {
+      "index": 377,
+      "verdict": "STRUCTURE",
+      "categories": [
+        "STRUCTURE"
+      ],
+      "tags": [
+        "boundary_subtotal"
+      ]
+    },
+    {
+      "index": 385,
+      "verdict": "STRUCTURE",
+      "categories": [
+        "STRUCTURE"
+      ],
+      "tags": [
+        "halfcent_tax",
+        "boundary_subtotal"
+      ]
+    },
+    {
+      "index": 386,
+      "verdict": "STRUCTURE",
+      "categories": [
+        "STRUCTURE"
+      ],
+      "tags": [
+        "empty_customer_recovery",
+        "valid_random",
+        "boundary_subtotal"
+      ]
+    },
+    {
+      "index": 388,
+      "verdict": "STRUCTURE",
+      "categories": [
+        "STRUCTURE"
+      ],
+      "tags": [
+        "valid_random",
+        "boundary_subtotal"
+      ]
+    },
+    {
+      "index": 391,
+      "verdict": "STRUCTURE",
+      "categories": [
+        "STRUCTURE"
+      ],
+      "tags": [
+        "boundary_subtotal",
+        "valid_random"
+      ]
+    },
+    {
+      "index": 411,
+      "verdict": "STRUCTURE",
+      "categories": [
+        "STRUCTURE"
+      ],
+      "tags": [
+        "valid_random",
+        "boundary_subtotal"
+      ]
+    },
+    {
+      "index": 423,
+      "verdict": "STRUCTURE",
+      "categories": [
+        "STRUCTURE"
+      ],
+      "tags": [
+        "boundary_subtotal",
+        "valid_random"
+      ]
+    },
+    {
+      "index": 438,
+      "verdict": "STRUCTURE",
+      "categories": [
+        "STRUCTURE"
+      ],
+      "tags": [
+        "boundary_subtotal"
+      ]
+    },
+    {
+      "index": 442,
+      "verdict": "STRUCTURE",
+      "categories": [
+        "STRUCTURE"
+      ],
+      "tags": [
+        "valid_random",
+        "boundary_subtotal",
+        "halfcent_tax"
+      ]
+    },
+    {
+      "index": 444,
+      "verdict": "STRUCTURE",
+      "categories": [
+        "STRUCTURE"
+      ],
+      "tags": [
+        "zero_price",
+        "boundary_subtotal"
+      ]
+    },
+    {
+      "index": 446,
+      "verdict": "STRUCTURE",
+      "categories": [
+        "STRUCTURE"
+      ],
+      "tags": [
+        "boundary_subtotal",
+        "halfcent_tax",
+        "halfcent_disc"
+      ]
+    },
+    {
+      "index": 455,
+      "verdict": "STRUCTURE",
+      "categories": [
+        "STRUCTURE"
+      ],
+      "tags": [
+        "boundary_subtotal",
+        "halfcent_disc",
+        "zero_qty"
+      ]
+    },
+    {
+      "index": 467,
+      "verdict": "STRUCTURE",
+      "categories": [
+        "STRUCTURE"
+      ],
+      "tags": [
+        "boundary_subtotal",
+        "halfcent_disc",
+        "halfcent_disc"
+      ]
+    },
+    {
+      "index": 470,
+      "verdict": "STRUCTURE",
+      "categories": [
+        "STRUCTURE"
+      ],
+      "tags": [
+        "valid_random",
+        "boundary_subtotal"
+      ]
+    },
+    {
+      "index": 484,
+      "verdict": "STRUCTURE",
+      "categories": [
+        "STRUCTURE"
+      ],
+      "tags": [
+        "boundary_subtotal",
+        "zero_price"
+      ]
+    },
+    {
+      "index": 487,
+      "verdict": "STRUCTURE",
+      "categories": [
+        "STRUCTURE"
+      ],
+      "tags": [
+        "boundary_subtotal"
+      ]
+    },
+    {
+      "index": 502,
+      "verdict": "STRUCTURE",
+      "categories": [
+        "STRUCTURE"
+      ],
+      "tags": [
+        "valid_random",
+        "boundary_subtotal"
+      ]
+    },
+    {
+      "index": 509,
+      "verdict": "STRUCTURE",
+      "categories": [
+        "STRUCTURE"
+      ],
+      "tags": [
+        "valid_random",
+        "zero_qty",
+        "boundary_subtotal"
+      ]
+    },
+    {
+      "index": 511,
+      "verdict": "STRUCTURE",
+      "categories": [
+        "STRUCTURE"
+      ],
+      "tags": [
+        "valid_random",
+        "boundary_subtotal",
+        "halfcent_disc"
+      ]
+    },
+    {
+      "index": 517,
+      "verdict": "STRUCTURE",
+      "categories": [
+        "STRUCTURE"
+      ],
+      "tags": [
+        "zero_qty",
+        "boundary_subtotal"
+      ]
+    },
+    {
+      "index": 551,
+      "verdict": "STRUCTURE",
+      "categories": [
+        "STRUCTURE"
+      ],
+      "tags": [
+        "zero_qty",
+        "boundary_subtotal"
+      ]
+    },
+    {
+      "index": 558,
+      "verdict": "STRUCTURE",
+      "categories": [
+        "STRUCTURE"
+      ],
+      "tags": [
+        "boundary_subtotal",
+        "halfcent_disc"
+      ]
+    },
+    {
+      "index": 565,
+      "verdict": "STRUCTURE",
+      "categories": [
+        "STRUCTURE"
+      ],
+      "tags": [
+        "boundary_subtotal",
+        "valid_random",
+        "halfcent_disc"
+      ]
+    },
+    {
+      "index": 587,
+      "verdict": "STRUCTURE",
+      "categories": [
+        "STRUCTURE"
+      ],
+      "tags": [
+        "boundary_subtotal"
+      ]
+    },
+    {
+      "index": 605,
+      "verdict": "STRUCTURE",
+      "categories": [
+        "STRUCTURE"
+      ],
+      "tags": [
+        "boundary_subtotal"
+      ]
+    },
+    {
+      "index": 615,
+      "verdict": "STRUCTURE",
+      "categories": [
+        "STRUCTURE"
+      ],
+      "tags": [
+        "boundary_subtotal",
+        "halfcent_disc"
+      ]
+    },
+    {
+      "index": 616,
+      "verdict": "STRUCTURE",
+      "categories": [
+        "STRUCTURE"
+      ],
+      "tags": [
+        "valid_random",
+        "boundary_subtotal"
+      ]
+    },
+    {
+      "index": 632,
+      "verdict": "STRUCTURE",
+      "categories": [
+        "STRUCTURE"
+      ],
+      "tags": [
+        "boundary_subtotal",
+        "boundary_subtotal",
+        "valid_random"
+      ]
+    },
+    {
+      "index": 658,
+      "verdict": "STRUCTURE",
+      "categories": [
+        "STRUCTURE"
+      ],
+      "tags": [
+        "halfcent_disc",
+        "boundary_subtotal",
+        "boundary_subtotal"
+      ]
+    },
+    {
+      "index": 676,
+      "verdict": "STRUCTURE",
+      "categories": [
+        "STRUCTURE"
+      ],
+      "tags": [
+        "zero_qty",
+        "boundary_subtotal"
+      ]
+    },
+    {
+      "index": 690,
+      "verdict": "STRUCTURE",
+      "categories": [
+        "STRUCTURE"
+      ],
+      "tags": [
+        "valid_random",
+        "boundary_subtotal",
+        "halfcent_disc"
+      ]
+    },
+    {
+      "index": 712,
+      "verdict": "STRUCTURE",
+      "categories": [
+        "STRUCTURE"
+      ],
+      "tags": [
+        "boundary_subtotal"
+      ]
+    },
+    {
+      "index": 739,
+      "verdict": "STRUCTURE",
+      "categories": [
+        "STRUCTURE"
+      ],
+      "tags": [
+        "boundary_subtotal",
+        "empty_customer_recovery",
+        "valid_random"
+      ]
+    },
+    {
+      "index": 751,
+      "verdict": "STRUCTURE",
+      "categories": [
+        "STRUCTURE"
+      ],
+      "tags": [
+        "boundary_subtotal",
+        "zero_qty",
+        "halfcent_tax"
+      ]
+    },
+    {
+      "index": 762,
+      "verdict": "STRUCTURE",
+      "categories": [
+        "STRUCTURE"
+      ],
+      "tags": [
+        "boundary_subtotal"
+      ]
+    },
+    {
+      "index": 778,
+      "verdict": "STRUCTURE",
+      "categories": [
+        "STRUCTURE"
+      ],
+      "tags": [
+        "boundary_subtotal",
+        "valid_random",
+        "valid_random"
+      ]
+    },
+    {
+      "index": 780,
+      "verdict": "STRUCTURE",
+      "categories": [
+        "STRUCTURE"
+      ],
+      "tags": [
+        "boundary_subtotal"
+      ]
+    },
+    {
+      "index": 803,
+      "verdict": "STRUCTURE",
+      "categories": [
+        "STRUCTURE"
+      ],
+      "tags": [
+        "valid_random",
+        "boundary_subtotal",
+        "halfcent_disc"
+      ]
+    },
+    {
+      "index": 814,
+      "verdict": "STRUCTURE",
+      "categories": [
+        "STRUCTURE"
+      ],
+      "tags": [
+        "boundary_subtotal",
+        "valid_random"
+      ]
+    },
+    {
+      "index": 819,
+      "verdict": "STRUCTURE",
+      "categories": [
+        "STRUCTURE"
+      ],
+      "tags": [
+        "boundary_subtotal",
+        "halfcent_disc"
+      ]
+    },
+    {
+      "index": 826,
+      "verdict": "STRUCTURE",
+      "categories": [
+        "STRUCTURE"
+      ],
+      "tags": [
+        "halfcent_tax",
+        "boundary_subtotal",
+        "valid_random"
+      ]
+    },
+    {
+      "index": 829,
+      "verdict": "STRUCTURE",
+      "categories": [
+        "STRUCTURE"
+      ],
+      "tags": [
+        "halfcent_tax",
+        "halfcent_disc",
+        "boundary_subtotal"
+      ]
+    },
+    {
+      "index": 830,
+      "verdict": "STRUCTURE",
+      "categories": [
+        "STRUCTURE"
+      ],
+      "tags": [
+        "boundary_subtotal",
+        "zero_qty",
+        "empty_customer_recovery"
+      ]
+    },
+    {
+      "index": 840,
+      "verdict": "STRUCTURE",
+      "categories": [
+        "STRUCTURE"
+      ],
+      "tags": [
+        "valid_random",
+        "boundary_subtotal"
+      ]
+    },
+    {
+      "index": 849,
+      "verdict": "STRUCTURE",
+      "categories": [
+        "STRUCTURE"
+      ],
+      "tags": [
+        "boundary_subtotal",
+        "zero_qty",
+        "valid_random"
+      ]
+    },
+    {
+      "index": 868,
+      "verdict": "STRUCTURE",
+      "categories": [
+        "STRUCTURE"
+      ],
+      "tags": [
+        "boundary_subtotal"
+      ]
+    },
+    {
+      "index": 878,
+      "verdict": "STRUCTURE",
+      "categories": [
+        "STRUCTURE"
+      ],
+      "tags": [
+        "boundary_subtotal"
+      ]
+    },
+    {
+      "index": 897,
+      "verdict": "STRUCTURE",
+      "categories": [
+        "STRUCTURE"
+      ],
+      "tags": [
+        "zero_price",
+        "boundary_subtotal"
+      ]
+    },
+    {
+      "index": 908,
+      "verdict": "STRUCTURE",
+      "categories": [
+        "STRUCTURE"
+      ],
+      "tags": [
+        "boundary_subtotal",
+        "boundary_subtotal",
+        "halfcent_tax"
+      ]
+    },
+    {
+      "index": 909,
+      "verdict": "STRUCTURE",
+      "categories": [
+        "STRUCTURE"
+      ],
+      "tags": [
+        "halfcent_tax",
+        "boundary_subtotal"
+      ]
+    },
+    {
+      "index": 916,
+      "verdict": "STRUCTURE",
+      "categories": [
+        "STRUCTURE"
+      ],
+      "tags": [
+        "boundary_subtotal",
+        "halfcent_tax"
+      ]
+    },
+    {
+      "index": 922,
+      "verdict": "STRUCTURE",
+      "categories": [
+        "STRUCTURE"
+      ],
+      "tags": [
+        "valid_random",
+        "boundary_subtotal",
+        "valid_random"
+      ]
+    },
+    {
+      "index": 938,
+      "verdict": "STRUCTURE",
+      "categories": [
+        "STRUCTURE"
+      ],
+      "tags": [
+        "boundary_subtotal",
+        "halfcent_tax"
+      ]
+    },
+    {
+      "index": 943,
+      "verdict": "STRUCTURE",
+      "categories": [
+        "STRUCTURE"
+      ],
+      "tags": [
+        "halfcent_tax",
+        "boundary_subtotal",
+        "valid_random"
+      ]
+    },
+    {
+      "index": 944,
+      "verdict": "STRUCTURE",
+      "categories": [
+        "STRUCTURE"
+      ],
+      "tags": [
+        "boundary_subtotal",
+        "halfcent_tax",
+        "halfcent_disc"
+      ]
+    },
+    {
+      "index": 950,
+      "verdict": "STRUCTURE",
+      "categories": [
+        "STRUCTURE"
+      ],
+      "tags": [
+        "empty_customer_recovery",
+        "boundary_subtotal",
+        "valid_random"
+      ]
+    },
+    {
+      "index": 988,
+      "verdict": "STRUCTURE",
+      "categories": [
+        "STRUCTURE"
+      ],
+      "tags": [
+        "boundary_subtotal",
+        "empty_customer_recovery",
+        "halfcent_disc"
+      ]
+    },
+    {
+      "index": 999,
+      "verdict": "STRUCTURE",
+      "categories": [
+        "STRUCTURE"
+      ],
+      "tags": [
+        "zero_price",
+        "boundary_subtotal"
+      ]
+    }
+  ],
+  "first_counterexample_by_category": {
+    "STRUCTURE": {
+      "category": "STRUCTURE",
+      "seed": 2026,
+      "case_index": 2,
+      "profile": "valid",
+      "strategy_tags": [
+        "boundary_subtotal",
+        "boundary_subtotal",
+        "empty_customer_recovery"
+      ],
+      "original_record_count": 8,
+      "shrunk_record_count": 2,
+      "shrink_oracle_runs": 8,
+      "input_records": [
+        "H295125CUSTOMER                      0165819473                                 ",
+        "IITEM                000250000000                                               "
+      ],
+      "verdict": "STRUCTURE",
+      "differing_fields": [
+        {
+          "cobol_line_no": 12,
+          "python_line_no": null,
+          "cobol": "  Subtotal:        1000000.00",
+          "python": null,
+          "kind": "subtotal",
+          "fields": {},
+          "category": "STRUCTURE"
+        },
+        {
+          "cobol_line_no": 13,
+          "python_line_no": null,
+          "cobol": "  Discount amount:       0.00",
+          "python": null,
+          "kind": "discount_amount",
+          "fields": {},
+          "category": "STRUCTURE"
+        },
+        {
+          "cobol_line_no": 14,
+          "python_line_no": null,
+          "cobol": "  After discount:        0.00",
+          "python": null,
+          "kind": "after_discount",
+          "fields": {},
+          "category": "STRUCTURE"
+        },
+        {
+          "cobol_line_no": 15,
+          "python_line_no": null,
+          "cobol": "  Tax amount:            0.00",
+          "python": null,
+          "kind": "tax_amount",
+          "fields": {},
+          "category": "STRUCTURE"
+        },
+        {
+          "cobol_line_no": 16,
+          "python_line_no": null,
+          "cobol": "  TOTAL:                 0.00",
+          "python": null,
+          "kind": "total",
+          "fields": {},
+          "category": "STRUCTURE"
+        }
+      ],
+      "cobol_output": [
+        "--------------------------------------------------------------------------------",
+        "  REVIVE INVOICE PROCESSING SYSTEM",
+        "  Kiroween 2026 -- Resurrection Category",
+        "--------------------------------------------------------------------------------",
+        "--------------------------------------------------------------------------------",
+        "  Invoice: 295125  Customer: CUSTOMER",
+        "  Discount: 65.81%",
+        "  Tax rate: 94.73%",
+        "  Items:",
+        "    ITEM  qty=0002  total=1000000.00",
+        "  OVERFLOW INV#295125: SUBTOTAL EXCEEDS MAX",
+        "  Subtotal:        1000000.00",
+        "  Discount amount:       0.00",
+        "  After discount:        0.00",
+        "  Tax amount:            0.00",
+        "  TOTAL:                 0.00",
+        "--------------------------------------------------------------------------------",
+        "  GRAND TOTAL (   0 invoices):       0.00",
+        "  Errors/warnings:    1",
+        "--------------------------------------------------------------------------------"
+      ],
+      "python_output": [
+        "--------------------------------------------------------------------------------",
+        "  REVIVE INVOICE PROCESSING SYSTEM",
+        "  Kiroween 2026 -- Resurrection Category",
+        "--------------------------------------------------------------------------------",
+        "--------------------------------------------------------------------------------",
+        "  Invoice: 295125  Customer: CUSTOMER",
+        "  Discount: 65.81%",
+        "  Tax rate: 94.73%",
+        "  Items:",
+        "    ITEM  qty=0002  total=1000000.00",
+        "  OVERFLOW INV#295125: SUBTOTAL EXCEEDS MAX",
+        "--------------------------------------------------------------------------------",
+        "  GRAND TOTAL (   0 invoices):       0.00",
+        "  Errors/warnings:    1",
+        "--------------------------------------------------------------------------------"
+      ],
+      "cobol_error": null,
+      "python_error": null,
+      "original_verdict": "STRUCTURE",
+      "replay": "python fuzz\\replay.py evidence\\counterexamples\\cx-valid-s2026-i2-structure-r2.dat",
+      "regenerate": "python fuzz\\run_fuzz.py --seed 2026 --profile valid --only-index 2 --no-save",
+      "dat_file": "evidence\\counterexamples\\cx-valid-s2026-i2-structure-r2.dat"
+    }
+  },
+  "limitations": [
+    "Bounded, seeded sample: agreement on these cases is not proof of equivalence on all inputs.",
+    "Only CR/LF line terminators are stripped before comparison."
+  ],
+  "reproduce": "python fuzz\\run_fuzz.py --seed 2026 --count 1000 --profile valid --stop-on none"
+}

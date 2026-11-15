@@ -1,0 +1,21 @@
+# Keep .kiro/ committed: the hackathon requires it at the repo root.
+!.kiro/
+!.kiro/**
+
+# Python
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Local-only safety copies (the canonical history will be git)
+backups/
+
+# Report rotation copies (report.json/html are committed)
+evidence/report-*.json
+evidence/report-*.html
+
+# OS / editor
+Thumbs.db
+.DS_Store
+.vscode/
+*.log

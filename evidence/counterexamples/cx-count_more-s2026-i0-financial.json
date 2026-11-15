@@ -1,0 +1,142 @@
+{
+  "category": "FINANCIAL",
+  "seed": 2026,
+  "case_index": 0,
+  "profile": "adversarial",
+  "strategy_tags": [
+    "count_more",
+    "count_more",
+    "count_more"
+  ],
+  "original_record_count": 15,
+  "shrunk_record_count": 4,
+  "shrink_oracle_runs": 33,
+  "input_records": [
+    "H204075CUSTOMER                      0324904280                                 ",
+    "IITEM                000100001000                                               ",
+    "H204076CUSTOMER                      0200000000                                 ",
+    "IITEM                000200002500                                               "
+  ],
+  "verdict": "FINANCIAL",
+  "differing_fields": [
+    {
+      "cobol_line_no": 11,
+      "python_line_no": 11,
+      "cobol": "    ITEM  qty=0002  total=     50.00",
+      "python": "  Subtotal:             10.00",
+      "kind": "item|subtotal",
+      "fields": {},
+      "category": "STRUCTURE"
+    },
+    {
+      "cobol_line_no": 12,
+      "python_line_no": 12,
+      "cobol": "  Subtotal:             60.00",
+      "python": "  Discount amount:       2.49",
+      "kind": "subtotal|discount_amount",
+      "fields": {},
+      "category": "STRUCTURE"
+    },
+    {
+      "cobol_line_no": 13,
+      "python_line_no": 13,
+      "cobol": "  Discount amount:      14.94",
+      "python": "  After discount:        7.51",
+      "kind": "discount_amount|after_discount",
+      "fields": {},
+      "category": "STRUCTURE"
+    },
+    {
+      "cobol_line_no": 14,
+      "python_line_no": 14,
+      "cobol": "  After discount:       45.06",
+      "python": "  Tax amount:            3.21",
+      "kind": "after_discount|tax_amount",
+      "fields": {},
+      "category": "STRUCTURE"
+    },
+    {
+      "cobol_line_no": 15,
+      "python_line_no": 15,
+      "cobol": "  Tax amount:           19.29",
+      "python": "  TOTAL:                10.72",
+      "kind": "tax_amount|total",
+      "fields": {},
+      "category": "STRUCTURE"
+    },
+    {
+      "cobol_line_no": 16,
+      "python_line_no": null,
+      "cobol": "  TOTAL:                64.35",
+      "python": null,
+      "kind": "total",
+      "fields": {},
+      "category": "STRUCTURE"
+    },
+    {
+      "cobol_line_no": 18,
+      "python_line_no": 17,
+      "cobol": "  GRAND TOTAL (   1 invoices):      64.35",
+      "python": "  GRAND TOTAL (   1 invoices):      10.72",
+      "kind": "grand",
+      "fields": {
+        "grand_total": {
+          "cobol": "     64.35",
+          "python": "     10.72",
+          "category": "FINANCIAL",
+          "delta_python_minus_cobol": "-53.63"
+        }
+      },
+      "category": "FINANCIAL"
+    }
+  ],
+  "cobol_output": [
+    "--------------------------------------------------------------------------------",
+    "  REVIVE INVOICE PROCESSING SYSTEM",
+    "  Kiroween 2026 -- Resurrection Category",
+    "--------------------------------------------------------------------------------",
+    "--------------------------------------------------------------------------------",
+    "  Invoice: 204075  Customer: CUSTOMER",
+    "  Discount: 24.90%",
+    "  Tax rate: 42.80%",
+    "  Items:",
+    "    ITEM  qty=0001  total=     10.00",
+    "    ITEM  qty=0002  total=     50.00",
+    "  Subtotal:             60.00",
+    "  Discount amount:      14.94",
+    "  After discount:       45.06",
+    "  Tax amount:           19.29",
+    "  TOTAL:                64.35",
+    "--------------------------------------------------------------------------------",
+    "  GRAND TOTAL (   1 invoices):      64.35",
+    "  Errors/warnings:    0",
+    "--------------------------------------------------------------------------------"
+  ],
+  "python_output": [
+    "--------------------------------------------------------------------------------",
+    "  REVIVE INVOICE PROCESSING SYSTEM",
+    "  Kiroween 2026 -- Resurrection Category",
+    "--------------------------------------------------------------------------------",
+    "--------------------------------------------------------------------------------",
+    "  Invoice: 204075  Customer: CUSTOMER",
+    "  Discount: 24.90%",
+    "  Tax rate: 42.80%",
+    "  Items:",
+    "    ITEM  qty=0001  total=     10.00",
+    "  Subtotal:             10.00",
+    "  Discount amount:       2.49",
+    "  After discount:        7.51",
+    "  Tax amount:            3.21",
+    "  TOTAL:                10.72",
+    "--------------------------------------------------------------------------------",
+    "  GRAND TOTAL (   1 invoices):      10.72",
+    "  Errors/warnings:    0",
+    "--------------------------------------------------------------------------------"
+  ],
+  "cobol_error": null,
+  "python_error": null,
+  "original_verdict": "FINANCIAL",
+  "replay": "python fuzz\\replay.py evidence\\counterexamples\\cx-count_more-s2026-i0-financial.dat",
+  "regenerate": "python fuzz\\run_fuzz.py --seed 2026 --profile adversarial --strategy count_more --only-index 0 --no-save",
+  "dat_file": "evidence\\counterexamples\\cx-count_more-s2026-i0-financial.dat"
+}

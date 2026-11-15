@@ -1,0 +1,95 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>REVIVE: The Séance Engine — verification report</title>
+<style>body{font-family:Georgia,serif;max-width:980px;margin:2rem auto;padding:0 1rem;color:#222}
+table{border-collapse:collapse;width:100%;margin:.5rem 0 1.2rem;font-size:.85rem}td,th{border:1px solid #ccc;padding:.3rem .5rem;text-align:left;vertical-align:top}
+code{font-size:.8rem}.ok{color:#176}.bad{color:#a22}.tag{font:bold .7rem monospace;padding:.1rem .4rem;border:1px solid}</style></head><body>
+<h1>REVIVE: The Séance Engine — verification report</h1><p>Generated 2026-11-15T06:57:36Z by <code>scripts/build_report.py</code>.
+Python 3.11.9 · cobc (GnuCOBOL) 3.2.0</p>
+<p><span class="tag">OBSERVED</span> = copied from a real run's evidence file (path shown).
+<span class="tag">INFERRED</span> = engineering judgement.</p>
+<h2>Tests <span class="tag">OBSERVED</span></h2><p>Source: <code>evidence\test-results-20261115T065707Z.json</code> (2026-11-15T06:57:07Z) — totals {&#x27;passed&#x27;: 164, &#x27;failed&#x27;: 0, &#x27;skipped&#x27;: 0}; protected files changed: []</p><table><tr><th>File</th><th>Status</th><th>Summary</th></tr>
+<tr><td>tests/test_differential.py</td><td class="ok">PASS</td><td>12 passed in 0.65s</td></tr>
+<tr><td>tests/test_property.py</td><td class="ok">PASS</td><td>5 passed in 0.42s</td></tr>
+<tr><td>tests/test_mutation.py</td><td class="ok">PASS</td><td>10 passed in 0.32s</td></tr>
+<tr><td>tests/test_server.py</td><td class="ok">PASS</td><td>25 passed in 2.17s</td></tr>
+<tr><td>tests/test_fuzz_smoke.py</td><td class="ok">PASS</td><td>27 passed in 5.11s</td></tr>
+<tr><td>tests/test_mutation_engine.py</td><td class="ok">PASS</td><td>29 passed in 0.59s</td></tr>
+<tr><td>tests/test_phaseA_corrections.py</td><td class="ok">PASS</td><td>23 passed in 1.02s</td></tr>
+<tr><td>tests/test_trace_api.py</td><td class="ok">PASS</td><td>33 passed in 3.60s</td></tr>
+</table><h2>Differential fuzzing <span class="tag">OBSERVED</span></h2><table><tr><th>Run</th><th>Matched</th><th>Verdicts</th><th>Source</th></tr>
+<tr><td>valid (seed 2026)</td><td>909/1000</td><td>{&#x27;MATCH&#x27;: 909, &#x27;STRUCTURE&#x27;: 91}</td><td><code>evidence\fuzz-valid-s2026-n1000-stop-none-r2.json</code></td></tr>
+<tr><td>adversarial (seed 2026)</td><td>547/1000</td><td>{&#x27;MATCH&#x27;: 547, &#x27;STRUCTURE&#x27;: 42, &#x27;FINANCIAL&#x27;: 164, &#x27;PY_REJECT&#x27;: 109, &#x27;COBOL_FAIL&#x27;: 138}</td><td><code>evidence\fuzz-adversarial-s2026-n1000-stop-none-r3.json</code></td></tr>
+</table><h3>Accounting of every executed case</h3><p>PY_REJECT = Python deliberately refused input outside the unsigned PIC 9 contract (RecordFormatError, D7/D8). PY_CRASH = any other Python exception (a genuine defect).</p><table><tr><th>Run</th><th>Requested</th><th>Executed</th><th>Match</th><th>Non-match</th><th>Genuine crashes</th><th>Intended rejections</th><th>Unexplained</th><th>Non-match by rule</th></tr>
+<tr><td>valid</td><td>1000</td><td>1000</td><td>909</td><td>91</td><td class="ok">0</td><td>0</td><td class="ok">0</td><td><code>{&#x27;D5&#x27;: 91}</code></td></tr>
+<tr><td>adversarial</td><td>1000</td><td>1000</td><td>547</td><td>453</td><td class="ok">0</td><td>109</td><td class="ok">0</td><td><code>{&#x27;D7&#x27;: 44, &#x27;D6&#x27;: 44, &#x27;D4+D4b+D5&#x27;: 43, &#x27;D2&#x27;: 39, &#x27;D8&#x27;: 37, &#x27;D5&#x27;: 36, &#x27;D3&#x27;: 31, &#x27;D2+D4+D4b+D5&#x27;: 28, &#x27;D3+D4+D4b+D5&#x27;: 25, &#x27;D2+D3+D4+D4b+D5&#x27;: 7, &#x27;D4+D5&#x27;: 7, &#x27;D3+D9&#x27;: 6, &#x27;D3+D8&#x27;: 5, &#x27;D6+D9&#x27;: 5, &#x27;D5+D9&#x27;: 5, &#x27;D2+D9&#x27;: 5, &#x27;D1+D3&#x27;: 5, &#x27;D3+D6&#x27;: 4, &#x27;D7+D8&#x27;: 4, &#x27;D4+D4b+D5+D9&#x27;: 4, &#x27;D2+D4+D4b+D5+D9&#x27;: 4, &#x27;D2+D6&#x27;: 4, &#x27;D3+D7&#x27;: 4, &#x27;D3+D4+D4b+D5+D6&#x27;: 3, &#x27;D5+D8&#x27;: 3, &#x27;D4+D4b+D5+D7&#x27;: 3, &#x27;D5+D7&#x27;: 3, &#x27;D4+D4b+D5+D8&#x27;: 3, &#x27;D3+D4+D4b+D5+D8&#x27;: 3, &#x27;D2+D5&#x27;: 3, &#x27;D5+D6&#x27;: 3, &#x27;D2+D3&#x27;: 3, &#x27;D2+D8&#x27;: 2, &#x27;D2+D4+D4b+D5+D7&#x27;: 2, &#x27;D1+D7&#x27;: 2, &#x27;D1+D6&#x27;: 2, &#x27;D1+D2&#x27;: 2, &#x27;D2+D4+D4b+D5+D8&#x27;: 2, &#x27;D2+D7&#x27;: 2, &#x27;D4+D5+D8&#x27;: 1, &#x27;D5+D7+D9&#x27;: 1, &#x27;D8+D9&#x27;: 1, &#x27;D1+D3+D4+D4b+D5&#x27;: 1, &#x27;D3+D5&#x27;: 1, &#x27;D2+D7+D8&#x27;: 1, &#x27;D1+D5&#x27;: 1, &#x27;D1+D3+D6&#x27;: 1, &#x27;D2+D3+D4+D4b+D5+D8&#x27;: 1, &#x27;D2+D6+D9&#x27;: 1, &#x27;D3+D6+D9&#x27;: 1, &#x27;D1+D7+D8&#x27;: 1, &#x27;D7+D9&#x27;: 1, &#x27;D3+D4+D4b+D5+D6+D9&#x27;: 1, &#x27;D3+D4+D4b+D5+D7&#x27;: 1, &#x27;D1+D2+D3+D4+D4b+D5&#x27;: 1}</code></td></tr>
+</table><details><summary>Targeted strategy runs (20 cases each; runs before 2026-11-15 label intended rejections as PY_CRASH)</summary><table>
+<tr><td>blank_or_unknown</td><td>{&#x27;FINANCIAL&#x27;: 20}</td><td><code>evidence\fuzz-adversarial-blank_or_unknown-s2026-n20-stop-none.json</code> <b class="bad">(older invoice.py)</b></td></tr>
+<tr><td>boundary_subtotal</td><td>{&#x27;MATCH&#x27;: 4, &#x27;STRUCTURE&#x27;: 16}</td><td><code>evidence\fuzz-adversarial-boundary_subtotal-s2026-n20-stop-none.json</code> <b class="bad">(older invoice.py)</b></td></tr>
+<tr><td>count_less</td><td>{&#x27;MATCH&#x27;: 20}</td><td><code>evidence\fuzz-adversarial-count_less-s2026-n20-stop-none.json</code> <b class="bad">(older invoice.py)</b></td></tr>
+<tr><td>count_more</td><td>{&#x27;FINANCIAL&#x27;: 20}</td><td><code>evidence\fuzz-adversarial-count_more-s2026-n20-stop-none.json</code> <b class="bad">(older invoice.py)</b></td></tr>
+<tr><td>empty_customer_recovery</td><td>{&#x27;MATCH&#x27;: 20}</td><td><code>evidence\fuzz-adversarial-empty_customer_recovery-s2026-n20-stop-none.json</code> <b class="bad">(older invoice.py)</b></td></tr>
+<tr><td>halfcent_disc</td><td>{&#x27;MATCH&#x27;: 20}</td><td><code>evidence\fuzz-adversarial-halfcent_disc-s2026-n20-stop-none.json</code> <b class="bad">(older invoice.py)</b></td></tr>
+<tr><td>halfcent_tax</td><td>{&#x27;MATCH&#x27;: 20}</td><td><code>evidence\fuzz-adversarial-halfcent_tax-s2026-n20-stop-none.json</code> <b class="bad">(older invoice.py)</b></td></tr>
+<tr><td>junk_numeric</td><td>{&#x27;FINANCIAL&#x27;: 1, &#x27;PY_CRASH&#x27;: 15, &#x27;COBOL_FAIL&#x27;: 4}</td><td><code>evidence\fuzz-adversarial-junk_numeric-s2026-n20-stop-none.json</code> <b class="bad">(older invoice.py)</b></td></tr>
+<tr><td>leading_space_text</td><td>{&#x27;TEXT&#x27;: 20}</td><td><code>evidence\fuzz-adversarial-leading_space_text-s2026-n20-stop-none.json</code> <b class="bad">(older invoice.py)</b></td></tr>
+<tr><td>max_fields</td><td>{&#x27;COBOL_FAIL&#x27;: 20}</td><td><code>evidence\fuzz-adversarial-max_fields-s2026-n20-stop-none.json</code> <b class="bad">(older invoice.py)</b></td></tr>
+<tr><td>max_values</td><td>{&#x27;FINANCIAL&#x27;: 20}</td><td><code>evidence\fuzz-adversarial-max_values-s2026-n20-stop-none-r2.json</code> <b class="bad">(older invoice.py)</b></td></tr>
+<tr><td>max_values</td><td>{}</td><td><code>evidence\fuzz-adversarial-max_values-s2026-n20-stop-none.json</code> <b class="bad">(older invoice.py)</b></td></tr>
+<tr><td>short_record</td><td>{&#x27;MATCH&#x27;: 20}</td><td><code>evidence\fuzz-adversarial-short_record-s2026-n20-stop-none.json</code> <b class="bad">(older invoice.py)</b></td></tr>
+<tr><td>truncated_eof</td><td>{&#x27;COBOL_FAIL&#x27;: 20}</td><td><code>evidence\fuzz-adversarial-truncated_eof-s2026-n20-stop-none.json</code> <b class="bad">(older invoice.py)</b></td></tr>
+<tr><td>valid_random</td><td>{&#x27;MATCH&#x27;: 20}</td><td><code>evidence\fuzz-adversarial-valid_random-s2026-n20-stop-none.json</code> <b class="bad">(older invoice.py)</b></td></tr>
+<tr><td>wide_grand_total</td><td>{&#x27;FINANCIAL&#x27;: 20}</td><td><code>evidence\fuzz-adversarial-wide_grand_total-s2026-n20-stop-none.json</code> <b class="bad">(older invoice.py)</b></td></tr>
+<tr><td>wide_line_total</td><td>{&#x27;FINANCIAL&#x27;: 20}</td><td><code>evidence\fuzz-adversarial-wide_line_total-s2026-n20-stop-none.json</code> <b class="bad">(older invoice.py)</b></td></tr>
+<tr><td>zero_count</td><td>{&#x27;MATCH&#x27;: 20}</td><td><code>evidence\fuzz-adversarial-zero_count-s2026-n20-stop-none.json</code> <b class="bad">(older invoice.py)</b></td></tr>
+<tr><td>zero_price</td><td>{&#x27;MATCH&#x27;: 20}</td><td><code>evidence\fuzz-adversarial-zero_price-s2026-n20-stop-none.json</code> <b class="bad">(older invoice.py)</b></td></tr>
+<tr><td>zero_qty</td><td>{&#x27;MATCH&#x27;: 20}</td><td><code>evidence\fuzz-adversarial-zero_qty-s2026-n20-stop-none.json</code> <b class="bad">(older invoice.py)</b></td></tr>
+</table></details>
+<h2>Mutation testing <span class="tag">OBSERVED</span></h2><p>Source <code>evidence\mutations-s2026-v300-a300-phaseA-r3.json</code>. Score 100.0% (19/19, killed / (killed + survived) x 100); COBOL-oracle-only 89.5%. Corpus {&#x27;agreeing_cases&#x27;: 435, &#x27;excluded_known_divergence&#x27;: {&#x27;valid&#x27;: 27, &#x27;adversarial&#x27;: 138}, &#x27;footer_agreeing_cases&#x27;: 61, &#x27;requested&#x27;: {&#x27;valid&#x27;: 300, &#x27;adversarial&#x27;: 300}}.</p><table><tr><th>ID</th><th>Mutation</th><th>Status</th><th>Golden</th><th>Fuzz</th><th>Footer</th><th>Contract</th></tr>
+<tr><td>M1</td><td>HALF_UP -&gt; HALF_EVEN</td><td>KILLED</td><td>rounding</td><td>146</td><td>16</td><td>0</td></tr>
+<tr><td>M2</td><td>Discount subtracted twice</td><td>KILLED</td><td>basic, edge, invalid, rounding</td><td>424</td><td>44</td><td>0</td></tr>
+<tr><td>M3</td><td>Tax on gross subtotal (before discount)</td><td>KILLED</td><td>basic, edge, invalid</td><td>418</td><td>44</td><td>0</td></tr>
+<tr><td>M4</td><td>Invoice total omits tax</td><td>KILLED</td><td>basic, edge, invalid</td><td>418</td><td>44</td><td>0</td></tr>
+<tr><td>M5</td><td>Discount rate not divided by 100</td><td>KILLED</td><td>basic, edge, invalid, rounding</td><td>424</td><td>44</td><td>0</td></tr>
+<tr><td>M6</td><td>HALF_UP -&gt; ROUND_DOWN (truncate)</td><td>KILLED</td><td>basic, edge, rounding</td><td>381</td><td>36</td><td>0</td></tr>
+<tr><td>M7</td><td>PIC overflow guard removed</td><td>KILLED</td><td>-</td><td>0</td><td>61</td><td>0</td></tr>
+<tr><td>M8</td><td>Overflow guard &gt; changed to &gt;=</td><td>KILLED</td><td>-</td><td>35</td><td>2</td><td>0</td></tr>
+<tr><td>M9</td><td>Empty-customer validation removed</td><td>KILLED</td><td>invalid</td><td>45</td><td>3</td><td>0</td></tr>
+<tr><td>M10</td><td>Zero-quantity validation removed</td><td>KILLED</td><td>invalid</td><td>56</td><td>0</td><td>0</td></tr>
+<tr><td>M11</td><td>Item count off by one (reads one fewer item)</td><td>KILLED</td><td>basic, edge, invalid, rounding</td><td>431</td><td>61</td><td>3</td></tr>
+<tr><td>M12</td><td>Non-item record accepted as an item</td><td>KILLED</td><td>-</td><td>11</td><td>0</td><td>0</td></tr>
+<tr><td>M13</td><td>Processing stops after an invalid invoice</td><td>KILLED</td><td>invalid</td><td>45</td><td>3</td><td>0</td></tr>
+<tr><td>M14</td><td>Grand total overwritten instead of accumulated</td><td>KILLED</td><td>basic, edge, invalid, rounding</td><td>244</td><td>20</td><td>1</td></tr>
+<tr><td>M15</td><td>Discount amount not rounded (intermediate precision)</td><td>KILLED</td><td>rounding</td><td>140</td><td>12</td><td>0</td></tr>
+<tr><td>M16</td><td>Line total truncated instead of rounded</td><td>EQUIVALENT</td><td>-</td><td>0</td><td>0</td><td>0</td></tr>
+<tr><td>M17</td><td>Implied decimal shifted (price / 10)</td><td>KILLED</td><td>basic, edge, invalid, rounding</td><td>424</td><td>44</td><td>1</td></tr>
+<tr><td>M18</td><td>Discount &gt; 100% validation removed</td><td>EQUIVALENT</td><td>-</td><td>0</td><td>0</td><td>0</td></tr>
+<tr><td>M19</td><td>Invoice count not reduced on overflow</td><td>KILLED</td><td>-</td><td>0</td><td>61</td><td>0</td></tr>
+<tr><td>M20</td><td>Signed numeric field accepted (sign check removed)</td><td>KILLED</td><td>-</td><td>0</td><td>0</td><td>2</td></tr>
+<tr><td>M21</td><td>Header inside item block consumed (pre-Phase-A D2 behaviour)</td><td>KILLED</td><td>-</td><td>0</td><td>0</td><td>1</td></tr>
+</table>
+<h2>Signature demonstration <span class="tag">OBSERVED</span></h2><p>Source <code>evidence\demo-signature-s2026.json</code>, 2.57s, 16 COBOL runs.</p><ol>
+<li><b>Flawed translation vs golden files</b> <code>{&quot;flaw&quot;: {&quot;id&quot;: &quot;M8&quot;, &quot;name&quot;: &quot;Overflow guard &gt; changed to &gt;=&quot;, &quot;patch&quot;: [{&quot;old&quot;: &quot;if subtotal &gt; Decimal(\&quot;999999.99\&quot;):&quot;, &quot;new&quot;: &quot;if subtotal &gt;= Decimal(\&quot;999999.99\&quot;):&quot;}]}, &quot;golden_pass&quot;: {&quot;basic&quot;: true, &quot;edge&quot;: true, &quot;invalid&quot;: true, &quot;rounding&quot;: true}, &quot;passed_all&quot;: true}</code></li>
+<li><b>Seeded verification against real GnuCOBOL</b> <code>{&quot;profile&quot;: &quot;valid&quot;, &quot;seed&quot;: 2026, &quot;cases_run&quot;: 1, &quot;cobol_runs&quot;: 1}</code></li>
+<li><b>Discrepancy found</b> <code>{&quot;found&quot;: true, &quot;case&quot;: &quot;valid seed 2026 index 0&quot;, &quot;records&quot;: 6, &quot;verdict&quot;: &quot;FINANCIAL&quot;}</code></li>
+<li><b>Counterexample minimised</b> <code>{&quot;from_records&quot;: 6, &quot;to_records&quot;: 2, &quot;oracle_runs&quot;: 12, &quot;records&quot;: [&quot;H204072CUSTOMER                      0141539772                                 &quot;, &quot;IITEM                000333333333                                               &quot;]}</code></li>
+<li><b>Precise discrepancy</b> <code>{&quot;verdict&quot;: &quot;FINANCIAL&quot;, &quot;categories&quot;: [&quot;STATUS&quot;, &quot;STRUCTURE&quot;, &quot;FINANCIAL&quot;], &quot;source_attribution&quot;: {&quot;cobol&quot;: &quot;invoice.cob:253 `IF WS-INV-SUBTOTAL &gt; 999999.99`&quot;, &quot;python_flaw&quot;: &quot;overflow guard written as `&gt;=` (mutant M8)&quot;}, &quot;register_rules_triggered&quot;: []}</code></li>
+<li><b>Corrected implementation re-verified</b> <code>{&quot;golden_pass&quot;: {&quot;basic&quot;: true, &quot;edge&quot;: true, &quot;invalid&quot;: true, &quot;rounding&quot;: true}, &quot;counterexample_matches_cobol&quot;: true, &quot;agreeing_seeded_cases_rechecked&quot;: 1, &quot;all_rechecked_match&quot;: true, &quot;passed_all&quot;: true}</code></li>
+</ol>
+<h2>Discrepancy register <span class="tag">INFERRED</span></h2><table><tr><th>ID</th><th>Title</th><th>Class</th><th>Status</th><th>COBOL source</th></tr>
+<tr><td>D1</td><td>Non-item record inside an item block</td><td>Python defect</td><td>FIXED in Phase A (Python now matches COBOL)</td><td><code>invoice.cob:137-146 (loop reads WS-ITEM-COUNT records; line 143 `IF WS-RTYPE = &quot;I&quot;`)</code></td></tr>
+<tr><td>D2</td><td>Next invoice header inside a declared item block</td><td>COBOL limitation</td><td>INTENTIONAL Python correctness improvement: Python resyncs, COBOL merges (docs/D2-DECISION.md)</td><td><code>invoice.cob:137-146 (header read as an item slot and ignored)</code></td></tr>
+<tr><td>D3</td><td>End of file before the declared items</td><td>COBOL limitation</td><td>OPEN: COBOL crashes, no oracle</td><td><code>invoice.cob:139-141 then 149 (9000-READ after EOF -&gt; status 46)</code></td></tr>
+<tr><td>D4</td><td>Line total of 100,000,000.00 or more</td><td>COBOL limitation</td><td>OPEN: COBOL silently loses high digits</td><td><code>invoice.cob:63 `WS-LINE-TOTAL PIC 9(8)V99`, 237-238 COMPUTE without ON SIZE ERROR</code></td></tr>
+<tr><td>D4b</td><td>Line total of 10,000,000.00 to 99,999,999.99</td><td>COBOL limitation</td><td>OPEN: display only</td><td><code>invoice.cob:79 `WS-OUT-AMT PIC ZZZZZZ9.99` (7 integer digits)</code></td></tr>
+<tr><td>D5</td><td>Invoice subtotal above 999,999.99 (overflow)</td><td>COBOL limitation</td><td>OPEN: COBOL prints a stale footer</td><td><code>invoice.cob:147-148 (4100 runs after 4000 exits), 253-264</code></td></tr>
+<tr><td>D6</td><td>Grand total of 10,000,000.00 or more</td><td>COBOL limitation</td><td>OPEN: report understates the total</td><td><code>invoice.cob:69 `9(10)V99` printed via 79 `ZZZZZZ9.99` (line 317)</code></td></tr>
+<tr><td>D7</td><td>Letters or inner spaces in a numeric field</td><td>Input-domain mismatch</td><td>HANDLED in Phase A: Python refuses the record</td><td><code>invoice.cob:158-161, 221-222 `FUNCTION NUMVAL` (lenient)</code></td></tr>
+<tr><td>D8</td><td>Sign in a numeric field</td><td>Input-domain mismatch</td><td>HANDLED in Phase A: Python refuses the record</td><td><code>invoice.cob:59 `WS-PRICE-INT PIC 9(8)` (unsigned; NUMVAL sign dropped)</code></td></tr>
+<tr><td>D9</td><td>Leading spaces in customer or description</td><td>Python defect</td><td>FIXED in Phase A (Python now trims like COBOL)</td><td><code>invoice.cob:196, 229, 244 `FUNCTION TRIM`</code></td></tr>
+</table><h2>Hashes (SHA-256, computed at report time)</h2><table><tr><td>cobol/invoice.cob</td><td><code>c8287b7e539f71c620ae9fb63372621e889b9087ce5e7b7be41ddb9eb6250183</code></td></tr><tr><td>cobol/invoice.exe</td><td><code>b3575ef5cf3d7f94fe21d89ae3c01d554ef6e0780b2fa6f0390e2c1e8b7cda12</code></td></tr><tr><td>python/invoice.py</td><td><code>8d8dc3322861697b025ca68b5f1b8b913f8084b6b781a43f490a82bc4abf39a3</code></td></tr><tr><td>server.py</td><td><code>f8dcea7f613461386cfa105c36b52852f8b46b8ecbd1408edb04710bf7c0da25</code></td></tr><tr><td>ui/seance.html</td><td><code>b72b41d6b2e67840a00deebfdf15c2cac95272a3ffaa15e715f88a8838036618</code></td></tr><tr><td>golden/output_basic.txt</td><td><code>aad096d56216caab88cab8e60da01601826b9a517dbc387d7d47340e1584d647</code></td></tr><tr><td>golden/output_edge.txt</td><td><code>f62e8e448e7f419da5ee4ee901b55038bb8c2c43eab768112346bb96a3bf786d</code></td></tr><tr><td>golden/output_invalid.txt</td><td><code>4f3a2efa143598e2ded5388f03af9d6d746163b99e8206c6835147b508a964eb</code></td></tr><tr><td>golden/output_rounding.txt</td><td><code>cab095fbc34126445259adb88c758b874f3c62b6d64baef824ec9d8a68e54512</code></td></tr></table>
+<h2>Limitations</h2><ul><li>Agreement is shown only for executed, seeded cases; it is not a proof of equivalence.</li><li>Evidence files written before the PY_REJECT split (2026-11-15) count intended RecordFormatError refusals under PY_CRASH; the latest runs separate them.</li><li>D2, D3, D4, D5, D6 remain intentional differences (COBOL defects not copied).</li><li>D3 inputs have no COBOL reference output (COBOL crashes).</li><li>Kiro IDE hook execution was not observed in this environment.</li><li>Official 2026 hackathon rules page returned HTTP 403; requirements are unverified.</li></ul>
+<h2>Reproduce</h2><pre>python scripts\verify_all.py
+python fuzz\run_fuzz.py --profile valid --count 1000 --stop-on none
+python fuzz\run_fuzz.py --profile adversarial --count 1000 --stop-on none
+python mutations\run_mutations.py --seed 2026 --valid 300 --adversarial 300 --tag phaseA
+python fuzz\demo.py
+python scripts\build_report.py</pre></body></html>

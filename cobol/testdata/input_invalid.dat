@@ -1,0 +1,7 @@
+H000008                              0100000500                                 
+INormal Item         000100005000                                               
+H000009Zero Qty Test Co              0200000500                                 
+IZero Quantity Item  000000010000                                               
+IAfter Warning       000100002000                                               
+H000010Recovery Test Co              0110000500                                 
+IRecovery Item       000200005000                                               

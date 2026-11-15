@@ -1,0 +1,130 @@
+{
+  "tool": "REVIVE fuzz/run_fuzz.py",
+  "observed": true,
+  "environment": {
+    "python": "3.11.9",
+    "gnucobol": "cobc (GnuCOBOL) 3.2.0",
+    "platform": "Windows-10-10.0.26200-SP0"
+  },
+  "hashes_sha256": {
+    "cobol/invoice.cob": "c8287b7e539f71c620ae9fb63372621e889b9087ce5e7b7be41ddb9eb6250183",
+    "cobol/invoice.exe": "b3575ef5cf3d7f94fe21d89ae3c01d554ef6e0780b2fa6f0390e2c1e8b7cda12",
+    "python/invoice.py": "dce78070c4b2572f1b66642a1ac50c1647a621d7080e85466ed317adb58d5c05"
+  },
+  "seed": 2026,
+  "profile": "adversarial",
+  "strategy": "max_values",
+  "requested_count": 20,
+  "executed_comparisons": 0,
+  "cobol_runs_total_incl_shrinking": 0,
+  "verdict_counts": {},
+  "passed": 0,
+  "failed": 0,
+  "duration_seconds": 0.06,
+  "stop_reason": "memory: 689 MB free < 700 MB",
+  "min_free_mb_seen": 689,
+  "strategy_coverage": {
+    "valid_random": {
+      "cases": 0,
+      "match": 0,
+      "differ": 0
+    },
+    "halfcent_disc": {
+      "cases": 0,
+      "match": 0,
+      "differ": 0
+    },
+    "halfcent_tax": {
+      "cases": 0,
+      "match": 0,
+      "differ": 0
+    },
+    "boundary_subtotal": {
+      "cases": 0,
+      "match": 0,
+      "differ": 0
+    },
+    "zero_qty": {
+      "cases": 0,
+      "match": 0,
+      "differ": 0
+    },
+    "zero_price": {
+      "cases": 0,
+      "match": 0,
+      "differ": 0
+    },
+    "empty_customer_recovery": {
+      "cases": 0,
+      "match": 0,
+      "differ": 0
+    },
+    "max_fields": {
+      "cases": 0,
+      "match": 0,
+      "differ": 0
+    },
+    "wide_line_total": {
+      "cases": 0,
+      "match": 0,
+      "differ": 0
+    },
+    "wide_grand_total": {
+      "cases": 0,
+      "match": 0,
+      "differ": 0
+    },
+    "leading_space_text": {
+      "cases": 0,
+      "match": 0,
+      "differ": 0
+    },
+    "junk_numeric": {
+      "cases": 0,
+      "match": 0,
+      "differ": 0
+    },
+    "count_more": {
+      "cases": 0,
+      "match": 0,
+      "differ": 0
+    },
+    "count_less": {
+      "cases": 0,
+      "match": 0,
+      "differ": 0
+    },
+    "blank_or_unknown": {
+      "cases": 0,
+      "match": 0,
+      "differ": 0
+    },
+    "zero_count": {
+      "cases": 0,
+      "match": 0,
+      "differ": 0
+    },
+    "short_record": {
+      "cases": 0,
+      "match": 0,
+      "differ": 0
+    },
+    "truncated_eof": {
+      "cases": 0,
+      "match": 0,
+      "differ": 0
+    }
+  },
+  "not_applicable": {
+    "comp3_packed_decimal": "invoice.cob declares no COMP-3 fields",
+    "signed_fields": "invoice.cob declares no PIC S fields; NUMVAL results are moved to unsigned fields",
+    "on_size_error": "invoice.cob has no ON SIZE ERROR clauses"
+  },
+  "failing_cases": [],
+  "first_counterexample_by_category": {},
+  "limitations": [
+    "Bounded, seeded sample: agreement on these cases is not proof of equivalence on all inputs.",
+    "Only CR/LF line terminators are stripped before comparison."
+  ],
+  "reproduce": "python fuzz\\run_fuzz.py --seed 2026 --count 20 --profile adversarial --strategy max_values --stop-on none"
+}

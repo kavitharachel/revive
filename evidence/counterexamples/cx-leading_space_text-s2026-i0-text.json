@@ -1,0 +1,84 @@
+{
+  "category": "TEXT",
+  "seed": 2026,
+  "case_index": 0,
+  "profile": "adversarial",
+  "strategy_tags": [
+    "leading_space_text",
+    "leading_space_text",
+    "leading_space_text"
+  ],
+  "original_record_count": 6,
+  "shrunk_record_count": 2,
+  "shrink_oracle_runs": 16,
+  "input_records": [
+    "H204073CUSTOMER                      0192290000                                 ",
+    "I  Gadget            000100004154                                               "
+  ],
+  "verdict": "TEXT",
+  "differing_fields": [
+    {
+      "cobol_line_no": 10,
+      "python_line_no": 10,
+      "cobol": "    Gadget  qty=0001  total=     41.54",
+      "python": "      Gadget  qty=0001  total=     41.54",
+      "kind": "item",
+      "fields": {
+        "desc": {
+          "cobol": "Gadget",
+          "python": "  Gadget",
+          "category": "TEXT"
+        }
+      },
+      "category": "TEXT"
+    }
+  ],
+  "cobol_output": [
+    "--------------------------------------------------------------------------------",
+    "  REVIVE INVOICE PROCESSING SYSTEM",
+    "  Kiroween 2026 -- Resurrection Category",
+    "--------------------------------------------------------------------------------",
+    "--------------------------------------------------------------------------------",
+    "  Invoice: 204073  Customer: CUSTOMER",
+    "  Discount: 92.29%",
+    "  Tax rate:  0.00%",
+    "  Items:",
+    "    Gadget  qty=0001  total=     41.54",
+    "  Subtotal:             41.54",
+    "  Discount amount:      38.34",
+    "  After discount:        3.20",
+    "  Tax amount:            0.00",
+    "  TOTAL:                 3.20",
+    "--------------------------------------------------------------------------------",
+    "  GRAND TOTAL (   1 invoices):       3.20",
+    "  Errors/warnings:    0",
+    "--------------------------------------------------------------------------------"
+  ],
+  "python_output": [
+    "--------------------------------------------------------------------------------",
+    "  REVIVE INVOICE PROCESSING SYSTEM",
+    "  Kiroween 2026 -- Resurrection Category",
+    "--------------------------------------------------------------------------------",
+    "--------------------------------------------------------------------------------",
+    "  Invoice: 204073  Customer: CUSTOMER",
+    "  Discount: 92.29%",
+    "  Tax rate:  0.00%",
+    "  Items:",
+    "      Gadget  qty=0001  total=     41.54",
+    "  Subtotal:             41.54",
+    "  Discount amount:      38.34",
+    "  After discount:        3.20",
+    "  Tax amount:            0.00",
+    "  TOTAL:                 3.20",
+    "--------------------------------------------------------------------------------",
+    "  GRAND TOTAL (   1 invoices):       3.20",
+    "  Errors/warnings:    0",
+    "--------------------------------------------------------------------------------"
+  ],
+  "cobol_error": null,
+  "python_error": null,
+  "original_verdict": "TEXT",
+  "replay": "python fuzz\\replay.py evidence\\counterexamples\\cx-leading_space_text-s2026-i0-text.dat",
+  "regenerate": "python fuzz\\run_fuzz.py --seed 2026 --profile adversarial --strategy leading_space_text --only-index 0 --no-save",
+  "dat_file": "evidence\\counterexamples\\cx-leading_space_text-s2026-i0-text.dat"
+}

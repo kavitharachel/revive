@@ -1,0 +1,14 @@
+{
+  "enabled": true,
+  "name": "REVIVE: verify port against the COBOL oracle",
+  "description": "When the Python port or the trace engine is edited, re-verify it against the compiled GnuCOBOL binary in a scratch copy. Never accept an expected value that did not come from the COBOL oracle.",
+  "version": "1",
+  "when": {
+    "type": "fileEdited",
+    "patterns": ["python/*.py", "fuzz/*.py", "mutations/*.py"]
+  },
+  "then": {
+    "type": "askAgent",
+    "prompt": "A REVIVE source file changed. Run `python scripts\\verify_all.py` from the project root (it copies the project to a scratch folder, runs each test file sequentially and checks protected-file hashes). Report the per-file results and any changed protected hashes. Do not edit cobol/invoice.cob, golden/ files or the four baseline test files. If a test fails, explain which discrepancy rule (D1-D9 in evidence/discrepancy-register.md) is involved before proposing any fix, and require human approval before changing python/invoice.py."
+  }
+}

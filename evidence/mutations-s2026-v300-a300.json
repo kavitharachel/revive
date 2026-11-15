@@ -1,0 +1,1409 @@
+{
+  "tool": "REVIVE mutations/run_mutations.py",
+  "observed": true,
+  "seed": 2026,
+  "invoice_py_sha256": "dce78070c4b2572f1b66642a1ac50c1647a621d7080e85466ed317adb58d5c05",
+  "corpus": {
+    "agreeing_cases": 411,
+    "excluded_known_divergence": {
+      "valid": 27,
+      "adversarial": 162
+    },
+    "requested": {
+      "valid": 300,
+      "adversarial": 300
+    }
+  },
+  "cobol_runs": 837,
+  "stop_reason": "completed",
+  "counts": {
+    "KILLED": 14,
+    "SURVIVED": 3,
+    "EQUIVALENT": 2,
+    "INVALID": 0,
+    "UNEXECUTED": 0
+  },
+  "mutation_score": {
+    "killed": 14,
+    "non_equivalent_valid": 17,
+    "percent": 82.4,
+    "formula": "killed / (killed + survived) x 100"
+  },
+  "duration_seconds": 70.62,
+  "mutants": [
+    {
+      "id": "M1",
+      "family": "rounding",
+      "name": "HALF_UP -> HALF_EVEN",
+      "patches": [
+        {
+          "old": "    return value.quantize(CENT, rounding=ROUND_HALF_UP)",
+          "new": "    return value.quantize(CENT, rounding=ROUND_HALF_EVEN)"
+        }
+      ],
+      "expected_equivalent": null,
+      "killed_by_golden": [
+        "rounding"
+      ],
+      "fuzz_cases_killing": 137,
+      "fuzz_cases_total": 411,
+      "status": "KILLED",
+      "counterexample": {
+        "source_case": "valid seed 2026 index 4",
+        "original_records": 2,
+        "shrunk_records": 2,
+        "shrink_oracle_runs": 6,
+        "input_records": [
+          "H616401CUSTOMER                      0135898504                                 ",
+          "IITEM                000100045000                                               "
+        ],
+        "diffs_mutant_vs_cobol": [
+          {
+            "cobol_line_no": 12,
+            "python_line_no": 12,
+            "cobol": "  Discount amount:     161.51",
+            "python": "  Discount amount:     161.50",
+            "kind": "discount_amount",
+            "fields": {
+              "discount_amount": {
+                "cobol": "    161.51",
+                "python": "    161.50",
+                "category": "FINANCIAL",
+                "delta_python_minus_cobol": "-0.01"
+              }
+            },
+            "category": "FINANCIAL"
+          },
+          {
+            "cobol_line_no": 13,
+            "python_line_no": 13,
+            "cobol": "  After discount:      288.49",
+            "python": "  After discount:      288.50",
+            "kind": "after_discount",
+            "fields": {
+              "after_discount": {
+                "cobol": "    288.49",
+                "python": "    288.50",
+                "category": "FINANCIAL",
+                "delta_python_minus_cobol": "0.01"
+              }
+            },
+            "category": "FINANCIAL"
+          },
+          {
+            "cobol_line_no": 14,
+            "python_line_no": 14,
+            "cobol": "  Tax amount:          245.33",
+            "python": "  Tax amount:          245.34",
+            "kind": "tax_amount",
+            "fields": {
+              "tax_amount": {
+                "cobol": "    245.33",
+                "python": "    245.34",
+                "category": "FINANCIAL",
+                "delta_python_minus_cobol": "0.01"
+              }
+            },
+            "category": "FINANCIAL"
+          },
+          {
+            "cobol_line_no": 15,
+            "python_line_no": 15,
+            "cobol": "  TOTAL:               533.82",
+            "python": "  TOTAL:               533.84",
+            "kind": "total",
+            "fields": {
+              "total": {
+                "cobol": "    533.82",
+                "python": "    533.84",
+                "category": "FINANCIAL",
+                "delta_python_minus_cobol": "0.02"
+              }
+            },
+            "category": "FINANCIAL"
+          },
+          {
+            "cobol_line_no": 17,
+            "python_line_no": 17,
+            "cobol": "  GRAND TOTAL (   1 invoices):     533.82",
+            "python": "  GRAND TOTAL (   1 invoices):     533.84",
+            "kind": "grand",
+            "fields": {
+              "grand_total": {
+                "cobol": "    533.82",
+                "python": "    533.84",
+                "category": "FINANCIAL",
+                "delta_python_minus_cobol": "0.02"
+              }
+            },
+            "category": "FINANCIAL"
+          }
+        ],
+        "file": "evidence\\counterexamples\\mut-M1-s2026.dat"
+      }
+    },
+    {
+      "id": "M2",
+      "family": "discount",
+      "name": "Discount subtracted twice",
+      "patches": [
+        {
+          "old": "    disc_subtotal = _round(subtotal - disc_amount)",
+          "new": "    disc_subtotal = _round(subtotal - disc_amount - disc_amount)"
+        }
+      ],
+      "expected_equivalent": null,
+      "killed_by_golden": [
+        "basic",
+        "edge",
+        "invalid",
+        "rounding"
+      ],
+      "fuzz_cases_killing": 400,
+      "fuzz_cases_total": 411,
+      "status": "KILLED",
+      "counterexample": {
+        "source_case": "valid seed 2026 index 0",
+        "original_records": 6,
+        "shrunk_records": 2,
+        "shrink_oracle_runs": 16,
+        "input_records": [
+          "H204073CUSTOMER                      0164520134                                 ",
+          "IITEM                000199999998                                               "
+        ],
+        "diffs_mutant_vs_cobol": [
+          {
+            "cobol_line_no": 13,
+            "python_line_no": 13,
+            "cobol": "  After discount:   354799.99",
+            "python": "  After discount:  -290400.00",
+            "kind": "after_discount",
+            "fields": {
+              "after_discount": {
+                "cobol": " 354799.99",
+                "python": "-290400.00",
+                "category": "FINANCIAL",
+                "delta_python_minus_cobol": "-645199.99"
+              }
+            },
+            "category": "FINANCIAL"
+          },
+          {
+            "cobol_line_no": 14,
+            "python_line_no": 14,
+            "cobol": "  Tax amount:         4754.32",
+            "python": "  Tax amount:        -3891.36",
+            "kind": "tax_amount",
+            "fields": {
+              "tax_amount": {
+                "cobol": "   4754.32",
+                "python": "  -3891.36",
+                "category": "FINANCIAL",
+                "delta_python_minus_cobol": "-8645.68"
+              }
+            },
+            "category": "FINANCIAL"
+          },
+          {
+            "cobol_line_no": 15,
+            "python_line_no": 15,
+            "cobol": "  TOTAL:            359554.31",
+            "python": "  TOTAL:           -294291.36",
+            "kind": "total",
+            "fields": {
+              "total": {
+                "cobol": " 359554.31",
+                "python": "-294291.36",
+                "category": "FINANCIAL",
+                "delta_python_minus_cobol": "-653845.67"
+              }
+            },
+            "category": "FINANCIAL"
+          },
+          {
+            "cobol_line_no": 17,
+            "python_line_no": 17,
+            "cobol": "  GRAND TOTAL (   1 invoices):  359554.31",
+            "python": "  GRAND TOTAL (   1 invoices): -294291.36",
+            "kind": "grand",
+            "fields": {
+              "grand_total": {
+                "cobol": " 359554.31",
+                "python": "-294291.36",
+                "category": "FINANCIAL",
+                "delta_python_minus_cobol": "-653845.67"
+              }
+            },
+            "category": "FINANCIAL"
+          }
+        ],
+        "file": "evidence\\counterexamples\\mut-M2-s2026.dat"
+      }
+    },
+    {
+      "id": "M3",
+      "family": "tax",
+      "name": "Tax on gross subtotal (before discount)",
+      "patches": [
+        {
+          "old": "    tax_amount    = _round(disc_subtotal * tax_rate / Decimal(100))",
+          "new": "    tax_amount    = _round(subtotal * tax_rate / Decimal(100))"
+        }
+      ],
+      "expected_equivalent": null,
+      "killed_by_golden": [
+        "basic",
+        "edge",
+        "invalid"
+      ],
+      "fuzz_cases_killing": 400,
+      "fuzz_cases_total": 411,
+      "status": "KILLED",
+      "counterexample": {
+        "source_case": "valid seed 2026 index 0",
+        "original_records": 6,
+        "shrunk_records": 2,
+        "shrink_oracle_runs": 16,
+        "input_records": [
+          "H204073CUSTOMER                      0164520134                                 ",
+          "IITEM                000199999998                                               "
+        ],
+        "diffs_mutant_vs_cobol": [
+          {
+            "cobol_line_no": 14,
+            "python_line_no": 14,
+            "cobol": "  Tax amount:         4754.32",
+            "python": "  Tax amount:        13400.00",
+            "kind": "tax_amount",
+            "fields": {
+              "tax_amount": {
+                "cobol": "   4754.32",
+                "python": "  13400.00",
+                "category": "FINANCIAL",
+                "delta_python_minus_cobol": "8645.68"
+              }
+            },
+            "category": "FINANCIAL"
+          },
+          {
+            "cobol_line_no": 15,
+            "python_line_no": 15,
+            "cobol": "  TOTAL:            359554.31",
+            "python": "  TOTAL:            368199.99",
+            "kind": "total",
+            "fields": {
+              "total": {
+                "cobol": " 359554.31",
+                "python": " 368199.99",
+                "category": "FINANCIAL",
+                "delta_python_minus_cobol": "8645.68"
+              }
+            },
+            "category": "FINANCIAL"
+          },
+          {
+            "cobol_line_no": 17,
+            "python_line_no": 17,
+            "cobol": "  GRAND TOTAL (   1 invoices):  359554.31",
+            "python": "  GRAND TOTAL (   1 invoices):  368199.99",
+            "kind": "grand",
+            "fields": {
+              "grand_total": {
+                "cobol": " 359554.31",
+                "python": " 368199.99",
+                "category": "FINANCIAL",
+                "delta_python_minus_cobol": "8645.68"
+              }
+            },
+            "category": "FINANCIAL"
+          }
+        ],
+        "file": "evidence\\counterexamples\\mut-M3-s2026.dat"
+      }
+    },
+    {
+      "id": "M4",
+      "family": "total",
+      "name": "Invoice total omits tax",
+      "patches": [
+        {
+          "old": "    inv_total     = disc_subtotal + tax_amount",
+          "new": "    inv_total     = disc_subtotal"
+        }
+      ],
+      "expected_equivalent": null,
+      "killed_by_golden": [
+        "basic",
+        "edge",
+        "invalid"
+      ],
+      "fuzz_cases_killing": 400,
+      "fuzz_cases_total": 411,
+      "status": "KILLED",
+      "counterexample": {
+        "source_case": "valid seed 2026 index 0",
+        "original_records": 6,
+        "shrunk_records": 2,
+        "shrink_oracle_runs": 16,
+        "input_records": [
+          "H204073CUSTOMER                      0164520134                                 ",
+          "IITEM                000199999998                                               "
+        ],
+        "diffs_mutant_vs_cobol": [
+          {
+            "cobol_line_no": 15,
+            "python_line_no": 15,
+            "cobol": "  TOTAL:            359554.31",
+            "python": "  TOTAL:            354799.99",
+            "kind": "total",
+            "fields": {
+              "total": {
+                "cobol": " 359554.31",
+                "python": " 354799.99",
+                "category": "FINANCIAL",
+                "delta_python_minus_cobol": "-4754.32"
+              }
+            },
+            "category": "FINANCIAL"
+          },
+          {
+            "cobol_line_no": 17,
+            "python_line_no": 17,
+            "cobol": "  GRAND TOTAL (   1 invoices):  359554.31",
+            "python": "  GRAND TOTAL (   1 invoices):  354799.99",
+            "kind": "grand",
+            "fields": {
+              "grand_total": {
+                "cobol": " 359554.31",
+                "python": " 354799.99",
+                "category": "FINANCIAL",
+                "delta_python_minus_cobol": "-4754.32"
+              }
+            },
+            "category": "FINANCIAL"
+          }
+        ],
+        "file": "evidence\\counterexamples\\mut-M4-s2026.dat"
+      }
+    },
+    {
+      "id": "M5",
+      "family": "scaling",
+      "name": "Discount rate not divided by 100",
+      "patches": [
+        {
+          "old": "    disc_amount   = _round(subtotal * disc_rate / Decimal(100))",
+          "new": "    disc_amount   = _round(subtotal * disc_rate)"
+        }
+      ],
+      "expected_equivalent": null,
+      "killed_by_golden": [
+        "basic",
+        "edge",
+        "invalid",
+        "rounding"
+      ],
+      "fuzz_cases_killing": 400,
+      "fuzz_cases_total": 411,
+      "status": "KILLED",
+      "counterexample": {
+        "source_case": "valid seed 2026 index 0",
+        "original_records": 6,
+        "shrunk_records": 2,
+        "shrink_oracle_runs": 16,
+        "input_records": [
+          "H204073CUSTOMER                      0164520134                                 ",
+          "IITEM                000199999998                                               "
+        ],
+        "diffs_mutant_vs_cobol": [
+          {
+            "cobol_line_no": 12,
+            "python_line_no": 12,
+            "cobol": "  Discount amount:  645199.99",
+            "python": "  Discount amount: 64519998.71",
+            "kind": "discount_amount",
+            "fields": {
+              "discount_amount": {
+                "cobol": " 645199.99",
+                "python": "64519998.71",
+                "category": "FINANCIAL",
+                "delta_python_minus_cobol": "63874798.72"
+              }
+            },
+            "category": "FINANCIAL"
+          },
+          {
+            "cobol_line_no": 13,
+            "python_line_no": 13,
+            "cobol": "  After discount:   354799.99",
+            "python": "  After discount:  -63519998.73",
+            "kind": "after_discount",
+            "fields": {
+              "after_discount": {
+                "cobol": " 354799.99",
+                "python": "-63519998.73",
+                "category": "FINANCIAL",
+                "delta_python_minus_cobol": "-63874798.72"
+              }
+            },
+            "category": "FINANCIAL"
+          },
+          {
+            "cobol_line_no": 14,
+            "python_line_no": 14,
+            "cobol": "  Tax amount:         4754.32",
+            "python": "  Tax amount:      -851167.98",
+            "kind": "tax_amount",
+            "fields": {
+              "tax_amount": {
+                "cobol": "   4754.32",
+                "python": "-851167.98",
+                "category": "FINANCIAL",
+                "delta_python_minus_cobol": "-855922.30"
+              }
+            },
+            "category": "FINANCIAL"
+          },
+          {
+            "cobol_line_no": 15,
+            "python_line_no": 15,
+            "cobol": "  TOTAL:            359554.31",
+            "python": "  TOTAL:           -64371166.71",
+            "kind": "total",
+            "fields": {
+              "total": {
+                "cobol": " 359554.31",
+                "python": "-64371166.71",
+                "category": "FINANCIAL",
+                "delta_python_minus_cobol": "-64730721.02"
+              }
+            },
+            "category": "FINANCIAL"
+          },
+          {
+            "cobol_line_no": 17,
+            "python_line_no": 17,
+            "cobol": "  GRAND TOTAL (   1 invoices):  359554.31",
+            "python": "  GRAND TOTAL (   1 invoices): -64371166.71",
+            "kind": "grand",
+            "fields": {
+              "grand_total": {
+                "cobol": " 359554.31",
+                "python": "-64371166.71",
+                "category": "FINANCIAL",
+                "delta_python_minus_cobol": "-64730721.02"
+              }
+            },
+            "category": "FINANCIAL"
+          }
+        ],
+        "file": "evidence\\counterexamples\\mut-M5-s2026.dat"
+      }
+    },
+    {
+      "id": "M6",
+      "family": "rounding",
+      "name": "HALF_UP -> ROUND_DOWN (truncate)",
+      "patches": [
+        {
+          "old": "    return value.quantize(CENT, rounding=ROUND_HALF_UP)",
+          "new": "    return value.quantize(CENT, rounding=ROUND_DOWN)"
+        }
+      ],
+      "expected_equivalent": null,
+      "killed_by_golden": [
+        "basic",
+        "edge",
+        "rounding"
+      ],
+      "fuzz_cases_killing": 358,
+      "fuzz_cases_total": 411,
+      "status": "KILLED",
+      "counterexample": {
+        "source_case": "valid seed 2026 index 0",
+        "original_records": 6,
+        "shrunk_records": 2,
+        "shrink_oracle_runs": 16,
+        "input_records": [
+          "H204073CUSTOMER                      0164520134                                 ",
+          "IITEM                000199999998                                               "
+        ],
+        "diffs_mutant_vs_cobol": [
+          {
+            "cobol_line_no": 12,
+            "python_line_no": 12,
+            "cobol": "  Discount amount:  645199.99",
+            "python": "  Discount amount:  645199.98",
+            "kind": "discount_amount",
+            "fields": {
+              "discount_amount": {
+                "cobol": " 645199.99",
+                "python": " 645199.98",
+                "category": "FINANCIAL",
+                "delta_python_minus_cobol": "-0.01"
+              }
+            },
+            "category": "FINANCIAL"
+          },
+          {
+            "cobol_line_no": 13,
+            "python_line_no": 13,
+            "cobol": "  After discount:   354799.99",
+            "python": "  After discount:   354800.00",
+            "kind": "after_discount",
+            "fields": {
+              "after_discount": {
+                "cobol": " 354799.99",
+                "python": " 354800.00",
+                "category": "FINANCIAL",
+                "delta_python_minus_cobol": "0.01"
+              }
+            },
+            "category": "FINANCIAL"
+          },
+          {
+            "cobol_line_no": 15,
+            "python_line_no": 15,
+            "cobol": "  TOTAL:            359554.31",
+            "python": "  TOTAL:            359554.32",
+            "kind": "total",
+            "fields": {
+              "total": {
+                "cobol": " 359554.31",
+                "python": " 359554.32",
+                "category": "FINANCIAL",
+                "delta_python_minus_cobol": "0.01"
+              }
+            },
+            "category": "FINANCIAL"
+          },
+          {
+            "cobol_line_no": 17,
+            "python_line_no": 17,
+            "cobol": "  GRAND TOTAL (   1 invoices):  359554.31",
+            "python": "  GRAND TOTAL (   1 invoices):  359554.32",
+            "kind": "grand",
+            "fields": {
+              "grand_total": {
+                "cobol": " 359554.31",
+                "python": " 359554.32",
+                "category": "FINANCIAL",
+                "delta_python_minus_cobol": "0.01"
+              }
+            },
+            "category": "FINANCIAL"
+          }
+        ],
+        "file": "evidence\\counterexamples\\mut-M6-s2026.dat"
+      }
+    },
+    {
+      "id": "M7",
+      "family": "overflow",
+      "name": "PIC overflow guard removed",
+      "patches": [
+        {
+          "old": "        if subtotal > Decimal(\"999999.99\"):",
+          "new": "        if False:"
+        }
+      ],
+      "expected_equivalent": null,
+      "killed_by_golden": [],
+      "fuzz_cases_killing": 0,
+      "fuzz_cases_total": 411,
+      "status": "SURVIVED"
+    },
+    {
+      "id": "M8",
+      "family": "boundary",
+      "name": "Overflow guard > changed to >=",
+      "patches": [
+        {
+          "old": "        if subtotal > Decimal(\"999999.99\"):",
+          "new": "        if subtotal >= Decimal(\"999999.99\"):"
+        }
+      ],
+      "expected_equivalent": null,
+      "killed_by_golden": [],
+      "fuzz_cases_killing": 34,
+      "fuzz_cases_total": 411,
+      "status": "KILLED",
+      "counterexample": {
+        "source_case": "valid seed 2026 index 0",
+        "original_records": 6,
+        "shrunk_records": 2,
+        "shrink_oracle_runs": 12,
+        "input_records": [
+          "H204072CUSTOMER                      0141539772                                 ",
+          "IITEM                000333333333                                               "
+        ],
+        "diffs_mutant_vs_cobol": [
+          {
+            "cobol_line_no": 11,
+            "python_line_no": 11,
+            "cobol": "  Subtotal:         999999.99",
+            "python": "  OVERFLOW INV#204072: SUBTOTAL EXCEEDS MAX",
+            "kind": "subtotal|overflow",
+            "fields": {},
+            "category": "STRUCTURE"
+          },
+          {
+            "cobol_line_no": 12,
+            "python_line_no": null,
+            "cobol": "  Discount amount:  415300.00",
+            "python": null,
+            "kind": "discount_amount",
+            "fields": {},
+            "category": "STRUCTURE"
+          },
+          {
+            "cobol_line_no": 13,
+            "python_line_no": null,
+            "cobol": "  After discount:   584699.99",
+            "python": null,
+            "kind": "after_discount",
+            "fields": {},
+            "category": "STRUCTURE"
+          },
+          {
+            "cobol_line_no": 14,
+            "python_line_no": null,
+            "cobol": "  Tax amount:       571368.83",
+            "python": null,
+            "kind": "tax_amount",
+            "fields": {},
+            "category": "STRUCTURE"
+          },
+          {
+            "cobol_line_no": 15,
+            "python_line_no": null,
+            "cobol": "  TOTAL:           1156068.82",
+            "python": null,
+            "kind": "total",
+            "fields": {},
+            "category": "STRUCTURE"
+          },
+          {
+            "cobol_line_no": 17,
+            "python_line_no": 13,
+            "cobol": "  GRAND TOTAL (   1 invoices): 1156068.82",
+            "python": "  GRAND TOTAL (   0 invoices):       0.00",
+            "kind": "grand",
+            "fields": {
+              "grand_total": {
+                "cobol": "1156068.82",
+                "python": "      0.00",
+                "category": "FINANCIAL",
+                "delta_python_minus_cobol": "-1156068.82"
+              },
+              "invoice_count": {
+                "cobol": "   1",
+                "python": "   0",
+                "category": "FINANCIAL",
+                "delta_python_minus_cobol": "-1"
+              }
+            },
+            "category": "FINANCIAL"
+          },
+          {
+            "cobol_line_no": 18,
+            "python_line_no": 14,
+            "cobol": "  Errors/warnings:    0",
+            "python": "  Errors/warnings:    1",
+            "kind": "error_count",
+            "fields": {
+              "error_count": {
+                "cobol": "   0",
+                "python": "   1",
+                "category": "STATUS",
+                "delta_python_minus_cobol": "1"
+              }
+            },
+            "category": "STATUS"
+          }
+        ],
+        "file": "evidence\\counterexamples\\mut-M8-s2026.dat"
+      }
+    },
+    {
+      "id": "M9",
+      "family": "validation",
+      "name": "Empty-customer validation removed",
+      "patches": [
+        {
+          "old": "        if not customer_trimmed:",
+          "new": "        if False:"
+        }
+      ],
+      "expected_equivalent": null,
+      "killed_by_golden": [
+        "invalid"
+      ],
+      "fuzz_cases_killing": 42,
+      "fuzz_cases_total": 411,
+      "status": "KILLED",
+      "counterexample": {
+        "source_case": "valid seed 2026 index 6",
+        "original_records": 12,
+        "shrunk_records": 1,
+        "shrink_oracle_runs": 6,
+        "input_records": [
+          "H681718                              0100000000                                 "
+        ],
+        "diffs_mutant_vs_cobol": [
+          {
+            "cobol_line_no": 5,
+            "python_line_no": null,
+            "cobol": "  ERROR INV#681718: EMPTY CUSTOMER NAME -- SKIPPED",
+            "python": null,
+            "kind": "error",
+            "fields": {},
+            "category": "STRUCTURE"
+          },
+          {
+            "cobol_line_no": 7,
+            "python_line_no": 6,
+            "cobol": "  GRAND TOTAL (   0 invoices):       0.00",
+            "python": "  Invoice: 681718  Customer: ",
+            "kind": "grand|invoice",
+            "fields": {},
+            "category": "STRUCTURE"
+          },
+          {
+            "cobol_line_no": 8,
+            "python_line_no": 7,
+            "cobol": "  Errors/warnings:    1",
+            "python": "  Discount:  0.00%",
+            "kind": "error_count|disc_rate",
+            "fields": {},
+            "category": "STRUCTURE"
+          },
+          {
+            "cobol_line_no": null,
+            "python_line_no": 8,
+            "cobol": null,
+            "python": "  Tax rate:  0.00%",
+            "kind": "tax_rate",
+            "fields": {},
+            "category": "STRUCTURE"
+          },
+          {
+            "cobol_line_no": null,
+            "python_line_no": 9,
+            "cobol": null,
+            "python": "  Items:",
+            "kind": "items_hdr",
+            "fields": {},
+            "category": "STRUCTURE"
+          },
+          {
+            "cobol_line_no": null,
+            "python_line_no": 10,
+            "cobol": null,
+            "python": "  Subtotal:              0.00",
+            "kind": "subtotal",
+            "fields": {},
+            "category": "STRUCTURE"
+          },
+          {
+            "cobol_line_no": null,
+            "python_line_no": 11,
+            "cobol": null,
+            "python": "  Discount amount:       0.00",
+            "kind": "discount_amount",
+            "fields": {},
+            "category": "STRUCTURE"
+          },
+          {
+            "cobol_line_no": null,
+            "python_line_no": 12,
+            "cobol": null,
+            "python": "  After discount:        0.00",
+            "kind": "after_discount",
+            "fields": {},
+            "category": "STRUCTURE"
+          }
+        ],
+        "file": "evidence\\counterexamples\\mut-M9-s2026.dat"
+      }
+    },
+    {
+      "id": "M10",
+      "family": "validation",
+      "name": "Zero-quantity validation removed",
+      "patches": [
+        {
+          "old": "    if qty == 0:",
+          "new": "    if False:"
+        }
+      ],
+      "expected_equivalent": null,
+      "killed_by_golden": [
+        "invalid"
+      ],
+      "fuzz_cases_killing": 53,
+      "fuzz_cases_total": 411,
+      "status": "KILLED",
+      "counterexample": {
+        "source_case": "valid seed 2026 index 5",
+        "original_records": 7,
+        "shrunk_records": 3,
+        "shrink_oracle_runs": 28,
+        "input_records": [
+          "H553655CUSTOMER                      0294921609                                 ",
+          "IITEM                000000032800                                               ",
+          "IITEM                000100034875                                               "
+        ],
+        "diffs_mutant_vs_cobol": [
+          {
+            "cobol_line_no": 10,
+            "python_line_no": 10,
+            "cobol": "    WARN: 'ITEM' QTY=0, SKIPPED",
+            "python": "    ITEM  qty=0000  total=      0.00",
+            "kind": "warn|item",
+            "fields": {},
+            "category": "STRUCTURE"
+          }
+        ],
+        "file": "evidence\\counterexamples\\mut-M10-s2026.dat"
+      }
+    },
+    {
+      "id": "M11",
+      "family": "record-count",
+      "name": "Item count off by one (reads one fewer item)",
+      "patches": [
+        {
+          "old": "        for _ in range(hdr[\"item_count\"]):\n            if i >= len(records):",
+          "new": "        for _ in range(hdr[\"item_count\"] - 1):\n            if i >= len(records):"
+        }
+      ],
+      "expected_equivalent": null,
+      "killed_by_golden": [
+        "basic",
+        "edge",
+        "invalid",
+        "rounding"
+      ],
+      "fuzz_cases_killing": 407,
+      "fuzz_cases_total": 411,
+      "status": "KILLED",
+      "counterexample": {
+        "source_case": "valid seed 2026 index 0",
+        "original_records": 6,
+        "shrunk_records": 2,
+        "shrink_oracle_runs": 16,
+        "input_records": [
+          "H204073CUSTOMER                      0164520134                                 ",
+          "IITEM                000199999998                                               "
+        ],
+        "diffs_mutant_vs_cobol": [
+          {
+            "cobol_line_no": 10,
+            "python_line_no": 10,
+            "cobol": "    ITEM  qty=0001  total= 999999.98",
+            "python": "  Subtotal:              0.00",
+            "kind": "item|subtotal",
+            "fields": {},
+            "category": "STRUCTURE"
+          },
+          {
+            "cobol_line_no": 11,
+            "python_line_no": 11,
+            "cobol": "  Subtotal:         999999.98",
+            "python": "  Discount amount:       0.00",
+            "kind": "subtotal|discount_amount",
+            "fields": {},
+            "category": "STRUCTURE"
+          },
+          {
+            "cobol_line_no": 12,
+            "python_line_no": 12,
+            "cobol": "  Discount amount:  645199.99",
+            "python": "  After discount:        0.00",
+            "kind": "discount_amount|after_discount",
+            "fields": {},
+            "category": "STRUCTURE"
+          },
+          {
+            "cobol_line_no": 13,
+            "python_line_no": 13,
+            "cobol": "  After discount:   354799.99",
+            "python": "  Tax amount:            0.00",
+            "kind": "after_discount|tax_amount",
+            "fields": {},
+            "category": "STRUCTURE"
+          },
+          {
+            "cobol_line_no": 14,
+            "python_line_no": 14,
+            "cobol": "  Tax amount:         4754.32",
+            "python": "  TOTAL:                 0.00",
+            "kind": "tax_amount|total",
+            "fields": {},
+            "category": "STRUCTURE"
+          },
+          {
+            "cobol_line_no": 15,
+            "python_line_no": null,
+            "cobol": "  TOTAL:            359554.31",
+            "python": null,
+            "kind": "total",
+            "fields": {},
+            "category": "STRUCTURE"
+          },
+          {
+            "cobol_line_no": 17,
+            "python_line_no": 16,
+            "cobol": "  GRAND TOTAL (   1 invoices):  359554.31",
+            "python": "  GRAND TOTAL (   1 invoices):       0.00",
+            "kind": "grand",
+            "fields": {
+              "grand_total": {
+                "cobol": " 359554.31",
+                "python": "      0.00",
+                "category": "FINANCIAL",
+                "delta_python_minus_cobol": "-359554.31"
+              }
+            },
+            "category": "FINANCIAL"
+          }
+        ],
+        "file": "evidence\\counterexamples\\mut-M11-s2026.dat"
+      }
+    },
+    {
+      "id": "M12",
+      "family": "record-type",
+      "name": "Non-item record accepted as an item",
+      "patches": [
+        {
+          "old": "            if not rec or rec[0] != \"I\":\n                break",
+          "new": "            if not rec:\n                break"
+        }
+      ],
+      "expected_equivalent": null,
+      "killed_by_golden": [],
+      "fuzz_cases_killing": 0,
+      "fuzz_cases_total": 411,
+      "status": "SURVIVED"
+    },
+    {
+      "id": "M13",
+      "family": "recovery",
+      "name": "Processing stops after an invalid invoice",
+      "patches": [
+        {
+          "old": "            continue\n\n        # Validate: discount > 100%",
+          "new": "            break\n\n        # Validate: discount > 100%"
+        }
+      ],
+      "expected_equivalent": null,
+      "killed_by_golden": [
+        "invalid"
+      ],
+      "fuzz_cases_killing": 42,
+      "fuzz_cases_total": 411,
+      "status": "KILLED",
+      "counterexample": {
+        "source_case": "valid seed 2026 index 6",
+        "original_records": 12,
+        "shrunk_records": 3,
+        "shrink_oracle_runs": 29,
+        "input_records": [
+          "H681718                              0100000000                                 ",
+          "H681719CUSTOMER                      0109592203                                 ",
+          "IITEM                000700028671                                               "
+        ],
+        "diffs_mutant_vs_cobol": [
+          {
+            "cobol_line_no": 7,
+            "python_line_no": 7,
+            "cobol": "  Invoice: 681719  Customer: CUSTOMER",
+            "python": "  GRAND TOTAL (   0 invoices):       0.00",
+            "kind": "invoice|grand",
+            "fields": {},
+            "category": "STRUCTURE"
+          },
+          {
+            "cobol_line_no": 8,
+            "python_line_no": null,
+            "cobol": "  Discount:  9.59%",
+            "python": null,
+            "kind": "disc_rate",
+            "fields": {},
+            "category": "STRUCTURE"
+          },
+          {
+            "cobol_line_no": 9,
+            "python_line_no": null,
+            "cobol": "  Tax rate: 22.03%",
+            "python": null,
+            "kind": "tax_rate",
+            "fields": {},
+            "category": "STRUCTURE"
+          },
+          {
+            "cobol_line_no": 10,
+            "python_line_no": null,
+            "cobol": "  Items:",
+            "python": null,
+            "kind": "items_hdr",
+            "fields": {},
+            "category": "STRUCTURE"
+          },
+          {
+            "cobol_line_no": 11,
+            "python_line_no": null,
+            "cobol": "    ITEM  qty=0007  total=   2006.97",
+            "python": null,
+            "kind": "item",
+            "fields": {},
+            "category": "STRUCTURE"
+          },
+          {
+            "cobol_line_no": 12,
+            "python_line_no": null,
+            "cobol": "  Subtotal:           2006.97",
+            "python": null,
+            "kind": "subtotal",
+            "fields": {},
+            "category": "STRUCTURE"
+          },
+          {
+            "cobol_line_no": 13,
+            "python_line_no": null,
+            "cobol": "  Discount amount:     192.47",
+            "python": null,
+            "kind": "discount_amount",
+            "fields": {},
+            "category": "STRUCTURE"
+          },
+          {
+            "cobol_line_no": 14,
+            "python_line_no": null,
+            "cobol": "  After discount:     1814.50",
+            "python": null,
+            "kind": "after_discount",
+            "fields": {},
+            "category": "STRUCTURE"
+          }
+        ],
+        "file": "evidence\\counterexamples\\mut-M13-s2026.dat"
+      }
+    },
+    {
+      "id": "M14",
+      "family": "accumulator",
+      "name": "Grand total overwritten instead of accumulated",
+      "patches": [
+        {
+          "old": "        grand_total += inv_total",
+          "new": "        grand_total = inv_total"
+        }
+      ],
+      "expected_equivalent": null,
+      "killed_by_golden": [
+        "basic",
+        "edge",
+        "invalid",
+        "rounding"
+      ],
+      "fuzz_cases_killing": 228,
+      "fuzz_cases_total": 411,
+      "status": "KILLED",
+      "counterexample": {
+        "source_case": "valid seed 2026 index 0",
+        "original_records": 6,
+        "shrunk_records": 4,
+        "shrink_oracle_runs": 24,
+        "input_records": [
+          "H204072CUSTOMER                      0141539772                                 ",
+          "IITEM                000333333333                                               ",
+          "H204073CUSTOMER                      0164520134                                 ",
+          "IITEM                000199999998                                               "
+        ],
+        "diffs_mutant_vs_cobol": [
+          {
+            "cobol_line_no": 28,
+            "python_line_no": 28,
+            "cobol": "  GRAND TOTAL (   2 invoices): 1515623.13",
+            "python": "  GRAND TOTAL (   2 invoices):  359554.31",
+            "kind": "grand",
+            "fields": {
+              "grand_total": {
+                "cobol": "1515623.13",
+                "python": " 359554.31",
+                "category": "FINANCIAL",
+                "delta_python_minus_cobol": "-1156068.82"
+              }
+            },
+            "category": "FINANCIAL"
+          }
+        ],
+        "file": "evidence\\counterexamples\\mut-M14-s2026.dat"
+      }
+    },
+    {
+      "id": "M15",
+      "family": "rounding",
+      "name": "Discount amount not rounded (intermediate precision)",
+      "patches": [
+        {
+          "old": "    disc_amount   = _round(subtotal * disc_rate / Decimal(100))",
+          "new": "    disc_amount   = (subtotal * disc_rate / Decimal(100))"
+        }
+      ],
+      "expected_equivalent": null,
+      "killed_by_golden": [
+        "rounding"
+      ],
+      "fuzz_cases_killing": 135,
+      "fuzz_cases_total": 411,
+      "status": "KILLED",
+      "counterexample": {
+        "source_case": "valid seed 2026 index 1",
+        "original_records": 2,
+        "shrunk_records": 2,
+        "shrink_oracle_runs": 6,
+        "input_records": [
+          "H773952CUSTOMER                      0195755427                                 ",
+          "IITEM                000100029000                                               "
+        ],
+        "diffs_mutant_vs_cobol": [
+          {
+            "cobol_line_no": 13,
+            "python_line_no": 13,
+            "cobol": "  After discount:       12.32",
+            "python": "  After discount:       12.33",
+            "kind": "after_discount",
+            "fields": {
+              "after_discount": {
+                "cobol": "     12.32",
+                "python": "     12.33",
+                "category": "FINANCIAL",
+                "delta_python_minus_cobol": "0.01"
+              }
+            },
+            "category": "FINANCIAL"
+          },
+          {
+            "cobol_line_no": 15,
+            "python_line_no": 15,
+            "cobol": "  TOTAL:                19.01",
+            "python": "  TOTAL:                19.02",
+            "kind": "total",
+            "fields": {
+              "total": {
+                "cobol": "     19.01",
+                "python": "     19.02",
+                "category": "FINANCIAL",
+                "delta_python_minus_cobol": "0.01"
+              }
+            },
+            "category": "FINANCIAL"
+          },
+          {
+            "cobol_line_no": 17,
+            "python_line_no": 17,
+            "cobol": "  GRAND TOTAL (   1 invoices):      19.01",
+            "python": "  GRAND TOTAL (   1 invoices):      19.02",
+            "kind": "grand",
+            "fields": {
+              "grand_total": {
+                "cobol": "     19.01",
+                "python": "     19.02",
+                "category": "FINANCIAL",
+                "delta_python_minus_cobol": "0.01"
+              }
+            },
+            "category": "FINANCIAL"
+          }
+        ],
+        "file": "evidence\\counterexamples\\mut-M15-s2026.dat"
+      }
+    },
+    {
+      "id": "M16",
+      "family": "truncation",
+      "name": "Line total truncated instead of rounded",
+      "patches": [
+        {
+          "old": "    line_total = _round(Decimal(qty) * unit_price)",
+          "new": "    line_total = (Decimal(qty) * unit_price).quantize(CENT, rounding=ROUND_DOWN)"
+        }
+      ],
+      "expected_equivalent": "qty is an integer and unit_price = price_int/100 has at most 2 decimal places, so qty*unit_price is always exact to the cent; rounding mode cannot change it.",
+      "killed_by_golden": [],
+      "fuzz_cases_killing": 0,
+      "fuzz_cases_total": 411,
+      "status": "EQUIVALENT"
+    },
+    {
+      "id": "M17",
+      "family": "implied-decimal",
+      "name": "Implied decimal shifted (price / 10)",
+      "patches": [
+        {
+          "old": "    unit_price = Decimal(price_int) / Decimal(100)",
+          "new": "    unit_price = Decimal(price_int) / Decimal(10)"
+        }
+      ],
+      "expected_equivalent": null,
+      "killed_by_golden": [
+        "basic",
+        "edge",
+        "invalid",
+        "rounding"
+      ],
+      "fuzz_cases_killing": 400,
+      "fuzz_cases_total": 411,
+      "status": "KILLED",
+      "counterexample": {
+        "source_case": "valid seed 2026 index 0",
+        "original_records": 6,
+        "shrunk_records": 2,
+        "shrink_oracle_runs": 16,
+        "input_records": [
+          "H204073CUSTOMER                      0164520134                                 ",
+          "IITEM                000199999998                                               "
+        ],
+        "diffs_mutant_vs_cobol": [
+          {
+            "cobol_line_no": 10,
+            "python_line_no": 10,
+            "cobol": "    ITEM  qty=0001  total= 999999.98",
+            "python": "    ITEM  qty=0001  total=9999999.80",
+            "kind": "item",
+            "fields": {
+              "line_total": {
+                "cobol": " 999999.98",
+                "python": "9999999.80",
+                "category": "FINANCIAL",
+                "delta_python_minus_cobol": "8999999.82"
+              }
+            },
+            "category": "FINANCIAL"
+          },
+          {
+            "cobol_line_no": 11,
+            "python_line_no": 11,
+            "cobol": "  Subtotal:         999999.98",
+            "python": "  OVERFLOW INV#204073: SUBTOTAL EXCEEDS MAX",
+            "kind": "subtotal|overflow",
+            "fields": {},
+            "category": "STRUCTURE"
+          },
+          {
+            "cobol_line_no": 12,
+            "python_line_no": null,
+            "cobol": "  Discount amount:  645199.99",
+            "python": null,
+            "kind": "discount_amount",
+            "fields": {},
+            "category": "STRUCTURE"
+          },
+          {
+            "cobol_line_no": 13,
+            "python_line_no": null,
+            "cobol": "  After discount:   354799.99",
+            "python": null,
+            "kind": "after_discount",
+            "fields": {},
+            "category": "STRUCTURE"
+          },
+          {
+            "cobol_line_no": 14,
+            "python_line_no": null,
+            "cobol": "  Tax amount:         4754.32",
+            "python": null,
+            "kind": "tax_amount",
+            "fields": {},
+            "category": "STRUCTURE"
+          },
+          {
+            "cobol_line_no": 15,
+            "python_line_no": null,
+            "cobol": "  TOTAL:            359554.31",
+            "python": null,
+            "kind": "total",
+            "fields": {},
+            "category": "STRUCTURE"
+          },
+          {
+            "cobol_line_no": 17,
+            "python_line_no": 13,
+            "cobol": "  GRAND TOTAL (   1 invoices):  359554.31",
+            "python": "  GRAND TOTAL (   0 invoices):       0.00",
+            "kind": "grand",
+            "fields": {
+              "grand_total": {
+                "cobol": " 359554.31",
+                "python": "      0.00",
+                "category": "FINANCIAL",
+                "delta_python_minus_cobol": "-359554.31"
+              },
+              "invoice_count": {
+                "cobol": "   1",
+                "python": "   0",
+                "category": "FINANCIAL",
+                "delta_python_minus_cobol": "-1"
+              }
+            },
+            "category": "FINANCIAL"
+          },
+          {
+            "cobol_line_no": 18,
+            "python_line_no": 14,
+            "cobol": "  Errors/warnings:    0",
+            "python": "  Errors/warnings:    1",
+            "kind": "error_count",
+            "fields": {
+              "error_count": {
+                "cobol": "   0",
+                "python": "   1",
+                "category": "STATUS",
+                "delta_python_minus_cobol": "1"
+              }
+            },
+            "category": "STATUS"
+          }
+        ],
+        "file": "evidence\\counterexamples\\mut-M17-s2026.dat"
+      }
+    },
+    {
+      "id": "M18",
+      "family": "validation",
+      "name": "Discount > 100% validation removed",
+      "patches": [
+        {
+          "old": "        if hdr[\"disc_rate\"] > Decimal(100):",
+          "new": "        if False:"
+        }
+      ],
+      "expected_equivalent": "The discount field is 4 characters, so int() yields at most 9999 and disc_rate at most 99.99; the > 100 branch is unreachable for any record.",
+      "killed_by_golden": [],
+      "fuzz_cases_killing": 0,
+      "fuzz_cases_total": 411,
+      "status": "EQUIVALENT"
+    },
+    {
+      "id": "M19",
+      "family": "control-total",
+      "name": "Invoice count not reduced on overflow",
+      "patches": [
+        {
+          "old": "            invoice_count -= 1",
+          "new": "            pass"
+        }
+      ],
+      "expected_equivalent": null,
+      "killed_by_golden": [],
+      "fuzz_cases_killing": 0,
+      "fuzz_cases_total": 411,
+      "status": "SURVIVED"
+    }
+  ],
+  "reproduce": "python mutations\\run_mutations.py --seed 2026 --valid 300 --adversarial 300"
+}
