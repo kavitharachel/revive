@@ -1,0 +1,135 @@
+{
+  "port": "FIX-PIC9_8V99_WRAP",
+  "kind": "approved",
+  "equivalent": false,
+  "title": "Legacy-compatible release that corrects only D4",
+  "expected": "APPROVED_DIVERGENCE",
+  "verdict": "PORT_DEFECT",
+  "outcome": "FALSE ALARM (approved correction reported as a defect)",
+  "golden": {
+    "basic": true,
+    "edge": true,
+    "invalid": true,
+    "rounding": true
+  },
+  "golden_all_pass": true,
+  "cases_run": 84,
+  "by_strategy": {
+    "golden": 4,
+    "random": 30,
+    "boundary": 26,
+    "tie": 23,
+    "field": 1
+  },
+  "cobol_runs": 134,
+  "discrepancies_found": 5,
+  "stop_reason": "found a discrepancy that no declared correction covers",
+  "first_found_by": "field",
+  "first_found_at_case": 84,
+  "shrink": {
+    "from_records": 2,
+    "to_records": 2,
+    "oracle_runs": 10
+  },
+  "cases": [
+    {
+      "strategy": "field",
+      "found_at_case": 84,
+      "verdict": "PORT_DEFECT",
+      "verdict_reason": "The outputs differ and no approved COBOL behaviour reproduces the COBOL report. Rules present in the input do not explain it.",
+      "ledger_rules_input": [
+        "D7"
+      ],
+      "shrink": {
+        "from_records": 2,
+        "to_records": 2,
+        "oracle_runs": 10
+      },
+      "money": [],
+      "minimal_records": [
+        "H  12A4CUSTOMER                      0100000000                                 ",
+        "IITEM                000100000001                                               "
+      ]
+    },
+    {
+      "strategy": "boundary",
+      "found_at_case": 55,
+      "verdict": "APPROVED_DIVERGENCE",
+      "verdict_reason": "Proven by counterfactual replay: re-creating only D4 inside the port reproduces the COBOL report byte for byte.",
+      "ledger_rules_input": [
+        "D4",
+        "D5"
+      ],
+      "shrink": {
+        "from_records": 2,
+        "to_records": 2,
+        "oracle_runs": 13
+      },
+      "money": [
+        {
+          "cobol_line": 17,
+          "port_line": 18,
+          "field": "invoice_count",
+          "cobol": "   1",
+          "port": "   0",
+          "delta_port_minus_cobol": "-1"
+        }
+      ],
+      "minimal_records": [
+        "H000001CUSTOMER                      0100010001                                 ",
+        "IITEM                012580000000                                               "
+      ]
+    },
+    {
+      "strategy": "boundary",
+      "found_at_case": 59,
+      "verdict": "APPROVED_DIVERGENCE",
+      "verdict_reason": "Proven by counterfactual replay: re-creating only D4 inside the port reproduces the COBOL report byte for byte.",
+      "ledger_rules_input": [
+        "D4",
+        "D4b",
+        "D5"
+      ],
+      "shrink": {
+        "from_records": 4,
+        "to_records": 4,
+        "oracle_runs": 27
+      },
+      "money": [
+        {
+          "cobol_line": 14,
+          "port_line": 15,
+          "field": "discount_amount",
+          "cobol": "     10.00",
+          "port": "      0.00",
+          "delta_port_minus_cobol": "-10.00"
+        },
+        {
+          "cobol_line": 15,
+          "port_line": 16,
+          "field": "after_discount",
+          "cobol": "  99990.01",
+          "port": "      0.00",
+          "delta_port_minus_cobol": "-99990.01"
+        },
+        {
+          "cobol_line": 16,
+          "port_line": 17,
+          "field": "tax_amount",
+          "cobol": "     10.00",
+          "port": "      0.00",
+          "delta_port_minus_cobol": "-10.00"
+        }
+      ],
+      "minimal_records": [
+        "H000001CUSTOMER                      0300010001                                 ",
+        "IITEM                999990000000                                               ",
+        "IITEM                000250000000                                               ",
+        "IITEM                000100000001                                               "
+      ]
+    }
+  ],
+  "seconds": 7.7,
+  "free_mb_after": 794,
+  "finished_utc": "2026-11-28T12:22:43Z"
+}

@@ -1,0 +1,77 @@
+{
+  "port": "M1",
+  "kind": "regression",
+  "equivalent": false,
+  "title": "M1: HALF_UP -> HALF_EVEN",
+  "expected": "PORT_DEFECT",
+  "verdict": "PORT_DEFECT",
+  "outcome": "CORRECT (regression caught)",
+  "golden": {
+    "basic": true,
+    "edge": true,
+    "invalid": true,
+    "rounding": false
+  },
+  "golden_all_pass": false,
+  "cases_run": 4,
+  "by_strategy": {
+    "golden": 4
+  },
+  "cobol_runs": 28,
+  "discrepancies_found": 1,
+  "stop_reason": "found a discrepancy that no declared correction covers",
+  "first_found_by": "golden",
+  "first_found_at_case": 4,
+  "shrink": {
+    "from_records": 6,
+    "to_records": 2,
+    "oracle_runs": 24
+  },
+  "cases": [
+    {
+      "strategy": "golden",
+      "found_at_case": 4,
+      "verdict": "PORT_DEFECT",
+      "verdict_reason": "The outputs differ and no approved COBOL behaviour reproduces the COBOL report. Rules present in the input do not explain it.",
+      "ledger_rules_input": [],
+      "shrink": {
+        "from_records": 6,
+        "to_records": 2,
+        "oracle_runs": 24
+      },
+      "money": [
+        {
+          "cobol_line": 12,
+          "port_line": 12,
+          "field": "discount_amount",
+          "cobol": "      0.03",
+          "port": "      0.02",
+          "delta_port_minus_cobol": "-0.01"
+        },
+        {
+          "cobol_line": 13,
+          "port_line": 13,
+          "field": "after_discount",
+          "cobol": "      0.17",
+          "port": "      0.18",
+          "delta_port_minus_cobol": "0.01"
+        },
+        {
+          "cobol_line": 15,
+          "port_line": 15,
+          "field": "total",
+          "cobol": "      0.17",
+          "port": "      0.18",
+          "delta_port_minus_cobol": "0.01"
+        }
+      ],
+      "minimal_records": [
+        "H000013CUSTOMER                      0112500001                                 ",
+        "IITEM                000200000010                                               "
+      ]
+    }
+  ],
+  "seconds": 1.8,
+  "free_mb_after": 924,
+  "finished_utc": "2026-11-28T12:19:31Z"
+}

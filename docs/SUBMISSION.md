@@ -86,15 +86,17 @@ were used, and must not claim MCP or multi-agent use unless it happened.
 | 1 | Read official rules signed in; confirm deadline and requirements | yes | TODO |
 | 2 | Review `docs/CHANGES-phaseA.md` decisions, especially D2 (resync) | yes | TODO |
 | 3 | Choose the licence holder name in `LICENSE` (now "REVIVE contributors") | yes | TODO |
-| 4 | `git init`, first commit (check `.kiro/` is included, `backups/` excluded) | approve | DONE (`2fbb263`, local) |
-| 4b | Commit the 2026-11-22 work; decide the author email (personal Gmail is in `2fbb263`) | approve | TODO |
+| 4 | `git init`, first commit (check `.kiro/` is included, `backups/` excluded) | approve | DONE (rewritten as `c000633`, local) |
+| 4b | Commit the 2026-11-22 work; decide the author email | approve | DONE: local commits use the GitHub noreply address; personal email removed from unpublished history. GitHub **profile** email still public (owner setting) |
 | 4c | Install the Kiro IDE, edit `python/invoice.py`, record the hook firing (`evidence/hook-runs/*-kiro-hook.json`) | yes | TODO |
-| 4d | Decide whether to remove the line naming other private projects from `.kiro/steering/project.md` | yes | TODO |
+| 4d | Decide whether to remove the line naming other private projects from `.kiro/steering/project.md` | yes | DONE (removed) |
+| 4e | Review Blind Challenge results and limits (`docs/BLIND-CHALLENGE.md`), including M21 missed on seed 2026 | yes | TODO |
+| 4f | Install Kiro IDE (`winget install Amazon.Kiro`) or Kiro CLI if Kiro usage is to be claimed | yes | TODO |
 | 5 | Create public GitHub repo and push | approve | TODO |
 | 6 | Restart the local server so new endpoints load; record the demo per `docs/DEMO-SCRIPT.md` | yes | TODO |
 | 7 | Take the 5 screenshots listed in the demo script | yes | TODO |
 | 8 | Upload the video to YouTube (public), under 3 minutes | yes | TODO |
-| 9 | Decide app URL: container deploy (see ARCHITECTURE.md) or local-run instructions | approve | TODO |
+| 9 | Decide app URL: Fly.io single machine (~US$6.70/month list price, `docs/DEPLOYMENT-LIVE.md`) or local-run instructions | approve | TODO (image not built; no Docker here) |
 | 10 | Fill the Devpost form: description above, repo URL, video URL, Kiro write-up | yes | TODO |
 | 11 | Submit before the deadline | yes | TODO |
 

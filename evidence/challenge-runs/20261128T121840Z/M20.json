@@ -1,0 +1,97 @@
+{
+  "port": "M20",
+  "kind": "regression",
+  "equivalent": false,
+  "title": "M20: Signed numeric field accepted (sign check removed)",
+  "expected": "PORT_DEFECT",
+  "verdict": "PORT_DEFECT",
+  "outcome": "CORRECT (regression caught)",
+  "golden": {
+    "basic": true,
+    "edge": true,
+    "invalid": true,
+    "rounding": true
+  },
+  "golden_all_pass": true,
+  "cases_run": 85,
+  "by_strategy": {
+    "golden": 4,
+    "random": 30,
+    "boundary": 26,
+    "tie": 23,
+    "field": 2
+  },
+  "cobol_runs": 121,
+  "discrepancies_found": 20,
+  "stop_reason": "found a discrepancy that no declared correction covers",
+  "first_found_by": "field",
+  "first_found_at_case": 85,
+  "shrink": {
+    "from_records": 2,
+    "to_records": 2,
+    "oracle_runs": 10
+  },
+  "cases": [
+    {
+      "strategy": "field",
+      "found_at_case": 85,
+      "verdict": "PORT_DEFECT",
+      "verdict_reason": "The outputs differ and no approved COBOL behaviour reproduces the COBOL report. Rules present in the input do not explain it.",
+      "ledger_rules_input": [
+        "D8"
+      ],
+      "shrink": {
+        "from_records": 2,
+        "to_records": 2,
+        "oracle_runs": 10
+      },
+      "money": [],
+      "minimal_records": [
+        "H    -5CUSTOMER                      0100000000                                 ",
+        "IITEM                000100000001                                               "
+      ]
+    },
+    {
+      "strategy": "random",
+      "found_at_case": 7,
+      "verdict": "APPROVED_DIVERGENCE",
+      "verdict_reason": "Proven by counterfactual replay: re-creating only D5 inside the port reproduces the COBOL report byte for byte.",
+      "ledger_rules_input": [
+        "D5"
+      ],
+      "shrink": {
+        "from_records": 8,
+        "to_records": 2,
+        "oracle_runs": 13
+      },
+      "money": [],
+      "minimal_records": [
+        "H295125CUSTOMER                      0100000000                                 ",
+        "IITEM                000250000000                                               "
+      ]
+    },
+    {
+      "strategy": "boundary",
+      "found_at_case": 49,
+      "verdict": "APPROVED_DIVERGENCE",
+      "verdict_reason": "Proven by counterfactual replay: re-creating only D5 inside the port reproduces the COBOL report byte for byte.",
+      "ledger_rules_input": [
+        "D4b",
+        "D5"
+      ],
+      "shrink": {
+        "from_records": 2,
+        "to_records": 2,
+        "oracle_runs": 13
+      },
+      "money": [],
+      "minimal_records": [
+        "H000001CUSTOMER                      0100010001                                 ",
+        "IITEM                001060000000                                               "
+      ]
+    }
+  ],
+  "seconds": 6.7,
+  "free_mb_after": 920,
+  "finished_utc": "2026-11-28T12:18:47Z"
+}

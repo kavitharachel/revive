@@ -1449,7 +1449,7 @@ probeBackend().then(() => { if (backendMode) { loadEvidence(); loadCxList(); loa
 const BC_STEPS = [
   ['golden', 'Golden tests'], ['search', 'Search vs COBOL'], ['shrink', 'Minimise'],
   ['execute', 'Run both'], ['money', 'Money'], ['verdict', 'Verdict'], ['reveal', 'Reveal']];
-const BC_SEARCH_LABEL = {random: 'seeded random', boundary: 'boundary mining', tie: 'rounding ties',
+const BC_SEARCH_LABEL = {random: 'seeded random', boundary: 'boundary mining', tie: 'rounding ties', field: 'field-validation sweep',
                          structure: 'structural', golden: 'golden scenarios'};
 let bc = {run: null, next: 0, timer: null, cases: 0, cobol: 0, disc: 0, card: null, result: null};
 

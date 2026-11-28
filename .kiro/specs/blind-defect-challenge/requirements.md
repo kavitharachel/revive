@@ -29,6 +29,12 @@ machine-readable form, so that "approved" means "declared before the test", not 
    WHEN a difference is proven to be caused by a rule whose decision is `REFUSE_INPUT`, THE forensic
    verdict SHALL be APPROVED_DIVERGENCE only if the port refused the input (RecordFormatError);
    otherwise it SHALL be PORT_DEFECT, because the port does not do what was declared.
+   *(Rejected experiment, 2026-11-28, kept for the record: applying 1.4 also when COBOL stopped
+   early caught M21 but reported four approved FIX releases as defects
+   (`evidence/challenge-results-20261128T123758Z.json`). M21 is the shipped release with the D2
+   correction undone, i.e. it copies COBOL's D2 behaviour, which FIX releases may legitimately
+   do; on the inputs found the two behave identically. A blind comparison with COBOL cannot tell
+   them apart without a statement of which corrections a release claims. Not implemented.)*
 
 ## Requirement 2: Blind discovery
 
@@ -36,7 +42,12 @@ machine-readable form, so that "approved" means "declared before the test", not 
    records. It SHALL NOT receive the card id, the mutant id, the mutant's patch, the port source,
    a defect-specific trigger or any saved counterexample.
 2. THE engine SHALL search in this order, each step bounded: the 4 golden scenarios; seeded random
-   valid batches; boundary mining; rounding-tie search; structural (adversarial) batches.
+   valid batches; boundary mining; rounding-tie search; a field-validation sweep; structural
+   (adversarial) batches. *(Field-validation sweep added after a measured run, 2026-11-28: M20 was
+   missed because only 3 of 40 random structural cases contained a malformed numeric field and
+   none a signed one. The sweep replaces ONE numeric field of one small valid invoice at a time
+   with each generic malformed token already in `fuzz/generator.py` (`JUNK`); it is the same for
+   every port and is not derived from any mutant.)*
 3. Boundary mining SHALL derive its thresholds from `cobol/invoice.cob` (PIC capacities, numeric
    edit masks, numeric literals in IF conditions), not from a list of known defects.
 4. Rounding-tie search SHALL construct inputs whose discount or tax amount is exactly half a cent
@@ -55,7 +66,10 @@ machine-readable form, so that "approved" means "declared before the test", not 
 
 1. WHEN a discrepancy is found THE SYSTEM SHALL minimise it with delta debugging over records,
    then numeric-field simplification, keeping each step only if the port still differs from COBOL
-   AND the ledger rules triggered by the input are a subset of the original's.
+   AND the ledger rules triggered by the input are a subset of the original's, AND - if the
+   original was not covered by any declared correction - the smaller input is still not covered.
+   *(Last condition added after a measured run, 2026-11-28: M21 shrank from an uncovered input to
+   a covered D8-only input and was then approved.)*
 2. THE SYSTEM SHALL report original and minimised record counts and the number of oracle runs.
 
 ## Requirement 4: Verdict
@@ -74,7 +88,12 @@ machine-readable form, so that "approved" means "declared before the test", not 
    SHALL contain the port id, mutant name, family or patch.
 2. WHEN the run has finished THE SYSTEM SHALL reveal the port, the patch (for mutants) or the
    declared correction (for releases), and whether REVIVE's verdict matched the expected class.
-3. Expected class SHALL come from the card definition, not from the run. Equivalent mutants
+3. Expected class SHALL come from the card definition, not from the run. A `FIX-<SWITCH>` release
+   copies every legacy switch except <SWITCH> and except switches whose ledger decision is
+   `REFUSE_INPUT`: it refuses malformed numeric fields as declared. *(Refined after a measured
+   run, 2026-11-28: releases that copied NUMVAL_LENIENT printed invoice 000000 where COBOL prints
+   000124 for the field '  12A4'; the engine correctly reported an undeclared difference, so the
+   card definition, not the verdict, was wrong.)* Equivalent mutants
    (M16, M18) behave exactly like the shipped release, so their expected verdict is the shipped
    release's (APPROVED_DIVERGENCE); they SHALL never be shown as "caught".
 

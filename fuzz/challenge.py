@@ -24,7 +24,7 @@ from fuzz.shadow_worker import FIX_PREFIX, port_source
 from mutations.catalog import MUTANTS
 
 EQUIVALENT = {'M16', 'M18'}   # catalogue: written equivalence proofs (mutations/catalog.py)
-DEFAULT_PLAN = {'n_random': 30, 'n_boundary': 26, 'n_ties': 24, 'n_struct': 40}
+DEFAULT_PLAN = {'n_random': 30, 'n_boundary': 26, 'n_ties': 24, 'n_sweep': 72, 'n_struct': 40}
 SEVERITY = {'PORT_DEFECT': 3, 'UNRESOLVED': 2, 'APPROVED_DIVERGENCE': 1, 'FAITHFUL': 0}
 
 
@@ -47,7 +47,8 @@ def card_table() -> list[dict]:
                       'title': f"Legacy-compatible release that corrects only {', '.join(rules)}",
                       'expected': 'APPROVED_DIVERGENCE',
                       'note': (f'Copies every COBOL behaviour except the declared correction {", ".join(rules)} '
-                               f'(switch {sw} left out).'),
+                               f'(switch {sw} left out). Like the shipped release it refuses malformed numeric '
+                               f'fields, as the ledger declares for D7/D8.'),
                       'declared': rules,
                       'ledger': [led['by_rule'][r] for r in rules]})
     return cards

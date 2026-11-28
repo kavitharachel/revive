@@ -17,6 +17,7 @@ judge, where the money still matches and where it does not.**
 | 🧪 Evidence | Seeded differential fuzzing against the real binary, 21 mutants, minimised counterexamples, SHA-256 hashes. See `evidence/report.html`. |
 | 🕯️ Séance Trace 2.0 | Side-by-side outputs, exact field deltas, rule + COBOL line, every result labelled **LIVE**, **REPLAY** or **SIMULATION**. |
 | ⚖️ Counterfactual replay | **The oracle is allowed to be wrong — but only with proof.** For each COBOL defect the port deliberately does not copy, REVIVE re-creates *just that defect* inside an isolated copy of the port. The defect is called the cause only if the outputs then match the real COBOL report **byte for byte**. A real port bug hiding in the same input is not excused. |
+| 🃏 Blind Defect Challenge | 27 sealed cards: 21 seeded changes and 6 releases that differ from COBOL only by declared corrections. Given only a function that runs the hidden port, REVIVE searches against the real binary (boundaries mined from `invoice.cob`, exact rounding ties, a field sweep), minimises the failing invoice, and decides **approved legacy correction vs unintended regression** before the card is revealed. Measured: 17 of 19 regressions caught, 6 of 6 approved releases recognised, **0 false alarms**; 1 missed and 1 held (seed 2026), 0 missed and 2 held (held-out seed 7). See `docs/BLIND-CHALLENGE.md`. |
 | 🗂️ Forensic Case File | One click per case: three-way verdict **FAITHFUL / PORT DEFECT / APPROVED DIVERGENCE**, the proof, money differences read from both reports (never estimated), SHA-256 provenance, and a JSON bundle a judge can re-check with `scripts/verify_verdict.py`. |
 
 Current numbers live in `evidence/report.json` / `report.html` and `docs/TEST-REPORT.md`; they are
@@ -40,6 +41,8 @@ python fuzz\casefile.py evidence\counterexamples\manual-d4-line-total-wraps.dat 
 python fuzz\casefile.py evidence\counterexamples\mut-M8-s2026.dat --port M8          # a seeded bug
 python scripts\verify_verdict.py evidence\casefiles\case-manual-d4-line-total-wraps-canonical-14517f67a19f.json
 python scripts\hook_verify.py         # the fast check the Kiro hook runs (logs to evidence/hook-runs/)
+python scripts\challenge_all.py       # Blind Challenge: all 27 cards, one subprocess each (~4.5 min)
+python scripts\e2e_check.py           # real server process, including one sealed challenge card
 python scripts\build_report.py        # evidence/report.json + report.html
 ```
 
@@ -80,6 +83,9 @@ docs/           architecture, decisions, test report, demo script, submission pa
 - `docs/DEMO-SCRIPT.md` — 3-minute storyboard and capture instructions
 - `docs/SUBMISSION.md` — description, Kiro write-up, publishing checklist
 - `docs/KIRO_USAGE.md` — what Kiro / Kiro Crew did, and what was not observed
+- `docs/BLIND-CHALLENGE.md` — the blind challenge, every measured run (misses included)
+- `docs/COMPETITIVE-COMPARISON.md` — REVIVE vs COBOL Coroner, including where Coroner is ahead
+- `docs/DEPLOYMENT-LIVE.md` — Linux container with real GnuCOBOL (prepared, not built or deployed)
 - `.kiro/specs/counterfactual-replay/`, `.kiro/specs/forensic-case-file/`, `.kiro/specs/evidence-selection-fix/` —
   requirements, design and tasks written before the code
 
@@ -91,10 +97,15 @@ docs/           architecture, decisions, test report, demo script, submission pa
 - The NUMVAL emulation (D7/D8) is approximate. It counts only on a byte-exact match; otherwise the case
   is reported as a refusal that was not fully proven (`REFUSAL_ONLY`).
 - Two seeded flaws (M19, M21) edit the same lines a legacy switch needs. They come out UNRESOLVED, not caught.
+- Blind Challenge: M21 (the D2 correction undone) was **missed** on seed 2026 and held on seed 7; it behaves
+  like an approved legacy-compatible release on the inputs found. M16 (equivalent) and M19 are held for review.
+  The engine was refined three times against seed 2026; seed 7 was held out.
 - The invoice program was written for this project in 2026. It is real GnuCOBOL, not decades-old code.
 - The Kiro hook file follows Kiro's `when`/`then` format, but it was not seen running (no Kiro IDE on
   the build machine).
 - The COBOL oracle is a local Windows binary. A static web page cannot run it and does not pretend to.
+  Linux support (`fuzz/cobol_platform.py`, `server.py --hosted`, `deploy/Dockerfile`) is written and tested on
+  Windows only; the Linux image has not been built.
 
 ## Licence
 

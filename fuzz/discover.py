@@ -24,7 +24,7 @@ import time
 from fuzz.boundary import boundary_cases, tie_cases
 from fuzz.compare import classify
 from fuzz.explain import explain
-from fuzz.generator import make_case
+from fuzz.generator import JUNK, H, I, make_case
 from fuzz.ledger import load as load_ledger
 from fuzz.oracle import CobolOracle
 from fuzz.shrink import Budget, ddmin, simplify_fields
@@ -65,7 +65,36 @@ def _read(path: str) -> list[str]:
         return [ln.rstrip('\r\n') for ln in f]
 
 
-def schedule(seed: int, n_random: int = 40, n_boundary: int = 40, n_ties: int = 40, n_struct: int = 60):
+FIELDS = (('invoice number', 'H', 6), ('item count', 'H', 2), ('discount rate', 'H', 4), ('tax rate', 'H', 4),
+          ('quantity', 'I', 4), ('unit price', 'I', 8))
+
+
+def field_sweep(n_max: int = 72):
+    """Deterministic input-validation sweep: one small valid invoice, with ONE numeric field at a
+    time replaced by each malformed token of the generic generator (fuzz/generator.py JUNK: signs,
+    spaces, letters, decimal points). Not derived from any defect; every port gets the same inputs."""
+    out, seen = [], set()
+    for name, rec, w in FIELDS:
+        for tok in JUNK:
+            t = tok.strip()
+            if not t or len(t) > w:
+                continue
+            v = t.rjust(w)
+            h = dict(inv=100001, cust='FIELD SWEEP', count=1, disc=1000, tax=500)
+            it = dict(desc='ITEM', qty=2, price_cents=12345)
+            key = {'invoice number': 'inv', 'item count': 'count', 'discount rate': 'disc', 'tax rate': 'tax',
+                   'quantity': 'qty', 'unit price': 'price_cents'}[name]
+            (h if rec == 'H' else it)[key] = v
+            recs = [H(**h), I(**it)]
+            if tuple(recs) in seen:
+                continue
+            seen.add(tuple(recs))
+            out.append({'records': recs, 'why': f'{name} = {v!r} (malformed numeric field)'})
+    return out[:n_max]
+
+
+def schedule(seed: int, n_random: int = 40, n_boundary: int = 40, n_ties: int = 40, n_struct: int = 60,
+             n_sweep: int = 72):
     """The search plan, in order. Yields (strategy, index, records, why)."""
     for s in SCENARIOS:
         yield 'golden', s, _read(os.path.join(ROOT, 'cobol', 'testdata', f'input_{s}.dat')), f'golden scenario {s}'
@@ -76,6 +105,8 @@ def schedule(seed: int, n_random: int = 40, n_boundary: int = 40, n_ties: int = 
         yield 'boundary', i, c['records'], c['why']
     for i, c in enumerate(tie_cases(seed, n_ties)):
         yield 'tie', i, c['records'], c['why']
+    for i, c in enumerate(field_sweep(n_sweep)):
+        yield 'field', i, c['records'], c['why']
     for i in range(n_struct):
         c = make_case(seed, 1000 + i, 'adversarial')
         yield 'structure', i, c['records'], 'adversarial batch (' + ', '.join(c.get('tags') or []) + ')'
@@ -178,9 +209,18 @@ def discover(run_port, *, seed: int = 2026, on_event=None, should_stop=None, shr
                 break
             orig_rules = set(d['rules'])
 
-            def failing(rs, _orig=orig_rules):
+            def failing(rs, _orig=orig_rules, _uncovered=not d['covered']):
+                # Keep a smaller input only if it still differs, triggers no rule the original did
+                # not, and - when the original was NOT covered by any declared correction - is still
+                # not covered. (Measured 2026-11-28: without the last condition M21 shrank from an
+                # uncovered input to a covered D8-only one, and was then approved.)
                 r, _c, p = differs(rs)
-                return r['verdict'] != 'MATCH' and set(rules_of(rs, p.get('lines'))) <= _orig
+                if r['verdict'] == 'MATCH':
+                    return False
+                rl = set(rules_of(rs, p.get('lines')))
+                if not rl <= _orig:
+                    return False
+                return not (_uncovered and covered(rl, corr, p.get('error'), refuse))
 
             before = oracle.runs
             emit({'type': 'shrink_start', 'strategy': d['strategy'], 'records': len(d['records'])})

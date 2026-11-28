@@ -1,0 +1,76 @@
+{
+  "port": "M6",
+  "kind": "regression",
+  "equivalent": false,
+  "title": "M6: HALF_UP -> ROUND_DOWN (truncate)",
+  "expected": "PORT_DEFECT",
+  "verdict": "PORT_DEFECT",
+  "outcome": "CORRECT (regression caught)",
+  "golden": {
+    "basic": false
+  },
+  "golden_all_pass": false,
+  "cases_run": 1,
+  "by_strategy": {
+    "golden": 1
+  },
+  "cobol_runs": 69,
+  "discrepancies_found": 1,
+  "stop_reason": "found a discrepancy that no declared correction covers",
+  "first_found_by": "golden",
+  "first_found_at_case": 1,
+  "shrink": {
+    "from_records": 9,
+    "to_records": 4,
+    "oracle_runs": 68
+  },
+  "cases": [
+    {
+      "strategy": "golden",
+      "found_at_case": 1,
+      "verdict": "PORT_DEFECT",
+      "verdict_reason": "The outputs differ and no approved COBOL behaviour reproduces the COBOL report. Rules present in the input do not explain it.",
+      "ledger_rules_input": [],
+      "shrink": {
+        "from_records": 9,
+        "to_records": 4,
+        "oracle_runs": 68
+      },
+      "money": [
+        {
+          "cobol_line": 14,
+          "port_line": 14,
+          "field": "discount_amount",
+          "cobol": "      0.01",
+          "port": "      0.00",
+          "delta_port_minus_cobol": "-0.01"
+        },
+        {
+          "cobol_line": 15,
+          "port_line": 15,
+          "field": "after_discount",
+          "cobol": "     50.01",
+          "port": "     50.02",
+          "delta_port_minus_cobol": "0.01"
+        },
+        {
+          "cobol_line": 17,
+          "port_line": 17,
+          "field": "total",
+          "cobol": "     50.01",
+          "port": "     50.02",
+          "delta_port_minus_cobol": "0.01"
+        }
+      ],
+      "minimal_records": [
+        "H000001CUSTOMER                      0300010000                                 ",
+        "IITEM                000200002500                                               ",
+        "IITEM                000100000001                                               ",
+        "IITEM                000100000001                                               "
+      ]
+    }
+  ],
+  "seconds": 5.2,
+  "free_mb_after": 1076,
+  "finished_utc": "2026-11-28T12:45:27Z"
+}

@@ -32,8 +32,8 @@ from fuzz.oracle import CobolOracle  # noqa: E402
 from fuzz.shadow_worker import fix_base_switches, port_source, valid_port  # noqa: E402
 from mutations.catalog import MUTANTS  # noqa: E402
 
-FAST = {'n_random': 6, 'n_boundary': 0, 'n_ties': 0, 'n_struct': 0}
-BOUNDARY_ONLY = {'n_random': 0, 'n_boundary': 26, 'n_ties': 0, 'n_struct': 0}
+FAST = {'n_random': 6, 'n_boundary': 0, 'n_ties': 0, 'n_sweep': 0, 'n_struct': 0}
+BOUNDARY_ONLY = {'n_random': 0, 'n_boundary': 26, 'n_ties': 0, 'n_sweep': 0, 'n_struct': 0}
 
 
 # ── ledger (req 1) ───────────────────────────────────────────────────────────
@@ -64,7 +64,10 @@ def test_ledger_inconsistent_is_refused(mutate, msg):
 def test_fix_port_ids_and_sources():
     assert valid_port('FIX-PIC9_8V99_WRAP') and not valid_port('FIX-NOPE') and not valid_port('FIX-')
     base = fix_base_switches('FIX-STALE_FOOTER')
-    assert 'STALE_FOOTER' not in base and len(base) == 4
+    # every switch except the corrected one, and never the REFUSE_INPUT behaviour (D7/D8)
+    assert 'STALE_FOOTER' not in base and 'NUMVAL_LENIENT' not in base and len(base) == 3
+    assert 'NUMVAL_LENIENT' not in fix_base_switches('FIX-NUMVAL_LENIENT')
+    assert len(fix_base_switches('FIX-NUMVAL_LENIENT')) == 4
     src = port_source('FIX-STALE_FOOTER')
     assert 'LEGACY' in src and src != port_source('canonical')
 
@@ -290,3 +293,17 @@ def test_forensic_verdict_requires_the_declared_refusal():
     assert forensic_verdict('PY_REJECT', 'RecordFormatError: record 2', proof, ['D8'])[0] == 'APPROVED_DIVERGENCE'
     assert forensic_verdict('STRUCTURE', None, {'proof': 'PROVEN', 'causal_rules': ['D5']}, ['D5'])[0] == \
         'APPROVED_DIVERGENCE'
+
+
+def test_field_sweep_is_generic_and_deterministic():
+    """The field-validation sweep uses only the generator's generic malformed tokens, one field at a
+    time, identically for every port (added after the measured M20 miss, 2026-11-28)."""
+    from fuzz.discover import field_sweep
+    from fuzz.generator import JUNK
+    a, b = field_sweep(), field_sweep()
+    assert a == b and 40 <= len(a) <= 72
+    toks = {t.strip() for t in JUNK}
+    for c in a:
+        assert len(c['records']) == 2 and all(len(r) == 80 for r in c['records'])
+        assert any(t and t in ''.join(c['records']) for t in toks)
+

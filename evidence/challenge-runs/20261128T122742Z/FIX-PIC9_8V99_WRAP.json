@@ -1,0 +1,140 @@
+{
+  "port": "FIX-PIC9_8V99_WRAP",
+  "kind": "approved",
+  "equivalent": false,
+  "title": "Legacy-compatible release that corrects only D4",
+  "expected": "APPROVED_DIVERGENCE",
+  "verdict": "APPROVED_DIVERGENCE",
+  "outcome": "CORRECT (approved correction recognised)",
+  "golden": {
+    "basic": true,
+    "edge": true,
+    "invalid": true,
+    "rounding": true
+  },
+  "golden_all_pass": true,
+  "cases_run": 157,
+  "by_strategy": {
+    "golden": 4,
+    "random": 30,
+    "boundary": 26,
+    "tie": 23,
+    "field": 65,
+    "structure": 9
+  },
+  "cobol_runs": 225,
+  "discrepancies_found": 66,
+  "stop_reason": "found a discrepancy that no declared correction covers",
+  "first_found_by": "structure",
+  "first_found_at_case": 157,
+  "shrink": {
+    "from_records": 7,
+    "to_records": 2,
+    "oracle_runs": 28
+  },
+  "cases": [
+    {
+      "strategy": "structure",
+      "found_at_case": 157,
+      "verdict": "APPROVED_DIVERGENCE",
+      "verdict_reason": "COBOL stopped before finishing (D3, no full oracle). Approved: keep Python. The port output starts with every line COBOL wrote before stopping.",
+      "ledger_rules_input": [
+        "D2",
+        "D4",
+        "D4b",
+        "D5",
+        "D8"
+      ],
+      "shrink": {
+        "from_records": 7,
+        "to_records": 2,
+        "oracle_runs": 28
+      },
+      "money": [],
+      "minimal_records": [
+        "H999999CUSTOMER                      9900000000                                 ",
+        "H737391CUSTOMER                       +00000000                                 "
+      ]
+    },
+    {
+      "strategy": "boundary",
+      "found_at_case": 55,
+      "verdict": "APPROVED_DIVERGENCE",
+      "verdict_reason": "Proven by counterfactual replay: re-creating only D4 inside the port reproduces the COBOL report byte for byte.",
+      "ledger_rules_input": [
+        "D4",
+        "D5"
+      ],
+      "shrink": {
+        "from_records": 2,
+        "to_records": 2,
+        "oracle_runs": 13
+      },
+      "money": [
+        {
+          "cobol_line": 17,
+          "port_line": 18,
+          "field": "invoice_count",
+          "cobol": "   1",
+          "port": "   0",
+          "delta_port_minus_cobol": "-1"
+        }
+      ],
+      "minimal_records": [
+        "H000001CUSTOMER                      0100010001                                 ",
+        "IITEM                012580000000                                               "
+      ]
+    },
+    {
+      "strategy": "boundary",
+      "found_at_case": 59,
+      "verdict": "APPROVED_DIVERGENCE",
+      "verdict_reason": "Proven by counterfactual replay: re-creating only D4 inside the port reproduces the COBOL report byte for byte.",
+      "ledger_rules_input": [
+        "D4",
+        "D4b",
+        "D5"
+      ],
+      "shrink": {
+        "from_records": 4,
+        "to_records": 4,
+        "oracle_runs": 27
+      },
+      "money": [
+        {
+          "cobol_line": 14,
+          "port_line": 15,
+          "field": "discount_amount",
+          "cobol": "     10.00",
+          "port": "      0.00",
+          "delta_port_minus_cobol": "-10.00"
+        },
+        {
+          "cobol_line": 15,
+          "port_line": 16,
+          "field": "after_discount",
+          "cobol": "  99990.01",
+          "port": "      0.00",
+          "delta_port_minus_cobol": "-99990.01"
+        },
+        {
+          "cobol_line": 16,
+          "port_line": 17,
+          "field": "tax_amount",
+          "cobol": "     10.00",
+          "port": "      0.00",
+          "delta_port_minus_cobol": "-10.00"
+        }
+      ],
+      "minimal_records": [
+        "H000001CUSTOMER                      0300010001                                 ",
+        "IITEM                999990000000                                               ",
+        "IITEM                000250000000                                               ",
+        "IITEM                000100000001                                               "
+      ]
+    }
+  ],
+  "seconds": 11.8,
+  "free_mb_after": 1088,
+  "finished_utc": "2026-11-28T12:32:04Z"
+}

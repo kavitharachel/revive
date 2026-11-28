@@ -1,0 +1,96 @@
+{
+  "port": "FIX-NUMVAL_LENIENT",
+  "kind": "approved",
+  "equivalent": false,
+  "title": "Legacy-compatible release that corrects only D7, D8",
+  "expected": "APPROVED_DIVERGENCE",
+  "verdict": "APPROVED_DIVERGENCE",
+  "outcome": "CORRECT (approved correction recognised)",
+  "golden": {
+    "basic": true,
+    "edge": true,
+    "invalid": true,
+    "rounding": true
+  },
+  "golden_all_pass": true,
+  "cases_run": 188,
+  "by_strategy": {
+    "golden": 4,
+    "random": 30,
+    "boundary": 26,
+    "tie": 23,
+    "field": 65,
+    "structure": 40
+  },
+  "cobol_runs": 213,
+  "discrepancies_found": 69,
+  "stop_reason": "schedule complete",
+  "first_found_by": "field",
+  "first_found_at_case": 84,
+  "shrink": {
+    "from_records": 2,
+    "to_records": 2,
+    "oracle_runs": 10
+  },
+  "cases": [
+    {
+      "strategy": "field",
+      "found_at_case": 84,
+      "verdict": "APPROVED_DIVERGENCE",
+      "verdict_reason": "The port refused input outside the unsigned PIC 9 contract (D7/D8). Not verified that the refusal is the only difference.",
+      "ledger_rules_input": [
+        "D7"
+      ],
+      "shrink": {
+        "from_records": 2,
+        "to_records": 2,
+        "oracle_runs": 10
+      },
+      "money": [],
+      "minimal_records": [
+        "H  12A4CUSTOMER                      0100000000                                 ",
+        "IITEM                000100000001                                               "
+      ]
+    },
+    {
+      "strategy": "field",
+      "found_at_case": 85,
+      "verdict": "APPROVED_DIVERGENCE",
+      "verdict_reason": "Proven by counterfactual replay: re-creating only D8 inside the port reproduces the COBOL report byte for byte.",
+      "ledger_rules_input": [
+        "D8"
+      ],
+      "shrink": {
+        "from_records": 2,
+        "to_records": 2,
+        "oracle_runs": 10
+      },
+      "money": [],
+      "minimal_records": [
+        "H    -5CUSTOMER                      0100000000                                 ",
+        "IITEM                000100000001                                               "
+      ]
+    },
+    {
+      "strategy": "field",
+      "found_at_case": 97,
+      "verdict": "APPROVED_DIVERGENCE",
+      "verdict_reason": "COBOL stopped before finishing (D3, no full oracle). Approved: keep Python. The port output starts with every line COBOL wrote before stopping.",
+      "ledger_rules_input": [
+        "D3"
+      ],
+      "shrink": {
+        "from_records": 2,
+        "to_records": 1,
+        "oracle_runs": 5
+      },
+      "money": [],
+      "minimal_records": [
+        "H100001CUSTOMER                       700000000                                 "
+      ]
+    }
+  ],
+  "seconds": 12.3,
+  "free_mb_after": 1026,
+  "finished_utc": "2026-11-28T12:48:48Z"
+}

@@ -1,0 +1,136 @@
+{
+  "port": "FIX-PIC9_8V99_WRAP",
+  "kind": "approved",
+  "equivalent": false,
+  "title": "Legacy-compatible release that corrects only D4",
+  "expected": "APPROVED_DIVERGENCE",
+  "verdict": "APPROVED_DIVERGENCE",
+  "outcome": "CORRECT (approved correction recognised)",
+  "golden": {
+    "basic": true,
+    "edge": true,
+    "invalid": true,
+    "rounding": true
+  },
+  "golden_all_pass": true,
+  "cases_run": 188,
+  "by_strategy": {
+    "golden": 4,
+    "random": 30,
+    "boundary": 26,
+    "tie": 23,
+    "field": 65,
+    "structure": 40
+  },
+  "cobol_runs": 238,
+  "discrepancies_found": 73,
+  "stop_reason": "schedule complete",
+  "first_found_by": "boundary",
+  "first_found_at_case": 55,
+  "shrink": {
+    "from_records": 2,
+    "to_records": 2,
+    "oracle_runs": 13
+  },
+  "cases": [
+    {
+      "strategy": "boundary",
+      "found_at_case": 55,
+      "verdict": "APPROVED_DIVERGENCE",
+      "verdict_reason": "Proven by counterfactual replay: re-creating only D4 inside the port reproduces the COBOL report byte for byte.",
+      "ledger_rules_input": [
+        "D4",
+        "D5"
+      ],
+      "shrink": {
+        "from_records": 2,
+        "to_records": 2,
+        "oracle_runs": 13
+      },
+      "money": [
+        {
+          "cobol_line": 17,
+          "port_line": 18,
+          "field": "invoice_count",
+          "cobol": "   1",
+          "port": "   0",
+          "delta_port_minus_cobol": "-1"
+        }
+      ],
+      "minimal_records": [
+        "H000001CUSTOMER                      0100010001                                 ",
+        "IITEM                012580000000                                               "
+      ]
+    },
+    {
+      "strategy": "boundary",
+      "found_at_case": 59,
+      "verdict": "APPROVED_DIVERGENCE",
+      "verdict_reason": "Proven by counterfactual replay: re-creating only D4 inside the port reproduces the COBOL report byte for byte.",
+      "ledger_rules_input": [
+        "D4",
+        "D4b",
+        "D5"
+      ],
+      "shrink": {
+        "from_records": 4,
+        "to_records": 4,
+        "oracle_runs": 27
+      },
+      "money": [
+        {
+          "cobol_line": 14,
+          "port_line": 15,
+          "field": "discount_amount",
+          "cobol": "     10.00",
+          "port": "      0.00",
+          "delta_port_minus_cobol": "-10.00"
+        },
+        {
+          "cobol_line": 15,
+          "port_line": 16,
+          "field": "after_discount",
+          "cobol": "  99990.01",
+          "port": "      0.00",
+          "delta_port_minus_cobol": "-99990.01"
+        },
+        {
+          "cobol_line": 16,
+          "port_line": 17,
+          "field": "tax_amount",
+          "cobol": "     10.00",
+          "port": "      0.00",
+          "delta_port_minus_cobol": "-10.00"
+        }
+      ],
+      "minimal_records": [
+        "H000001CUSTOMER                      0300010001                                 ",
+        "IITEM                999990000000                                               ",
+        "IITEM                000250000000                                               ",
+        "IITEM                000100000001                                               "
+      ]
+    },
+    {
+      "strategy": "field",
+      "found_at_case": 84,
+      "verdict": "APPROVED_DIVERGENCE",
+      "verdict_reason": "The port refused input outside the unsigned PIC 9 contract (D7/D8). Not verified that the refusal is the only difference.",
+      "ledger_rules_input": [
+        "D7"
+      ],
+      "shrink": {
+        "from_records": 2,
+        "to_records": 2,
+        "oracle_runs": 10
+      },
+      "money": [],
+      "minimal_records": [
+        "H  12A4CUSTOMER                      0100000000                                 ",
+        "IITEM                000100000001                                               "
+      ]
+    }
+  ],
+  "seconds": 15.8,
+  "free_mb_after": 1036,
+  "finished_utc": "2026-11-28T12:49:04Z"
+}

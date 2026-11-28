@@ -2,7 +2,7 @@
 REVIVE: The Séance Engine — Local Execution Server
 Kiroween 2026 · Resurrection Category
 
-Binds to 127.0.0.1 ONLY. Exposes:
+Binds to 127.0.0.1 only, unless started with --hosted (see HOSTED below). Exposes:
   GET  /           → seance.html (full UI)
   GET  /health     → {"status": "ok", "cobol": bool, "python": bool}
   POST /api/compare → Run real COBOL + Python on submitted invoice, return diff
@@ -35,7 +35,7 @@ import subprocess
 import sys
 import tempfile
 import threading
-from http.server import BaseHTTPRequestHandler, HTTPServer
+from http.server import BaseHTTPRequestHandler, HTTPServer, ThreadingHTTPServer
 from typing import Any
 from urllib.parse import parse_qs, urlparse
 
@@ -46,11 +46,15 @@ COBOL_DIR = os.path.join(ROOT, 'cobol')
 PYTHON_DIR = os.path.join(ROOT, 'python')
 UI_FILE   = os.path.join(ROOT, 'ui', 'seance.html')
 
-TOOLS_BIN  = r'C:\ProgramData\chocolatey\lib\gnucobol\tools\bin'
-TOOLS_CFG  = r'C:\ProgramData\chocolatey\lib\gnucobol\tools\config'
-TOOLS_COPY = r'C:\ProgramData\chocolatey\lib\gnucobol\tools\copy'
-TOOLS_LIB  = r'C:\ProgramData\chocolatey\lib\gnucobol\tools\lib'
-INVOICE_EXE = os.path.join(COBOL_DIR, 'invoice.exe')
+if ROOT not in sys.path:
+    sys.path.insert(0, ROOT)
+
+# Platform-specific COBOL paths (Windows: Chocolatey GnuCOBOL + invoice.exe; Linux: package
+# GnuCOBOL + cobol/invoice). See fuzz/cobol_platform.py.
+from fuzz import cobol_platform as _cp  # noqa: E402
+
+INVOICE_EXE = _cp.INVOICE_BIN
+INVOICE_BIN_REL = 'cobol/' + os.path.basename(INVOICE_EXE)
 
 # ── Limits ────────────────────────────────────────────────────────────────────
 
@@ -66,6 +70,47 @@ EVIDENCE_DIR = os.path.join(ROOT, 'evidence')
 CX_DIR = os.path.join(EVIDENCE_DIR, 'counterexamples')
 CX_NAME = re.compile(r'^[A-Za-z0-9_.-]{1,120}\.dat$')
 LOCAL_ORIGIN = re.compile(r'^http://(127\.0\.0\.1|localhost)(:\d{1,5})?$')
+
+# ── Hosted mode (python server.py --hosted ...) ───────────────────────────────
+# Off by default: the local server is unchanged. In hosted mode:
+#   * only the routes in HOSTED_ROUTES answer (UI, health, saved evidence, trace, the case file
+#     and the Blind Challenge). Ports are catalogue ids only; no code text is ever accepted;
+#   * trace and case-file POSTs are serialised by ONE lock (409 when busy), and the challenge
+#     keeps its own one-run-at-a-time rule, so at most two COBOL users run at once;
+#   * a per-client sliding-window rate limit applies to POSTs (a courtesy limit: the client
+#     address comes from X-Forwarded-For only with --trust-proxy, and that header can be forged;
+#     the locks above are the hard bound);
+#   * no route writes files (case files are returned, not saved).
+HOSTED = {'on': False, 'origins': frozenset(), 'trust_proxy': False}
+HOSTED_ROUTES = {('GET', '/'), ('GET', '/index.html'), ('GET', '/health'), ('GET', '/api/evidence'),
+                 ('GET', '/api/counterexamples'), ('GET', '/api/counterexample'), ('GET', '/api/ports'),
+                 ('GET', '/api/challenge/cards'), ('GET', '/api/challenge/status'),
+                 ('GET', '/api/challenge/reveal'), ('POST', '/api/casefile'), ('POST', '/api/trace'),
+                 ('POST', '/api/challenge/start')}
+RATE_WINDOW_SEC, RATE_MAX_POSTS, RATE_MAX_CHALLENGES = 600, 40, 6
+_HEAVY_LOCK = threading.Lock()
+_RATE: dict = {}
+_RATE_LOCK = threading.Lock()
+
+
+def _origin_allowed(origin) -> bool:
+    return origin is None or bool(LOCAL_ORIGIN.match(origin)) or (HOSTED['on'] and origin in HOSTED['origins'])
+
+
+def _rate_ok(client: str, kind: str, now: float | None = None) -> bool:
+    import time
+    now = time.time() if now is None else now
+    with _RATE_LOCK:
+        if len(_RATE) > 5000:          # bound memory: forget everyone idle for a full window
+            for k in [k for k, v in _RATE.items() if not v or now - v[-1][0] > RATE_WINDOW_SEC]:
+                del _RATE[k]
+        hits = [h for h in _RATE.get(client, []) if now - h[0] < RATE_WINDOW_SEC]
+        limit_all = len(hits) >= RATE_MAX_POSTS
+        limit_ch = kind == 'challenge' and sum(1 for h in hits if h[1] == 'challenge') >= RATE_MAX_CHALLENGES
+        if not (limit_all or limit_ch):
+            hits.append((now, kind))
+        _RATE[client] = hits
+        return not (limit_all or limit_ch)
 _DEMO_LOCK = threading.Lock()
 _CASE_LOCK = threading.Lock()
 
@@ -150,13 +195,7 @@ CHALLENGE = ChallengeHost()
 # ── COBOL environment ─────────────────────────────────────────────────────────
 
 def _cobol_env() -> dict:
-    env = os.environ.copy()
-    env['COB_CONFIG_DIR']   = TOOLS_CFG
-    env['COB_COPY_DIR']     = TOOLS_COPY
-    env['COB_LIBRARY_PATH'] = TOOLS_LIB
-    # Prepend tools/bin so gcc.exe is found
-    env['PATH'] = TOOLS_BIN + os.pathsep + env.get('PATH', '')
-    return env
+    return _cp.cobol_env()
 
 
 def cobol_available() -> bool:
@@ -230,17 +269,10 @@ def run_cobol(records: list[str]) -> tuple[list[str], str | None]:
         # Simpler: run from COBOL_DIR with overridden file paths via env vars
         # GnuCOBOL uses hardcoded filenames "input.dat" / "output.txt" in CWD
         # So copy exe + staged files to tmpdir and run there
-        shutil.copy2(INVOICE_EXE, tmpdir)
-
-        # Copy required DLLs (libcob-4.dll etc.) — they live in tools/bin
-        for dll in ['libcob-4.dll', 'libgcc_s_dw2-1.dll', 'libgmp-10.dll',
-                    'libdb-18.1.dll', 'pdcurses.dll']:
-            src = os.path.join(TOOLS_BIN, dll)
-            if os.path.isfile(src):
-                shutil.copy2(src, tmpdir)
+        exe = _cp.stage(tmpdir)   # binary (+ runtime DLLs on Windows)
 
         result = subprocess.run(
-            [os.path.join(tmpdir, 'invoice.exe')],
+            [exe],
             capture_output=True, text=True,
             timeout=COBOL_TIMEOUT_SEC,
             cwd=tmpdir,
@@ -516,7 +548,7 @@ def evidence_summary() -> dict:
         'rules': RULES,
         'hashes_now': {
             'cobol/invoice.cob': _sha(os.path.join(COBOL_DIR, 'invoice.cob')),
-            'cobol/invoice.exe': _sha(INVOICE_EXE),
+            INVOICE_BIN_REL: _sha(INVOICE_EXE),
             'python/invoice.py': _sha(os.path.join(PYTHON_DIR, 'invoice.py')),
             **{f'golden/output_{s}.txt': _sha(os.path.join(ROOT, 'golden', f'output_{s}.txt'))
                for s in ('basic', 'edge', 'invalid', 'rounding')},
@@ -575,13 +607,13 @@ class SeanceHandler(BaseHTTPRequestHandler):
         pass
 
     def _origin_ok(self) -> bool:
-        """No Origin (curl, tests, same-origin GET) or a local http origin only."""
-        origin = self.headers.get('Origin')
-        return origin is None or bool(LOCAL_ORIGIN.match(origin))
+        """No Origin (curl, tests, same-origin GET), a local http origin, or (hosted mode) an
+        origin given with --allowed-origin."""
+        return _origin_allowed(self.headers.get('Origin'))
 
     def _cors(self) -> None:
         origin = self.headers.get('Origin')
-        if origin and LOCAL_ORIGIN.match(origin):
+        if origin and _origin_allowed(origin):
             self.send_header('Access-Control-Allow-Origin', origin)
             self.send_header('Vary', 'Origin')
 
@@ -613,8 +645,29 @@ class SeanceHandler(BaseHTTPRequestHandler):
         self.send_header('Access-Control-Allow-Headers', 'Content-Type')
         self.end_headers()
 
+    def _client(self) -> str:
+        if HOSTED['trust_proxy']:
+            fwd = (self.headers.get('X-Forwarded-For') or '').split(',')[0].strip()
+            if fwd:
+                return fwd[:64]
+        return self.client_address[0]
+
+    def _hosted_refused(self, method: str, path: str) -> bool:
+        """In hosted mode: refuse routes outside HOSTED_ROUTES and rate-limit POSTs."""
+        if not HOSTED['on']:
+            return False
+        if (method, path) not in HOSTED_ROUTES:
+            self._send_json(404, {'error': 'not available in the hosted demo'})
+            return True
+        if method == 'POST' and not _rate_ok(self._client(), 'challenge' if path == '/api/challenge/start' else 'post'):
+            self._send_json(429, {'error': 'too many requests from this client; try again in a few minutes'})
+            return True
+        return False
+
     def do_GET(self):
         url = urlparse(self.path)
+        if self._hosted_refused('GET', url.path):
+            return
         if url.path in ('/', '/index.html'):
             self._send_html(200, UI_FILE)
         elif url.path == '/health':
@@ -623,7 +676,10 @@ class SeanceHandler(BaseHTTPRequestHandler):
                 'cobol':   cobol_available(),
                 'python':  python_available(),
                 'version': 'REVIVE 1.3 · Kiroween 2026',
-                'features': ['compare', 'trace', 'demo', 'evidence', 'counterexamples', 'casefile', 'challenge'],
+                'features': (['trace', 'evidence', 'counterexamples', 'casefile', 'challenge'] if HOSTED['on'] else
+                             ['compare', 'trace', 'demo', 'evidence', 'counterexamples', 'casefile', 'challenge']),
+                'hosted': HOSTED['on'],
+                'platform': 'windows' if _cp.IS_WINDOWS else 'linux',
             })
         elif url.path == '/api/evidence':
             self._send_json(200, evidence_summary())
@@ -689,6 +745,25 @@ class SeanceHandler(BaseHTTPRequestHandler):
                 self.rfile.read(length)
             self._send_json(403, {'error': 'cross-origin request refused'})
             return
+        if self._hosted_refused('POST', path):
+            try:
+                length = int(self.headers.get('Content-Length', 0))
+            except ValueError:
+                length = 0
+            if 0 < length <= MAX_REQUEST_BYTES:
+                self.rfile.read(length)
+            return
+        heavy = HOSTED['on'] and path in ('/api/trace', '/api/casefile')
+        if heavy and not _HEAVY_LOCK.acquire(blocking=False):
+            self._send_json(409, {'error': 'the server is busy with another run; try again shortly'})
+            return
+        try:
+            self._post(path)
+        finally:
+            if heavy:
+                _HEAVY_LOCK.release()
+
+    def _post(self, path: str) -> None:
         if path == '/api/trace':
             data, sent = self._read_json()
             if sent:
@@ -801,10 +876,14 @@ class SeanceHandler(BaseHTTPRequestHandler):
 
 # ── Entry point ───────────────────────────────────────────────────────────────
 
-def main(port: int = 7878) -> None:
-    server = HTTPServer(('127.0.0.1', port), SeanceHandler)
-    print(f"REVIVE Séance Engine")
-    print(f"Listening on http://127.0.0.1:{port}/")
+def main(port: int = 7878, host: str = '127.0.0.1', hosted: bool = False) -> None:
+    # Local: single-threaded, as before. Hosted: one thread per request so a long case file does
+    # not block status polling for other judges (heavy work is still serialised by the locks).
+    server = (ThreadingHTTPServer if hosted else HTTPServer)((host, port), SeanceHandler)
+    if hosted:
+        server.daemon_threads = True
+    print(f"REVIVE Séance Engine{' (hosted mode)' if hosted else ''}")
+    print(f"Listening on http://{host}:{port}/")
     print(f"COBOL available: {cobol_available()}")
     print(f"Python available: {python_available()}")
     print(f"Press Ctrl+C to stop.")
@@ -819,5 +898,17 @@ def main(port: int = 7878) -> None:
 if __name__ == '__main__':
     from fuzz.console import utf8_console
     utf8_console()
-    port = int(sys.argv[1]) if len(sys.argv) > 1 else 7878
-    main(port)
+    import argparse
+    ap = argparse.ArgumentParser(description='REVIVE local server')
+    ap.add_argument('port', nargs='?', type=int, default=int(os.environ.get('PORT', 7878)))
+    ap.add_argument('--host', default='127.0.0.1')
+    ap.add_argument('--hosted', action='store_true',
+                    help='public-demo mode: restricted routes, serialised COBOL runs, rate limit')
+    ap.add_argument('--allowed-origin', action='append', default=[],
+                    help='extra Origin allowed for POSTs in hosted mode (e.g. https://revive.example.app)')
+    ap.add_argument('--trust-proxy', action='store_true', help='read the client address from X-Forwarded-For')
+    a = ap.parse_args()
+    if a.host != '127.0.0.1' and not a.hosted:
+        ap.error('binding to a non-loopback address requires --hosted')
+    HOSTED.update(on=a.hosted, origins=frozenset(a.allowed_origin), trust_proxy=a.trust_proxy)
+    main(a.port, a.host, a.hosted)

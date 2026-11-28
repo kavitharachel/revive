@@ -1,0 +1,101 @@
+{
+  "port": "FIX-NUMVAL_LENIENT",
+  "kind": "approved",
+  "equivalent": false,
+  "title": "Legacy-compatible release that corrects only D7, D8",
+  "expected": "APPROVED_DIVERGENCE",
+  "verdict": "PORT_DEFECT",
+  "outcome": "FALSE ALARM (approved correction reported as a defect)",
+  "golden": {
+    "basic": true,
+    "edge": true,
+    "invalid": true,
+    "rounding": true
+  },
+  "golden_all_pass": true,
+  "cases_run": 157,
+  "by_strategy": {
+    "golden": 4,
+    "random": 30,
+    "boundary": 26,
+    "tie": 23,
+    "field": 65,
+    "structure": 9
+  },
+  "cobol_runs": 205,
+  "discrepancies_found": 62,
+  "stop_reason": "found a discrepancy that no declared correction covers",
+  "first_found_by": "structure",
+  "first_found_at_case": 157,
+  "shrink": {
+    "from_records": 7,
+    "to_records": 2,
+    "oracle_runs": 28
+  },
+  "cases": [
+    {
+      "strategy": "structure",
+      "found_at_case": 157,
+      "verdict": "PORT_DEFECT",
+      "verdict_reason": "The input contains D8, for which the declared-fixes ledger requires the port to refuse the record (RecordFormatError). This port processed it instead, and its report differs from COBOL.",
+      "ledger_rules_input": [
+        "D2",
+        "D4",
+        "D4b",
+        "D5",
+        "D8"
+      ],
+      "shrink": {
+        "from_records": 7,
+        "to_records": 2,
+        "oracle_runs": 28
+      },
+      "money": [],
+      "minimal_records": [
+        "H999999CUSTOMER                      9900000000                                 ",
+        "H737391CUSTOMER                       +00000000                                 "
+      ]
+    },
+    {
+      "strategy": "field",
+      "found_at_case": 84,
+      "verdict": "APPROVED_DIVERGENCE",
+      "verdict_reason": "The port refused input outside the unsigned PIC 9 contract (D7/D8). Not verified that the refusal is the only difference.",
+      "ledger_rules_input": [
+        "D7"
+      ],
+      "shrink": {
+        "from_records": 2,
+        "to_records": 2,
+        "oracle_runs": 10
+      },
+      "money": [],
+      "minimal_records": [
+        "H  12A4CUSTOMER                      0100000000                                 ",
+        "IITEM                000100000001                                               "
+      ]
+    },
+    {
+      "strategy": "field",
+      "found_at_case": 85,
+      "verdict": "APPROVED_DIVERGENCE",
+      "verdict_reason": "Proven by counterfactual replay: re-creating only D8 inside the port reproduces the COBOL report byte for byte.",
+      "ledger_rules_input": [
+        "D8"
+      ],
+      "shrink": {
+        "from_records": 2,
+        "to_records": 2,
+        "oracle_runs": 10
+      },
+      "money": [],
+      "minimal_records": [
+        "H    -5CUSTOMER                      0100000000                                 ",
+        "IITEM                000100000001                                               "
+      ]
+    }
+  ],
+  "seconds": 10.8,
+  "free_mb_after": 823,
+  "finished_utc": "2026-11-28T12:37:35Z"
+}

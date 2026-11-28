@@ -1,0 +1,39 @@
+# PREPARED, NOT DEPLOYED. Fly.io configuration for the REVIVE hosted demo (docs/DEPLOYMENT-LIVE.md).
+# Deploying needs the owner's Fly.io account and explicit approval. Replace the app name and the
+# allowed origin first:   fly launch --no-deploy --copy-config  ;  fly deploy --ha=false
+app = "revive-seance-CHANGE-ME"
+primary_region = "iad"
+
+[build]
+  dockerfile = "Dockerfile"
+
+[env]
+  PORT = "8080"
+
+[processes]
+  app = "python3 server.py 8080 --host 0.0.0.0 --hosted --trust-proxy --allowed-origin https://revive-seance-CHANGE-ME.fly.dev"
+
+[http_service]
+  internal_port = 8080
+  force_https = true
+  # Runs live in memory and the UI polls the same instance: exactly ONE machine, kept running
+  # during judging (no scale-to-zero, which would drop a run in progress).
+  auto_stop_machines = "off"
+  auto_start_machines = true
+  min_machines_running = 1
+  processes = ["app"]
+  [http_service.concurrency]
+    type = "requests"
+    soft_limit = 20
+    hard_limit = 40
+
+  [[http_service.checks]]
+    grace_period = "20s"
+    interval = "30s"
+    method = "GET"
+    path = "/health"
+    timeout = "5s"
+
+[[vm]]
+  size = "shared-cpu-1x"
+  memory = "1gb"

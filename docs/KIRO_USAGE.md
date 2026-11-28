@@ -54,8 +54,17 @@ tooling, not a product feature.
 
 ## Kiro IDE availability (checked 2026-11-28)
 
-The Kiro IDE is still not installed. It is available through `winget` (`Amazon.Kiro`, 1.5.49). Installing
-and signing in are owner actions. Until then no claim is made that Kiro IDE spec mode or hooks were used.
+Checked again on 2026-11-28 (second session): neither `kiro` nor `kiro-cli` is on PATH, and no Kiro
+install folder exists. Available installers (owner actions; Claude does not download or run them):
+
+* Kiro IDE: `winget install Amazon.Kiro` (winget listed 1.5.49), then sign in inside the IDE.
+* Kiro CLI (Windows 11, PowerShell): the official command on kiro.dev/docs/cli/installation, then
+  `kiro-cli login` (browser sign-in) and `kiro-cli doctor`.
+
+Until one of them is installed and used by the owner, no claim is made that Kiro IDE spec mode,
+Kiro CLI or the hook was used for the Blind Defect Challenge. Its spec in
+`.kiro/specs/blind-defect-challenge/` was written in Kiro's format by Claude Code, before the code,
+and refined four times after measured runs (each refinement is dated in the requirements file).
 
 ## Earlier history
 

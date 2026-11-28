@@ -13,6 +13,7 @@ from __future__ import annotations
 import datetime as dt
 import json
 import os
+import re
 import subprocess
 import sys
 import time
@@ -134,6 +135,40 @@ def main() -> int:
         check('bad record rejected with 400', code == 400)
         code, _, _ = call(base, '/api/counterexample?file=..%2Fserver.py')
         check('path traversal refused', code == 404)
+
+        # Blind Defect Challenge on the real server process: one sealed card, played to the end.
+        code, raw, _ = call(base, '/api/challenge/cards')
+        cards = json.loads(raw)['cards'] if code == 200 else []
+        check('challenge deck: 27 sealed cards', code == 200 and len(cards) == 27, f'{len(cards)} cards')
+        code, raw, _ = call(base, '/api/challenge/start', {'card': 'card-01'}, origin)
+        run = json.loads(raw).get('run') if code == 200 else None
+        check('challenge start accepted', code == 200 and bool(run))
+        code, _, _ = call(base, '/api/challenge/start', {'card': 'card-02'}, origin)
+        check('second concurrent challenge refused (409)', code == 409)
+        leak = re.compile(r'\bM\d{1,2}\b|FIX-|canonical|"patch"|"title"')
+        code, raw, _ = call(base, f'/api/challenge/reveal?run={run}')
+        check('reveal refused while running (409)', code == 409)
+        leaked, state, seen_events, body = False, 'running', 0, {}
+        t_end = time.time() + 240
+        while time.time() < t_end:
+            code, raw, _ = call(base, f'/api/challenge/status?run={run}&since={seen_events}')
+            body = json.loads(raw)
+            state = body['state']
+            if state == 'running':
+                leaked |= bool(leak.search(raw.decode('utf-8', 'replace')))
+            seen_events = body['next']
+            if state != 'running':
+                break
+            time.sleep(0.7)
+        res = body.get('result') or {}
+        check('challenge finished with a verdict', state == 'done' and bool(res.get('verdict')),
+              f"{state} {res.get('verdict')} after {body.get('seconds')} s, {seen_events} events")
+        check('nothing identifying the port sent before the end', not leaked)
+        code, raw, _ = call(base, f'/api/challenge/reveal?run={run}')
+        rv = json.loads(raw) if code == 200 else {}
+        check('reveal after the run names the port and an outcome',
+              code == 200 and bool(rv.get('port')) and bool(rv.get('outcome')),
+              f"{rv.get('port')}: {rv.get('outcome')}")
     finally:
         proc.terminate()
         try:

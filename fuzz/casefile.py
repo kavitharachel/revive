@@ -37,7 +37,7 @@ from fuzz.compare import REJECT_PREFIX, classify  # noqa: E402
 from fuzz.counterfactual import cobol_reads_past_eof, replay_cases  # noqa: E402
 from fuzz.explain import RULES, analyze, explain  # noqa: E402
 from fuzz.legacy_switches import SWITCHES  # noqa: E402
-from fuzz.oracle import INVOICE_COB, INVOICE_EXE, INVOICE_PY, CobolOracle, cobc_version  # noqa: E402
+from fuzz.oracle import INVOICE_BIN_REL, INVOICE_COB, INVOICE_EXE, INVOICE_PY, CobolOracle, cobc_version  # noqa: E402
 
 SCHEMA = 'revive.casefile/1'
 CASE_DIR = os.path.join(ROOT, 'evidence', 'casefiles')
@@ -225,7 +225,7 @@ def build_case_file(records: list[str], port: str = 'canonical', label: str | No
         'label': label,
         'port': port,
         'input': {'records': list(records), 'sha256': _sha_text(records)},
-        'cobol': {'mode': 'LIVE', 'source': 'cobol/invoice.exe', 'rc': cobol.get('rc'), 'error': cobol.get('error'),
+        'cobol': {'mode': 'LIVE', 'source': INVOICE_BIN_REL, 'rc': cobol.get('rc'), 'error': cobol.get('error'),
                   'lines': cobol.get('lines'), 'sha256': _sha_text(cobol.get('lines')),
                   'partial_lines': cobol.get('partial_lines')},
         'python': {'mode': 'LIVE', 'source': 'python/invoice.py' if port == 'canonical'
@@ -248,14 +248,14 @@ def build_case_file(records: list[str], port: str = 'canonical', label: str | No
         'approvals': approvals,
         'financial_impact': financial_impact(cobol.get('lines'), port_lines, cmp['diffs']),
         'provenance': {
-            'sha256': {'cobol/invoice.cob': _sha_file(INVOICE_COB), 'cobol/invoice.exe': _sha_file(INVOICE_EXE),
+            'sha256': {'cobol/invoice.cob': _sha_file(INVOICE_COB), INVOICE_BIN_REL: _sha_file(INVOICE_EXE),
                        'python/invoice.py': _sha_file(INVOICE_PY),
                        'fuzz/legacy_switches.py': _sha_file(os.path.join(ROOT, 'fuzz', 'legacy_switches.py')),
                        'port_under_test': proof.get('port_sha256')},
             'shadow_sha256': shadow_sha,
             'python': platform.python_version(), 'cobc': cobc_version(),
             'runner': 'fuzz/shadow_worker.py (python -I, separate process, timeout)',
-            'oracle': 'cobol/invoice.exe in a temporary folder',
+            'oracle': INVOICE_BIN_REL + ' in a temporary folder',
         },
     }
 

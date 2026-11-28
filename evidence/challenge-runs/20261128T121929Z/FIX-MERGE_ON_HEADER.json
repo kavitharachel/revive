@@ -1,0 +1,58 @@
+{
+  "port": "FIX-MERGE_ON_HEADER",
+  "kind": "approved",
+  "equivalent": false,
+  "title": "Legacy-compatible release that corrects only D2",
+  "expected": "APPROVED_DIVERGENCE",
+  "verdict": "PORT_DEFECT",
+  "outcome": "FALSE ALARM (approved correction reported as a defect)",
+  "golden": {
+    "basic": true,
+    "edge": true,
+    "invalid": true,
+    "rounding": true
+  },
+  "golden_all_pass": true,
+  "cases_run": 84,
+  "by_strategy": {
+    "golden": 4,
+    "random": 30,
+    "boundary": 26,
+    "tie": 23,
+    "field": 1
+  },
+  "cobol_runs": 94,
+  "discrepancies_found": 1,
+  "stop_reason": "found a discrepancy that no declared correction covers",
+  "first_found_by": "field",
+  "first_found_at_case": 84,
+  "shrink": {
+    "from_records": 2,
+    "to_records": 2,
+    "oracle_runs": 10
+  },
+  "cases": [
+    {
+      "strategy": "field",
+      "found_at_case": 84,
+      "verdict": "PORT_DEFECT",
+      "verdict_reason": "The outputs differ and no approved COBOL behaviour reproduces the COBOL report. Rules present in the input do not explain it.",
+      "ledger_rules_input": [
+        "D7"
+      ],
+      "shrink": {
+        "from_records": 2,
+        "to_records": 2,
+        "oracle_runs": 10
+      },
+      "money": [],
+      "minimal_records": [
+        "H  12A4CUSTOMER                      0100000000                                 ",
+        "IITEM                000100000001                                               "
+      ]
+    }
+  ],
+  "seconds": 4.9,
+  "free_mb_after": 760,
+  "finished_utc": "2026-11-28T12:22:25Z"
+}

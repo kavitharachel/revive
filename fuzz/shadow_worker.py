@@ -28,17 +28,34 @@ WORKER_TIMEOUT_SEC = 60
 FIX_PREFIX = 'FIX-'
 
 
+def refusal_switches() -> frozenset:
+    """Switches that re-create a COBOL behaviour whose ledger decision is REFUSE_INPUT (D7/D8).
+    The declared port behaviour there is to REFUSE the record, so no approved release copies it."""
+    from fuzz.ledger import load
+    led = load()
+    return frozenset(sw for sw, rules in led['by_switch'].items()
+                     if all(led['by_rule'][r]['decision'] == 'REFUSE_INPUT' for r in rules))
+
+
 def fix_base_switches(port: str) -> tuple[str, ...]:
     """A `FIX-<SWITCH>` release copies every COBOL behaviour in legacy_switches EXCEPT the one
-    declared correction <SWITCH> (blind-defect-challenge design, "Ports behind cards").
-    Returns the switches built into it; () for any other port."""
+    declared correction <SWITCH> (blind-defect-challenge design, "Ports behind cards"), and keeps
+    the declared REFUSAL of malformed numeric fields (it never copies a REFUSE_INPUT behaviour).
+    Returns the switches built into it; () for any other port.
+
+    Why the refusal is kept (measured 2026-11-28, evidence/challenge-results-20261128T122250Z.json):
+    releases that copied NUMVAL_LENIENT printed invoice number 000000 for the field '  12A4'
+    where the real COBOL binary prints 000124. The switch does not reproduce COBOL on every
+    malformed field, so such a release differs from COBOL in a way no ledger entry declares, and
+    copying lenient parsing is not the declared behaviour anyway (REFUSE_INPUT)."""
     if not (isinstance(port, str) and port.startswith(FIX_PREFIX)):
         return ()
     from fuzz.legacy_switches import ORDER, canonical
     left_out = port[len(FIX_PREFIX):]
     if left_out not in ORDER:
         raise ValueError(f'unknown port {port!r}')
-    return canonical([s for s in ORDER if s != left_out])
+    keep_refusal = refusal_switches()
+    return canonical([s for s in ORDER if s != left_out and s not in keep_refusal])
 
 
 def port_source(port: str) -> str:
