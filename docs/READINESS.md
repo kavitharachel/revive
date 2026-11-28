@@ -1,27 +1,27 @@
-﻿# Submission readiness — 2026-11-15
+﻿# Submission readiness — updated 2026-11-22
 
 | # | Gate | Result | Evidence |
 |---|---|---|---|
-| 1 | Baseline integrity | **PASS** | 16/16 protected files (COBOL source/binary, inputs, golden files, 4 baseline tests) match the 2026-11-13 manifest |
-| 2 | Regression tests | **PASS** | 164 passed, 0 failed — `evidence/test-results-20261115T065707Z.json` |
-| 3 | Differential tests | **PASS** | Golden 4/4 MATCH; valid 909/1000 (91 = D5, 0 money differences); all 2,000 cases accounted, 0 unexplained, 0 genuine Python crashes |
-| 4 | Mutation + fuzzing evidence | **PASS** | 19/19 (100 %), oracle-only 17/19 (89.5 %); 2,000 seeded comparisons; PY_REJECT separated from PY_CRASH |
-| 5 | Phase 3 functionality | **PASS** | `/api/trace`, `/api/demo`, REPLAY endpoints; 33 tests; e2e 14/14 (`evidence/e2e-20261115T065729Z.json`) |
-| 6 | GUI demonstration | **NOT VERIFIED** | Served page, APIs and JS syntax checked; no human/browser visual check, no screenshots |
-| 7 | Documentation | **PASS** | README, ARCHITECTURE, CHANGES-phaseA, D2-DECISION, TEST-REPORT, DEMO-SCRIPT, SUBMISSION, report.html |
-| 8 | Repository safety | **PASS** (local) | Secrets / personal-data scan clean; no file > 100 KB; API local-origin only; local git repo, nothing pushed |
-| 9 | Hackathon compliance | **NOT VERIFIED** | Official rules page returns 403; no public repo; hook execution not observed |
-| 10 | Submission readiness | **BLOCKED** | Needs owner: public repo, video, screenshots, Devpost form, rules check |
+| 1 | Baseline integrity | **PASS** | COBOL source/binary, test inputs, golden files and 4 baseline tests unchanged vs `2fbb263` (verify_all hash check; `hook_verify` 10/10) |
+| 2 | Regression tests | **PASS** | 230 passed, 0 failed — `evidence/test-results-20261122T025612Z.json` |
+| 3 | Differential tests | **PASS** | Rerun identical: valid 909/1000, adversarial 547/1000; all balanced, 0 unexplained, 0 genuine crashes |
+| 4 | Causal proof (new) | **PASS** | Counterfactual audit 2 × 1,000: 0 PORT_DEFECT, 0 UNRESOLVED; negative control 17/21 mutants caught (M16, M18 equivalent; M19, M21 UNRESOLVED) |
+| 5 | Forensic Case File (new) | **PASS** | 12 bundles, 12/12 re-verified by `scripts/verify_verdict.py`; API + UI panel; e2e 19/19 |
+| 6 | B1 stale score on clone | **PASS** | Old code 82.4 %, new code 100.0 % on a clone-like copy; regression test |
+| 7 | B2 Windows console | **PASS** | e2e 19/19 with cp1252 stdout; control print fails without the fix |
+| 8 | GUI demonstration | **NOT VERIFIED** | Served page, APIs and JS syntax checked; no browser view, no screenshots |
+| 9 | Kiro hook firing | **NOT VERIFIED** | Kiro IDE not installed; only manual runs of `scripts/hook_verify.py` |
+| 10 | Hackathon compliance | **NOT VERIFIED** | Official rules page returned 403; Kiro Crew vs Kiro IDE question open |
+| 11 | Submission | **BLOCKED** | Needs owner: commit + email decision, public repo, video, screenshots, Devpost form |
 
 ## Remaining manual actions (owner)
 
-1. Open the official rules signed in; confirm deadline (reported 4 Dec 2026, 2 pm PT) and requirements.
-2. Review `docs/D2-DECISION.md` (Python resyncs; COBOL merges invoices).
-3. Approve creating the public GitHub repo and pushing the local commit (keep `.kiro/`).
-4. Set the licence holder name in `LICENSE` if desired.
+1. Read the official rules signed in. Confirm the deadline and whether Kiro Crew work counts.
+2. Decide the commit author email (personal Gmail is in `2fbb263`), then approve committing the 2026-11-22 work.
+3. Install the Kiro IDE, edit `python/invoice.py`, and record the hook firing.
+4. Decide on the line naming other private projects in `.kiro/steering/project.md`.
 5. Start `python server.py`, open http://127.0.0.1:7878/, record the video per `docs/DEMO-SCRIPT.md`.
-6. Take the 5 screenshots listed there.
-7. Upload the video publicly (< 3 min).
+6. Take the screenshots listed there.
+7. Approve creating the public repo and pushing.
 8. Decide the app URL approach (`docs/ARCHITECTURE.md`, Hosting).
-9. If the Kiro IDE is available, edit `python/invoice.py` once and confirm the hook fires; record it.
-10. Fill and submit the Devpost form using `docs/SUBMISSION.md`.
+9. Fill and submit the Devpost form using `docs/SUBMISSION.md`.

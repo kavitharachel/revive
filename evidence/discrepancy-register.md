@@ -68,3 +68,21 @@ Earlier evidence files and the table above use PY_CRASH for these refusals; they
 Latest runs: `fuzz-valid-s2026-n1000-stop-none-r2.json` and `fuzz-adversarial-s2026-n1000-stop-none-r3.json`
 — 0 genuine Python crashes, 109 intended rejections, 0 unexplained differences across 2,000 cases.
 D2 is documented as an intentional Python correctness improvement in `docs/D2-DECISION.md`.
+
+## 2026-11-22 — Counterfactual proof per rule (appended; table above unchanged)
+
+Each COBOL-side rule is now checked by **counterfactual replay** (`fuzz/counterfactual.py`): the rule's
+COBOL behaviour is re-created inside an isolated shadow of the port, and the rule is credited as the cause
+only when the shadow reproduces the real COBOL report byte for byte.
+
+| Rule | Legacy switch | Proven on |
+|---|---|---|
+| D2 | MERGE_ON_HEADER | `cx-count_more-s2026-i0-financial.dat` (and 48 adversarial cases alone) |
+| D3 | — (no complete oracle) | prefix check: port output starts with every line COBOL wrote (`cx-truncated_eof…`) |
+| D4 | PIC9_8V99_WRAP | `manual-d4-line-total-wraps.dat` |
+| D4b, D6 | EDIT_7_DIGITS | `cx-wide_grand_total…` (D6); D4b with D5 in 47 adversarial cases |
+| D5 | STALE_FOOTER | `manual-d5-overflow-stale-footer.dat`; all 91 valid-profile differences |
+| D7, D8 | NUMVAL_LENIENT (approximate) | `cx-adversarial-s2026-i0-py_reject.dat` (D7), `cx-junk_numeric-s2026-i19…` (D8); 15 adversarial refusals not reproduced (REFUSAL_ONLY) |
+
+Evidence: `evidence/counterfactual-valid-s2026-n1000-r2.json`, `counterfactual-adversarial-s2026-n1000-r2.json`,
+`counterfactual-negative-control-s2026-n300-r3.json`, `evidence/casefiles/`. Spec: `.kiro/specs/counterfactual-replay/`.

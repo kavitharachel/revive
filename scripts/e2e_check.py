@@ -20,6 +20,8 @@ import urllib.error
 import urllib.request
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..'))
+if ROOT not in sys.path:
+    sys.path.insert(0, ROOT)
 
 
 def call(base, path, body=None, origin=None, timeout=180):
@@ -109,6 +111,23 @@ def main() -> int:
               code == 200 and dj.get('found') and steps[1]['passed_all'] and steps[6]['passed_all'],
               f'{time.time() - t0:.1f}s')
 
+        check('UI has Forensic Case File panel', 'Forensic Case File' in page and 'runCaseFile' in page)
+        code, raw, _ = call(base, '/api/ports')
+        pj = json.loads(raw)
+        check('ports list: canonical + 21 mutant ids', code == 200 and len(pj['ports']) == 22)
+        code, raw, _ = call(base, '/api/casefile', {'records': d4, 'label': 'manual-d4-line-total-wraps.dat'}, origin)
+        kj = json.loads(raw)
+        check('case file LIVE: D4 -> APPROVED_DIVERGENCE, PROVEN by counterfactual replay',
+              code == 200 and kj['verdict'] == 'APPROVED_DIVERGENCE' and kj['counterfactual']['proof'] == 'PROVEN'
+              and kj['counterfactual']['causal_rules'] == ['D4'], kj.get('verdict_reason', '')[:80])
+        m8 = next(x for x in lj['items'] if x['file'] == 'mut-M8-s2026.dat')
+        one = json.loads(call(base, '/api/counterexample?file=' + m8['file'])[1])
+        code, raw, _ = call(base, '/api/casefile', {'records': one['records'], 'port': 'M8'}, origin)
+        kj = json.loads(raw)
+        check('case file LIVE: seeded flaw M8 -> PORT_DEFECT', code == 200 and kj['verdict'] == 'PORT_DEFECT')
+        check('evidence ledger includes counterfactual audits',
+              ej.get('counterfactual_valid') is not None and ej.get('counterfactual_adversarial') is not None)
+
         code, _, h = call(base, '/api/trace', {'records': ['H']}, origin='http://evil.example')
         check('cross-origin POST refused', code == 403 and 'Access-Control-Allow-Origin' not in h)
         code, _, _ = call(base, '/api/trace', {'records': ['X' * 81]}, origin)
@@ -133,4 +152,6 @@ def main() -> int:
 
 
 if __name__ == '__main__':
+    from fuzz.console import utf8_console
+    utf8_console()
     sys.exit(main())

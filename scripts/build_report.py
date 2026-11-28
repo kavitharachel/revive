@@ -39,14 +39,11 @@ def load(p):
 
 
 def latest(pattern, pred=lambda d: True):
-    for p in sorted(glob.glob(os.path.join(EV, pattern)), key=os.path.getmtime, reverse=True):
-        try:
-            d = load(p)
-        except ValueError:
-            continue
-        if pred(d):
-            return os.path.relpath(p, ROOT), d
-    return None, None
+    """Best file by content, never mtime (B1; see fuzz/evidence_select.py)."""
+    from fuzz.evidence_select import select
+    p, d = select(glob.glob(os.path.join(EV, pattern)),
+                  sha(os.path.join(ROOT, 'python', 'invoice.py')), pred)
+    return (os.path.relpath(p, ROOT), d) if p else (None, None)
 
 
 def fuzz_section(pattern):
@@ -72,6 +69,32 @@ def main() -> int:
     tpath, tests = latest('test-results-*.json')
     mpath, muts = latest('mutations-*.json', lambda d: d.get('stop_reason') == 'completed')
     dpath, demo = latest('demo-signature-*.json')
+    canon = lambda d: d.get('port') == 'canonical' and d.get('stop_reason') == 'completed'  # noqa: E731
+    cf = {}
+    for prof in ('valid', 'adversarial'):
+        cp, cd = latest(f'counterfactual-{prof}-s2026-n1000*.json', canon)
+        cf[prof] = cd and {'observed': True, 'source': cp, 'executed': cd.get('executed'),
+                           'forensic_verdicts': cd.get('forensic_verdicts'), 'proof_counts': cd.get('proof_counts'),
+                           'causal_rule_counts': cd.get('causal_rule_counts'),
+                           'detector_agreement': cd.get('detector_agreement'), 'accounting': cd.get('accounting'),
+                           'duration_seconds': cd.get('duration_seconds'),
+                           'invoice_py_sha256': (cd.get('hashes_sha256') or {}).get('python/invoice.py'),
+                           'reproduce': cd.get('reproduce')}
+    np_, nd = latest('counterfactual-negative-control-*.json', lambda d: d.get('stop_reason') == 'completed')
+    cf['negative_control'] = nd and {'observed': True, 'source': np_, 'count': nd.get('count'),
+                                     'summary': nd.get('summary'),
+                                     'mutants': [{k: m.get(k) for k in ('id', 'name', 'verdicts', 'port_defect_cases',
+                                                                        'hidden_by_input_rules', 'caught')}
+                                                 for m in nd.get('mutants', [])],
+                                     'invoice_py_sha256': (nd.get('hashes_sha256') or {}).get('python/invoice.py'),
+                                     'reproduce': nd.get('reproduce')}
+    cases = []
+    for p in sorted(glob.glob(os.path.join(EV, 'casefiles', 'case-*.json'))):
+        c = load(p)
+        cases.append({'source': os.path.relpath(p, ROOT), 'label': c.get('label'), 'port': c.get('port'),
+                      'verdict': c.get('verdict'), 'proof': c['counterfactual']['proof'],
+                      'causal_rules': c['counterfactual']['causal_rules'], 'generated_utc': c.get('generated_utc')})
+    cf['case_files'] = cases
     targeted = []
     for p in sorted(glob.glob(os.path.join(EV, 'fuzz-adversarial-*-s2026-n20-*.json'))):
         d = load(p)
@@ -98,6 +121,7 @@ def main() -> int:
                                                                   'contracts_failed', 'expected_equivalent')}
                                            for m in muts.get('mutants', [])],
                                'reproduce': muts.get('reproduce')},
+        'counterfactual': cf,
         'demo': demo and {'observed': True, 'source': dpath, 'found': demo.get('found'),
                           'duration_seconds': demo.get('duration_seconds'), 'cobol_runs': demo.get('cobol_runs'),
                           'steps': [{k: v for k, v in s.items() if k not in ('cobol_output', 'flawed_output')}
@@ -113,14 +137,25 @@ def main() -> int:
             'Evidence files written before the PY_REJECT split (2026-11-15) count intended RecordFormatError '
             'refusals under PY_CRASH; the latest runs separate them.',
             'D2, D3, D4, D5, D6 remain intentional differences (COBOL defects not copied).',
-            'D3 inputs have no COBOL reference output (COBOL crashes).',
-            'Kiro IDE hook execution was not observed in this environment.',
+            'D3 inputs have no complete COBOL reference output (COBOL stops with status 46); only the lines '
+            'COBOL wrote before stopping can be compared (PARTIAL_PROVEN / NO_ORACLE).',
+            'NUMVAL_LENIENT approximates GnuCOBOL NUMVAL; it is credited only on a byte-exact match '
+            '(REFUSAL_ONLY cases are refusals whose hidden behaviour was not reproduced).',
+            'Counterfactual proof covers the switches D2, D4, D4b/D6, D5, D7/D8. A seeded flaw that edits a '
+            "switch's patch point is UNRESOLVED (M19, M21), never approved.",
+            'Kiro IDE is not installed here; the hook file was not seen firing. scripts/hook_verify.py was run '
+            'manually (evidence/hook-runs/; the trigger label records who ran it).',
             'Official 2026 hackathon rules page returned HTTP 403; requirements are unverified.',
         ],
         'reproduce': ['python scripts\\verify_all.py', 'python fuzz\\run_fuzz.py --profile valid --count 1000 --stop-on none',
                       'python fuzz\\run_fuzz.py --profile adversarial --count 1000 --stop-on none',
                       'python mutations\\run_mutations.py --seed 2026 --valid 300 --adversarial 300 --tag phaseA',
-                      'python fuzz\\demo.py', 'python scripts\\build_report.py'],
+                      'python fuzz\\demo.py',
+                      'python scripts\\counterfactual_audit.py --profile valid --count 1000',
+                      'python scripts\\counterfactual_audit.py --profile adversarial --count 1000',
+                      'python scripts\\counterfactual_negative_control.py --count 300',
+                      'python scripts\\verify_verdict.py evidence\\casefiles\\<bundle>.json',
+                      'python scripts\\build_report.py'],
     }
 
     # keep older reports
@@ -195,6 +230,34 @@ Python {e(r["environment"]["python"])} · {e(r["environment"]["cobc"])}</p>
             out.append(f'<tr><td>{e(x["id"])}</td><td>{e(x["name"])}</td><td>{e(x["status"])}</td><td>{e(", ".join(x.get("killed_by_golden") or []) or "-")}</td>'
                        f'<td>{e(x.get("fuzz_cases_killing"))}</td><td>{e(x.get("footer_cases_killing"))}</td><td>{len(x.get("contracts_failed") or [])}</td></tr>')
         out.append('</table>')
+    c = r.get('counterfactual') or {}
+    if c.get('valid') or c.get('adversarial'):
+        out.append('<h2>Counterfactual replay and forensic verdicts <span class="tag">OBSERVED</span></h2>'
+                   '<p>A COBOL defect is credited as the cause only when an isolated shadow of the port, with only that '
+                   'legacy behaviour switched on, reproduces the real COBOL report byte for byte.</p>'
+                   '<table><tr><th>Run</th><th>Executed</th><th>Forensic verdicts</th><th>Proofs</th><th>Causes</th><th>Source</th></tr>')
+        for k in ('valid', 'adversarial'):
+            f = c.get(k)
+            if f:
+                out.append(f'<tr><td>{k}</td><td>{e(f["executed"])}</td><td>{e(f["forensic_verdicts"])}</td>'
+                           f'<td>{e(f["proof_counts"])}</td><td><code>{e(f["causal_rule_counts"])}</code></td>'
+                           f'<td><code>{e(f["source"])}</code>{stale(f["invoice_py_sha256"])}</td></tr>')
+        out.append('</table>')
+    n = c.get('negative_control')
+    if n:
+        out.append(f'<h3>Negative control: seeded flaws</h3><p>Source <code>{e(n["source"])}</code>{stale(n["invoice_py_sha256"])}. '
+                   f'{e(n["summary"]["caught"])}/{e(n["summary"]["mutants"])} catalogue mutants judged PORT_DEFECT on '
+                   f'{e(n["count"])} adversarial cases; not caught: {e(", ".join(n["summary"]["not_caught"]))}. '
+                   f'Defect cases an input-only explainer would have excused: {e(n["summary"]["hidden_by_input_rules_total"])}.</p>'
+                   '<table><tr><th>ID</th><th>Mutation</th><th>Verdicts</th></tr>'
+                   + ''.join(f'<tr><td>{e(m["id"])}</td><td>{e(m["name"])}</td><td>{e(m["verdicts"])}</td></tr>'
+                             for m in n['mutants']) + '</table>')
+    if c.get('case_files'):
+        out.append('<h3>Saved Forensic Case Files (re-check with scripts/verify_verdict.py)</h3>'
+                   '<table><tr><th>Case</th><th>Port</th><th>Verdict</th><th>Proof</th><th>Cause</th><th>Bundle</th></tr>'
+                   + ''.join(f'<tr><td>{e(x["label"])}</td><td>{e(x["port"])}</td><td>{e(x["verdict"])}</td>'
+                             f'<td>{e(x["proof"])}</td><td>{e(", ".join(x["causal_rules"]) or "-")}</td>'
+                             f'<td><code>{e(x["source"])}</code></td></tr>' for x in c['case_files']) + '</table>')
     d = r['demo']
     if d:
         out.append(f'<h2>Signature demonstration <span class="tag">OBSERVED</span></h2><p>Source <code>{e(d["source"])}</code>, '
@@ -214,4 +277,6 @@ Python {e(r["environment"]["python"])} · {e(r["environment"]["cobc"])}</p>
 
 
 if __name__ == '__main__':
+    from fuzz.console import utf8_console
+    utf8_console()
     sys.exit(main())

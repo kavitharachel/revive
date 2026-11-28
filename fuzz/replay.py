@@ -35,4 +35,6 @@ def main(argv: list[str]) -> int:
 
 
 if __name__ == '__main__':
+    from fuzz.console import utf8_console
+    utf8_console()
     sys.exit(main(sys.argv))

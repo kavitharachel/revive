@@ -1,0 +1,231 @@
+{
+  "schema": "revive.casefile/1",
+  "mode": "LIVE",
+  "generated_utc": "2026-11-22T02:40:44Z",
+  "label": "cx-adversarial-s2026-i0-py_reject.dat",
+  "port": "canonical",
+  "input": {
+    "records": [
+      "H204071CUSTOMER                      0159341 2                                  ",
+      "IITEM                001200073835                                               "
+    ],
+    "sha256": "677f41b3bfa599e10bf3700e95235e459fc77201089cd63722f6a585519cf3a6"
+  },
+  "cobol": {
+    "mode": "LIVE",
+    "source": "cobol/invoice.exe",
+    "rc": 0,
+    "error": null,
+    "lines": [
+      "--------------------------------------------------------------------------------",
+      "  REVIVE INVOICE PROCESSING SYSTEM",
+      "  Kiroween 2026 -- Resurrection Category",
+      "--------------------------------------------------------------------------------",
+      "--------------------------------------------------------------------------------",
+      "  Invoice: 204071  Customer: CUSTOMER",
+      "  Discount: 59.34%",
+      "  Tax rate:  0.12%",
+      "  Items:",
+      "    ITEM  qty=0012  total=   8860.20",
+      "  Subtotal:           8860.20",
+      "  Discount amount:    5257.64",
+      "  After discount:     3602.56",
+      "  Tax amount:            4.32",
+      "  TOTAL:              3606.88",
+      "--------------------------------------------------------------------------------",
+      "  GRAND TOTAL (   1 invoices):    3606.88",
+      "  Errors/warnings:    0",
+      "--------------------------------------------------------------------------------"
+    ],
+    "sha256": "ad72d432ffe179158f936e9b80e50f5a099c04b71b25765f840adef7240a99b1",
+    "partial_lines": null
+  },
+  "python": {
+    "mode": "LIVE",
+    "source": "python/invoice.py",
+    "error": "RecordFormatError: record 1: field tax_rate='1 2 ' is not an unsigned number",
+    "lines": null,
+    "sha256": null
+  },
+  "comparison": {
+    "verdict": "PY_REJECT",
+    "categories": [
+      "PY_REJECT"
+    ],
+    "diffs": [],
+    "detail": "RecordFormatError: record 1: field tax_rate='1 2 ' is not an unsigned number"
+  },
+  "detected_rules": [
+    {
+      "rule": "D7",
+      "records": [
+        1
+      ],
+      "detail": "header field tax_rate='1 2 '"
+    }
+  ],
+  "counterfactual": {
+    "proof": "PROVEN",
+    "causal_switches": [
+      "NUMVAL_LENIENT"
+    ],
+    "causal_rules": [
+      "D7"
+    ],
+    "reproduced_by": "detected",
+    "detected_switches": [
+      "NUMVAL_LENIENT"
+    ],
+    "partial_lines": null,
+    "partial_prefix_agrees": null,
+    "variants": [
+      {
+        "key": "PORT",
+        "switches": [],
+        "matches_cobol": false,
+        "matches_cobol_partial": null,
+        "error": "RecordFormatError: record 1: field tax_rate='1 2 ' is not an unsigned number",
+        "shadow_sha256": "8d8dc3322861697b025ca68b5f1b8b913f8084b6b781a43f490a82bc4abf39a3"
+      },
+      {
+        "key": "NUMVAL_LENIENT",
+        "switches": [
+          "NUMVAL_LENIENT"
+        ],
+        "matches_cobol": true,
+        "matches_cobol_partial": null,
+        "error": null,
+        "shadow_sha256": "e44a547c5d20ef3e65176632f3543fa64e8b7a24971bc97c8bf46d5d1c647c83"
+      },
+      {
+        "key": "MERGE_ON_HEADER+PIC9_8V99_WRAP+EDIT_7_DIGITS+STALE_FOOTER+NUMVAL_LENIENT",
+        "switches": [
+          "MERGE_ON_HEADER",
+          "PIC9_8V99_WRAP",
+          "EDIT_7_DIGITS",
+          "STALE_FOOTER",
+          "NUMVAL_LENIENT"
+        ],
+        "matches_cobol": true,
+        "matches_cobol_partial": null,
+        "error": null,
+        "shadow_sha256": "f72e81d0c6672d6ccdf786cc17c78b50a34f673634c4d138ab7eb07c49bda3bf"
+      },
+      {
+        "key": "PIC9_8V99_WRAP+EDIT_7_DIGITS+STALE_FOOTER+NUMVAL_LENIENT",
+        "switches": [
+          "PIC9_8V99_WRAP",
+          "EDIT_7_DIGITS",
+          "STALE_FOOTER",
+          "NUMVAL_LENIENT"
+        ],
+        "matches_cobol": true,
+        "matches_cobol_partial": null,
+        "error": null,
+        "shadow_sha256": "eb9fc0065f3e5011dd3751313ab04da45a33951474160ad01130edcc9159a303"
+      },
+      {
+        "key": "MERGE_ON_HEADER+EDIT_7_DIGITS+STALE_FOOTER+NUMVAL_LENIENT",
+        "switches": [
+          "MERGE_ON_HEADER",
+          "EDIT_7_DIGITS",
+          "STALE_FOOTER",
+          "NUMVAL_LENIENT"
+        ],
+        "matches_cobol": true,
+        "matches_cobol_partial": null,
+        "error": null,
+        "shadow_sha256": "8b2b5e440ca4e9f507b38110f115d3ba1ea8378e89314584ff7c6f06296a245f"
+      },
+      {
+        "key": "MERGE_ON_HEADER+PIC9_8V99_WRAP+STALE_FOOTER+NUMVAL_LENIENT",
+        "switches": [
+          "MERGE_ON_HEADER",
+          "PIC9_8V99_WRAP",
+          "STALE_FOOTER",
+          "NUMVAL_LENIENT"
+        ],
+        "matches_cobol": true,
+        "matches_cobol_partial": null,
+        "error": null,
+        "shadow_sha256": "62b5fafab66a0ee423377b38693e8aad7aedd83a502aabc2e28ec836d78b3b3a"
+      },
+      {
+        "key": "MERGE_ON_HEADER+PIC9_8V99_WRAP+EDIT_7_DIGITS+NUMVAL_LENIENT",
+        "switches": [
+          "MERGE_ON_HEADER",
+          "PIC9_8V99_WRAP",
+          "EDIT_7_DIGITS",
+          "NUMVAL_LENIENT"
+        ],
+        "matches_cobol": true,
+        "matches_cobol_partial": null,
+        "error": null,
+        "shadow_sha256": "729634b69e9576af8b006924249d29d23a3dbeab22d1dcbd487611fb4aff8804"
+      },
+      {
+        "key": "MERGE_ON_HEADER+PIC9_8V99_WRAP+EDIT_7_DIGITS+STALE_FOOTER",
+        "switches": [
+          "MERGE_ON_HEADER",
+          "PIC9_8V99_WRAP",
+          "EDIT_7_DIGITS",
+          "STALE_FOOTER"
+        ],
+        "matches_cobol": false,
+        "matches_cobol_partial": null,
+        "error": "RecordFormatError: record 1: field tax_rate='1 2 ' is not an unsigned number",
+        "shadow_sha256": "79508d71bcb7dc11349378e10e3a459192c47db5b6845bd629897456d5e0c503"
+      }
+    ],
+    "worker_error": null,
+    "switches": {
+      "NUMVAL_LENIENT": {
+        "rules": [
+          "D7",
+          "D8"
+        ],
+        "title": "Numeric fields parsed leniently like FUNCTION NUMVAL, then moved to unsigned PIC 9(n)",
+        "cobol": "invoice.cob:158-161, 221-222"
+      }
+    }
+  },
+  "verdict": "APPROVED_DIVERGENCE",
+  "verdict_reason": "Proven by counterfactual replay: re-creating only D7 inside the port reproduces the COBOL report byte for byte.",
+  "approvals": [
+    {
+      "rule": "D7",
+      "title": "Letters or inner spaces in a numeric field",
+      "decision": "Refuse input: do not guess a money value from letters or spaces.",
+      "record": "docs/CHANGES-phaseA.md"
+    }
+  ],
+  "financial_impact": {
+    "observed": false,
+    "reason": "the port produced no complete report; no amount can be compared.",
+    "fields": [],
+    "grand_total": null
+  },
+  "provenance": {
+    "sha256": {
+      "cobol/invoice.cob": "c8287b7e539f71c620ae9fb63372621e889b9087ce5e7b7be41ddb9eb6250183",
+      "cobol/invoice.exe": "b3575ef5cf3d7f94fe21d89ae3c01d554ef6e0780b2fa6f0390e2c1e8b7cda12",
+      "python/invoice.py": "8d8dc3322861697b025ca68b5f1b8b913f8084b6b781a43f490a82bc4abf39a3",
+      "fuzz/legacy_switches.py": "10b081f0b2bca3b4d6e633cf9e0342f595027c091676f30f8391ce5803cf83b8",
+      "port_under_test": "8d8dc3322861697b025ca68b5f1b8b913f8084b6b781a43f490a82bc4abf39a3"
+    },
+    "shadow_sha256": {
+      "PORT": "8d8dc3322861697b025ca68b5f1b8b913f8084b6b781a43f490a82bc4abf39a3",
+      "NUMVAL_LENIENT": "e44a547c5d20ef3e65176632f3543fa64e8b7a24971bc97c8bf46d5d1c647c83",
+      "MERGE_ON_HEADER+PIC9_8V99_WRAP+EDIT_7_DIGITS+STALE_FOOTER+NUMVAL_LENIENT": "f72e81d0c6672d6ccdf786cc17c78b50a34f673634c4d138ab7eb07c49bda3bf",
+      "PIC9_8V99_WRAP+EDIT_7_DIGITS+STALE_FOOTER+NUMVAL_LENIENT": "eb9fc0065f3e5011dd3751313ab04da45a33951474160ad01130edcc9159a303",
+      "MERGE_ON_HEADER+EDIT_7_DIGITS+STALE_FOOTER+NUMVAL_LENIENT": "8b2b5e440ca4e9f507b38110f115d3ba1ea8378e89314584ff7c6f06296a245f",
+      "MERGE_ON_HEADER+PIC9_8V99_WRAP+STALE_FOOTER+NUMVAL_LENIENT": "62b5fafab66a0ee423377b38693e8aad7aedd83a502aabc2e28ec836d78b3b3a",
+      "MERGE_ON_HEADER+PIC9_8V99_WRAP+EDIT_7_DIGITS+NUMVAL_LENIENT": "729634b69e9576af8b006924249d29d23a3dbeab22d1dcbd487611fb4aff8804",
+      "MERGE_ON_HEADER+PIC9_8V99_WRAP+EDIT_7_DIGITS+STALE_FOOTER": "79508d71bcb7dc11349378e10e3a459192c47db5b6845bd629897456d5e0c503"
+    },
+    "python": "3.11.9",
+    "cobc": "cobc (GnuCOBOL) 3.2.0",
+    "runner": "fuzz/shadow_worker.py (python -I, separate process, timeout)",
+    "oracle": "cobol/invoice.exe in a temporary folder"
+  }
+}

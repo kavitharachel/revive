@@ -1,6 +1,6 @@
 {
   "title": "REVIVE: The S\u00e9ance Engine \u2014 verification report",
-  "generated_at": "2026-11-15T06:57:36Z",
+  "generated_at": "2026-11-22T02:56:41Z",
   "generator": "scripts/build_report.py",
   "environment": {
     "python": "3.11.9",
@@ -10,8 +10,8 @@
     "cobol/invoice.cob": "c8287b7e539f71c620ae9fb63372621e889b9087ce5e7b7be41ddb9eb6250183",
     "cobol/invoice.exe": "b3575ef5cf3d7f94fe21d89ae3c01d554ef6e0780b2fa6f0390e2c1e8b7cda12",
     "python/invoice.py": "8d8dc3322861697b025ca68b5f1b8b913f8084b6b781a43f490a82bc4abf39a3",
-    "server.py": "f8dcea7f613461386cfa105c36b52852f8b46b8ecbd1408edb04710bf7c0da25",
-    "ui/seance.html": "b72b41d6b2e67840a00deebfdf15c2cac95272a3ffaa15e715f88a8838036618",
+    "server.py": "0b4889b8650e59f00bc5dff417db1578d1da9468372ee409ca9960205c03d624",
+    "ui/seance.html": "72a2dedbd7caadbd4846d419ef66dcad16066460eeb2c9bf443befc063c869f1",
     "golden/output_basic.txt": "aad096d56216caab88cab8e60da01601826b9a517dbc387d7d47340e1584d647",
     "golden/output_edge.txt": "f62e8e448e7f419da5ee4ee901b55038bb8c2c43eab768112346bb96a3bf786d",
     "golden/output_invalid.txt": "4f3a2efa143598e2ded5388f03af9d6d746163b99e8206c6835147b508a964eb",
@@ -19,9 +19,9 @@
   },
   "tests": {
     "observed": true,
-    "source": "evidence\\test-results-20261115T065707Z.json",
+    "source": "evidence\\test-results-20261122T025612Z.json",
     "totals": {
-      "passed": 164,
+      "passed": 230,
       "failed": 0,
       "skipped": 0
     },
@@ -29,58 +29,76 @@
       {
         "file": "tests/test_differential.py",
         "status": "PASS",
-        "summary": "12 passed in 0.65s",
-        "seconds": 4.22
+        "summary": "12 passed in 0.96s",
+        "seconds": 5.77
       },
       {
         "file": "tests/test_property.py",
         "status": "PASS",
-        "summary": "5 passed in 0.42s",
-        "seconds": 3.33
+        "summary": "5 passed in 0.71s",
+        "seconds": 4.11
       },
       {
         "file": "tests/test_mutation.py",
         "status": "PASS",
-        "summary": "10 passed in 0.32s",
-        "seconds": 3.29
+        "summary": "10 passed in 0.25s",
+        "seconds": 3.25
       },
       {
         "file": "tests/test_server.py",
         "status": "PASS",
-        "summary": "25 passed in 2.17s",
-        "seconds": 5.57
+        "summary": "25 passed in 2.11s",
+        "seconds": 4.99
       },
       {
         "file": "tests/test_fuzz_smoke.py",
         "status": "PASS",
-        "summary": "27 passed in 5.11s",
-        "seconds": 8.92
+        "summary": "27 passed in 4.65s",
+        "seconds": 7.78
       },
       {
         "file": "tests/test_mutation_engine.py",
         "status": "PASS",
-        "summary": "29 passed in 0.59s",
-        "seconds": 3.43
+        "summary": "29 passed in 0.49s",
+        "seconds": 3.48
       },
       {
         "file": "tests/test_phaseA_corrections.py",
         "status": "PASS",
-        "summary": "23 passed in 1.02s",
-        "seconds": 4.25
+        "summary": "23 passed in 0.89s",
+        "seconds": 3.61
       },
       {
         "file": "tests/test_trace_api.py",
         "status": "PASS",
-        "summary": "33 passed in 3.60s",
-        "seconds": 7.14
+        "summary": "33 passed in 3.78s",
+        "seconds": 6.53
+      },
+      {
+        "file": "tests/test_evidence_select.py",
+        "status": "PASS",
+        "summary": "7 passed in 0.73s",
+        "seconds": 5.04
+      },
+      {
+        "file": "tests/test_counterfactual.py",
+        "status": "PASS",
+        "summary": "29 passed in 3.83s",
+        "seconds": 6.66
+      },
+      {
+        "file": "tests/test_casefile.py",
+        "status": "PASS",
+        "summary": "30 passed in 7.68s",
+        "seconds": 11.96
       }
     ],
     "protected_changed": [],
-    "utc": "2026-11-15T06:57:07Z"
+    "utc": "2026-11-22T02:56:12Z"
   },
   "fuzz": {
     "valid": {
-      "source": "evidence\\fuzz-valid-s2026-n1000-stop-none-r2.json",
+      "source": "evidence\\fuzz-valid-s2026-n1000-stop-none-r3.json",
       "observed": true,
       "profile": "valid",
       "seed": 2026,
@@ -91,8 +109,8 @@
       },
       "passed": 909,
       "failed": 91,
-      "duration_seconds": 140.91,
-      "min_free_mb_seen": 585,
+      "duration_seconds": 94.34,
+      "min_free_mb_seen": 687,
       "accounting": {
         "requested": 1000,
         "executed": 1000,
@@ -111,7 +129,7 @@
       "reproduce": "python fuzz\\run_fuzz.py --seed 2026 --count 1000 --profile valid --stop-on none"
     },
     "adversarial": {
-      "source": "evidence\\fuzz-adversarial-s2026-n1000-stop-none-r3.json",
+      "source": "evidence\\fuzz-adversarial-s2026-n1000-stop-none-r4.json",
       "observed": true,
       "profile": "adversarial",
       "seed": 2026,
@@ -125,8 +143,8 @@
       },
       "passed": 547,
       "failed": 453,
-      "duration_seconds": 117.12,
-      "min_free_mb_seen": 616,
+      "duration_seconds": 87.05,
+      "min_free_mb_seen": 726,
       "accounting": {
         "requested": 1000,
         "executed": 1000,
@@ -736,6 +754,482 @@
     ],
     "reproduce": "python mutations\\run_mutations.py --seed 2026 --valid 300 --adversarial 300"
   },
+  "counterfactual": {
+    "valid": {
+      "observed": true,
+      "source": "evidence\\counterfactual-valid-s2026-n1000-r2.json",
+      "executed": 1000,
+      "forensic_verdicts": {
+        "FAITHFUL": 909,
+        "APPROVED_DIVERGENCE": 91
+      },
+      "proof_counts": {
+        "NONE_NEEDED": 909,
+        "PROVEN": 91
+      },
+      "causal_rule_counts": {
+        "D5": 91
+      },
+      "detector_agreement": {
+        "detector_named_cause": 91
+      },
+      "accounting": {
+        "executed": 1000,
+        "classified": 1000,
+        "balanced": true,
+        "port_defects": 0,
+        "unresolved": 0
+      },
+      "duration_seconds": 223.5,
+      "invoice_py_sha256": "8d8dc3322861697b025ca68b5f1b8b913f8084b6b781a43f490a82bc4abf39a3",
+      "reproduce": "python scripts\\counterfactual_audit.py --profile valid --count 1000 --seed 2026"
+    },
+    "adversarial": {
+      "observed": true,
+      "source": "evidence\\counterfactual-adversarial-s2026-n1000-r2.json",
+      "executed": 1000,
+      "forensic_verdicts": {
+        "FAITHFUL": 547,
+        "APPROVED_DIVERGENCE": 453
+      },
+      "proof_counts": {
+        "NONE_NEEDED": 547,
+        "PROVEN": 300,
+        "NO_ORACLE": 49,
+        "PARTIAL_PROVEN": 89,
+        "REFUSAL_ONLY": 15
+      },
+      "causal_rule_counts": {
+        "D7": 35,
+        "D2": 48,
+        "D4+D8": 1,
+        "D4b+D5": 47,
+        "D6": 51,
+        "D5+D7": 4,
+        "D5": 45,
+        "D2+D8": 2,
+        "D8": 38,
+        "D5+D8": 3,
+        "D4b+D5+D7": 3,
+        "D7+D8": 3,
+        "D4+D5": 7,
+        "D4b+D5+D8": 3,
+        "D2+D4b+D5": 5,
+        "D2+D7+D8": 1,
+        "D2+D5": 3,
+        "D2+D7": 1
+      },
+      "detector_agreement": {
+        "detector_named_cause": 300,
+        "detector_named_extra_rules": 67
+      },
+      "accounting": {
+        "executed": 1000,
+        "classified": 1000,
+        "balanced": true,
+        "port_defects": 0,
+        "unresolved": 0
+      },
+      "duration_seconds": 117.2,
+      "invoice_py_sha256": "8d8dc3322861697b025ca68b5f1b8b913f8084b6b781a43f490a82bc4abf39a3",
+      "reproduce": "python scripts\\counterfactual_audit.py --profile adversarial --count 1000 --seed 2026"
+    },
+    "negative_control": {
+      "observed": true,
+      "source": "evidence\\counterfactual-negative-control-s2026-n300-r3.json",
+      "count": 300,
+      "summary": {
+        "mutants": 21,
+        "caught": 17,
+        "not_caught": [
+          "M16",
+          "M18",
+          "M19",
+          "M21"
+        ],
+        "hidden_by_input_rules_total": 959
+      },
+      "mutants": [
+        {
+          "id": "M1",
+          "name": "HALF_UP -> HALF_EVEN",
+          "verdicts": {
+            "FAITHFUL": 118,
+            "APPROVED_DIVERGENCE": 117,
+            "PORT_DEFECT": 65
+          },
+          "port_defect_cases": 65,
+          "hidden_by_input_rules": 31,
+          "caught": true
+        },
+        {
+          "id": "M2",
+          "name": "Discount subtracted twice",
+          "verdicts": {
+            "FAITHFUL": 6,
+            "APPROVED_DIVERGENCE": 62,
+            "PORT_DEFECT": 232
+          },
+          "port_defect_cases": 232,
+          "hidden_by_input_rules": 103,
+          "caught": true
+        },
+        {
+          "id": "M3",
+          "name": "Tax on gross subtotal (before discount)",
+          "verdicts": {
+            "FAITHFUL": 12,
+            "APPROVED_DIVERGENCE": 63,
+            "PORT_DEFECT": 225
+          },
+          "port_defect_cases": 225,
+          "hidden_by_input_rules": 96,
+          "caught": true
+        },
+        {
+          "id": "M4",
+          "name": "Invoice total omits tax",
+          "verdicts": {
+            "FAITHFUL": 12,
+            "APPROVED_DIVERGENCE": 61,
+            "PORT_DEFECT": 227
+          },
+          "port_defect_cases": 227,
+          "hidden_by_input_rules": 92,
+          "caught": true
+        },
+        {
+          "id": "M5",
+          "name": "Discount rate not divided by 100",
+          "verdicts": {
+            "FAITHFUL": 6,
+            "APPROVED_DIVERGENCE": 62,
+            "PORT_DEFECT": 232
+          },
+          "port_defect_cases": 232,
+          "hidden_by_input_rules": 101,
+          "caught": true
+        },
+        {
+          "id": "M6",
+          "name": "HALF_UP -> ROUND_DOWN (truncate)",
+          "verdicts": {
+            "FAITHFUL": 27,
+            "APPROVED_DIVERGENCE": 68,
+            "PORT_DEFECT": 205
+          },
+          "port_defect_cases": 205,
+          "hidden_by_input_rules": 95,
+          "caught": true
+        },
+        {
+          "id": "M7",
+          "name": "PIC overflow guard removed",
+          "verdicts": {
+            "FAITHFUL": 162,
+            "APPROVED_DIVERGENCE": 78,
+            "PORT_DEFECT": 60
+          },
+          "port_defect_cases": 60,
+          "hidden_by_input_rules": 60,
+          "caught": true
+        },
+        {
+          "id": "M8",
+          "name": "Overflow guard > changed to >=",
+          "verdicts": {
+            "FAITHFUL": 156,
+            "APPROVED_DIVERGENCE": 124,
+            "PORT_DEFECT": 20
+          },
+          "port_defect_cases": 20,
+          "hidden_by_input_rules": 9,
+          "caught": true
+        },
+        {
+          "id": "M9",
+          "name": "Empty-customer validation removed",
+          "verdicts": {
+            "FAITHFUL": 146,
+            "APPROVED_DIVERGENCE": 135,
+            "PORT_DEFECT": 19
+          },
+          "port_defect_cases": 19,
+          "hidden_by_input_rules": 6,
+          "caught": true
+        },
+        {
+          "id": "M10",
+          "name": "Zero-quantity validation removed",
+          "verdicts": {
+            "FAITHFUL": 142,
+            "APPROVED_DIVERGENCE": 132,
+            "PORT_DEFECT": 26
+          },
+          "port_defect_cases": 26,
+          "hidden_by_input_rules": 9,
+          "caught": true
+        },
+        {
+          "id": "M11",
+          "name": "Item count off by one (reads one fewer item)",
+          "verdicts": {
+            "FAITHFUL": 4,
+            "APPROVED_DIVERGENCE": 39,
+            "PORT_DEFECT": 257
+          },
+          "port_defect_cases": 257,
+          "hidden_by_input_rules": 120,
+          "caught": true
+        },
+        {
+          "id": "M12",
+          "name": "Non-item record accepted as an item",
+          "verdicts": {
+            "FAITHFUL": 151,
+            "APPROVED_DIVERGENCE": 109,
+            "PORT_DEFECT": 40
+          },
+          "port_defect_cases": 40,
+          "hidden_by_input_rules": 40,
+          "caught": true
+        },
+        {
+          "id": "M13",
+          "name": "Processing stops after an invalid invoice",
+          "verdicts": {
+            "FAITHFUL": 146,
+            "APPROVED_DIVERGENCE": 135,
+            "PORT_DEFECT": 19
+          },
+          "port_defect_cases": 19,
+          "hidden_by_input_rules": 6,
+          "caught": true
+        },
+        {
+          "id": "M14",
+          "name": "Grand total overwritten instead of accumulated",
+          "verdicts": {
+            "FAITHFUL": 86,
+            "APPROVED_DIVERGENCE": 104,
+            "PORT_DEFECT": 110
+          },
+          "port_defect_cases": 110,
+          "hidden_by_input_rules": 46,
+          "caught": true
+        },
+        {
+          "id": "M15",
+          "name": "Discount amount not rounded (intermediate precision)",
+          "verdicts": {
+            "FAITHFUL": 120,
+            "APPROVED_DIVERGENCE": 125,
+            "PORT_DEFECT": 55
+          },
+          "port_defect_cases": 55,
+          "hidden_by_input_rules": 20,
+          "caught": true
+        },
+        {
+          "id": "M16",
+          "name": "Line total truncated instead of rounded",
+          "verdicts": {
+            "FAITHFUL": 162,
+            "APPROVED_DIVERGENCE": 76,
+            "UNRESOLVED": 62
+          },
+          "port_defect_cases": 0,
+          "hidden_by_input_rules": 0,
+          "caught": false
+        },
+        {
+          "id": "M17",
+          "name": "Implied decimal shifted (price / 10)",
+          "verdicts": {
+            "FAITHFUL": 6,
+            "APPROVED_DIVERGENCE": 38,
+            "PORT_DEFECT": 256
+          },
+          "port_defect_cases": 256,
+          "hidden_by_input_rules": 121,
+          "caught": true
+        },
+        {
+          "id": "M18",
+          "name": "Discount > 100% validation removed",
+          "verdicts": {
+            "FAITHFUL": 162,
+            "APPROVED_DIVERGENCE": 138
+          },
+          "port_defect_cases": 0,
+          "hidden_by_input_rules": 0,
+          "caught": false
+        },
+        {
+          "id": "M19",
+          "name": "Invoice count not reduced on overflow",
+          "verdicts": {
+            "FAITHFUL": 162,
+            "APPROVED_DIVERGENCE": 56,
+            "UNRESOLVED": 82
+          },
+          "port_defect_cases": 0,
+          "hidden_by_input_rules": 0,
+          "caught": false
+        },
+        {
+          "id": "M20",
+          "name": "Signed numeric field accepted (sign check removed)",
+          "verdicts": {
+            "FAITHFUL": 165,
+            "APPROVED_DIVERGENCE": 131,
+            "PORT_DEFECT": 4
+          },
+          "port_defect_cases": 4,
+          "hidden_by_input_rules": 4,
+          "caught": true
+        },
+        {
+          "id": "M21",
+          "name": "Header inside item block consumed (pre-Phase-A D2 behaviour)",
+          "verdicts": {
+            "FAITHFUL": 176,
+            "APPROVED_DIVERGENCE": 95,
+            "UNRESOLVED": 29
+          },
+          "port_defect_cases": 0,
+          "hidden_by_input_rules": 0,
+          "caught": false
+        }
+      ],
+      "invoice_py_sha256": "8d8dc3322861697b025ca68b5f1b8b913f8084b6b781a43f490a82bc4abf39a3",
+      "reproduce": "python scripts\\counterfactual_negative_control.py --count 300 --seed 2026"
+    },
+    "case_files": [
+      {
+        "source": "evidence\\casefiles\\case-cx-adversarial-s2026-i0-py_reject-canonical-677f41b3bfa5.json",
+        "label": "cx-adversarial-s2026-i0-py_reject.dat",
+        "port": "canonical",
+        "verdict": "APPROVED_DIVERGENCE",
+        "proof": "PROVEN",
+        "causal_rules": [
+          "D7"
+        ],
+        "generated_utc": "2026-11-22T02:40:44Z"
+      },
+      {
+        "source": "evidence\\casefiles\\case-cx-count_more-s2026-i0-financial-canonical-f0f57fbd81bd.json",
+        "label": "cx-count_more-s2026-i0-financial.dat",
+        "port": "canonical",
+        "verdict": "APPROVED_DIVERGENCE",
+        "proof": "PROVEN",
+        "causal_rules": [
+          "D2"
+        ],
+        "generated_utc": "2026-11-22T02:40:33Z"
+      },
+      {
+        "source": "evidence\\casefiles\\case-cx-junk_numeric-s2026-i19-financial-canonical-fa77f1c249f3.json",
+        "label": "cx-junk_numeric-s2026-i19-financial.dat",
+        "port": "canonical",
+        "verdict": "APPROVED_DIVERGENCE",
+        "proof": "PROVEN",
+        "causal_rules": [
+          "D8"
+        ],
+        "generated_utc": "2026-11-22T02:40:45Z"
+      },
+      {
+        "source": "evidence\\casefiles\\case-cx-junk_numeric-s2026-i8-cobol_fail-canonical-ab02bcf30920.json",
+        "label": "cx-junk_numeric-s2026-i8-cobol_fail.dat",
+        "port": "canonical",
+        "verdict": "APPROVED_DIVERGENCE",
+        "proof": "PARTIAL_PROVEN",
+        "causal_rules": [
+          "D8"
+        ],
+        "generated_utc": "2026-11-22T02:40:45Z"
+      },
+      {
+        "source": "evidence\\casefiles\\case-cx-leading_space_text-s2026-i0-text-canonical-5f28461283d9.json",
+        "label": "cx-leading_space_text-s2026-i0-text.dat",
+        "port": "canonical",
+        "verdict": "FAITHFUL",
+        "proof": "NONE_NEEDED",
+        "causal_rules": [],
+        "generated_utc": "2026-11-22T02:40:46Z"
+      },
+      {
+        "source": "evidence\\casefiles\\case-cx-truncated_eof-s2026-i0-cobol_fail-canonical-1bb6c4943780.json",
+        "label": "cx-truncated_eof-s2026-i0-cobol_fail.dat",
+        "port": "canonical",
+        "verdict": "APPROVED_DIVERGENCE",
+        "proof": "NO_ORACLE",
+        "causal_rules": [],
+        "generated_utc": "2026-11-22T02:40:36Z"
+      },
+      {
+        "source": "evidence\\casefiles\\case-cx-wide_grand_total-s2026-i0-financial-canonical-75e304182aab.json",
+        "label": "cx-wide_grand_total-s2026-i0-financial.dat",
+        "port": "canonical",
+        "verdict": "APPROVED_DIVERGENCE",
+        "proof": "PROVEN",
+        "causal_rules": [
+          "D6"
+        ],
+        "generated_utc": "2026-11-22T02:40:42Z"
+      },
+      {
+        "source": "evidence\\casefiles\\case-input_basic-canonical-5d067b7b67c4.json",
+        "label": "input_basic.dat",
+        "port": "canonical",
+        "verdict": "FAITHFUL",
+        "proof": "NONE_NEEDED",
+        "causal_rules": [],
+        "generated_utc": "2026-11-22T02:40:47Z"
+      },
+      {
+        "source": "evidence\\casefiles\\case-manual-d4-line-total-wraps-canonical-14517f67a19f.json",
+        "label": "manual-d4-line-total-wraps.dat",
+        "port": "canonical",
+        "verdict": "APPROVED_DIVERGENCE",
+        "proof": "PROVEN",
+        "causal_rules": [
+          "D4"
+        ],
+        "generated_utc": "2026-11-22T02:40:39Z"
+      },
+      {
+        "source": "evidence\\casefiles\\case-manual-d5-overflow-stale-footer-M2-ff7266cc1a04.json",
+        "label": "manual-d5-overflow-stale-footer.dat",
+        "port": "M2",
+        "verdict": "PORT_DEFECT",
+        "proof": "NOT_REPRODUCED",
+        "causal_rules": [],
+        "generated_utc": "2026-11-22T02:40:48Z"
+      },
+      {
+        "source": "evidence\\casefiles\\case-manual-d5-overflow-stale-footer-canonical-ff7266cc1a04.json",
+        "label": "manual-d5-overflow-stale-footer.dat",
+        "port": "canonical",
+        "verdict": "APPROVED_DIVERGENCE",
+        "proof": "PROVEN",
+        "causal_rules": [
+          "D5"
+        ],
+        "generated_utc": "2026-11-22T02:40:41Z"
+      },
+      {
+        "source": "evidence\\casefiles\\case-mut-M8-s2026-M8-49aadef61c87.json",
+        "label": "mut-M8-s2026.dat",
+        "port": "M8",
+        "verdict": "PORT_DEFECT",
+        "proof": "NOT_REPRODUCED",
+        "causal_rules": [],
+        "generated_utc": "2026-11-22T02:40:48Z"
+      }
+    ]
+  },
   "demo": {
     "observed": true,
     "source": "evidence\\demo-signature-s2026.json",
@@ -1002,8 +1496,10 @@
     "Agreement is shown only for executed, seeded cases; it is not a proof of equivalence.",
     "Evidence files written before the PY_REJECT split (2026-11-15) count intended RecordFormatError refusals under PY_CRASH; the latest runs separate them.",
     "D2, D3, D4, D5, D6 remain intentional differences (COBOL defects not copied).",
-    "D3 inputs have no COBOL reference output (COBOL crashes).",
-    "Kiro IDE hook execution was not observed in this environment.",
+    "D3 inputs have no complete COBOL reference output (COBOL stops with status 46); only the lines COBOL wrote before stopping can be compared (PARTIAL_PROVEN / NO_ORACLE).",
+    "NUMVAL_LENIENT approximates GnuCOBOL NUMVAL; it is credited only on a byte-exact match (REFUSAL_ONLY cases are refusals whose hidden behaviour was not reproduced).",
+    "Counterfactual proof covers the switches D2, D4, D4b/D6, D5, D7/D8. A seeded flaw that edits a switch's patch point is UNRESOLVED (M19, M21), never approved.",
+    "Kiro IDE is not installed here; the hook file was not seen firing. scripts/hook_verify.py was run manually (evidence/hook-runs/; the trigger label records who ran it).",
     "Official 2026 hackathon rules page returned HTTP 403; requirements are unverified."
   ],
   "reproduce": [
@@ -1012,6 +1508,10 @@
     "python fuzz\\run_fuzz.py --profile adversarial --count 1000 --stop-on none",
     "python mutations\\run_mutations.py --seed 2026 --valid 300 --adversarial 300 --tag phaseA",
     "python fuzz\\demo.py",
+    "python scripts\\counterfactual_audit.py --profile valid --count 1000",
+    "python scripts\\counterfactual_audit.py --profile adversarial --count 1000",
+    "python scripts\\counterfactual_negative_control.py --count 300",
+    "python scripts\\verify_verdict.py evidence\\casefiles\\<bundle>.json",
     "python scripts\\build_report.py"
   ]
 }

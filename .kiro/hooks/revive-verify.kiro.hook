@@ -1,14 +1,14 @@
 {
   "enabled": true,
-  "name": "REVIVE: verify port against the COBOL oracle",
-  "description": "When the Python port or the trace engine is edited, re-verify it against the compiled GnuCOBOL binary in a scratch copy. Never accept an expected value that did not come from the COBOL oracle.",
-  "version": "1",
+  "name": "REVIVE: forensic re-verification against the COBOL oracle",
+  "description": "When the port, the verifier or the legacy switches change, re-run the fast forensic check against the real GnuCOBOL binary and log the run in evidence/hook-runs/. Never accept an expected value that did not come from the COBOL oracle.",
+  "version": "2",
   "when": {
     "type": "fileEdited",
-    "patterns": ["python/*.py", "fuzz/*.py", "mutations/*.py"]
+    "patterns": ["python/*.py", "fuzz/*.py", "mutations/*.py", "server.py"]
   },
   "then": {
     "type": "askAgent",
-    "prompt": "A REVIVE source file changed. Run `python scripts\\verify_all.py` from the project root (it copies the project to a scratch folder, runs each test file sequentially and checks protected-file hashes). Report the per-file results and any changed protected hashes. Do not edit cobol/invoice.cob, golden/ files or the four baseline test files. If a test fails, explain which discrepancy rule (D1-D9 in evidence/discrepancy-register.md) is involved before proposing any fix, and require human approval before changing python/invoice.py."
+    "prompt": "A REVIVE source file changed. From the project root run exactly: `python scripts\\hook_verify.py --trigger kiro-hook --file <the edited file path>`. It checks the protected COBOL and golden files against baseline 2fbb263, the 4 golden reports, and the Forensic Case File verdicts of 4 pinned cases (FAITHFUL, D4 and D5 APPROVED_DIVERGENCE proven by counterfactual replay, M8 PORT_DEFECT), and writes a dated record to evidence/hook-runs/. Report each PASS/FAIL line and the evidence file. Do not edit cobol/, golden/ or the four baseline test files. If a check fails, name the discrepancy rule (D1-D9, evidence/discrepancy-register.md) or the case involved before proposing any fix, and require human approval before changing python/invoice.py. For a full run use `python scripts\\verify_all.py`."
   }
 }

@@ -22,7 +22,7 @@ The official rules page (kiroween.devpost.com/rules) returned **HTTP 403** on 20
 
 ## Short description (≤ 200 characters)
 
-> REVIVE runs a real GnuCOBOL invoice program beside its Python port and hunts for money-changing differences with seeded fuzzing, mutation testing and a live séance-themed trace UI.
+> REVIVE runs a real GnuCOBOL binary beside its Python port, finds money-changing differences, and proves by counterfactual replay whether the port or the COBOL is wrong.
 
 ## Long description
 
@@ -45,6 +45,18 @@ field silently loses its top digits.
 test. REVIVE catches it on the first seeded invoice — a subtotal of exactly 999,999.99 — shrinks it to
 two records and shows the 1,156,068.82 that would never be billed.
 
+**Counterfactual replay — the oracle may be wrong, but only with proof.** For each COBOL defect the port
+deliberately does not copy, REVIVE re-creates just that defect inside an isolated copy of the port. The
+COBOL defect is named as the cause only if the outputs then match the real COBOL report byte for byte.
+Across 2,000 seeded cases every difference was either proven this way or had no complete COBOL report to
+compare (COBOL stopped early); 0 port defects, 0 unresolved. As a control, 17 of 21 deliberately broken
+ports are judged PORT DEFECT by the same logic — including 959 cases where the bug hid inside an input that
+also triggered a COBOL defect.
+
+**Forensic Case File.** One click per case: a three-way verdict (FAITHFUL, PORT DEFECT, APPROVED
+DIVERGENCE), the proof, money differences read only from the two reports, SHA-256 provenance, and a
+bundle that `scripts/verify_verdict.py` re-checks on the judge's machine.
+
 **Séance Trace 2.0.** "The Ghost" (COBOL) and "The Resurrection" (Python) side by side, with exact
 field differences, the rule that explains them and the COBOL source line. Every result is labelled
 LIVE, REPLAY or SIMULATION. Nothing is typed into the page.
@@ -54,10 +66,15 @@ LIVE, REPLAY or SIMULATION. Nothing is typed into the page.
 Facts the agent can verify in the repo:
 - `.kiro/steering/` — project identity, COBOL behaviour rules, verification protocol (with a dated
   "verified behaviour" section that corrects early wrong assumptions such as banker's rounding).
-- `.kiro/specs/` — requirements, design, task list tracked through each phase.
-- `.kiro/hooks/revive-verify.kiro.hook` — a file-edited hook that asks the agent to run
-  `python scripts\verify_all.py`. **Its execution was not observed**: the Kiro IDE is not installed on
-  the build machine. The older `auto-verify.json` uses an unofficial schema and is kept for history.
+- `.kiro/specs/` — the Phase 1 flat spec (with a 2026-11-22 correction note), plus one folder per feature
+  written **before** the code on 2026-11-22: `evidence-selection-fix/`, `counterfactual-replay/`,
+  `forensic-case-file/` (EARS acceptance criteria, design, tasks; design changes found while building
+  are recorded in the design files).
+- `.kiro/hooks/revive-verify.kiro.hook` (v2) — on edits to the port or verifier, asks the agent to run
+  `python scripts\hook_verify.py --trigger kiro-hook`, which logs to `evidence/hook-runs/`.
+  **It was not observed firing**: the Kiro IDE is not installed on the build machine. Only manual runs
+  of the check script exist. The older `auto-verify.json` is disabled and kept for history.
+- Full, plain record: `docs/KIRO_USAGE.md` (Kiro Crew vs Kiro IDE, what was and was not observed).
 
 The owner should describe, truthfully, which Kiro features (spec mode, steering, hooks, agent chat)
 were used, and must not claim MCP or multi-agent use unless it happened.
@@ -69,7 +86,10 @@ were used, and must not claim MCP or multi-agent use unless it happened.
 | 1 | Read official rules signed in; confirm deadline and requirements | yes | TODO |
 | 2 | Review `docs/CHANGES-phaseA.md` decisions, especially D2 (resync) | yes | TODO |
 | 3 | Choose the licence holder name in `LICENSE` (now "REVIVE contributors") | yes | TODO |
-| 4 | `git init`, first commit (check `.kiro/` is included, `backups/` excluded) | approve | TODO |
+| 4 | `git init`, first commit (check `.kiro/` is included, `backups/` excluded) | approve | DONE (`2fbb263`, local) |
+| 4b | Commit the 2026-11-22 work; decide the author email (personal Gmail is in `2fbb263`) | approve | TODO |
+| 4c | Install the Kiro IDE, edit `python/invoice.py`, record the hook firing (`evidence/hook-runs/*-kiro-hook.json`) | yes | TODO |
+| 4d | Decide whether to remove the line naming other private projects from `.kiro/steering/project.md` | yes | TODO |
 | 5 | Create public GitHub repo and push | approve | TODO |
 | 6 | Restart the local server so new endpoints load; record the demo per `docs/DEMO-SCRIPT.md` | yes | TODO |
 | 7 | Take the 5 screenshots listed in the demo script | yes | TODO |
@@ -84,3 +104,7 @@ were used, and must not claim MCP or multi-agent use unless it happened.
   COBOL binary (before the baseline). They have not changed since the 2026-11-13 baseline.
 - Agreement is shown for seeded, bounded runs only. It is not a proof of full equivalence.
 - D2, D3, D4, D5 and D6 are intentional differences from the COBOL output.
+- The COBOL program was written for this project (2026). It is compiled and run by real GnuCOBOL 3.2.0;
+  it is not decades-old production code.
+- Counterfactual switches are emulations written by the project. They are credited only on a byte-exact
+  match with the real binary; NUMVAL emulation is approximate (15 REFUSAL_ONLY cases).

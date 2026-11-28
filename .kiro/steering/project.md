@@ -12,7 +12,7 @@ with independent behavioral verification. It is a competitive Kiroween 2026 entr
 4. Document all Kiro features used: spec-driven dev, steering, hooks, MCP.
 
 ### Constraints
-- Do not modify ROOTRACE, SENTINEL, or any other existing project.
+- Do not modify any project outside this repository.
 - Do not install additional Python packages beyond the standard library.
 - Do not push to GitHub or deploy during Phase 1.
 - Single-agent execution (RAM is limited).

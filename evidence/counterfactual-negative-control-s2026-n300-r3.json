@@ -1,0 +1,664 @@
+{
+  "tool": "scripts/counterfactual_negative_control.py",
+  "observed": true,
+  "utc": "2026-11-22T02:49:51Z",
+  "seed": 2026,
+  "profile": "adversarial",
+  "count": 300,
+  "stop_reason": "completed",
+  "duration_seconds": 91.4,
+  "hashes_sha256": {
+    "python/invoice.py": "8d8dc3322861697b025ca68b5f1b8b913f8084b6b781a43f490a82bc4abf39a3",
+    "fuzz/legacy_switches.py": "10b081f0b2bca3b4d6e633cf9e0342f595027c091676f30f8391ce5803cf83b8"
+  },
+  "summary": {
+    "mutants": 21,
+    "caught": 17,
+    "not_caught": [
+      "M16",
+      "M18",
+      "M19",
+      "M21"
+    ],
+    "hidden_by_input_rules_total": 959
+  },
+  "mutants": [
+    {
+      "id": "M1",
+      "name": "HALF_UP -> HALF_EVEN",
+      "expected_equivalent": false,
+      "verdicts": {
+        "FAITHFUL": 118,
+        "APPROVED_DIVERGENCE": 117,
+        "PORT_DEFECT": 65
+      },
+      "port_defect_cases": 65,
+      "hidden_by_input_rules": 31,
+      "caught": true,
+      "examples": [
+        {
+          "index": 7,
+          "comparison": "FINANCIAL",
+          "input_rules": []
+        },
+        {
+          "index": 11,
+          "comparison": "FINANCIAL",
+          "input_rules": [
+            "D1"
+          ]
+        },
+        {
+          "index": 13,
+          "comparison": "FINANCIAL",
+          "input_rules": []
+        }
+      ]
+    },
+    {
+      "id": "M2",
+      "name": "Discount subtracted twice",
+      "expected_equivalent": false,
+      "verdicts": {
+        "FAITHFUL": 6,
+        "APPROVED_DIVERGENCE": 62,
+        "PORT_DEFECT": 232
+      },
+      "port_defect_cases": 232,
+      "hidden_by_input_rules": 103,
+      "caught": true,
+      "examples": [
+        {
+          "index": 1,
+          "comparison": "FINANCIAL",
+          "input_rules": []
+        },
+        {
+          "index": 2,
+          "comparison": "FINANCIAL",
+          "input_rules": [
+            "D1"
+          ]
+        },
+        {
+          "index": 3,
+          "comparison": "FINANCIAL",
+          "input_rules": []
+        }
+      ]
+    },
+    {
+      "id": "M3",
+      "name": "Tax on gross subtotal (before discount)",
+      "expected_equivalent": false,
+      "verdicts": {
+        "FAITHFUL": 12,
+        "APPROVED_DIVERGENCE": 63,
+        "PORT_DEFECT": 225
+      },
+      "port_defect_cases": 225,
+      "hidden_by_input_rules": 96,
+      "caught": true,
+      "examples": [
+        {
+          "index": 1,
+          "comparison": "FINANCIAL",
+          "input_rules": []
+        },
+        {
+          "index": 2,
+          "comparison": "FINANCIAL",
+          "input_rules": [
+            "D1"
+          ]
+        },
+        {
+          "index": 3,
+          "comparison": "FINANCIAL",
+          "input_rules": []
+        }
+      ]
+    },
+    {
+      "id": "M4",
+      "name": "Invoice total omits tax",
+      "expected_equivalent": false,
+      "verdicts": {
+        "FAITHFUL": 12,
+        "APPROVED_DIVERGENCE": 61,
+        "PORT_DEFECT": 227
+      },
+      "port_defect_cases": 227,
+      "hidden_by_input_rules": 92,
+      "caught": true,
+      "examples": [
+        {
+          "index": 1,
+          "comparison": "FINANCIAL",
+          "input_rules": []
+        },
+        {
+          "index": 2,
+          "comparison": "FINANCIAL",
+          "input_rules": [
+            "D1"
+          ]
+        },
+        {
+          "index": 3,
+          "comparison": "FINANCIAL",
+          "input_rules": []
+        }
+      ]
+    },
+    {
+      "id": "M5",
+      "name": "Discount rate not divided by 100",
+      "expected_equivalent": false,
+      "verdicts": {
+        "FAITHFUL": 6,
+        "APPROVED_DIVERGENCE": 62,
+        "PORT_DEFECT": 232
+      },
+      "port_defect_cases": 232,
+      "hidden_by_input_rules": 101,
+      "caught": true,
+      "examples": [
+        {
+          "index": 1,
+          "comparison": "FINANCIAL",
+          "input_rules": []
+        },
+        {
+          "index": 2,
+          "comparison": "FINANCIAL",
+          "input_rules": [
+            "D1"
+          ]
+        },
+        {
+          "index": 3,
+          "comparison": "FINANCIAL",
+          "input_rules": []
+        }
+      ]
+    },
+    {
+      "id": "M6",
+      "name": "HALF_UP -> ROUND_DOWN (truncate)",
+      "expected_equivalent": false,
+      "verdicts": {
+        "FAITHFUL": 27,
+        "APPROVED_DIVERGENCE": 68,
+        "PORT_DEFECT": 205
+      },
+      "port_defect_cases": 205,
+      "hidden_by_input_rules": 95,
+      "caught": true,
+      "examples": [
+        {
+          "index": 1,
+          "comparison": "FINANCIAL",
+          "input_rules": []
+        },
+        {
+          "index": 2,
+          "comparison": "FINANCIAL",
+          "input_rules": [
+            "D1"
+          ]
+        },
+        {
+          "index": 3,
+          "comparison": "FINANCIAL",
+          "input_rules": []
+        }
+      ]
+    },
+    {
+      "id": "M7",
+      "name": "PIC overflow guard removed",
+      "expected_equivalent": false,
+      "verdicts": {
+        "FAITHFUL": 162,
+        "APPROVED_DIVERGENCE": 78,
+        "PORT_DEFECT": 60
+      },
+      "port_defect_cases": 60,
+      "hidden_by_input_rules": 60,
+      "caught": true,
+      "examples": [
+        {
+          "index": 6,
+          "comparison": "COBOL_FAIL",
+          "input_rules": [
+            "D4",
+            "D4b",
+            "D3",
+            "D5",
+            "D6"
+          ]
+        },
+        {
+          "index": 9,
+          "comparison": "FINANCIAL",
+          "input_rules": [
+            "D4",
+            "D4b",
+            "D5",
+            "D6"
+          ]
+        },
+        {
+          "index": 12,
+          "comparison": "COBOL_FAIL",
+          "input_rules": [
+            "D4",
+            "D4b",
+            "D2",
+            "D5",
+            "D3"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "M8",
+      "name": "Overflow guard > changed to >=",
+      "expected_equivalent": false,
+      "verdicts": {
+        "FAITHFUL": 156,
+        "APPROVED_DIVERGENCE": 124,
+        "PORT_DEFECT": 20
+      },
+      "port_defect_cases": 20,
+      "hidden_by_input_rules": 9,
+      "caught": true,
+      "examples": [
+        {
+          "index": 6,
+          "comparison": "COBOL_FAIL",
+          "input_rules": [
+            "D4",
+            "D4b",
+            "D3",
+            "D5"
+          ]
+        },
+        {
+          "index": 17,
+          "comparison": "FINANCIAL",
+          "input_rules": []
+        },
+        {
+          "index": 38,
+          "comparison": "FINANCIAL",
+          "input_rules": []
+        }
+      ]
+    },
+    {
+      "id": "M9",
+      "name": "Empty-customer validation removed",
+      "expected_equivalent": false,
+      "verdicts": {
+        "FAITHFUL": 146,
+        "APPROVED_DIVERGENCE": 135,
+        "PORT_DEFECT": 19
+      },
+      "port_defect_cases": 19,
+      "hidden_by_input_rules": 6,
+      "caught": true,
+      "examples": [
+        {
+          "index": 2,
+          "comparison": "FINANCIAL",
+          "input_rules": [
+            "D1"
+          ]
+        },
+        {
+          "index": 39,
+          "comparison": "FINANCIAL",
+          "input_rules": [
+            "D1"
+          ]
+        },
+        {
+          "index": 48,
+          "comparison": "FINANCIAL",
+          "input_rules": []
+        }
+      ]
+    },
+    {
+      "id": "M10",
+      "name": "Zero-quantity validation removed",
+      "expected_equivalent": false,
+      "verdicts": {
+        "FAITHFUL": 142,
+        "APPROVED_DIVERGENCE": 132,
+        "PORT_DEFECT": 26
+      },
+      "port_defect_cases": 26,
+      "hidden_by_input_rules": 9,
+      "caught": true,
+      "examples": [
+        {
+          "index": 10,
+          "comparison": "STRUCTURE",
+          "input_rules": []
+        },
+        {
+          "index": 14,
+          "comparison": "STRUCTURE",
+          "input_rules": [
+            "D1"
+          ]
+        },
+        {
+          "index": 28,
+          "comparison": "STRUCTURE",
+          "input_rules": []
+        }
+      ]
+    },
+    {
+      "id": "M11",
+      "name": "Item count off by one (reads one fewer item)",
+      "expected_equivalent": false,
+      "verdicts": {
+        "FAITHFUL": 4,
+        "APPROVED_DIVERGENCE": 39,
+        "PORT_DEFECT": 257
+      },
+      "port_defect_cases": 257,
+      "hidden_by_input_rules": 120,
+      "caught": true,
+      "examples": [
+        {
+          "index": 1,
+          "comparison": "FINANCIAL",
+          "input_rules": []
+        },
+        {
+          "index": 2,
+          "comparison": "FINANCIAL",
+          "input_rules": [
+            "D1"
+          ]
+        },
+        {
+          "index": 3,
+          "comparison": "FINANCIAL",
+          "input_rules": []
+        }
+      ]
+    },
+    {
+      "id": "M12",
+      "name": "Non-item record accepted as an item",
+      "expected_equivalent": false,
+      "verdicts": {
+        "FAITHFUL": 151,
+        "APPROVED_DIVERGENCE": 109,
+        "PORT_DEFECT": 40
+      },
+      "port_defect_cases": 40,
+      "hidden_by_input_rules": 40,
+      "caught": true,
+      "examples": [
+        {
+          "index": 2,
+          "comparison": "STRUCTURE",
+          "input_rules": [
+            "D1"
+          ]
+        },
+        {
+          "index": 5,
+          "comparison": "FINANCIAL",
+          "input_rules": [
+            "D2"
+          ]
+        },
+        {
+          "index": 11,
+          "comparison": "STRUCTURE",
+          "input_rules": [
+            "D1"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "M13",
+      "name": "Processing stops after an invalid invoice",
+      "expected_equivalent": false,
+      "verdicts": {
+        "FAITHFUL": 146,
+        "APPROVED_DIVERGENCE": 135,
+        "PORT_DEFECT": 19
+      },
+      "port_defect_cases": 19,
+      "hidden_by_input_rules": 6,
+      "caught": true,
+      "examples": [
+        {
+          "index": 2,
+          "comparison": "STRUCTURE",
+          "input_rules": [
+            "D1"
+          ]
+        },
+        {
+          "index": 39,
+          "comparison": "STRUCTURE",
+          "input_rules": [
+            "D1"
+          ]
+        },
+        {
+          "index": 48,
+          "comparison": "STRUCTURE",
+          "input_rules": []
+        }
+      ]
+    },
+    {
+      "id": "M14",
+      "name": "Grand total overwritten instead of accumulated",
+      "expected_equivalent": false,
+      "verdicts": {
+        "FAITHFUL": 86,
+        "APPROVED_DIVERGENCE": 104,
+        "PORT_DEFECT": 110
+      },
+      "port_defect_cases": 110,
+      "hidden_by_input_rules": 46,
+      "caught": true,
+      "examples": [
+        {
+          "index": 2,
+          "comparison": "FINANCIAL",
+          "input_rules": [
+            "D1"
+          ]
+        },
+        {
+          "index": 5,
+          "comparison": "FINANCIAL",
+          "input_rules": [
+            "D2"
+          ]
+        },
+        {
+          "index": 7,
+          "comparison": "FINANCIAL",
+          "input_rules": []
+        }
+      ]
+    },
+    {
+      "id": "M15",
+      "name": "Discount amount not rounded (intermediate precision)",
+      "expected_equivalent": false,
+      "verdicts": {
+        "FAITHFUL": 120,
+        "APPROVED_DIVERGENCE": 125,
+        "PORT_DEFECT": 55
+      },
+      "port_defect_cases": 55,
+      "hidden_by_input_rules": 20,
+      "caught": true,
+      "examples": [
+        {
+          "index": 11,
+          "comparison": "FINANCIAL",
+          "input_rules": [
+            "D1"
+          ]
+        },
+        {
+          "index": 14,
+          "comparison": "FINANCIAL",
+          "input_rules": [
+            "D1"
+          ]
+        },
+        {
+          "index": 16,
+          "comparison": "FINANCIAL",
+          "input_rules": [
+            "D9"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "M16",
+      "name": "Line total truncated instead of rounded",
+      "expected_equivalent": true,
+      "verdicts": {
+        "FAITHFUL": 162,
+        "APPROVED_DIVERGENCE": 76,
+        "UNRESOLVED": 62
+      },
+      "port_defect_cases": 0,
+      "hidden_by_input_rules": 0,
+      "caught": false,
+      "examples": []
+    },
+    {
+      "id": "M17",
+      "name": "Implied decimal shifted (price / 10)",
+      "expected_equivalent": false,
+      "verdicts": {
+        "FAITHFUL": 6,
+        "APPROVED_DIVERGENCE": 38,
+        "PORT_DEFECT": 256
+      },
+      "port_defect_cases": 256,
+      "hidden_by_input_rules": 121,
+      "caught": true,
+      "examples": [
+        {
+          "index": 1,
+          "comparison": "FINANCIAL",
+          "input_rules": []
+        },
+        {
+          "index": 2,
+          "comparison": "FINANCIAL",
+          "input_rules": [
+            "D1"
+          ]
+        },
+        {
+          "index": 3,
+          "comparison": "FINANCIAL",
+          "input_rules": []
+        }
+      ]
+    },
+    {
+      "id": "M18",
+      "name": "Discount > 100% validation removed",
+      "expected_equivalent": true,
+      "verdicts": {
+        "FAITHFUL": 162,
+        "APPROVED_DIVERGENCE": 138
+      },
+      "port_defect_cases": 0,
+      "hidden_by_input_rules": 0,
+      "caught": false,
+      "examples": []
+    },
+    {
+      "id": "M19",
+      "name": "Invoice count not reduced on overflow",
+      "expected_equivalent": false,
+      "verdicts": {
+        "FAITHFUL": 162,
+        "APPROVED_DIVERGENCE": 56,
+        "UNRESOLVED": 82
+      },
+      "port_defect_cases": 0,
+      "hidden_by_input_rules": 0,
+      "caught": false,
+      "examples": []
+    },
+    {
+      "id": "M20",
+      "name": "Signed numeric field accepted (sign check removed)",
+      "expected_equivalent": false,
+      "verdicts": {
+        "FAITHFUL": 165,
+        "APPROVED_DIVERGENCE": 131,
+        "PORT_DEFECT": 4
+      },
+      "port_defect_cases": 4,
+      "hidden_by_input_rules": 4,
+      "caught": true,
+      "examples": [
+        {
+          "index": 112,
+          "comparison": "TEXT",
+          "input_rules": [
+            "D8",
+            "D9"
+          ]
+        },
+        {
+          "index": 138,
+          "comparison": "FINANCIAL",
+          "input_rules": [
+            "D8"
+          ]
+        },
+        {
+          "index": 164,
+          "comparison": "TEXT",
+          "input_rules": [
+            "D8"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "M21",
+      "name": "Header inside item block consumed (pre-Phase-A D2 behaviour)",
+      "expected_equivalent": false,
+      "verdicts": {
+        "FAITHFUL": 176,
+        "APPROVED_DIVERGENCE": 95,
+        "UNRESOLVED": 29
+      },
+      "port_defect_cases": 0,
+      "hidden_by_input_rules": 0,
+      "caught": false,
+      "examples": []
+    }
+  ],
+  "reproduce": "python scripts\\counterfactual_negative_control.py --count 300 --seed 2026"
+}

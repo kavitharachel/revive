@@ -1,0 +1,172 @@
+{
+  "tool": "scripts/verify_all.py",
+  "observed": true,
+  "utc": "2026-11-24T12:07:12Z",
+  "environment": {
+    "python": "3.11.9",
+    "cobc": "cobc (GnuCOBOL) 3.2.0",
+    "platform": "win32"
+  },
+  "scratch_copy": true,
+  "files": [
+    {
+      "file": "tests/test_differential.py",
+      "status": "PASS",
+      "exit_code": 0,
+      "counts": {
+        "passed": 12
+      },
+      "summary": "12 passed in 0.70s",
+      "seconds": 3.81,
+      "free_mb_before": 997,
+      "tail": []
+    },
+    {
+      "file": "tests/test_property.py",
+      "status": "PASS",
+      "exit_code": 0,
+      "counts": {
+        "passed": 5
+      },
+      "summary": "5 passed in 0.34s",
+      "seconds": 3.62,
+      "free_mb_before": 855,
+      "tail": []
+    },
+    {
+      "file": "tests/test_mutation.py",
+      "status": "PASS",
+      "exit_code": 0,
+      "counts": {
+        "passed": 10
+      },
+      "summary": "10 passed in 0.19s",
+      "seconds": 2.65,
+      "free_mb_before": 1004,
+      "tail": []
+    },
+    {
+      "file": "tests/test_server.py",
+      "status": "PASS",
+      "exit_code": 0,
+      "counts": {
+        "passed": 25
+      },
+      "summary": "25 passed in 1.68s",
+      "seconds": 4.11,
+      "free_mb_before": 981,
+      "tail": []
+    },
+    {
+      "file": "tests/test_fuzz_smoke.py",
+      "status": "PASS",
+      "exit_code": 0,
+      "counts": {
+        "passed": 27
+      },
+      "summary": "27 passed in 4.13s",
+      "seconds": 6.43,
+      "free_mb_before": 975,
+      "tail": []
+    },
+    {
+      "file": "tests/test_mutation_engine.py",
+      "status": "PASS",
+      "exit_code": 0,
+      "counts": {
+        "passed": 29
+      },
+      "summary": "29 passed in 0.46s",
+      "seconds": 2.98,
+      "free_mb_before": 1017,
+      "tail": []
+    },
+    {
+      "file": "tests/test_phaseA_corrections.py",
+      "status": "PASS",
+      "exit_code": 0,
+      "counts": {
+        "passed": 23
+      },
+      "summary": "23 passed in 1.56s",
+      "seconds": 4.71,
+      "free_mb_before": 982,
+      "tail": []
+    },
+    {
+      "file": "tests/test_trace_api.py",
+      "status": "PASS",
+      "exit_code": 0,
+      "counts": {
+        "passed": 33
+      },
+      "summary": "33 passed in 4.42s",
+      "seconds": 7.87,
+      "free_mb_before": 921,
+      "tail": []
+    },
+    {
+      "file": "tests/test_evidence_select.py",
+      "status": "PASS",
+      "exit_code": 0,
+      "counts": {
+        "passed": 7
+      },
+      "summary": "7 passed in 0.70s",
+      "seconds": 3.6,
+      "free_mb_before": 1021,
+      "tail": []
+    },
+    {
+      "file": "tests/test_counterfactual.py",
+      "status": "PASS",
+      "exit_code": 0,
+      "counts": {
+        "passed": 29
+      },
+      "summary": "29 passed in 3.97s",
+      "seconds": 6.66,
+      "free_mb_before": 943,
+      "tail": []
+    },
+    {
+      "file": "tests/test_casefile.py",
+      "status": "PASS",
+      "exit_code": 0,
+      "counts": {
+        "passed": 30
+      },
+      "summary": "30 passed in 9.63s",
+      "seconds": 12.32,
+      "free_mb_before": 932,
+      "tail": []
+    }
+  ],
+  "totals": {
+    "passed": 230,
+    "failed": 0,
+    "skipped": 0
+  },
+  "all_passed": true,
+  "protected_hashes": {
+    "cobol/invoice.cob": "c8287b7e539f71c620ae9fb63372621e889b9087ce5e7b7be41ddb9eb6250183",
+    "cobol/invoice.exe": "b3575ef5cf3d7f94fe21d89ae3c01d554ef6e0780b2fa6f0390e2c1e8b7cda12",
+    "cobol/input.dat": "ea8f115f0935c899dd975cd5a58241ef7b98af1c32cc49ef05ebc177a95e5810",
+    "cobol/output.txt": "cab095fbc34126445259adb88c758b874f3c62b6d64baef824ec9d8a68e54512",
+    "cobol/testdata/input_basic.dat": "5d067b7b67c4354a3d867c3f035bad73c144d47b68133ac4ab93cadb94ca1ddc",
+    "cobol/testdata/input_edge.dat": "cd3a0fa2acb815e88f9e0415e342aa2f44812ec8335d8a582313bbcd23a9a404",
+    "cobol/testdata/input_invalid.dat": "620f4a85243d01eff5838bc4f9092f8979d6ee7782ccc2bd8e8976496b6792f7",
+    "cobol/testdata/input_rounding.dat": "ea8f115f0935c899dd975cd5a58241ef7b98af1c32cc49ef05ebc177a95e5810",
+    "golden/output_basic.txt": "aad096d56216caab88cab8e60da01601826b9a517dbc387d7d47340e1584d647",
+    "golden/output_edge.txt": "f62e8e448e7f419da5ee4ee901b55038bb8c2c43eab768112346bb96a3bf786d",
+    "golden/output_invalid.txt": "4f3a2efa143598e2ded5388f03af9d6d746163b99e8206c6835147b508a964eb",
+    "golden/output_rounding.txt": "cab095fbc34126445259adb88c758b874f3c62b6d64baef824ec9d8a68e54512",
+    "tests/test_differential.py": "1d605e1d28c03bd1794ede5089375186540270d7ce650c009bee5a11bdf7e675",
+    "tests/test_property.py": "e72dca72b227db61c83b7ac841e4b13d63e25bf7e4b63e217f0fff97b20ae0f6",
+    "tests/test_mutation.py": "d25bbbbeb2cfa32daab048796ae74d7a37c4d085fbf9a45bc6cd91d6d66a1bd5",
+    "tests/test_server.py": "f0f2f7652f17ddefc3080c26295512d879bbf35b7853a482389bda818ec908db"
+  },
+  "protected_changed": [],
+  "duration_seconds": 58.9,
+  "reproduce": "python scripts\\verify_all.py"
+}

@@ -1,0 +1,7771 @@
+{
+  "tool": "REVIVE fuzz/run_fuzz.py",
+  "observed": true,
+  "environment": {
+    "python": "3.11.9",
+    "gnucobol": "cobc (GnuCOBOL) 3.2.0",
+    "platform": "Windows-10-10.0.26200-SP0"
+  },
+  "hashes_sha256": {
+    "cobol/invoice.cob": "c8287b7e539f71c620ae9fb63372621e889b9087ce5e7b7be41ddb9eb6250183",
+    "cobol/invoice.exe": "b3575ef5cf3d7f94fe21d89ae3c01d554ef6e0780b2fa6f0390e2c1e8b7cda12",
+    "python/invoice.py": "8d8dc3322861697b025ca68b5f1b8b913f8084b6b781a43f490a82bc4abf39a3"
+  },
+  "seed": 2026,
+  "profile": "adversarial",
+  "strategy": null,
+  "requested_count": 1000,
+  "executed_comparisons": 1000,
+  "cobol_runs_total_incl_shrinking": 1062,
+  "verdict_counts": {
+    "MATCH": 547,
+    "STRUCTURE": 42,
+    "FINANCIAL": 164,
+    "PY_REJECT": 109,
+    "COBOL_FAIL": 138
+  },
+  "passed": 547,
+  "failed": 453,
+  "duration_seconds": 87.05,
+  "stop_reason": "completed",
+  "min_free_mb_seen": 726,
+  "memory_pauses": [],
+  "strategy_coverage": {
+    "valid_random": {
+      "cases": 273,
+      "match": 185,
+      "differ": 88
+    },
+    "halfcent_disc": {
+      "cases": 190,
+      "match": 119,
+      "differ": 71
+    },
+    "halfcent_tax": {
+      "cases": 236,
+      "match": 152,
+      "differ": 84
+    },
+    "boundary_subtotal": {
+      "cases": 128,
+      "match": 40,
+      "differ": 88
+    },
+    "zero_qty": {
+      "cases": 84,
+      "match": 59,
+      "differ": 25
+    },
+    "zero_price": {
+      "cases": 69,
+      "match": 40,
+      "differ": 29
+    },
+    "empty_customer_recovery": {
+      "cases": 53,
+      "match": 35,
+      "differ": 18
+    },
+    "max_fields": {
+      "cases": 69,
+      "match": 0,
+      "differ": 69
+    },
+    "wide_line_total": {
+      "cases": 74,
+      "match": 0,
+      "differ": 74
+    },
+    "wide_grand_total": {
+      "cases": 77,
+      "match": 0,
+      "differ": 77
+    },
+    "leading_space_text": {
+      "cases": 81,
+      "match": 46,
+      "differ": 35
+    },
+    "junk_numeric": {
+      "cases": 147,
+      "match": 10,
+      "differ": 137
+    },
+    "count_more": {
+      "cases": 64,
+      "match": 0,
+      "differ": 64
+    },
+    "count_less": {
+      "cases": 62,
+      "match": 41,
+      "differ": 21
+    },
+    "blank_or_unknown": {
+      "cases": 58,
+      "match": 42,
+      "differ": 16
+    },
+    "zero_count": {
+      "cases": 77,
+      "match": 48,
+      "differ": 29
+    },
+    "short_record": {
+      "cases": 83,
+      "match": 54,
+      "differ": 29
+    },
+    "truncated_eof": {
+      "cases": 69,
+      "match": 0,
+      "differ": 69
+    }
+  },
+  "not_applicable": {
+    "comp3_packed_decimal": "invoice.cob declares no COMP-3 fields",
+    "signed_fields": "invoice.cob declares no PIC S fields; NUMVAL results are moved to unsigned fields",
+    "on_size_error": "invoice.cob has no ON SIZE ERROR clauses"
+  },
+  "accounting": {
+    "requested": 1000,
+    "executed": 1000,
+    "not_executed": 0,
+    "match": 547,
+    "non_match": 453,
+    "balanced": true,
+    "non_match_by_rule": {
+      "D7": 44,
+      "D6": 44,
+      "D4+D4b+D5": 43,
+      "D2": 39,
+      "D8": 37,
+      "D5": 36,
+      "D3": 31,
+      "D2+D4+D4b+D5": 28,
+      "D3+D4+D4b+D5": 25,
+      "D2+D3+D4+D4b+D5": 7,
+      "D4+D5": 7,
+      "D3+D9": 6,
+      "D3+D8": 5,
+      "D6+D9": 5,
+      "D5+D9": 5,
+      "D2+D9": 5,
+      "D1+D3": 5,
+      "D3+D6": 4,
+      "D7+D8": 4,
+      "D4+D4b+D5+D9": 4,
+      "D2+D4+D4b+D5+D9": 4,
+      "D2+D6": 4,
+      "D3+D7": 4,
+      "D3+D4+D4b+D5+D6": 3,
+      "D5+D8": 3,
+      "D4+D4b+D5+D7": 3,
+      "D5+D7": 3,
+      "D4+D4b+D5+D8": 3,
+      "D3+D4+D4b+D5+D8": 3,
+      "D2+D5": 3,
+      "D5+D6": 3,
+      "D2+D3": 3,
+      "D2+D8": 2,
+      "D2+D4+D4b+D5+D7": 2,
+      "D1+D7": 2,
+      "D1+D6": 2,
+      "D1+D2": 2,
+      "D2+D4+D4b+D5+D8": 2,
+      "D2+D7": 2,
+      "D4+D5+D8": 1,
+      "D5+D7+D9": 1,
+      "D8+D9": 1,
+      "D1+D3+D4+D4b+D5": 1,
+      "D3+D5": 1,
+      "D2+D7+D8": 1,
+      "D1+D5": 1,
+      "D1+D3+D6": 1,
+      "D2+D3+D4+D4b+D5+D8": 1,
+      "D2+D6+D9": 1,
+      "D3+D6+D9": 1,
+      "D1+D7+D8": 1,
+      "D7+D9": 1,
+      "D3+D4+D4b+D5+D6+D9": 1,
+      "D3+D4+D4b+D5+D7": 1,
+      "D1+D2+D3+D4+D4b+D5": 1
+    },
+    "unexplained": 0,
+    "genuine_python_crashes": 0,
+    "intended_python_rejections": 109
+  },
+  "failing_cases": [
+    {
+      "index": 0,
+      "verdict": "PY_REJECT",
+      "categories": [
+        "PY_REJECT"
+      ],
+      "rules": [
+        "D7"
+      ],
+      "tags": [
+        "junk_numeric",
+        "boundary_subtotal",
+        "halfcent_disc"
+      ]
+    },
+    {
+      "index": 4,
+      "verdict": "COBOL_FAIL",
+      "categories": [
+        "COBOL_FAIL"
+      ],
+      "rules": [
+        "D3"
+      ],
+      "tags": [
+        "halfcent_tax",
+        "truncated_eof"
+      ]
+    },
+    {
+      "index": 5,
+      "verdict": "FINANCIAL",
+      "categories": [
+        "STRUCTURE",
+        "FINANCIAL"
+      ],
+      "rules": [
+        "D2"
+      ],
+      "tags": [
+        "zero_price",
+        "count_more",
+        "zero_count"
+      ]
+    },
+    {
+      "index": 6,
+      "verdict": "COBOL_FAIL",
+      "categories": [
+        "COBOL_FAIL"
+      ],
+      "rules": [
+        "D3",
+        "D4",
+        "D4b",
+        "D5",
+        "D6"
+      ],
+      "tags": [
+        "wide_grand_total",
+        "valid_random",
+        "max_fields"
+      ]
+    },
+    {
+      "index": 8,
+      "verdict": "PY_REJECT",
+      "categories": [
+        "PY_REJECT"
+      ],
+      "rules": [
+        "D4",
+        "D5",
+        "D8"
+      ],
+      "tags": [
+        "wide_line_total",
+        "halfcent_disc",
+        "junk_numeric"
+      ]
+    },
+    {
+      "index": 9,
+      "verdict": "FINANCIAL",
+      "categories": [
+        "STRUCTURE",
+        "FINANCIAL"
+      ],
+      "rules": [
+        "D4",
+        "D4b",
+        "D5"
+      ],
+      "tags": [
+        "halfcent_tax",
+        "wide_line_total"
+      ]
+    },
+    {
+      "index": 12,
+      "verdict": "COBOL_FAIL",
+      "categories": [
+        "COBOL_FAIL"
+      ],
+      "rules": [
+        "D2",
+        "D3",
+        "D4",
+        "D4b",
+        "D5"
+      ],
+      "tags": [
+        "short_record",
+        "max_fields",
+        "truncated_eof"
+      ]
+    },
+    {
+      "index": 15,
+      "verdict": "COBOL_FAIL",
+      "categories": [
+        "COBOL_FAIL"
+      ],
+      "rules": [
+        "D3",
+        "D4",
+        "D4b",
+        "D5"
+      ],
+      "tags": [
+        "max_fields"
+      ]
+    },
+    {
+      "index": 17,
+      "verdict": "FINANCIAL",
+      "categories": [
+        "FINANCIAL"
+      ],
+      "rules": [
+        "D6"
+      ],
+      "tags": [
+        "boundary_subtotal",
+        "wide_grand_total",
+        "halfcent_tax"
+      ]
+    },
+    {
+      "index": 20,
+      "verdict": "FINANCIAL",
+      "categories": [
+        "STRUCTURE",
+        "FINANCIAL"
+      ],
+      "rules": [
+        "D2"
+      ],
+      "tags": [
+        "count_more"
+      ]
+    },
+    {
+      "index": 22,
+      "verdict": "COBOL_FAIL",
+      "categories": [
+        "COBOL_FAIL"
+      ],
+      "rules": [
+        "D2",
+        "D4",
+        "D4b",
+        "D5"
+      ],
+      "tags": [
+        "halfcent_tax",
+        "max_fields",
+        "halfcent_tax"
+      ]
+    },
+    {
+      "index": 23,
+      "verdict": "COBOL_FAIL",
+      "categories": [
+        "COBOL_FAIL"
+      ],
+      "rules": [
+        "D3",
+        "D4",
+        "D4b",
+        "D5"
+      ],
+      "tags": [
+        "short_record",
+        "max_fields"
+      ]
+    },
+    {
+      "index": 25,
+      "verdict": "COBOL_FAIL",
+      "categories": [
+        "COBOL_FAIL"
+      ],
+      "rules": [
+        "D3"
+      ],
+      "tags": [
+        "halfcent_tax",
+        "truncated_eof"
+      ]
+    },
+    {
+      "index": 31,
+      "verdict": "COBOL_FAIL",
+      "categories": [
+        "COBOL_FAIL"
+      ],
+      "rules": [
+        "D3"
+      ],
+      "tags": [
+        "count_less",
+        "truncated_eof"
+      ]
+    },
+    {
+      "index": 32,
+      "verdict": "PY_REJECT",
+      "categories": [
+        "PY_REJECT"
+      ],
+      "rules": [
+        "D5",
+        "D7",
+        "D9"
+      ],
+      "tags": [
+        "junk_numeric",
+        "leading_space_text",
+        "boundary_subtotal"
+      ]
+    },
+    {
+      "index": 37,
+      "verdict": "COBOL_FAIL",
+      "categories": [
+        "COBOL_FAIL"
+      ],
+      "rules": [
+        "D3",
+        "D4",
+        "D4b",
+        "D5"
+      ],
+      "tags": [
+        "max_fields"
+      ]
+    },
+    {
+      "index": 38,
+      "verdict": "FINANCIAL",
+      "categories": [
+        "FINANCIAL"
+      ],
+      "rules": [
+        "D6"
+      ],
+      "tags": [
+        "halfcent_disc",
+        "wide_grand_total",
+        "boundary_subtotal"
+      ]
+    },
+    {
+      "index": 44,
+      "verdict": "COBOL_FAIL",
+      "categories": [
+        "COBOL_FAIL"
+      ],
+      "rules": [
+        "D3"
+      ],
+      "tags": [
+        "zero_price",
+        "junk_numeric",
+        "truncated_eof"
+      ]
+    },
+    {
+      "index": 46,
+      "verdict": "FINANCIAL",
+      "categories": [
+        "STRUCTURE",
+        "FINANCIAL"
+      ],
+      "rules": [
+        "D4",
+        "D4b",
+        "D5"
+      ],
+      "tags": [
+        "wide_line_total",
+        "halfcent_disc"
+      ]
+    },
+    {
+      "index": 47,
+      "verdict": "FINANCIAL",
+      "categories": [
+        "STRUCTURE",
+        "FINANCIAL"
+      ],
+      "rules": [
+        "D4",
+        "D4b",
+        "D5"
+      ],
+      "tags": [
+        "wide_line_total"
+      ]
+    },
+    {
+      "index": 53,
+      "verdict": "FINANCIAL",
+      "categories": [
+        "STRUCTURE",
+        "FINANCIAL"
+      ],
+      "rules": [
+        "D4",
+        "D4b",
+        "D5"
+      ],
+      "tags": [
+        "valid_random",
+        "wide_line_total",
+        "halfcent_tax"
+      ]
+    },
+    {
+      "index": 54,
+      "verdict": "PY_REJECT",
+      "categories": [
+        "PY_REJECT"
+      ],
+      "rules": [
+        "D7"
+      ],
+      "tags": [
+        "zero_price",
+        "junk_numeric"
+      ]
+    },
+    {
+      "index": 57,
+      "verdict": "COBOL_FAIL",
+      "categories": [
+        "COBOL_FAIL"
+      ],
+      "rules": [
+        "D3"
+      ],
+      "tags": [
+        "valid_random",
+        "boundary_subtotal",
+        "boundary_subtotal",
+        "truncated_eof"
+      ]
+    },
+    {
+      "index": 58,
+      "verdict": "FINANCIAL",
+      "categories": [
+        "STRUCTURE",
+        "FINANCIAL"
+      ],
+      "rules": [
+        "D4",
+        "D4b",
+        "D5"
+      ],
+      "tags": [
+        "wide_line_total",
+        "wide_line_total"
+      ]
+    },
+    {
+      "index": 60,
+      "verdict": "STRUCTURE",
+      "categories": [
+        "STRUCTURE"
+      ],
+      "rules": [
+        "D5"
+      ],
+      "tags": [
+        "boundary_subtotal"
+      ]
+    },
+    {
+      "index": 61,
+      "verdict": "PY_REJECT",
+      "categories": [
+        "PY_REJECT"
+      ],
+      "rules": [
+        "D7"
+      ],
+      "tags": [
+        "junk_numeric"
+      ]
+    },
+    {
+      "index": 65,
+      "verdict": "COBOL_FAIL",
+      "categories": [
+        "COBOL_FAIL"
+      ],
+      "rules": [
+        "D3",
+        "D8"
+      ],
+      "tags": [
+        "junk_numeric",
+        "count_less",
+        "truncated_eof"
+      ]
+    },
+    {
+      "index": 66,
+      "verdict": "PY_REJECT",
+      "categories": [
+        "PY_REJECT"
+      ],
+      "rules": [
+        "D2",
+        "D8"
+      ],
+      "tags": [
+        "valid_random",
+        "count_more",
+        "junk_numeric"
+      ]
+    },
+    {
+      "index": 73,
+      "verdict": "FINANCIAL",
+      "categories": [
+        "STRUCTURE",
+        "FINANCIAL"
+      ],
+      "rules": [
+        "D4",
+        "D4b",
+        "D5"
+      ],
+      "tags": [
+        "wide_line_total",
+        "valid_random"
+      ]
+    },
+    {
+      "index": 78,
+      "verdict": "COBOL_FAIL",
+      "categories": [
+        "COBOL_FAIL"
+      ],
+      "rules": [
+        "D2",
+        "D4",
+        "D4b",
+        "D5",
+        "D7"
+      ],
+      "tags": [
+        "junk_numeric",
+        "max_fields",
+        "short_record"
+      ]
+    },
+    {
+      "index": 79,
+      "verdict": "PY_REJECT",
+      "categories": [
+        "PY_REJECT"
+      ],
+      "rules": [
+        "D7"
+      ],
+      "tags": [
+        "halfcent_tax",
+        "junk_numeric"
+      ]
+    },
+    {
+      "index": 80,
+      "verdict": "STRUCTURE",
+      "categories": [
+        "STRUCTURE"
+      ],
+      "rules": [
+        "D5"
+      ],
+      "tags": [
+        "boundary_subtotal",
+        "halfcent_tax",
+        "halfcent_disc"
+      ]
+    },
+    {
+      "index": 82,
+      "verdict": "PY_REJECT",
+      "categories": [
+        "PY_REJECT"
+      ],
+      "rules": [
+        "D8"
+      ],
+      "tags": [
+        "junk_numeric",
+        "valid_random",
+        "halfcent_disc"
+      ]
+    },
+    {
+      "index": 91,
+      "verdict": "FINANCIAL",
+      "categories": [
+        "STRUCTURE",
+        "FINANCIAL"
+      ],
+      "rules": [
+        "D2"
+      ],
+      "tags": [
+        "count_more",
+        "valid_random",
+        "valid_random"
+      ]
+    },
+    {
+      "index": 92,
+      "verdict": "PY_REJECT",
+      "categories": [
+        "PY_REJECT"
+      ],
+      "rules": [
+        "D5",
+        "D8"
+      ],
+      "tags": [
+        "junk_numeric",
+        "boundary_subtotal",
+        "valid_random"
+      ]
+    },
+    {
+      "index": 93,
+      "verdict": "FINANCIAL",
+      "categories": [
+        "STRUCTURE",
+        "FINANCIAL"
+      ],
+      "rules": [
+        "D2"
+      ],
+      "tags": [
+        "halfcent_tax",
+        "count_more"
+      ]
+    },
+    {
+      "index": 94,
+      "verdict": "FINANCIAL",
+      "categories": [
+        "STRUCTURE",
+        "FINANCIAL"
+      ],
+      "rules": [
+        "D4",
+        "D4b",
+        "D5"
+      ],
+      "tags": [
+        "zero_qty",
+        "wide_line_total",
+        "halfcent_tax"
+      ]
+    },
+    {
+      "index": 95,
+      "verdict": "PY_REJECT",
+      "categories": [
+        "PY_REJECT"
+      ],
+      "rules": [
+        "D7"
+      ],
+      "tags": [
+        "junk_numeric"
+      ]
+    },
+    {
+      "index": 96,
+      "verdict": "FINANCIAL",
+      "categories": [
+        "STRUCTURE",
+        "FINANCIAL"
+      ],
+      "rules": [
+        "D4",
+        "D4b",
+        "D5"
+      ],
+      "tags": [
+        "wide_line_total",
+        "halfcent_disc"
+      ]
+    },
+    {
+      "index": 97,
+      "verdict": "COBOL_FAIL",
+      "categories": [
+        "COBOL_FAIL"
+      ],
+      "rules": [
+        "D2",
+        "D3",
+        "D4",
+        "D4b",
+        "D5"
+      ],
+      "tags": [
+        "max_fields",
+        "boundary_subtotal",
+        "truncated_eof"
+      ]
+    },
+    {
+      "index": 98,
+      "verdict": "COBOL_FAIL",
+      "categories": [
+        "COBOL_FAIL"
+      ],
+      "rules": [
+        "D3",
+        "D4",
+        "D4b",
+        "D5"
+      ],
+      "tags": [
+        "halfcent_disc",
+        "max_fields"
+      ]
+    },
+    {
+      "index": 99,
+      "verdict": "COBOL_FAIL",
+      "categories": [
+        "COBOL_FAIL"
+      ],
+      "rules": [
+        "D3",
+        "D4",
+        "D4b",
+        "D5"
+      ],
+      "tags": [
+        "max_fields"
+      ]
+    },
+    {
+      "index": 100,
+      "verdict": "FINANCIAL",
+      "categories": [
+        "FINANCIAL"
+      ],
+      "rules": [
+        "D6",
+        "D9"
+      ],
+      "tags": [
+        "leading_space_text",
+        "wide_grand_total"
+      ]
+    },
+    {
+      "index": 101,
+      "verdict": "PY_REJECT",
+      "categories": [
+        "PY_REJECT"
+      ],
+      "rules": [
+        "D7"
+      ],
+      "tags": [
+        "halfcent_tax",
+        "junk_numeric",
+        "valid_random"
+      ]
+    },
+    {
+      "index": 104,
+      "verdict": "FINANCIAL",
+      "categories": [
+        "STRUCTURE",
+        "FINANCIAL"
+      ],
+      "rules": [
+        "D2"
+      ],
+      "tags": [
+        "count_more",
+        "halfcent_disc"
+      ]
+    },
+    {
+      "index": 105,
+      "verdict": "FINANCIAL",
+      "categories": [
+        "STRUCTURE",
+        "FINANCIAL"
+      ],
+      "rules": [
+        "D2"
+      ],
+      "tags": [
+        "halfcent_disc",
+        "count_more"
+      ]
+    },
+    {
+      "index": 107,
+      "verdict": "PY_REJECT",
+      "categories": [
+        "PY_REJECT"
+      ],
+      "rules": [
+        "D7"
+      ],
+      "tags": [
+        "junk_numeric",
+        "valid_random"
+      ]
+    },
+    {
+      "index": 109,
+      "verdict": "STRUCTURE",
+      "categories": [
+        "STRUCTURE"
+      ],
+      "rules": [
+        "D5"
+      ],
+      "tags": [
+        "boundary_subtotal",
+        "halfcent_disc",
+        "halfcent_tax"
+      ]
+    },
+    {
+      "index": 110,
+      "verdict": "PY_REJECT",
+      "categories": [
+        "PY_REJECT"
+      ],
+      "rules": [
+        "D8"
+      ],
+      "tags": [
+        "zero_count",
+        "junk_numeric"
+      ]
+    },
+    {
+      "index": 111,
+      "verdict": "COBOL_FAIL",
+      "categories": [
+        "COBOL_FAIL"
+      ],
+      "rules": [
+        "D2",
+        "D4",
+        "D4b",
+        "D5"
+      ],
+      "tags": [
+        "empty_customer_recovery",
+        "max_fields",
+        "halfcent_tax"
+      ]
+    },
+    {
+      "index": 112,
+      "verdict": "PY_REJECT",
+      "categories": [
+        "PY_REJECT"
+      ],
+      "rules": [
+        "D8",
+        "D9"
+      ],
+      "tags": [
+        "halfcent_tax",
+        "junk_numeric",
+        "leading_space_text"
+      ]
+    },
+    {
+      "index": 114,
+      "verdict": "PY_REJECT",
+      "categories": [
+        "PY_REJECT"
+      ],
+      "rules": [
+        "D7"
+      ],
+      "tags": [
+        "valid_random",
+        "junk_numeric"
+      ]
+    },
+    {
+      "index": 115,
+      "verdict": "PY_REJECT",
+      "categories": [
+        "PY_REJECT"
+      ],
+      "rules": [
+        "D8"
+      ],
+      "tags": [
+        "junk_numeric",
+        "halfcent_disc",
+        "valid_random"
+      ]
+    },
+    {
+      "index": 118,
+      "verdict": "COBOL_FAIL",
+      "categories": [
+        "COBOL_FAIL"
+      ],
+      "rules": [
+        "D3",
+        "D4",
+        "D4b",
+        "D5"
+      ],
+      "tags": [
+        "wide_line_total",
+        "max_fields"
+      ]
+    },
+    {
+      "index": 119,
+      "verdict": "PY_REJECT",
+      "categories": [
+        "PY_REJECT"
+      ],
+      "rules": [
+        "D8"
+      ],
+      "tags": [
+        "junk_numeric",
+        "empty_customer_recovery"
+      ]
+    },
+    {
+      "index": 120,
+      "verdict": "STRUCTURE",
+      "categories": [
+        "STRUCTURE"
+      ],
+      "rules": [
+        "D5"
+      ],
+      "tags": [
+        "boundary_subtotal"
+      ]
+    },
+    {
+      "index": 121,
+      "verdict": "COBOL_FAIL",
+      "categories": [
+        "COBOL_FAIL"
+      ],
+      "rules": [
+        "D3",
+        "D8"
+      ],
+      "tags": [
+        "zero_qty",
+        "junk_numeric",
+        "truncated_eof"
+      ]
+    },
+    {
+      "index": 122,
+      "verdict": "PY_REJECT",
+      "categories": [
+        "PY_REJECT"
+      ],
+      "rules": [
+        "D4",
+        "D4b",
+        "D5",
+        "D7"
+      ],
+      "tags": [
+        "halfcent_tax",
+        "junk_numeric",
+        "wide_line_total"
+      ]
+    },
+    {
+      "index": 123,
+      "verdict": "FINANCIAL",
+      "categories": [
+        "STRUCTURE",
+        "FINANCIAL"
+      ],
+      "rules": [
+        "D4",
+        "D4b",
+        "D5"
+      ],
+      "tags": [
+        "empty_customer_recovery",
+        "wide_line_total"
+      ]
+    },
+    {
+      "index": 124,
+      "verdict": "COBOL_FAIL",
+      "categories": [
+        "COBOL_FAIL"
+      ],
+      "rules": [
+        "D3",
+        "D6"
+      ],
+      "tags": [
+        "wide_grand_total",
+        "zero_count",
+        "truncated_eof"
+      ]
+    },
+    {
+      "index": 125,
+      "verdict": "STRUCTURE",
+      "categories": [
+        "STRUCTURE"
+      ],
+      "rules": [
+        "D5"
+      ],
+      "tags": [
+        "valid_random",
+        "boundary_subtotal",
+        "halfcent_tax"
+      ]
+    },
+    {
+      "index": 127,
+      "verdict": "FINANCIAL",
+      "categories": [
+        "FINANCIAL"
+      ],
+      "rules": [
+        "D6"
+      ],
+      "tags": [
+        "short_record",
+        "wide_grand_total"
+      ]
+    },
+    {
+      "index": 128,
+      "verdict": "STRUCTURE",
+      "categories": [
+        "STRUCTURE"
+      ],
+      "rules": [
+        "D5"
+      ],
+      "tags": [
+        "halfcent_disc",
+        "boundary_subtotal"
+      ]
+    },
+    {
+      "index": 129,
+      "verdict": "STRUCTURE",
+      "categories": [
+        "STRUCTURE"
+      ],
+      "rules": [
+        "D5"
+      ],
+      "tags": [
+        "boundary_subtotal",
+        "halfcent_tax",
+        "zero_count"
+      ]
+    },
+    {
+      "index": 131,
+      "verdict": "FINANCIAL",
+      "categories": [
+        "STRUCTURE",
+        "FINANCIAL"
+      ],
+      "rules": [
+        "D2"
+      ],
+      "tags": [
+        "count_more",
+        "halfcent_tax",
+        "halfcent_tax"
+      ]
+    },
+    {
+      "index": 134,
+      "verdict": "STRUCTURE",
+      "categories": [
+        "STRUCTURE"
+      ],
+      "rules": [
+        "D5"
+      ],
+      "tags": [
+        "boundary_subtotal",
+        "zero_price"
+      ]
+    },
+    {
+      "index": 135,
+      "verdict": "COBOL_FAIL",
+      "categories": [
+        "COBOL_FAIL"
+      ],
+      "rules": [
+        "D2",
+        "D4",
+        "D4b",
+        "D5"
+      ],
+      "tags": [
+        "max_fields",
+        "wide_line_total",
+        "halfcent_disc"
+      ]
+    },
+    {
+      "index": 136,
+      "verdict": "PY_REJECT",
+      "categories": [
+        "PY_REJECT"
+      ],
+      "rules": [
+        "D5",
+        "D7"
+      ],
+      "tags": [
+        "boundary_subtotal",
+        "junk_numeric"
+      ]
+    },
+    {
+      "index": 138,
+      "verdict": "PY_REJECT",
+      "categories": [
+        "PY_REJECT"
+      ],
+      "rules": [
+        "D8"
+      ],
+      "tags": [
+        "zero_count",
+        "junk_numeric"
+      ]
+    },
+    {
+      "index": 139,
+      "verdict": "PY_REJECT",
+      "categories": [
+        "PY_REJECT"
+      ],
+      "rules": [
+        "D7",
+        "D8"
+      ],
+      "tags": [
+        "junk_numeric",
+        "junk_numeric"
+      ]
+    },
+    {
+      "index": 142,
+      "verdict": "FINANCIAL",
+      "categories": [
+        "STRUCTURE",
+        "FINANCIAL"
+      ],
+      "rules": [
+        "D4",
+        "D4b",
+        "D5",
+        "D9"
+      ],
+      "tags": [
+        "wide_line_total",
+        "leading_space_text",
+        "valid_random"
+      ]
+    },
+    {
+      "index": 143,
+      "verdict": "FINANCIAL",
+      "categories": [
+        "STRUCTURE",
+        "FINANCIAL"
+      ],
+      "rules": [
+        "D4",
+        "D5"
+      ],
+      "tags": [
+        "zero_qty",
+        "wide_line_total"
+      ]
+    },
+    {
+      "index": 147,
+      "verdict": "COBOL_FAIL",
+      "categories": [
+        "COBOL_FAIL"
+      ],
+      "rules": [
+        "D3",
+        "D4",
+        "D4b",
+        "D5"
+      ],
+      "tags": [
+        "max_fields"
+      ]
+    },
+    {
+      "index": 148,
+      "verdict": "COBOL_FAIL",
+      "categories": [
+        "COBOL_FAIL"
+      ],
+      "rules": [
+        "D3",
+        "D9"
+      ],
+      "tags": [
+        "leading_space_text",
+        "halfcent_disc",
+        "truncated_eof"
+      ]
+    },
+    {
+      "index": 149,
+      "verdict": "FINANCIAL",
+      "categories": [
+        "STRUCTURE",
+        "FINANCIAL"
+      ],
+      "rules": [
+        "D2"
+      ],
+      "tags": [
+        "count_more",
+        "zero_qty"
+      ]
+    },
+    {
+      "index": 150,
+      "verdict": "FINANCIAL",
+      "categories": [
+        "STRUCTURE",
+        "FINANCIAL"
+      ],
+      "rules": [
+        "D2"
+      ],
+      "tags": [
+        "count_more"
+      ]
+    },
+    {
+      "index": 153,
+      "verdict": "STRUCTURE",
+      "categories": [
+        "STRUCTURE"
+      ],
+      "rules": [
+        "D5"
+      ],
+      "tags": [
+        "boundary_subtotal"
+      ]
+    },
+    {
+      "index": 154,
+      "verdict": "COBOL_FAIL",
+      "categories": [
+        "COBOL_FAIL"
+      ],
+      "rules": [
+        "D3"
+      ],
+      "tags": [
+        "halfcent_disc",
+        "truncated_eof"
+      ]
+    },
+    {
+      "index": 155,
+      "verdict": "STRUCTURE",
+      "categories": [
+        "STRUCTURE"
+      ],
+      "rules": [
+        "D5"
+      ],
+      "tags": [
+        "halfcent_tax",
+        "boundary_subtotal"
+      ]
+    },
+    {
+      "index": 157,
+      "verdict": "COBOL_FAIL",
+      "categories": [
+        "COBOL_FAIL"
+      ],
+      "rules": [
+        "D3"
+      ],
+      "tags": [
+        "boundary_subtotal",
+        "truncated_eof"
+      ]
+    },
+    {
+      "index": 159,
+      "verdict": "COBOL_FAIL",
+      "categories": [
+        "COBOL_FAIL"
+      ],
+      "rules": [
+        "D3"
+      ],
+      "tags": [
+        "boundary_subtotal",
+        "valid_random",
+        "truncated_eof"
+      ]
+    },
+    {
+      "index": 163,
+      "verdict": "FINANCIAL",
+      "categories": [
+        "STRUCTURE",
+        "FINANCIAL"
+      ],
+      "rules": [
+        "D4",
+        "D4b",
+        "D5"
+      ],
+      "tags": [
+        "short_record",
+        "wide_line_total"
+      ]
+    },
+    {
+      "index": 164,
+      "verdict": "PY_REJECT",
+      "categories": [
+        "PY_REJECT"
+      ],
+      "rules": [
+        "D8"
+      ],
+      "tags": [
+        "halfcent_tax",
+        "junk_numeric"
+      ]
+    },
+    {
+      "index": 165,
+      "verdict": "STRUCTURE",
+      "categories": [
+        "STRUCTURE"
+      ],
+      "rules": [
+        "D5",
+        "D9"
+      ],
+      "tags": [
+        "boundary_subtotal",
+        "count_less",
+        "leading_space_text"
+      ]
+    },
+    {
+      "index": 169,
+      "verdict": "COBOL_FAIL",
+      "categories": [
+        "COBOL_FAIL"
+      ],
+      "rules": [
+        "D3",
+        "D4",
+        "D4b",
+        "D5"
+      ],
+      "tags": [
+        "halfcent_tax",
+        "max_fields"
+      ]
+    },
+    {
+      "index": 172,
+      "verdict": "FINANCIAL",
+      "categories": [
+        "STRUCTURE",
+        "FINANCIAL"
+      ],
+      "rules": [
+        "D4",
+        "D4b",
+        "D5"
+      ],
+      "tags": [
+        "wide_line_total"
+      ]
+    },
+    {
+      "index": 174,
+      "verdict": "FINANCIAL",
+      "categories": [
+        "FINANCIAL"
+      ],
+      "rules": [
+        "D6"
+      ],
+      "tags": [
+        "valid_random",
+        "wide_grand_total"
+      ]
+    },
+    {
+      "index": 178,
+      "verdict": "COBOL_FAIL",
+      "categories": [
+        "COBOL_FAIL"
+      ],
+      "rules": [
+        "D3",
+        "D4",
+        "D4b",
+        "D5"
+      ],
+      "tags": [
+        "zero_count",
+        "max_fields"
+      ]
+    },
+    {
+      "index": 179,
+      "verdict": "PY_REJECT",
+      "categories": [
+        "PY_REJECT"
+      ],
+      "rules": [
+        "D8"
+      ],
+      "tags": [
+        "junk_numeric"
+      ]
+    },
+    {
+      "index": 181,
+      "verdict": "STRUCTURE",
+      "categories": [
+        "STRUCTURE"
+      ],
+      "rules": [
+        "D5"
+      ],
+      "tags": [
+        "short_record",
+        "boundary_subtotal"
+      ]
+    },
+    {
+      "index": 182,
+      "verdict": "FINANCIAL",
+      "categories": [
+        "STRUCTURE",
+        "FINANCIAL"
+      ],
+      "rules": [
+        "D2",
+        "D9"
+      ],
+      "tags": [
+        "leading_space_text",
+        "count_more",
+        "halfcent_tax"
+      ]
+    },
+    {
+      "index": 184,
+      "verdict": "FINANCIAL",
+      "categories": [
+        "FINANCIAL"
+      ],
+      "rules": [
+        "D6"
+      ],
+      "tags": [
+        "halfcent_tax",
+        "wide_grand_total"
+      ]
+    },
+    {
+      "index": 187,
+      "verdict": "FINANCIAL",
+      "categories": [
+        "STRUCTURE",
+        "FINANCIAL"
+      ],
+      "rules": [
+        "D2"
+      ],
+      "tags": [
+        "count_more",
+        "empty_customer_recovery"
+      ]
+    },
+    {
+      "index": 188,
+      "verdict": "COBOL_FAIL",
+      "categories": [
+        "COBOL_FAIL"
+      ],
+      "rules": [
+        "D1",
+        "D3"
+      ],
+      "tags": [
+        "blank_or_unknown",
+        "valid_random",
+        "junk_numeric"
+      ]
+    },
+    {
+      "index": 189,
+      "verdict": "FINANCIAL",
+      "categories": [
+        "STRUCTURE",
+        "FINANCIAL"
+      ],
+      "rules": [
+        "D4",
+        "D4b",
+        "D5"
+      ],
+      "tags": [
+        "wide_line_total",
+        "zero_count"
+      ]
+    },
+    {
+      "index": 191,
+      "verdict": "COBOL_FAIL",
+      "categories": [
+        "COBOL_FAIL"
+      ],
+      "rules": [
+        "D1",
+        "D3",
+        "D4",
+        "D4b",
+        "D5"
+      ],
+      "tags": [
+        "wide_line_total",
+        "zero_count",
+        "blank_or_unknown",
+        "truncated_eof"
+      ]
+    },
+    {
+      "index": 192,
+      "verdict": "PY_REJECT",
+      "categories": [
+        "PY_REJECT"
+      ],
+      "rules": [
+        "D4",
+        "D4b",
+        "D5",
+        "D8"
+      ],
+      "tags": [
+        "junk_numeric",
+        "halfcent_disc",
+        "wide_line_total"
+      ]
+    },
+    {
+      "index": 194,
+      "verdict": "COBOL_FAIL",
+      "categories": [
+        "COBOL_FAIL"
+      ],
+      "rules": [
+        "D2",
+        "D4",
+        "D4b",
+        "D5"
+      ],
+      "tags": [
+        "halfcent_tax",
+        "max_fields",
+        "empty_customer_recovery"
+      ]
+    },
+    {
+      "index": 195,
+      "verdict": "FINANCIAL",
+      "categories": [
+        "STRUCTURE",
+        "FINANCIAL"
+      ],
+      "rules": [
+        "D4",
+        "D4b",
+        "D5"
+      ],
+      "tags": [
+        "zero_qty",
+        "boundary_subtotal",
+        "wide_line_total"
+      ]
+    },
+    {
+      "index": 196,
+      "verdict": "PY_REJECT",
+      "categories": [
+        "PY_REJECT"
+      ],
+      "rules": [
+        "D1",
+        "D7"
+      ],
+      "tags": [
+        "junk_numeric",
+        "blank_or_unknown"
+      ]
+    },
+    {
+      "index": 197,
+      "verdict": "FINANCIAL",
+      "categories": [
+        "FINANCIAL"
+      ],
+      "rules": [
+        "D6"
+      ],
+      "tags": [
+        "wide_grand_total"
+      ]
+    },
+    {
+      "index": 198,
+      "verdict": "FINANCIAL",
+      "categories": [
+        "STRUCTURE",
+        "FINANCIAL"
+      ],
+      "rules": [
+        "D4",
+        "D4b",
+        "D5"
+      ],
+      "tags": [
+        "wide_line_total",
+        "valid_random"
+      ]
+    },
+    {
+      "index": 201,
+      "verdict": "PY_REJECT",
+      "categories": [
+        "PY_REJECT"
+      ],
+      "rules": [
+        "D8"
+      ],
+      "tags": [
+        "junk_numeric"
+      ]
+    },
+    {
+      "index": 202,
+      "verdict": "FINANCIAL",
+      "categories": [
+        "STRUCTURE",
+        "FINANCIAL"
+      ],
+      "rules": [
+        "D2",
+        "D4",
+        "D4b",
+        "D5"
+      ],
+      "tags": [
+        "zero_qty",
+        "count_more",
+        "wide_line_total"
+      ]
+    },
+    {
+      "index": 205,
+      "verdict": "FINANCIAL",
+      "categories": [
+        "STRUCTURE",
+        "FINANCIAL"
+      ],
+      "rules": [
+        "D2",
+        "D4",
+        "D4b",
+        "D5"
+      ],
+      "tags": [
+        "short_record",
+        "wide_line_total",
+        "count_more"
+      ]
+    },
+    {
+      "index": 208,
+      "verdict": "PY_REJECT",
+      "categories": [
+        "PY_REJECT"
+      ],
+      "rules": [
+        "D7"
+      ],
+      "tags": [
+        "junk_numeric"
+      ]
+    },
+    {
+      "index": 209,
+      "verdict": "COBOL_FAIL",
+      "categories": [
+        "COBOL_FAIL"
+      ],
+      "rules": [
+        "D2",
+        "D4",
+        "D4b",
+        "D5",
+        "D7"
+      ],
+      "tags": [
+        "junk_numeric",
+        "max_fields",
+        "zero_price"
+      ]
+    },
+    {
+      "index": 211,
+      "verdict": "FINANCIAL",
+      "categories": [
+        "STRUCTURE",
+        "FINANCIAL"
+      ],
+      "rules": [
+        "D4",
+        "D4b",
+        "D5"
+      ],
+      "tags": [
+        "wide_line_total",
+        "count_less"
+      ]
+    },
+    {
+      "index": 215,
+      "verdict": "FINANCIAL",
+      "categories": [
+        "STRUCTURE",
+        "FINANCIAL"
+      ],
+      "rules": [
+        "D2"
+      ],
+      "tags": [
+        "count_more",
+        "valid_random",
+        "count_less"
+      ]
+    },
+    {
+      "index": 220,
+      "verdict": "FINANCIAL",
+      "categories": [
+        "STRUCTURE",
+        "FINANCIAL"
+      ],
+      "rules": [
+        "D4",
+        "D4b",
+        "D5"
+      ],
+      "tags": [
+        "halfcent_tax",
+        "wide_line_total",
+        "count_less"
+      ]
+    },
+    {
+      "index": 221,
+      "verdict": "COBOL_FAIL",
+      "categories": [
+        "COBOL_FAIL"
+      ],
+      "rules": [
+        "D3",
+        "D5"
+      ],
+      "tags": [
+        "valid_random",
+        "boundary_subtotal",
+        "truncated_eof"
+      ]
+    },
+    {
+      "index": 222,
+      "verdict": "FINANCIAL",
+      "categories": [
+        "STRUCTURE",
+        "FINANCIAL"
+      ],
+      "rules": [
+        "D4",
+        "D4b",
+        "D5"
+      ],
+      "tags": [
+        "wide_line_total",
+        "zero_count"
+      ]
+    },
+    {
+      "index": 227,
+      "verdict": "STRUCTURE",
+      "categories": [
+        "STRUCTURE"
+      ],
+      "rules": [
+        "D5"
+      ],
+      "tags": [
+        "boundary_subtotal"
+      ]
+    },
+    {
+      "index": 228,
+      "verdict": "STRUCTURE",
+      "categories": [
+        "STRUCTURE"
+      ],
+      "rules": [
+        "D5"
+      ],
+      "tags": [
+        "boundary_subtotal",
+        "valid_random"
+      ]
+    },
+    {
+      "index": 231,
+      "verdict": "PY_REJECT",
+      "categories": [
+        "PY_REJECT"
+      ],
+      "rules": [
+        "D8"
+      ],
+      "tags": [
+        "junk_numeric"
+      ]
+    },
+    {
+      "index": 239,
+      "verdict": "PY_REJECT",
+      "categories": [
+        "PY_REJECT"
+      ],
+      "rules": [
+        "D2",
+        "D7",
+        "D8"
+      ],
+      "tags": [
+        "junk_numeric",
+        "junk_numeric",
+        "count_more"
+      ]
+    },
+    {
+      "index": 240,
+      "verdict": "COBOL_FAIL",
+      "categories": [
+        "COBOL_FAIL"
+      ],
+      "rules": [
+        "D2"
+      ],
+      "tags": [
+        "halfcent_tax",
+        "junk_numeric",
+        "empty_customer_recovery"
+      ]
+    },
+    {
+      "index": 242,
+      "verdict": "COBOL_FAIL",
+      "categories": [
+        "COBOL_FAIL"
+      ],
+      "rules": [
+        "D2",
+        "D4",
+        "D4b",
+        "D5",
+        "D9"
+      ],
+      "tags": [
+        "max_fields",
+        "leading_space_text",
+        "halfcent_disc"
+      ]
+    },
+    {
+      "index": 247,
+      "verdict": "PY_REJECT",
+      "categories": [
+        "PY_REJECT"
+      ],
+      "rules": [
+        "D7"
+      ],
+      "tags": [
+        "junk_numeric",
+        "valid_random"
+      ]
+    },
+    {
+      "index": 248,
+      "verdict": "COBOL_FAIL",
+      "categories": [
+        "COBOL_FAIL"
+      ],
+      "rules": [
+        "D2",
+        "D4",
+        "D4b",
+        "D5"
+      ],
+      "tags": [
+        "max_fields",
+        "halfcent_disc"
+      ]
+    },
+    {
+      "index": 250,
+      "verdict": "COBOL_FAIL",
+      "categories": [
+        "COBOL_FAIL"
+      ],
+      "rules": [
+        "D3",
+        "D9"
+      ],
+      "tags": [
+        "valid_random",
+        "leading_space_text",
+        "truncated_eof"
+      ]
+    },
+    {
+      "index": 252,
+      "verdict": "FINANCIAL",
+      "categories": [
+        "STRUCTURE",
+        "FINANCIAL"
+      ],
+      "rules": [
+        "D2"
+      ],
+      "tags": [
+        "halfcent_disc",
+        "count_more"
+      ]
+    },
+    {
+      "index": 253,
+      "verdict": "COBOL_FAIL",
+      "categories": [
+        "COBOL_FAIL"
+      ],
+      "rules": [
+        "D3"
+      ],
+      "tags": [
+        "valid_random",
+        "halfcent_tax",
+        "halfcent_tax",
+        "truncated_eof"
+      ]
+    },
+    {
+      "index": 254,
+      "verdict": "COBOL_FAIL",
+      "categories": [
+        "COBOL_FAIL"
+      ],
+      "rules": [
+        "D2",
+        "D4",
+        "D4b",
+        "D5"
+      ],
+      "tags": [
+        "max_fields",
+        "zero_qty",
+        "halfcent_tax"
+      ]
+    },
+    {
+      "index": 259,
+      "verdict": "FINANCIAL",
+      "categories": [
+        "STRUCTURE",
+        "FINANCIAL"
+      ],
+      "rules": [
+        "D2",
+        "D6"
+      ],
+      "tags": [
+        "count_more",
+        "halfcent_tax",
+        "wide_grand_total"
+      ]
+    },
+    {
+      "index": 264,
+      "verdict": "COBOL_FAIL",
+      "categories": [
+        "COBOL_FAIL"
+      ],
+      "rules": [
+        "D2",
+        "D3",
+        "D4",
+        "D4b",
+        "D5"
+      ],
+      "tags": [
+        "max_fields",
+        "halfcent_disc",
+        "max_fields"
+      ]
+    },
+    {
+      "index": 268,
+      "verdict": "COBOL_FAIL",
+      "categories": [
+        "COBOL_FAIL"
+      ],
+      "rules": [
+        "D3",
+        "D9"
+      ],
+      "tags": [
+        "leading_space_text",
+        "truncated_eof"
+      ]
+    },
+    {
+      "index": 271,
+      "verdict": "COBOL_FAIL",
+      "categories": [
+        "COBOL_FAIL"
+      ],
+      "rules": [
+        "D3",
+        "D4",
+        "D4b",
+        "D5"
+      ],
+      "tags": [
+        "boundary_subtotal",
+        "max_fields"
+      ]
+    },
+    {
+      "index": 273,
+      "verdict": "FINANCIAL",
+      "categories": [
+        "FINANCIAL"
+      ],
+      "rules": [
+        "D6",
+        "D9"
+      ],
+      "tags": [
+        "leading_space_text",
+        "count_less",
+        "wide_grand_total"
+      ]
+    },
+    {
+      "index": 274,
+      "verdict": "PY_REJECT",
+      "categories": [
+        "PY_REJECT"
+      ],
+      "rules": [
+        "D7"
+      ],
+      "tags": [
+        "valid_random",
+        "junk_numeric"
+      ]
+    },
+    {
+      "index": 277,
+      "verdict": "FINANCIAL",
+      "categories": [
+        "FINANCIAL"
+      ],
+      "rules": [
+        "D1",
+        "D6"
+      ],
+      "tags": [
+        "blank_or_unknown",
+        "wide_grand_total"
+      ]
+    },
+    {
+      "index": 284,
+      "verdict": "FINANCIAL",
+      "categories": [
+        "STRUCTURE",
+        "FINANCIAL"
+      ],
+      "rules": [
+        "D2"
+      ],
+      "tags": [
+        "valid_random",
+        "count_more",
+        "zero_count"
+      ]
+    },
+    {
+      "index": 286,
+      "verdict": "PY_REJECT",
+      "categories": [
+        "PY_REJECT"
+      ],
+      "rules": [
+        "D5",
+        "D8"
+      ],
+      "tags": [
+        "halfcent_disc",
+        "junk_numeric",
+        "boundary_subtotal"
+      ]
+    },
+    {
+      "index": 289,
+      "verdict": "STRUCTURE",
+      "categories": [
+        "STRUCTURE"
+      ],
+      "rules": [
+        "D5"
+      ],
+      "tags": [
+        "halfcent_tax",
+        "boundary_subtotal",
+        "boundary_subtotal"
+      ]
+    },
+    {
+      "index": 290,
+      "verdict": "PY_REJECT",
+      "categories": [
+        "PY_REJECT"
+      ],
+      "rules": [
+        "D7"
+      ],
+      "tags": [
+        "junk_numeric",
+        "halfcent_tax"
+      ]
+    },
+    {
+      "index": 291,
+      "verdict": "PY_REJECT",
+      "categories": [
+        "PY_REJECT"
+      ],
+      "rules": [
+        "D7"
+      ],
+      "tags": [
+        "valid_random",
+        "junk_numeric"
+      ]
+    },
+    {
+      "index": 292,
+      "verdict": "COBOL_FAIL",
+      "categories": [
+        "COBOL_FAIL"
+      ],
+      "rules": [
+        "D3",
+        "D4",
+        "D4b",
+        "D5"
+      ],
+      "tags": [
+        "halfcent_disc",
+        "halfcent_tax",
+        "max_fields"
+      ]
+    },
+    {
+      "index": 294,
+      "verdict": "COBOL_FAIL",
+      "categories": [
+        "COBOL_FAIL"
+      ],
+      "rules": [
+        "D3",
+        "D9"
+      ],
+      "tags": [
+        "leading_space_text",
+        "halfcent_tax",
+        "truncated_eof"
+      ]
+    },
+    {
+      "index": 300,
+      "verdict": "COBOL_FAIL",
+      "categories": [
+        "COBOL_FAIL"
+      ],
+      "rules": [
+        "D3"
+      ],
+      "tags": [
+        "valid_random",
+        "truncated_eof"
+      ]
+    },
+    {
+      "index": 302,
+      "verdict": "COBOL_FAIL",
+      "categories": [
+        "COBOL_FAIL"
+      ],
+      "rules": [
+        "D2",
+        "D4",
+        "D4b",
+        "D5"
+      ],
+      "tags": [
+        "max_fields",
+        "halfcent_tax",
+        "halfcent_disc"
+      ]
+    },
+    {
+      "index": 303,
+      "verdict": "COBOL_FAIL",
+      "categories": [
+        "COBOL_FAIL"
+      ],
+      "rules": [
+        "D3",
+        "D4",
+        "D4b",
+        "D5",
+        "D8"
+      ],
+      "tags": [
+        "junk_numeric",
+        "halfcent_disc",
+        "max_fields"
+      ]
+    },
+    {
+      "index": 305,
+      "verdict": "FINANCIAL",
+      "categories": [
+        "STRUCTURE",
+        "FINANCIAL"
+      ],
+      "rules": [
+        "D1",
+        "D2"
+      ],
+      "tags": [
+        "junk_numeric",
+        "blank_or_unknown",
+        "halfcent_tax"
+      ]
+    },
+    {
+      "index": 306,
+      "verdict": "FINANCIAL",
+      "categories": [
+        "STRUCTURE",
+        "FINANCIAL"
+      ],
+      "rules": [
+        "D4",
+        "D4b",
+        "D5"
+      ],
+      "tags": [
+        "count_less",
+        "wide_line_total",
+        "halfcent_disc"
+      ]
+    },
+    {
+      "index": 308,
+      "verdict": "COBOL_FAIL",
+      "categories": [
+        "COBOL_FAIL"
+      ],
+      "rules": [
+        "D2",
+        "D4",
+        "D4b",
+        "D5"
+      ],
+      "tags": [
+        "wide_line_total",
+        "max_fields",
+        "count_less"
+      ]
+    },
+    {
+      "index": 309,
+      "verdict": "PY_REJECT",
+      "categories": [
+        "PY_REJECT"
+      ],
+      "rules": [
+        "D4",
+        "D4b",
+        "D5",
+        "D7"
+      ],
+      "tags": [
+        "junk_numeric",
+        "wide_line_total",
+        "halfcent_disc"
+      ]
+    },
+    {
+      "index": 312,
+      "verdict": "COBOL_FAIL",
+      "categories": [
+        "COBOL_FAIL"
+      ],
+      "rules": [
+        "D3"
+      ],
+      "tags": [
+        "halfcent_tax",
+        "truncated_eof"
+      ]
+    },
+    {
+      "index": 313,
+      "verdict": "COBOL_FAIL",
+      "categories": [
+        "COBOL_FAIL"
+      ],
+      "rules": [
+        "D3",
+        "D6"
+      ],
+      "tags": [
+        "wide_grand_total",
+        "truncated_eof"
+      ]
+    },
+    {
+      "index": 316,
+      "verdict": "FINANCIAL",
+      "categories": [
+        "STRUCTURE",
+        "FINANCIAL"
+      ],
+      "rules": [
+        "D2"
+      ],
+      "tags": [
+        "count_more",
+        "halfcent_tax"
+      ]
+    },
+    {
+      "index": 317,
+      "verdict": "FINANCIAL",
+      "categories": [
+        "STRUCTURE",
+        "FINANCIAL"
+      ],
+      "rules": [
+        "D4",
+        "D5"
+      ],
+      "tags": [
+        "valid_random",
+        "zero_qty",
+        "wide_line_total"
+      ]
+    },
+    {
+      "index": 318,
+      "verdict": "COBOL_FAIL",
+      "categories": [
+        "COBOL_FAIL"
+      ],
+      "rules": [
+        "D3",
+        "D8"
+      ],
+      "tags": [
+        "junk_numeric",
+        "halfcent_disc",
+        "halfcent_tax",
+        "truncated_eof"
+      ]
+    },
+    {
+      "index": 320,
+      "verdict": "FINANCIAL",
+      "categories": [
+        "STRUCTURE",
+        "FINANCIAL"
+      ],
+      "rules": [
+        "D2"
+      ],
+      "tags": [
+        "count_less",
+        "count_more",
+        "halfcent_tax"
+      ]
+    },
+    {
+      "index": 321,
+      "verdict": "FINANCIAL",
+      "categories": [
+        "STRUCTURE",
+        "FINANCIAL"
+      ],
+      "rules": [
+        "D4",
+        "D4b",
+        "D5"
+      ],
+      "tags": [
+        "zero_price",
+        "wide_line_total"
+      ]
+    },
+    {
+      "index": 324,
+      "verdict": "COBOL_FAIL",
+      "categories": [
+        "COBOL_FAIL"
+      ],
+      "rules": [
+        "D3",
+        "D4",
+        "D4b",
+        "D5"
+      ],
+      "tags": [
+        "halfcent_disc",
+        "halfcent_disc",
+        "max_fields"
+      ]
+    },
+    {
+      "index": 326,
+      "verdict": "PY_REJECT",
+      "categories": [
+        "PY_REJECT"
+      ],
+      "rules": [
+        "D7"
+      ],
+      "tags": [
+        "junk_numeric",
+        "wide_grand_total"
+      ]
+    },
+    {
+      "index": 327,
+      "verdict": "COBOL_FAIL",
+      "categories": [
+        "COBOL_FAIL"
+      ],
+      "rules": [
+        "D2",
+        "D4",
+        "D4b",
+        "D5"
+      ],
+      "tags": [
+        "boundary_subtotal",
+        "max_fields",
+        "short_record"
+      ]
+    },
+    {
+      "index": 330,
+      "verdict": "PY_REJECT",
+      "categories": [
+        "PY_REJECT"
+      ],
+      "rules": [
+        "D8"
+      ],
+      "tags": [
+        "halfcent_tax",
+        "junk_numeric",
+        "halfcent_disc"
+      ]
+    },
+    {
+      "index": 331,
+      "verdict": "COBOL_FAIL",
+      "categories": [
+        "COBOL_FAIL"
+      ],
+      "rules": [
+        "D3",
+        "D7"
+      ],
+      "tags": [
+        "junk_numeric",
+        "truncated_eof"
+      ]
+    },
+    {
+      "index": 332,
+      "verdict": "COBOL_FAIL",
+      "categories": [
+        "COBOL_FAIL"
+      ],
+      "rules": [
+        "D3",
+        "D4",
+        "D4b",
+        "D5"
+      ],
+      "tags": [
+        "zero_price",
+        "max_fields"
+      ]
+    },
+    {
+      "index": 338,
+      "verdict": "FINANCIAL",
+      "categories": [
+        "STRUCTURE",
+        "FINANCIAL"
+      ],
+      "rules": [
+        "D2"
+      ],
+      "tags": [
+        "count_more"
+      ]
+    },
+    {
+      "index": 339,
+      "verdict": "PY_REJECT",
+      "categories": [
+        "PY_REJECT"
+      ],
+      "rules": [
+        "D7",
+        "D8"
+      ],
+      "tags": [
+        "junk_numeric",
+        "junk_numeric",
+        "zero_price"
+      ]
+    },
+    {
+      "index": 340,
+      "verdict": "PY_REJECT",
+      "categories": [
+        "PY_REJECT"
+      ],
+      "rules": [
+        "D7"
+      ],
+      "tags": [
+        "halfcent_disc",
+        "junk_numeric"
+      ]
+    },
+    {
+      "index": 342,
+      "verdict": "FINANCIAL",
+      "categories": [
+        "FINANCIAL"
+      ],
+      "rules": [
+        "D6"
+      ],
+      "tags": [
+        "wide_grand_total",
+        "valid_random"
+      ]
+    },
+    {
+      "index": 343,
+      "verdict": "FINANCIAL",
+      "categories": [
+        "STRUCTURE",
+        "FINANCIAL"
+      ],
+      "rules": [
+        "D2"
+      ],
+      "tags": [
+        "count_more"
+      ]
+    },
+    {
+      "index": 347,
+      "verdict": "FINANCIAL",
+      "categories": [
+        "STRUCTURE",
+        "FINANCIAL"
+      ],
+      "rules": [
+        "D4",
+        "D4b",
+        "D5"
+      ],
+      "tags": [
+        "wide_line_total",
+        "halfcent_tax"
+      ]
+    },
+    {
+      "index": 349,
+      "verdict": "PY_REJECT",
+      "categories": [
+        "PY_REJECT"
+      ],
+      "rules": [
+        "D7"
+      ],
+      "tags": [
+        "junk_numeric",
+        "halfcent_tax"
+      ]
+    },
+    {
+      "index": 350,
+      "verdict": "FINANCIAL",
+      "categories": [
+        "FINANCIAL"
+      ],
+      "rules": [
+        "D6"
+      ],
+      "tags": [
+        "valid_random",
+        "wide_grand_total"
+      ]
+    },
+    {
+      "index": 352,
+      "verdict": "PY_REJECT",
+      "categories": [
+        "PY_REJECT"
+      ],
+      "rules": [
+        "D4",
+        "D4b",
+        "D5",
+        "D7"
+      ],
+      "tags": [
+        "junk_numeric",
+        "junk_numeric",
+        "wide_line_total"
+      ]
+    },
+    {
+      "index": 353,
+      "verdict": "FINANCIAL",
+      "categories": [
+        "FINANCIAL"
+      ],
+      "rules": [
+        "D6"
+      ],
+      "tags": [
+        "halfcent_disc",
+        "wide_grand_total"
+      ]
+    },
+    {
+      "index": 355,
+      "verdict": "STRUCTURE",
+      "categories": [
+        "STRUCTURE"
+      ],
+      "rules": [
+        "D5"
+      ],
+      "tags": [
+        "boundary_subtotal",
+        "valid_random",
+        "boundary_subtotal"
+      ]
+    },
+    {
+      "index": 356,
+      "verdict": "COBOL_FAIL",
+      "categories": [
+        "COBOL_FAIL"
+      ],
+      "rules": [
+        "D2",
+        "D4",
+        "D4b",
+        "D5"
+      ],
+      "tags": [
+        "max_fields",
+        "halfcent_tax",
+        "valid_random"
+      ]
+    },
+    {
+      "index": 357,
+      "verdict": "COBOL_FAIL",
+      "categories": [
+        "COBOL_FAIL"
+      ],
+      "rules": [
+        "D3"
+      ],
+      "tags": [
+        "halfcent_disc",
+        "valid_random",
+        "junk_numeric"
+      ]
+    },
+    {
+      "index": 360,
+      "verdict": "STRUCTURE",
+      "categories": [
+        "STRUCTURE"
+      ],
+      "rules": [
+        "D5",
+        "D9"
+      ],
+      "tags": [
+        "leading_space_text",
+        "boundary_subtotal"
+      ]
+    },
+    {
+      "index": 362,
+      "verdict": "FINANCIAL",
+      "categories": [
+        "STRUCTURE",
+        "FINANCIAL"
+      ],
+      "rules": [
+        "D4",
+        "D4b",
+        "D5"
+      ],
+      "tags": [
+        "boundary_subtotal",
+        "boundary_subtotal",
+        "wide_line_total"
+      ]
+    },
+    {
+      "index": 363,
+      "verdict": "PY_REJECT",
+      "categories": [
+        "PY_REJECT"
+      ],
+      "rules": [
+        "D8"
+      ],
+      "tags": [
+        "junk_numeric",
+        "valid_random",
+        "wide_grand_total"
+      ]
+    },
+    {
+      "index": 364,
+      "verdict": "COBOL_FAIL",
+      "categories": [
+        "COBOL_FAIL"
+      ],
+      "rules": [
+        "D2",
+        "D3",
+        "D4",
+        "D4b",
+        "D5"
+      ],
+      "tags": [
+        "boundary_subtotal",
+        "zero_count",
+        "max_fields",
+        "truncated_eof"
+      ]
+    },
+    {
+      "index": 365,
+      "verdict": "PY_REJECT",
+      "categories": [
+        "PY_REJECT"
+      ],
+      "rules": [
+        "D1",
+        "D7"
+      ],
+      "tags": [
+        "blank_or_unknown",
+        "junk_numeric"
+      ]
+    },
+    {
+      "index": 366,
+      "verdict": "FINANCIAL",
+      "categories": [
+        "FINANCIAL"
+      ],
+      "rules": [
+        "D6"
+      ],
+      "tags": [
+        "wide_grand_total"
+      ]
+    },
+    {
+      "index": 370,
+      "verdict": "PY_REJECT",
+      "categories": [
+        "PY_REJECT"
+      ],
+      "rules": [
+        "D8"
+      ],
+      "tags": [
+        "wide_grand_total",
+        "short_record",
+        "junk_numeric"
+      ]
+    },
+    {
+      "index": 372,
+      "verdict": "FINANCIAL",
+      "categories": [
+        "STRUCTURE",
+        "FINANCIAL"
+      ],
+      "rules": [
+        "D2"
+      ],
+      "tags": [
+        "zero_count",
+        "count_more"
+      ]
+    },
+    {
+      "index": 375,
+      "verdict": "PY_REJECT",
+      "categories": [
+        "PY_REJECT"
+      ],
+      "rules": [
+        "D7"
+      ],
+      "tags": [
+        "junk_numeric",
+        "boundary_subtotal",
+        "valid_random"
+      ]
+    },
+    {
+      "index": 377,
+      "verdict": "STRUCTURE",
+      "categories": [
+        "STRUCTURE"
+      ],
+      "rules": [
+        "D5"
+      ],
+      "tags": [
+        "boundary_subtotal"
+      ]
+    },
+    {
+      "index": 379,
+      "verdict": "PY_REJECT",
+      "categories": [
+        "PY_REJECT"
+      ],
+      "rules": [
+        "D8"
+      ],
+      "tags": [
+        "short_record",
+        "count_less",
+        "junk_numeric"
+      ]
+    },
+    {
+      "index": 380,
+      "verdict": "PY_REJECT",
+      "categories": [
+        "PY_REJECT"
+      ],
+      "rules": [
+        "D7"
+      ],
+      "tags": [
+        "junk_numeric"
+      ]
+    },
+    {
+      "index": 382,
+      "verdict": "PY_REJECT",
+      "categories": [
+        "PY_REJECT"
+      ],
+      "rules": [
+        "D7"
+      ],
+      "tags": [
+        "junk_numeric"
+      ]
+    },
+    {
+      "index": 385,
+      "verdict": "PY_REJECT",
+      "categories": [
+        "PY_REJECT"
+      ],
+      "rules": [
+        "D8"
+      ],
+      "tags": [
+        "junk_numeric",
+        "halfcent_tax"
+      ]
+    },
+    {
+      "index": 386,
+      "verdict": "FINANCIAL",
+      "categories": [
+        "STRUCTURE",
+        "FINANCIAL"
+      ],
+      "rules": [
+        "D2",
+        "D5"
+      ],
+      "tags": [
+        "count_more",
+        "short_record",
+        "boundary_subtotal"
+      ]
+    },
+    {
+      "index": 389,
+      "verdict": "FINANCIAL",
+      "categories": [
+        "STRUCTURE",
+        "FINANCIAL"
+      ],
+      "rules": [
+        "D4",
+        "D4b",
+        "D5"
+      ],
+      "tags": [
+        "wide_line_total"
+      ]
+    },
+    {
+      "index": 390,
+      "verdict": "FINANCIAL",
+      "categories": [
+        "STRUCTURE",
+        "FINANCIAL"
+      ],
+      "rules": [
+        "D2"
+      ],
+      "tags": [
+        "boundary_subtotal",
+        "halfcent_disc",
+        "count_more"
+      ]
+    },
+    {
+      "index": 391,
+      "verdict": "FINANCIAL",
+      "categories": [
+        "STRUCTURE",
+        "FINANCIAL"
+      ],
+      "rules": [
+        "D5",
+        "D6"
+      ],
+      "tags": [
+        "boundary_subtotal",
+        "wide_grand_total"
+      ]
+    },
+    {
+      "index": 392,
+      "verdict": "COBOL_FAIL",
+      "categories": [
+        "COBOL_FAIL"
+      ],
+      "rules": [
+        "D2",
+        "D4",
+        "D4b",
+        "D5",
+        "D8"
+      ],
+      "tags": [
+        "max_fields",
+        "junk_numeric"
+      ]
+    },
+    {
+      "index": 394,
+      "verdict": "FINANCIAL",
+      "categories": [
+        "STRUCTURE",
+        "FINANCIAL"
+      ],
+      "rules": [
+        "D4",
+        "D4b",
+        "D5"
+      ],
+      "tags": [
+        "short_record",
+        "wide_line_total"
+      ]
+    },
+    {
+      "index": 397,
+      "verdict": "COBOL_FAIL",
+      "categories": [
+        "COBOL_FAIL"
+      ],
+      "rules": [
+        "D3",
+        "D7"
+      ],
+      "tags": [
+        "zero_count",
+        "zero_price",
+        "junk_numeric",
+        "truncated_eof"
+      ]
+    },
+    {
+      "index": 399,
+      "verdict": "FINANCIAL",
+      "categories": [
+        "FINANCIAL"
+      ],
+      "rules": [
+        "D6",
+        "D9"
+      ],
+      "tags": [
+        "halfcent_tax",
+        "wide_grand_total",
+        "leading_space_text"
+      ]
+    },
+    {
+      "index": 401,
+      "verdict": "COBOL_FAIL",
+      "categories": [
+        "COBOL_FAIL"
+      ],
+      "rules": [
+        "D2",
+        "D3",
+        "D4",
+        "D4b",
+        "D5"
+      ],
+      "tags": [
+        "max_fields",
+        "truncated_eof"
+      ]
+    },
+    {
+      "index": 402,
+      "verdict": "STRUCTURE",
+      "categories": [
+        "STRUCTURE"
+      ],
+      "rules": [
+        "D1",
+        "D5"
+      ],
+      "tags": [
+        "blank_or_unknown",
+        "boundary_subtotal"
+      ]
+    },
+    {
+      "index": 403,
+      "verdict": "COBOL_FAIL",
+      "categories": [
+        "COBOL_FAIL"
+      ],
+      "rules": [
+        "D2",
+        "D4",
+        "D4b",
+        "D5"
+      ],
+      "tags": [
+        "max_fields",
+        "short_record"
+      ]
+    },
+    {
+      "index": 405,
+      "verdict": "COBOL_FAIL",
+      "categories": [
+        "COBOL_FAIL"
+      ],
+      "rules": [
+        "D2",
+        "D4",
+        "D4b",
+        "D5"
+      ],
+      "tags": [
+        "max_fields",
+        "valid_random"
+      ]
+    },
+    {
+      "index": 406,
+      "verdict": "PY_REJECT",
+      "categories": [
+        "PY_REJECT"
+      ],
+      "rules": [
+        "D7"
+      ],
+      "tags": [
+        "halfcent_disc",
+        "junk_numeric"
+      ]
+    },
+    {
+      "index": 407,
+      "verdict": "FINANCIAL",
+      "categories": [
+        "STRUCTURE",
+        "FINANCIAL"
+      ],
+      "rules": [
+        "D2"
+      ],
+      "tags": [
+        "halfcent_disc",
+        "count_more"
+      ]
+    },
+    {
+      "index": 408,
+      "verdict": "PY_REJECT",
+      "categories": [
+        "PY_REJECT"
+      ],
+      "rules": [
+        "D4",
+        "D4b",
+        "D5",
+        "D8"
+      ],
+      "tags": [
+        "wide_line_total",
+        "junk_numeric"
+      ]
+    },
+    {
+      "index": 409,
+      "verdict": "COBOL_FAIL",
+      "categories": [
+        "COBOL_FAIL"
+      ],
+      "rules": [
+        "D3",
+        "D8"
+      ],
+      "tags": [
+        "halfcent_disc",
+        "junk_numeric",
+        "short_record",
+        "truncated_eof"
+      ]
+    },
+    {
+      "index": 410,
+      "verdict": "PY_REJECT",
+      "categories": [
+        "PY_REJECT"
+      ],
+      "rules": [
+        "D2",
+        "D7"
+      ],
+      "tags": [
+        "junk_numeric",
+        "wide_grand_total",
+        "count_more"
+      ]
+    },
+    {
+      "index": 411,
+      "verdict": "COBOL_FAIL",
+      "categories": [
+        "COBOL_FAIL"
+      ],
+      "rules": [
+        "D3",
+        "D4",
+        "D4b",
+        "D5",
+        "D6"
+      ],
+      "tags": [
+        "wide_grand_total",
+        "max_fields"
+      ]
+    },
+    {
+      "index": 418,
+      "verdict": "FINANCIAL",
+      "categories": [
+        "FINANCIAL"
+      ],
+      "rules": [
+        "D6"
+      ],
+      "tags": [
+        "valid_random",
+        "wide_grand_total"
+      ]
+    },
+    {
+      "index": 419,
+      "verdict": "COBOL_FAIL",
+      "categories": [
+        "COBOL_FAIL"
+      ],
+      "rules": [
+        "D1",
+        "D3"
+      ],
+      "tags": [
+        "short_record",
+        "short_record",
+        "blank_or_unknown",
+        "truncated_eof"
+      ]
+    },
+    {
+      "index": 425,
+      "verdict": "STRUCTURE",
+      "categories": [
+        "STRUCTURE"
+      ],
+      "rules": [
+        "D5"
+      ],
+      "tags": [
+        "zero_qty",
+        "zero_count",
+        "boundary_subtotal"
+      ]
+    },
+    {
+      "index": 426,
+      "verdict": "PY_REJECT",
+      "categories": [
+        "PY_REJECT"
+      ],
+      "rules": [
+        "D7"
+      ],
+      "tags": [
+        "junk_numeric",
+        "count_less"
+      ]
+    },
+    {
+      "index": 427,
+      "verdict": "FINANCIAL",
+      "categories": [
+        "STRUCTURE",
+        "FINANCIAL"
+      ],
+      "rules": [
+        "D2",
+        "D9"
+      ],
+      "tags": [
+        "leading_space_text",
+        "count_more"
+      ]
+    },
+    {
+      "index": 428,
+      "verdict": "COBOL_FAIL",
+      "categories": [
+        "COBOL_FAIL"
+      ],
+      "rules": [
+        "D3"
+      ],
+      "tags": [
+        "short_record",
+        "truncated_eof"
+      ]
+    },
+    {
+      "index": 429,
+      "verdict": "FINANCIAL",
+      "categories": [
+        "STRUCTURE",
+        "FINANCIAL"
+      ],
+      "rules": [
+        "D4",
+        "D4b",
+        "D5"
+      ],
+      "tags": [
+        "valid_random",
+        "wide_line_total"
+      ]
+    },
+    {
+      "index": 430,
+      "verdict": "FINANCIAL",
+      "categories": [
+        "STRUCTURE",
+        "FINANCIAL"
+      ],
+      "rules": [
+        "D2"
+      ],
+      "tags": [
+        "count_more",
+        "zero_price",
+        "valid_random"
+      ]
+    },
+    {
+      "index": 432,
+      "verdict": "COBOL_FAIL",
+      "categories": [
+        "COBOL_FAIL"
+      ],
+      "rules": [
+        "D3",
+        "D4",
+        "D4b",
+        "D5"
+      ],
+      "tags": [
+        "max_fields"
+      ]
+    },
+    {
+      "index": 434,
+      "verdict": "FINANCIAL",
+      "categories": [
+        "STRUCTURE",
+        "FINANCIAL"
+      ],
+      "rules": [
+        "D2",
+        "D9"
+      ],
+      "tags": [
+        "count_more",
+        "valid_random",
+        "leading_space_text"
+      ]
+    },
+    {
+      "index": 438,
+      "verdict": "STRUCTURE",
+      "categories": [
+        "STRUCTURE"
+      ],
+      "rules": [
+        "D5"
+      ],
+      "tags": [
+        "boundary_subtotal"
+      ]
+    },
+    {
+      "index": 442,
+      "verdict": "PY_REJECT",
+      "categories": [
+        "PY_REJECT"
+      ],
+      "rules": [
+        "D8"
+      ],
+      "tags": [
+        "short_record",
+        "junk_numeric",
+        "halfcent_tax"
+      ]
+    },
+    {
+      "index": 443,
+      "verdict": "STRUCTURE",
+      "categories": [
+        "STRUCTURE"
+      ],
+      "rules": [
+        "D5"
+      ],
+      "tags": [
+        "short_record",
+        "boundary_subtotal"
+      ]
+    },
+    {
+      "index": 445,
+      "verdict": "FINANCIAL",
+      "categories": [
+        "FINANCIAL"
+      ],
+      "rules": [
+        "D6"
+      ],
+      "tags": [
+        "wide_grand_total",
+        "halfcent_tax"
+      ]
+    },
+    {
+      "index": 446,
+      "verdict": "PY_REJECT",
+      "categories": [
+        "PY_REJECT"
+      ],
+      "rules": [
+        "D5",
+        "D7"
+      ],
+      "tags": [
+        "boundary_subtotal",
+        "junk_numeric",
+        "halfcent_disc"
+      ]
+    },
+    {
+      "index": 449,
+      "verdict": "COBOL_FAIL",
+      "categories": [
+        "COBOL_FAIL"
+      ],
+      "rules": [
+        "D1",
+        "D3"
+      ],
+      "tags": [
+        "halfcent_disc",
+        "blank_or_unknown",
+        "truncated_eof"
+      ]
+    },
+    {
+      "index": 451,
+      "verdict": "COBOL_FAIL",
+      "categories": [
+        "COBOL_FAIL"
+      ],
+      "rules": [
+        "D2",
+        "D3"
+      ],
+      "tags": [
+        "boundary_subtotal",
+        "count_more",
+        "truncated_eof"
+      ]
+    },
+    {
+      "index": 454,
+      "verdict": "PY_REJECT",
+      "categories": [
+        "PY_REJECT"
+      ],
+      "rules": [
+        "D8"
+      ],
+      "tags": [
+        "junk_numeric",
+        "wide_grand_total"
+      ]
+    },
+    {
+      "index": 460,
+      "verdict": "FINANCIAL",
+      "categories": [
+        "STRUCTURE",
+        "FINANCIAL"
+      ],
+      "rules": [
+        "D4",
+        "D4b",
+        "D5"
+      ],
+      "tags": [
+        "wide_line_total",
+        "empty_customer_recovery"
+      ]
+    },
+    {
+      "index": 461,
+      "verdict": "FINANCIAL",
+      "categories": [
+        "STRUCTURE",
+        "FINANCIAL"
+      ],
+      "rules": [
+        "D2",
+        "D6"
+      ],
+      "tags": [
+        "wide_grand_total",
+        "halfcent_tax",
+        "count_more"
+      ]
+    },
+    {
+      "index": 462,
+      "verdict": "FINANCIAL",
+      "categories": [
+        "STRUCTURE",
+        "FINANCIAL"
+      ],
+      "rules": [
+        "D2"
+      ],
+      "tags": [
+        "count_more"
+      ]
+    },
+    {
+      "index": 463,
+      "verdict": "PY_REJECT",
+      "categories": [
+        "PY_REJECT"
+      ],
+      "rules": [
+        "D7"
+      ],
+      "tags": [
+        "junk_numeric",
+        "halfcent_disc",
+        "valid_random"
+      ]
+    },
+    {
+      "index": 465,
+      "verdict": "COBOL_FAIL",
+      "categories": [
+        "COBOL_FAIL"
+      ],
+      "rules": [
+        "D1",
+        "D3",
+        "D6"
+      ],
+      "tags": [
+        "short_record",
+        "blank_or_unknown",
+        "wide_grand_total",
+        "truncated_eof"
+      ]
+    },
+    {
+      "index": 467,
+      "verdict": "STRUCTURE",
+      "categories": [
+        "STRUCTURE"
+      ],
+      "rules": [
+        "D5"
+      ],
+      "tags": [
+        "boundary_subtotal",
+        "empty_customer_recovery",
+        "halfcent_tax"
+      ]
+    },
+    {
+      "index": 470,
+      "verdict": "STRUCTURE",
+      "categories": [
+        "STRUCTURE"
+      ],
+      "rules": [
+        "D5"
+      ],
+      "tags": [
+        "valid_random",
+        "boundary_subtotal"
+      ]
+    },
+    {
+      "index": 472,
+      "verdict": "FINANCIAL",
+      "categories": [
+        "STRUCTURE",
+        "FINANCIAL"
+      ],
+      "rules": [
+        "D5",
+        "D6"
+      ],
+      "tags": [
+        "wide_grand_total",
+        "valid_random",
+        "boundary_subtotal"
+      ]
+    },
+    {
+      "index": 474,
+      "verdict": "PY_REJECT",
+      "categories": [
+        "PY_REJECT"
+      ],
+      "rules": [
+        "D8"
+      ],
+      "tags": [
+        "zero_qty",
+        "halfcent_tax",
+        "junk_numeric"
+      ]
+    },
+    {
+      "index": 475,
+      "verdict": "FINANCIAL",
+      "categories": [
+        "FINANCIAL"
+      ],
+      "rules": [
+        "D6"
+      ],
+      "tags": [
+        "wide_grand_total",
+        "boundary_subtotal",
+        "boundary_subtotal"
+      ]
+    },
+    {
+      "index": 477,
+      "verdict": "PY_REJECT",
+      "categories": [
+        "PY_REJECT"
+      ],
+      "rules": [
+        "D7"
+      ],
+      "tags": [
+        "junk_numeric"
+      ]
+    },
+    {
+      "index": 478,
+      "verdict": "FINANCIAL",
+      "categories": [
+        "FINANCIAL"
+      ],
+      "rules": [
+        "D6"
+      ],
+      "tags": [
+        "wide_grand_total"
+      ]
+    },
+    {
+      "index": 479,
+      "verdict": "FINANCIAL",
+      "categories": [
+        "STRUCTURE",
+        "FINANCIAL"
+      ],
+      "rules": [
+        "D4",
+        "D4b",
+        "D5"
+      ],
+      "tags": [
+        "wide_line_total"
+      ]
+    },
+    {
+      "index": 483,
+      "verdict": "FINANCIAL",
+      "categories": [
+        "FINANCIAL"
+      ],
+      "rules": [
+        "D6"
+      ],
+      "tags": [
+        "wide_grand_total"
+      ]
+    },
+    {
+      "index": 484,
+      "verdict": "STRUCTURE",
+      "categories": [
+        "STRUCTURE"
+      ],
+      "rules": [
+        "D5"
+      ],
+      "tags": [
+        "boundary_subtotal",
+        "zero_count"
+      ]
+    },
+    {
+      "index": 486,
+      "verdict": "FINANCIAL",
+      "categories": [
+        "FINANCIAL"
+      ],
+      "rules": [
+        "D6"
+      ],
+      "tags": [
+        "wide_grand_total",
+        "empty_customer_recovery"
+      ]
+    },
+    {
+      "index": 487,
+      "verdict": "STRUCTURE",
+      "categories": [
+        "STRUCTURE"
+      ],
+      "rules": [
+        "D5"
+      ],
+      "tags": [
+        "boundary_subtotal"
+      ]
+    },
+    {
+      "index": 490,
+      "verdict": "PY_REJECT",
+      "categories": [
+        "PY_REJECT"
+      ],
+      "rules": [
+        "D8"
+      ],
+      "tags": [
+        "junk_numeric"
+      ]
+    },
+    {
+      "index": 491,
+      "verdict": "FINANCIAL",
+      "categories": [
+        "STRUCTURE",
+        "FINANCIAL"
+      ],
+      "rules": [
+        "D2",
+        "D9"
+      ],
+      "tags": [
+        "leading_space_text",
+        "short_record",
+        "count_more"
+      ]
+    },
+    {
+      "index": 495,
+      "verdict": "FINANCIAL",
+      "categories": [
+        "STRUCTURE",
+        "FINANCIAL"
+      ],
+      "rules": [
+        "D4",
+        "D4b",
+        "D5",
+        "D9"
+      ],
+      "tags": [
+        "leading_space_text",
+        "wide_line_total",
+        "halfcent_disc"
+      ]
+    },
+    {
+      "index": 497,
+      "verdict": "PY_REJECT",
+      "categories": [
+        "PY_REJECT"
+      ],
+      "rules": [
+        "D7"
+      ],
+      "tags": [
+        "short_record",
+        "junk_numeric",
+        "zero_count"
+      ]
+    },
+    {
+      "index": 501,
+      "verdict": "COBOL_FAIL",
+      "categories": [
+        "COBOL_FAIL"
+      ],
+      "rules": [
+        "D3",
+        "D4",
+        "D4b",
+        "D5"
+      ],
+      "tags": [
+        "valid_random",
+        "max_fields"
+      ]
+    },
+    {
+      "index": 502,
+      "verdict": "FINANCIAL",
+      "categories": [
+        "FINANCIAL"
+      ],
+      "rules": [
+        "D6",
+        "D9"
+      ],
+      "tags": [
+        "wide_grand_total",
+        "leading_space_text"
+      ]
+    },
+    {
+      "index": 504,
+      "verdict": "FINANCIAL",
+      "categories": [
+        "FINANCIAL"
+      ],
+      "rules": [
+        "D6"
+      ],
+      "tags": [
+        "wide_grand_total",
+        "halfcent_tax"
+      ]
+    },
+    {
+      "index": 505,
+      "verdict": "COBOL_FAIL",
+      "categories": [
+        "COBOL_FAIL"
+      ],
+      "rules": [
+        "D2",
+        "D4",
+        "D4b",
+        "D5"
+      ],
+      "tags": [
+        "max_fields",
+        "boundary_subtotal"
+      ]
+    },
+    {
+      "index": 509,
+      "verdict": "PY_REJECT",
+      "categories": [
+        "PY_REJECT"
+      ],
+      "rules": [
+        "D8"
+      ],
+      "tags": [
+        "junk_numeric",
+        "zero_count"
+      ]
+    },
+    {
+      "index": 511,
+      "verdict": "FINANCIAL",
+      "categories": [
+        "FINANCIAL"
+      ],
+      "rules": [
+        "D6"
+      ],
+      "tags": [
+        "wide_grand_total",
+        "empty_customer_recovery",
+        "valid_random"
+      ]
+    },
+    {
+      "index": 514,
+      "verdict": "FINANCIAL",
+      "categories": [
+        "FINANCIAL"
+      ],
+      "rules": [
+        "D6"
+      ],
+      "tags": [
+        "wide_grand_total",
+        "halfcent_disc",
+        "halfcent_disc"
+      ]
+    },
+    {
+      "index": 518,
+      "verdict": "PY_REJECT",
+      "categories": [
+        "PY_REJECT"
+      ],
+      "rules": [
+        "D7"
+      ],
+      "tags": [
+        "zero_price",
+        "junk_numeric"
+      ]
+    },
+    {
+      "index": 524,
+      "verdict": "FINANCIAL",
+      "categories": [
+        "FINANCIAL"
+      ],
+      "rules": [
+        "D6"
+      ],
+      "tags": [
+        "zero_qty",
+        "valid_random",
+        "wide_grand_total"
+      ]
+    },
+    {
+      "index": 526,
+      "verdict": "PY_REJECT",
+      "categories": [
+        "PY_REJECT"
+      ],
+      "rules": [
+        "D8"
+      ],
+      "tags": [
+        "junk_numeric"
+      ]
+    },
+    {
+      "index": 528,
+      "verdict": "STRUCTURE",
+      "categories": [
+        "STRUCTURE"
+      ],
+      "rules": [
+        "D5",
+        "D9"
+      ],
+      "tags": [
+        "leading_space_text",
+        "halfcent_disc",
+        "boundary_subtotal"
+      ]
+    },
+    {
+      "index": 529,
+      "verdict": "FINANCIAL",
+      "categories": [
+        "STRUCTURE",
+        "FINANCIAL"
+      ],
+      "rules": [
+        "D4",
+        "D4b",
+        "D5"
+      ],
+      "tags": [
+        "halfcent_disc",
+        "wide_line_total"
+      ]
+    },
+    {
+      "index": 532,
+      "verdict": "PY_REJECT",
+      "categories": [
+        "PY_REJECT"
+      ],
+      "rules": [
+        "D8"
+      ],
+      "tags": [
+        "junk_numeric",
+        "halfcent_tax"
+      ]
+    },
+    {
+      "index": 538,
+      "verdict": "COBOL_FAIL",
+      "categories": [
+        "COBOL_FAIL"
+      ],
+      "rules": [
+        "D3"
+      ],
+      "tags": [
+        "junk_numeric"
+      ]
+    },
+    {
+      "index": 542,
+      "verdict": "COBOL_FAIL",
+      "categories": [
+        "COBOL_FAIL"
+      ],
+      "rules": [
+        "D2",
+        "D3",
+        "D4",
+        "D4b",
+        "D5",
+        "D8"
+      ],
+      "tags": [
+        "junk_numeric",
+        "max_fields",
+        "wide_grand_total",
+        "truncated_eof"
+      ]
+    },
+    {
+      "index": 544,
+      "verdict": "FINANCIAL",
+      "categories": [
+        "STRUCTURE",
+        "FINANCIAL"
+      ],
+      "rules": [
+        "D2",
+        "D6",
+        "D9"
+      ],
+      "tags": [
+        "wide_grand_total",
+        "leading_space_text",
+        "count_more"
+      ]
+    },
+    {
+      "index": 545,
+      "verdict": "COBOL_FAIL",
+      "categories": [
+        "COBOL_FAIL"
+      ],
+      "rules": [
+        "D2",
+        "D4",
+        "D4b",
+        "D5",
+        "D9"
+      ],
+      "tags": [
+        "max_fields",
+        "boundary_subtotal",
+        "leading_space_text"
+      ]
+    },
+    {
+      "index": 546,
+      "verdict": "FINANCIAL",
+      "categories": [
+        "STRUCTURE",
+        "FINANCIAL"
+      ],
+      "rules": [
+        "D2",
+        "D4",
+        "D4b",
+        "D5"
+      ],
+      "tags": [
+        "count_more",
+        "wide_line_total"
+      ]
+    },
+    {
+      "index": 551,
+      "verdict": "STRUCTURE",
+      "categories": [
+        "STRUCTURE"
+      ],
+      "rules": [
+        "D5"
+      ],
+      "tags": [
+        "zero_qty",
+        "boundary_subtotal"
+      ]
+    },
+    {
+      "index": 552,
+      "verdict": "FINANCIAL",
+      "categories": [
+        "STRUCTURE",
+        "FINANCIAL"
+      ],
+      "rules": [
+        "D4",
+        "D4b",
+        "D5"
+      ],
+      "tags": [
+        "wide_line_total"
+      ]
+    },
+    {
+      "index": 555,
+      "verdict": "FINANCIAL",
+      "categories": [
+        "FINANCIAL"
+      ],
+      "rules": [
+        "D6"
+      ],
+      "tags": [
+        "valid_random",
+        "wide_grand_total",
+        "valid_random"
+      ]
+    },
+    {
+      "index": 558,
+      "verdict": "STRUCTURE",
+      "categories": [
+        "STRUCTURE"
+      ],
+      "rules": [
+        "D5"
+      ],
+      "tags": [
+        "boundary_subtotal",
+        "halfcent_disc"
+      ]
+    },
+    {
+      "index": 559,
+      "verdict": "FINANCIAL",
+      "categories": [
+        "STRUCTURE",
+        "FINANCIAL"
+      ],
+      "rules": [
+        "D2"
+      ],
+      "tags": [
+        "count_more",
+        "short_record",
+        "halfcent_disc"
+      ]
+    },
+    {
+      "index": 562,
+      "verdict": "FINANCIAL",
+      "categories": [
+        "STRUCTURE",
+        "FINANCIAL"
+      ],
+      "rules": [
+        "D4",
+        "D4b",
+        "D5"
+      ],
+      "tags": [
+        "wide_line_total"
+      ]
+    },
+    {
+      "index": 569,
+      "verdict": "FINANCIAL",
+      "categories": [
+        "FINANCIAL"
+      ],
+      "rules": [
+        "D6"
+      ],
+      "tags": [
+        "wide_grand_total",
+        "halfcent_tax",
+        "zero_qty"
+      ]
+    },
+    {
+      "index": 570,
+      "verdict": "FINANCIAL",
+      "categories": [
+        "STRUCTURE",
+        "FINANCIAL"
+      ],
+      "rules": [
+        "D4",
+        "D5"
+      ],
+      "tags": [
+        "wide_line_total",
+        "halfcent_tax",
+        "valid_random"
+      ]
+    },
+    {
+      "index": 575,
+      "verdict": "PY_REJECT",
+      "categories": [
+        "PY_REJECT"
+      ],
+      "rules": [
+        "D7"
+      ],
+      "tags": [
+        "junk_numeric",
+        "zero_count"
+      ]
+    },
+    {
+      "index": 576,
+      "verdict": "PY_REJECT",
+      "categories": [
+        "PY_REJECT"
+      ],
+      "rules": [
+        "D7"
+      ],
+      "tags": [
+        "zero_count",
+        "junk_numeric",
+        "halfcent_tax"
+      ]
+    },
+    {
+      "index": 577,
+      "verdict": "FINANCIAL",
+      "categories": [
+        "FINANCIAL"
+      ],
+      "rules": [
+        "D6"
+      ],
+      "tags": [
+        "wide_grand_total"
+      ]
+    },
+    {
+      "index": 579,
+      "verdict": "PY_REJECT",
+      "categories": [
+        "PY_REJECT"
+      ],
+      "rules": [
+        "D8"
+      ],
+      "tags": [
+        "junk_numeric",
+        "zero_qty"
+      ]
+    },
+    {
+      "index": 581,
+      "verdict": "COBOL_FAIL",
+      "categories": [
+        "COBOL_FAIL"
+      ],
+      "rules": [
+        "D3",
+        "D6",
+        "D9"
+      ],
+      "tags": [
+        "wide_grand_total",
+        "leading_space_text",
+        "zero_price",
+        "truncated_eof"
+      ]
+    },
+    {
+      "index": 583,
+      "verdict": "COBOL_FAIL",
+      "categories": [
+        "COBOL_FAIL"
+      ],
+      "rules": [
+        "D2",
+        "D4",
+        "D4b",
+        "D5"
+      ],
+      "tags": [
+        "max_fields",
+        "zero_qty"
+      ]
+    },
+    {
+      "index": 587,
+      "verdict": "STRUCTURE",
+      "categories": [
+        "STRUCTURE"
+      ],
+      "rules": [
+        "D5"
+      ],
+      "tags": [
+        "boundary_subtotal"
+      ]
+    },
+    {
+      "index": 588,
+      "verdict": "COBOL_FAIL",
+      "categories": [
+        "COBOL_FAIL"
+      ],
+      "rules": [
+        "D3",
+        "D7"
+      ],
+      "tags": [
+        "junk_numeric",
+        "valid_random",
+        "truncated_eof"
+      ]
+    },
+    {
+      "index": 592,
+      "verdict": "FINANCIAL",
+      "categories": [
+        "STRUCTURE",
+        "FINANCIAL"
+      ],
+      "rules": [
+        "D2"
+      ],
+      "tags": [
+        "zero_price",
+        "boundary_subtotal",
+        "count_more"
+      ]
+    },
+    {
+      "index": 593,
+      "verdict": "COBOL_FAIL",
+      "categories": [
+        "COBOL_FAIL"
+      ],
+      "rules": [
+        "D3",
+        "D9"
+      ],
+      "tags": [
+        "leading_space_text",
+        "truncated_eof"
+      ]
+    },
+    {
+      "index": 601,
+      "verdict": "COBOL_FAIL",
+      "categories": [
+        "COBOL_FAIL"
+      ],
+      "rules": [
+        "D2",
+        "D4",
+        "D4b",
+        "D5",
+        "D9"
+      ],
+      "tags": [
+        "max_fields",
+        "leading_space_text",
+        "halfcent_disc"
+      ]
+    },
+    {
+      "index": 603,
+      "verdict": "PY_REJECT",
+      "categories": [
+        "PY_REJECT"
+      ],
+      "rules": [
+        "D7"
+      ],
+      "tags": [
+        "zero_qty",
+        "junk_numeric"
+      ]
+    },
+    {
+      "index": 605,
+      "verdict": "STRUCTURE",
+      "categories": [
+        "STRUCTURE"
+      ],
+      "rules": [
+        "D5"
+      ],
+      "tags": [
+        "boundary_subtotal"
+      ]
+    },
+    {
+      "index": 607,
+      "verdict": "PY_REJECT",
+      "categories": [
+        "PY_REJECT"
+      ],
+      "rules": [
+        "D7"
+      ],
+      "tags": [
+        "halfcent_tax",
+        "valid_random",
+        "junk_numeric"
+      ]
+    },
+    {
+      "index": 609,
+      "verdict": "COBOL_FAIL",
+      "categories": [
+        "COBOL_FAIL"
+      ],
+      "rules": [
+        "D3"
+      ],
+      "tags": [
+        "halfcent_disc",
+        "boundary_subtotal",
+        "empty_customer_recovery",
+        "truncated_eof"
+      ]
+    },
+    {
+      "index": 610,
+      "verdict": "PY_REJECT",
+      "categories": [
+        "PY_REJECT"
+      ],
+      "rules": [
+        "D7"
+      ],
+      "tags": [
+        "zero_qty",
+        "junk_numeric",
+        "zero_count"
+      ]
+    },
+    {
+      "index": 612,
+      "verdict": "PY_REJECT",
+      "categories": [
+        "PY_REJECT"
+      ],
+      "rules": [
+        "D7"
+      ],
+      "tags": [
+        "junk_numeric"
+      ]
+    },
+    {
+      "index": 618,
+      "verdict": "COBOL_FAIL",
+      "categories": [
+        "COBOL_FAIL"
+      ],
+      "rules": [
+        "D3"
+      ],
+      "tags": [
+        "halfcent_disc",
+        "truncated_eof"
+      ]
+    },
+    {
+      "index": 619,
+      "verdict": "COBOL_FAIL",
+      "categories": [
+        "COBOL_FAIL"
+      ],
+      "rules": [
+        "D3"
+      ],
+      "tags": [
+        "halfcent_disc",
+        "boundary_subtotal",
+        "valid_random",
+        "truncated_eof"
+      ]
+    },
+    {
+      "index": 620,
+      "verdict": "PY_REJECT",
+      "categories": [
+        "PY_REJECT"
+      ],
+      "rules": [
+        "D7"
+      ],
+      "tags": [
+        "junk_numeric"
+      ]
+    },
+    {
+      "index": 623,
+      "verdict": "FINANCIAL",
+      "categories": [
+        "STRUCTURE",
+        "FINANCIAL"
+      ],
+      "rules": [
+        "D4",
+        "D4b",
+        "D5"
+      ],
+      "tags": [
+        "empty_customer_recovery",
+        "valid_random",
+        "wide_line_total"
+      ]
+    },
+    {
+      "index": 624,
+      "verdict": "COBOL_FAIL",
+      "categories": [
+        "COBOL_FAIL"
+      ],
+      "rules": [
+        "D2",
+        "D3"
+      ],
+      "tags": [
+        "count_more",
+        "valid_random",
+        "truncated_eof"
+      ]
+    },
+    {
+      "index": 626,
+      "verdict": "FINANCIAL",
+      "categories": [
+        "STRUCTURE",
+        "FINANCIAL"
+      ],
+      "rules": [
+        "D4",
+        "D4b",
+        "D5"
+      ],
+      "tags": [
+        "wide_line_total"
+      ]
+    },
+    {
+      "index": 627,
+      "verdict": "FINANCIAL",
+      "categories": [
+        "STRUCTURE",
+        "FINANCIAL"
+      ],
+      "rules": [
+        "D2"
+      ],
+      "tags": [
+        "count_more",
+        "zero_count"
+      ]
+    },
+    {
+      "index": 630,
+      "verdict": "FINANCIAL",
+      "categories": [
+        "STRUCTURE",
+        "FINANCIAL"
+      ],
+      "rules": [
+        "D4",
+        "D4b",
+        "D5"
+      ],
+      "tags": [
+        "wide_line_total",
+        "junk_numeric"
+      ]
+    },
+    {
+      "index": 632,
+      "verdict": "STRUCTURE",
+      "categories": [
+        "STRUCTURE"
+      ],
+      "rules": [
+        "D5"
+      ],
+      "tags": [
+        "boundary_subtotal",
+        "count_less",
+        "boundary_subtotal"
+      ]
+    },
+    {
+      "index": 634,
+      "verdict": "COBOL_FAIL",
+      "categories": [
+        "COBOL_FAIL"
+      ],
+      "rules": [
+        "D3",
+        "D4",
+        "D4b",
+        "D5"
+      ],
+      "tags": [
+        "halfcent_tax",
+        "wide_line_total",
+        "truncated_eof"
+      ]
+    },
+    {
+      "index": 635,
+      "verdict": "PY_REJECT",
+      "categories": [
+        "PY_REJECT"
+      ],
+      "rules": [
+        "D8"
+      ],
+      "tags": [
+        "junk_numeric",
+        "halfcent_disc",
+        "short_record"
+      ]
+    },
+    {
+      "index": 638,
+      "verdict": "FINANCIAL",
+      "categories": [
+        "STRUCTURE",
+        "FINANCIAL"
+      ],
+      "rules": [
+        "D2",
+        "D6"
+      ],
+      "tags": [
+        "wide_grand_total",
+        "zero_count",
+        "count_more"
+      ]
+    },
+    {
+      "index": 640,
+      "verdict": "COBOL_FAIL",
+      "categories": [
+        "COBOL_FAIL"
+      ],
+      "rules": [
+        "D3",
+        "D4",
+        "D4b",
+        "D5"
+      ],
+      "tags": [
+        "wide_line_total",
+        "halfcent_tax",
+        "truncated_eof"
+      ]
+    },
+    {
+      "index": 641,
+      "verdict": "PY_REJECT",
+      "categories": [
+        "PY_REJECT"
+      ],
+      "rules": [
+        "D4",
+        "D4b",
+        "D5",
+        "D8"
+      ],
+      "tags": [
+        "wide_line_total",
+        "junk_numeric"
+      ]
+    },
+    {
+      "index": 642,
+      "verdict": "PY_REJECT",
+      "categories": [
+        "PY_REJECT"
+      ],
+      "rules": [
+        "D7"
+      ],
+      "tags": [
+        "junk_numeric",
+        "halfcent_tax"
+      ]
+    },
+    {
+      "index": 644,
+      "verdict": "COBOL_FAIL",
+      "categories": [
+        "COBOL_FAIL"
+      ],
+      "rules": [
+        "D3",
+        "D4",
+        "D4b",
+        "D5"
+      ],
+      "tags": [
+        "max_fields"
+      ]
+    },
+    {
+      "index": 645,
+      "verdict": "COBOL_FAIL",
+      "categories": [
+        "COBOL_FAIL"
+      ],
+      "rules": [
+        "D2",
+        "D3"
+      ],
+      "tags": [
+        "count_more",
+        "halfcent_tax",
+        "truncated_eof"
+      ]
+    },
+    {
+      "index": 646,
+      "verdict": "COBOL_FAIL",
+      "categories": [
+        "COBOL_FAIL"
+      ],
+      "rules": [
+        "D3"
+      ],
+      "tags": [
+        "valid_random",
+        "truncated_eof"
+      ]
+    },
+    {
+      "index": 648,
+      "verdict": "COBOL_FAIL",
+      "categories": [
+        "COBOL_FAIL"
+      ],
+      "rules": [
+        "D3",
+        "D4",
+        "D4b",
+        "D5",
+        "D6"
+      ],
+      "tags": [
+        "wide_grand_total",
+        "halfcent_tax",
+        "max_fields"
+      ]
+    },
+    {
+      "index": 650,
+      "verdict": "COBOL_FAIL",
+      "categories": [
+        "COBOL_FAIL"
+      ],
+      "rules": [
+        "D2",
+        "D4",
+        "D4b",
+        "D5"
+      ],
+      "tags": [
+        "max_fields",
+        "boundary_subtotal"
+      ]
+    },
+    {
+      "index": 651,
+      "verdict": "PY_REJECT",
+      "categories": [
+        "PY_REJECT"
+      ],
+      "rules": [
+        "D7"
+      ],
+      "tags": [
+        "junk_numeric"
+      ]
+    },
+    {
+      "index": 654,
+      "verdict": "PY_REJECT",
+      "categories": [
+        "PY_REJECT"
+      ],
+      "rules": [
+        "D7"
+      ],
+      "tags": [
+        "junk_numeric",
+        "halfcent_tax",
+        "halfcent_tax"
+      ]
+    },
+    {
+      "index": 656,
+      "verdict": "COBOL_FAIL",
+      "categories": [
+        "COBOL_FAIL"
+      ],
+      "rules": [
+        "D2",
+        "D4",
+        "D4b",
+        "D5"
+      ],
+      "tags": [
+        "max_fields",
+        "zero_count"
+      ]
+    },
+    {
+      "index": 660,
+      "verdict": "FINANCIAL",
+      "categories": [
+        "FINANCIAL"
+      ],
+      "rules": [
+        "D6"
+      ],
+      "tags": [
+        "halfcent_tax",
+        "wide_grand_total",
+        "wide_grand_total"
+      ]
+    },
+    {
+      "index": 661,
+      "verdict": "FINANCIAL",
+      "categories": [
+        "STRUCTURE",
+        "FINANCIAL"
+      ],
+      "rules": [
+        "D4",
+        "D5"
+      ],
+      "tags": [
+        "wide_line_total"
+      ]
+    },
+    {
+      "index": 663,
+      "verdict": "FINANCIAL",
+      "categories": [
+        "STRUCTURE",
+        "FINANCIAL"
+      ],
+      "rules": [
+        "D2"
+      ],
+      "tags": [
+        "count_more",
+        "zero_price"
+      ]
+    },
+    {
+      "index": 665,
+      "verdict": "FINANCIAL",
+      "categories": [
+        "STRUCTURE",
+        "FINANCIAL"
+      ],
+      "rules": [
+        "D5",
+        "D6"
+      ],
+      "tags": [
+        "wide_grand_total",
+        "boundary_subtotal",
+        "halfcent_disc"
+      ]
+    },
+    {
+      "index": 666,
+      "verdict": "FINANCIAL",
+      "categories": [
+        "STRUCTURE",
+        "FINANCIAL"
+      ],
+      "rules": [
+        "D2",
+        "D6"
+      ],
+      "tags": [
+        "wide_grand_total",
+        "count_more"
+      ]
+    },
+    {
+      "index": 668,
+      "verdict": "FINANCIAL",
+      "categories": [
+        "FINANCIAL"
+      ],
+      "rules": [
+        "D6"
+      ],
+      "tags": [
+        "halfcent_disc",
+        "zero_price",
+        "wide_grand_total"
+      ]
+    },
+    {
+      "index": 670,
+      "verdict": "PY_REJECT",
+      "categories": [
+        "PY_REJECT"
+      ],
+      "rules": [
+        "D8"
+      ],
+      "tags": [
+        "junk_numeric"
+      ]
+    },
+    {
+      "index": 671,
+      "verdict": "PY_REJECT",
+      "categories": [
+        "PY_REJECT"
+      ],
+      "rules": [
+        "D1",
+        "D7",
+        "D8"
+      ],
+      "tags": [
+        "junk_numeric",
+        "blank_or_unknown",
+        "junk_numeric"
+      ]
+    },
+    {
+      "index": 672,
+      "verdict": "FINANCIAL",
+      "categories": [
+        "FINANCIAL"
+      ],
+      "rules": [
+        "D6"
+      ],
+      "tags": [
+        "wide_grand_total",
+        "valid_random"
+      ]
+    },
+    {
+      "index": 674,
+      "verdict": "PY_REJECT",
+      "categories": [
+        "PY_REJECT"
+      ],
+      "rules": [
+        "D7"
+      ],
+      "tags": [
+        "valid_random",
+        "junk_numeric",
+        "wide_grand_total"
+      ]
+    },
+    {
+      "index": 677,
+      "verdict": "FINANCIAL",
+      "categories": [
+        "STRUCTURE",
+        "FINANCIAL"
+      ],
+      "rules": [
+        "D2",
+        "D5"
+      ],
+      "tags": [
+        "zero_qty",
+        "count_more",
+        "boundary_subtotal"
+      ]
+    },
+    {
+      "index": 684,
+      "verdict": "PY_REJECT",
+      "categories": [
+        "PY_REJECT"
+      ],
+      "rules": [
+        "D8"
+      ],
+      "tags": [
+        "boundary_subtotal",
+        "junk_numeric"
+      ]
+    },
+    {
+      "index": 685,
+      "verdict": "PY_REJECT",
+      "categories": [
+        "PY_REJECT"
+      ],
+      "rules": [
+        "D8"
+      ],
+      "tags": [
+        "junk_numeric"
+      ]
+    },
+    {
+      "index": 686,
+      "verdict": "COBOL_FAIL",
+      "categories": [
+        "COBOL_FAIL"
+      ],
+      "rules": [
+        "D2",
+        "D4",
+        "D4b",
+        "D5"
+      ],
+      "tags": [
+        "halfcent_disc",
+        "max_fields",
+        "halfcent_disc"
+      ]
+    },
+    {
+      "index": 687,
+      "verdict": "COBOL_FAIL",
+      "categories": [
+        "COBOL_FAIL"
+      ],
+      "rules": [
+        "D3"
+      ],
+      "tags": [
+        "valid_random",
+        "halfcent_tax",
+        "truncated_eof"
+      ]
+    },
+    {
+      "index": 688,
+      "verdict": "PY_REJECT",
+      "categories": [
+        "PY_REJECT"
+      ],
+      "rules": [
+        "D8"
+      ],
+      "tags": [
+        "junk_numeric"
+      ]
+    },
+    {
+      "index": 689,
+      "verdict": "COBOL_FAIL",
+      "categories": [
+        "COBOL_FAIL"
+      ],
+      "rules": [
+        "D3",
+        "D8"
+      ],
+      "tags": [
+        "junk_numeric",
+        "valid_random",
+        "truncated_eof"
+      ]
+    },
+    {
+      "index": 692,
+      "verdict": "COBOL_FAIL",
+      "categories": [
+        "COBOL_FAIL"
+      ],
+      "rules": [
+        "D3"
+      ],
+      "tags": [
+        "boundary_subtotal",
+        "boundary_subtotal",
+        "truncated_eof"
+      ]
+    },
+    {
+      "index": 693,
+      "verdict": "PY_REJECT",
+      "categories": [
+        "PY_REJECT"
+      ],
+      "rules": [
+        "D7"
+      ],
+      "tags": [
+        "junk_numeric"
+      ]
+    },
+    {
+      "index": 700,
+      "verdict": "COBOL_FAIL",
+      "categories": [
+        "COBOL_FAIL"
+      ],
+      "rules": [
+        "D2",
+        "D4",
+        "D4b",
+        "D5"
+      ],
+      "tags": [
+        "halfcent_tax",
+        "max_fields",
+        "short_record"
+      ]
+    },
+    {
+      "index": 707,
+      "verdict": "PY_REJECT",
+      "categories": [
+        "PY_REJECT"
+      ],
+      "rules": [
+        "D5",
+        "D7"
+      ],
+      "tags": [
+        "halfcent_tax",
+        "junk_numeric",
+        "boundary_subtotal"
+      ]
+    },
+    {
+      "index": 708,
+      "verdict": "COBOL_FAIL",
+      "categories": [
+        "COBOL_FAIL"
+      ],
+      "rules": [
+        "D3",
+        "D4",
+        "D4b",
+        "D5",
+        "D8"
+      ],
+      "tags": [
+        "junk_numeric",
+        "zero_qty",
+        "max_fields"
+      ]
+    },
+    {
+      "index": 710,
+      "verdict": "COBOL_FAIL",
+      "categories": [
+        "COBOL_FAIL"
+      ],
+      "rules": [
+        "D2",
+        "D9"
+      ],
+      "tags": [
+        "junk_numeric",
+        "leading_space_text"
+      ]
+    },
+    {
+      "index": 711,
+      "verdict": "FINANCIAL",
+      "categories": [
+        "FINANCIAL"
+      ],
+      "rules": [
+        "D6"
+      ],
+      "tags": [
+        "wide_grand_total",
+        "wide_grand_total",
+        "halfcent_tax"
+      ]
+    },
+    {
+      "index": 713,
+      "verdict": "COBOL_FAIL",
+      "categories": [
+        "COBOL_FAIL"
+      ],
+      "rules": [
+        "D3",
+        "D4",
+        "D4b",
+        "D5"
+      ],
+      "tags": [
+        "short_record",
+        "max_fields"
+      ]
+    },
+    {
+      "index": 714,
+      "verdict": "COBOL_FAIL",
+      "categories": [
+        "COBOL_FAIL"
+      ],
+      "rules": [
+        "D3",
+        "D4",
+        "D4b",
+        "D5"
+      ],
+      "tags": [
+        "halfcent_tax",
+        "max_fields"
+      ]
+    },
+    {
+      "index": 716,
+      "verdict": "FINANCIAL",
+      "categories": [
+        "FINANCIAL"
+      ],
+      "rules": [
+        "D6"
+      ],
+      "tags": [
+        "count_less",
+        "wide_grand_total"
+      ]
+    },
+    {
+      "index": 717,
+      "verdict": "COBOL_FAIL",
+      "categories": [
+        "COBOL_FAIL"
+      ],
+      "rules": [
+        "D3",
+        "D4",
+        "D4b",
+        "D5"
+      ],
+      "tags": [
+        "max_fields"
+      ]
+    },
+    {
+      "index": 718,
+      "verdict": "PY_REJECT",
+      "categories": [
+        "PY_REJECT"
+      ],
+      "rules": [
+        "D8"
+      ],
+      "tags": [
+        "junk_numeric"
+      ]
+    },
+    {
+      "index": 719,
+      "verdict": "PY_REJECT",
+      "categories": [
+        "PY_REJECT"
+      ],
+      "rules": [
+        "D2",
+        "D8"
+      ],
+      "tags": [
+        "valid_random",
+        "count_more",
+        "junk_numeric"
+      ]
+    },
+    {
+      "index": 720,
+      "verdict": "COBOL_FAIL",
+      "categories": [
+        "COBOL_FAIL"
+      ],
+      "rules": [
+        "D3",
+        "D6"
+      ],
+      "tags": [
+        "valid_random",
+        "wide_grand_total",
+        "truncated_eof"
+      ]
+    },
+    {
+      "index": 722,
+      "verdict": "PY_REJECT",
+      "categories": [
+        "PY_REJECT"
+      ],
+      "rules": [
+        "D7"
+      ],
+      "tags": [
+        "zero_qty",
+        "junk_numeric",
+        "valid_random"
+      ]
+    },
+    {
+      "index": 723,
+      "verdict": "FINANCIAL",
+      "categories": [
+        "STRUCTURE",
+        "FINANCIAL"
+      ],
+      "rules": [
+        "D4",
+        "D5"
+      ],
+      "tags": [
+        "boundary_subtotal",
+        "empty_customer_recovery",
+        "wide_line_total"
+      ]
+    },
+    {
+      "index": 726,
+      "verdict": "COBOL_FAIL",
+      "categories": [
+        "COBOL_FAIL"
+      ],
+      "rules": [
+        "D3"
+      ],
+      "tags": [
+        "halfcent_disc",
+        "valid_random",
+        "truncated_eof"
+      ]
+    },
+    {
+      "index": 727,
+      "verdict": "FINANCIAL",
+      "categories": [
+        "STRUCTURE",
+        "FINANCIAL"
+      ],
+      "rules": [
+        "D2"
+      ],
+      "tags": [
+        "count_more",
+        "valid_random"
+      ]
+    },
+    {
+      "index": 730,
+      "verdict": "COBOL_FAIL",
+      "categories": [
+        "COBOL_FAIL"
+      ],
+      "rules": [
+        "D3",
+        "D4",
+        "D4b",
+        "D5"
+      ],
+      "tags": [
+        "zero_qty",
+        "halfcent_tax",
+        "max_fields"
+      ]
+    },
+    {
+      "index": 731,
+      "verdict": "COBOL_FAIL",
+      "categories": [
+        "COBOL_FAIL"
+      ],
+      "rules": [
+        "D2",
+        "D4",
+        "D4b",
+        "D5",
+        "D9"
+      ],
+      "tags": [
+        "valid_random",
+        "max_fields",
+        "leading_space_text"
+      ]
+    },
+    {
+      "index": 733,
+      "verdict": "FINANCIAL",
+      "categories": [
+        "STRUCTURE",
+        "FINANCIAL"
+      ],
+      "rules": [
+        "D4",
+        "D4b",
+        "D5"
+      ],
+      "tags": [
+        "wide_line_total"
+      ]
+    },
+    {
+      "index": 735,
+      "verdict": "COBOL_FAIL",
+      "categories": [
+        "COBOL_FAIL"
+      ],
+      "rules": [
+        "D3"
+      ],
+      "tags": [
+        "valid_random",
+        "halfcent_disc",
+        "short_record",
+        "truncated_eof"
+      ]
+    },
+    {
+      "index": 737,
+      "verdict": "COBOL_FAIL",
+      "categories": [
+        "COBOL_FAIL"
+      ],
+      "rules": [
+        "D1",
+        "D3"
+      ],
+      "tags": [
+        "zero_price",
+        "blank_or_unknown",
+        "truncated_eof"
+      ]
+    },
+    {
+      "index": 739,
+      "verdict": "FINANCIAL",
+      "categories": [
+        "STRUCTURE",
+        "FINANCIAL"
+      ],
+      "rules": [
+        "D2",
+        "D5"
+      ],
+      "tags": [
+        "boundary_subtotal",
+        "count_more",
+        "valid_random"
+      ]
+    },
+    {
+      "index": 742,
+      "verdict": "COBOL_FAIL",
+      "categories": [
+        "COBOL_FAIL"
+      ],
+      "rules": [
+        "D2"
+      ],
+      "tags": [
+        "short_record",
+        "junk_numeric",
+        "zero_qty"
+      ]
+    },
+    {
+      "index": 746,
+      "verdict": "FINANCIAL",
+      "categories": [
+        "STRUCTURE",
+        "FINANCIAL"
+      ],
+      "rules": [
+        "D2"
+      ],
+      "tags": [
+        "halfcent_tax",
+        "count_more",
+        "halfcent_tax"
+      ]
+    },
+    {
+      "index": 748,
+      "verdict": "PY_REJECT",
+      "categories": [
+        "PY_REJECT"
+      ],
+      "rules": [
+        "D8"
+      ],
+      "tags": [
+        "junk_numeric",
+        "halfcent_tax"
+      ]
+    },
+    {
+      "index": 749,
+      "verdict": "FINANCIAL",
+      "categories": [
+        "STRUCTURE",
+        "FINANCIAL"
+      ],
+      "rules": [
+        "D4",
+        "D4b",
+        "D5"
+      ],
+      "tags": [
+        "wide_line_total",
+        "halfcent_disc"
+      ]
+    },
+    {
+      "index": 754,
+      "verdict": "COBOL_FAIL",
+      "categories": [
+        "COBOL_FAIL"
+      ],
+      "rules": [
+        "D2",
+        "D4",
+        "D4b",
+        "D5"
+      ],
+      "tags": [
+        "max_fields",
+        "valid_random",
+        "count_more"
+      ]
+    },
+    {
+      "index": 757,
+      "verdict": "PY_REJECT",
+      "categories": [
+        "PY_REJECT"
+      ],
+      "rules": [
+        "D7",
+        "D8"
+      ],
+      "tags": [
+        "junk_numeric",
+        "count_less",
+        "junk_numeric"
+      ]
+    },
+    {
+      "index": 760,
+      "verdict": "FINANCIAL",
+      "categories": [
+        "STRUCTURE",
+        "FINANCIAL"
+      ],
+      "rules": [
+        "D4",
+        "D4b",
+        "D5"
+      ],
+      "tags": [
+        "wide_line_total"
+      ]
+    },
+    {
+      "index": 761,
+      "verdict": "FINANCIAL",
+      "categories": [
+        "FINANCIAL"
+      ],
+      "rules": [
+        "D6",
+        "D9"
+      ],
+      "tags": [
+        "wide_grand_total",
+        "leading_space_text"
+      ]
+    },
+    {
+      "index": 765,
+      "verdict": "FINANCIAL",
+      "categories": [
+        "FINANCIAL"
+      ],
+      "rules": [
+        "D6"
+      ],
+      "tags": [
+        "valid_random",
+        "wide_grand_total"
+      ]
+    },
+    {
+      "index": 767,
+      "verdict": "FINANCIAL",
+      "categories": [
+        "FINANCIAL"
+      ],
+      "rules": [
+        "D6"
+      ],
+      "tags": [
+        "zero_price",
+        "wide_grand_total",
+        "valid_random"
+      ]
+    },
+    {
+      "index": 770,
+      "verdict": "FINANCIAL",
+      "categories": [
+        "FINANCIAL"
+      ],
+      "rules": [
+        "D6"
+      ],
+      "tags": [
+        "zero_price",
+        "count_less",
+        "wide_grand_total"
+      ]
+    },
+    {
+      "index": 775,
+      "verdict": "FINANCIAL",
+      "categories": [
+        "STRUCTURE",
+        "FINANCIAL"
+      ],
+      "rules": [
+        "D4",
+        "D4b",
+        "D5"
+      ],
+      "tags": [
+        "halfcent_disc",
+        "wide_line_total"
+      ]
+    },
+    {
+      "index": 778,
+      "verdict": "FINANCIAL",
+      "categories": [
+        "FINANCIAL"
+      ],
+      "rules": [
+        "D6"
+      ],
+      "tags": [
+        "count_less",
+        "wide_grand_total",
+        "halfcent_tax"
+      ]
+    },
+    {
+      "index": 780,
+      "verdict": "STRUCTURE",
+      "categories": [
+        "STRUCTURE"
+      ],
+      "rules": [
+        "D5"
+      ],
+      "tags": [
+        "boundary_subtotal"
+      ]
+    },
+    {
+      "index": 781,
+      "verdict": "PY_REJECT",
+      "categories": [
+        "PY_REJECT"
+      ],
+      "rules": [
+        "D7"
+      ],
+      "tags": [
+        "junk_numeric",
+        "valid_random"
+      ]
+    },
+    {
+      "index": 782,
+      "verdict": "PY_REJECT",
+      "categories": [
+        "PY_REJECT"
+      ],
+      "rules": [
+        "D7"
+      ],
+      "tags": [
+        "junk_numeric"
+      ]
+    },
+    {
+      "index": 788,
+      "verdict": "COBOL_FAIL",
+      "categories": [
+        "COBOL_FAIL"
+      ],
+      "rules": [
+        "D2",
+        "D4",
+        "D4b",
+        "D5",
+        "D8"
+      ],
+      "tags": [
+        "max_fields",
+        "zero_price",
+        "junk_numeric"
+      ]
+    },
+    {
+      "index": 789,
+      "verdict": "PY_REJECT",
+      "categories": [
+        "PY_REJECT"
+      ],
+      "rules": [
+        "D7"
+      ],
+      "tags": [
+        "junk_numeric"
+      ]
+    },
+    {
+      "index": 793,
+      "verdict": "PY_REJECT",
+      "categories": [
+        "PY_REJECT"
+      ],
+      "rules": [
+        "D8"
+      ],
+      "tags": [
+        "junk_numeric"
+      ]
+    },
+    {
+      "index": 801,
+      "verdict": "FINANCIAL",
+      "categories": [
+        "FINANCIAL"
+      ],
+      "rules": [
+        "D6"
+      ],
+      "tags": [
+        "zero_price",
+        "wide_grand_total",
+        "halfcent_tax"
+      ]
+    },
+    {
+      "index": 802,
+      "verdict": "COBOL_FAIL",
+      "categories": [
+        "COBOL_FAIL"
+      ],
+      "rules": [
+        "D3",
+        "D7"
+      ],
+      "tags": [
+        "valid_random",
+        "valid_random",
+        "junk_numeric",
+        "truncated_eof"
+      ]
+    },
+    {
+      "index": 803,
+      "verdict": "STRUCTURE",
+      "categories": [
+        "STRUCTURE"
+      ],
+      "rules": [
+        "D5"
+      ],
+      "tags": [
+        "valid_random",
+        "boundary_subtotal",
+        "halfcent_disc"
+      ]
+    },
+    {
+      "index": 808,
+      "verdict": "PY_REJECT",
+      "categories": [
+        "PY_REJECT"
+      ],
+      "rules": [
+        "D8"
+      ],
+      "tags": [
+        "zero_count",
+        "junk_numeric"
+      ]
+    },
+    {
+      "index": 809,
+      "verdict": "FINANCIAL",
+      "categories": [
+        "STRUCTURE",
+        "FINANCIAL"
+      ],
+      "rules": [
+        "D4",
+        "D4b",
+        "D5"
+      ],
+      "tags": [
+        "empty_customer_recovery",
+        "zero_price",
+        "wide_line_total"
+      ]
+    },
+    {
+      "index": 810,
+      "verdict": "PY_REJECT",
+      "categories": [
+        "PY_REJECT"
+      ],
+      "rules": [
+        "D8"
+      ],
+      "tags": [
+        "wide_grand_total",
+        "junk_numeric"
+      ]
+    },
+    {
+      "index": 811,
+      "verdict": "FINANCIAL",
+      "categories": [
+        "STRUCTURE",
+        "FINANCIAL"
+      ],
+      "rules": [
+        "D1",
+        "D2"
+      ],
+      "tags": [
+        "valid_random",
+        "count_more",
+        "blank_or_unknown"
+      ]
+    },
+    {
+      "index": 812,
+      "verdict": "COBOL_FAIL",
+      "categories": [
+        "COBOL_FAIL"
+      ],
+      "rules": [
+        "D3"
+      ],
+      "tags": [
+        "zero_qty",
+        "truncated_eof"
+      ]
+    },
+    {
+      "index": 814,
+      "verdict": "STRUCTURE",
+      "categories": [
+        "STRUCTURE"
+      ],
+      "rules": [
+        "D5"
+      ],
+      "tags": [
+        "boundary_subtotal",
+        "valid_random"
+      ]
+    },
+    {
+      "index": 815,
+      "verdict": "FINANCIAL",
+      "categories": [
+        "STRUCTURE",
+        "FINANCIAL"
+      ],
+      "rules": [
+        "D4",
+        "D4b",
+        "D5"
+      ],
+      "tags": [
+        "wide_line_total",
+        "wide_line_total"
+      ]
+    },
+    {
+      "index": 823,
+      "verdict": "COBOL_FAIL",
+      "categories": [
+        "COBOL_FAIL"
+      ],
+      "rules": [
+        "D2",
+        "D3",
+        "D4",
+        "D4b",
+        "D5"
+      ],
+      "tags": [
+        "max_fields",
+        "halfcent_tax",
+        "boundary_subtotal",
+        "truncated_eof"
+      ]
+    },
+    {
+      "index": 824,
+      "verdict": "COBOL_FAIL",
+      "categories": [
+        "COBOL_FAIL"
+      ],
+      "rules": [
+        "D3"
+      ],
+      "tags": [
+        "halfcent_tax",
+        "valid_random",
+        "truncated_eof"
+      ]
+    },
+    {
+      "index": 825,
+      "verdict": "COBOL_FAIL",
+      "categories": [
+        "COBOL_FAIL"
+      ],
+      "rules": [
+        "D2",
+        "D3",
+        "D4",
+        "D4b",
+        "D5"
+      ],
+      "tags": [
+        "max_fields",
+        "max_fields"
+      ]
+    },
+    {
+      "index": 827,
+      "verdict": "COBOL_FAIL",
+      "categories": [
+        "COBOL_FAIL"
+      ],
+      "rules": [
+        "D3"
+      ],
+      "tags": [
+        "halfcent_tax",
+        "truncated_eof"
+      ]
+    },
+    {
+      "index": 829,
+      "verdict": "COBOL_FAIL",
+      "categories": [
+        "COBOL_FAIL"
+      ],
+      "rules": [
+        "D2",
+        "D4",
+        "D4b",
+        "D5"
+      ],
+      "tags": [
+        "max_fields",
+        "count_less"
+      ]
+    },
+    {
+      "index": 830,
+      "verdict": "STRUCTURE",
+      "categories": [
+        "STRUCTURE"
+      ],
+      "rules": [
+        "D5",
+        "D9"
+      ],
+      "tags": [
+        "boundary_subtotal",
+        "zero_price",
+        "leading_space_text"
+      ]
+    },
+    {
+      "index": 831,
+      "verdict": "COBOL_FAIL",
+      "categories": [
+        "COBOL_FAIL"
+      ],
+      "rules": [
+        "D2",
+        "D4",
+        "D4b",
+        "D5"
+      ],
+      "tags": [
+        "max_fields",
+        "empty_customer_recovery"
+      ]
+    },
+    {
+      "index": 834,
+      "verdict": "FINANCIAL",
+      "categories": [
+        "FINANCIAL"
+      ],
+      "rules": [
+        "D6"
+      ],
+      "tags": [
+        "wide_grand_total",
+        "halfcent_disc"
+      ]
+    },
+    {
+      "index": 835,
+      "verdict": "FINANCIAL",
+      "categories": [
+        "STRUCTURE",
+        "FINANCIAL"
+      ],
+      "rules": [
+        "D2"
+      ],
+      "tags": [
+        "count_more"
+      ]
+    },
+    {
+      "index": 837,
+      "verdict": "FINANCIAL",
+      "categories": [
+        "STRUCTURE",
+        "FINANCIAL"
+      ],
+      "rules": [
+        "D4",
+        "D4b",
+        "D5"
+      ],
+      "tags": [
+        "zero_count",
+        "wide_line_total"
+      ]
+    },
+    {
+      "index": 840,
+      "verdict": "STRUCTURE",
+      "categories": [
+        "STRUCTURE"
+      ],
+      "rules": [
+        "D5"
+      ],
+      "tags": [
+        "valid_random",
+        "boundary_subtotal"
+      ]
+    },
+    {
+      "index": 841,
+      "verdict": "FINANCIAL",
+      "categories": [
+        "FINANCIAL"
+      ],
+      "rules": [
+        "D6"
+      ],
+      "tags": [
+        "valid_random",
+        "boundary_subtotal",
+        "wide_grand_total"
+      ]
+    },
+    {
+      "index": 843,
+      "verdict": "FINANCIAL",
+      "categories": [
+        "STRUCTURE",
+        "FINANCIAL"
+      ],
+      "rules": [
+        "D4",
+        "D4b",
+        "D5"
+      ],
+      "tags": [
+        "wide_line_total",
+        "halfcent_tax"
+      ]
+    },
+    {
+      "index": 847,
+      "verdict": "COBOL_FAIL",
+      "categories": [
+        "COBOL_FAIL"
+      ],
+      "rules": [
+        "D3",
+        "D4",
+        "D4b",
+        "D5"
+      ],
+      "tags": [
+        "zero_price",
+        "max_fields"
+      ]
+    },
+    {
+      "index": 848,
+      "verdict": "FINANCIAL",
+      "categories": [
+        "FINANCIAL"
+      ],
+      "rules": [
+        "D6"
+      ],
+      "tags": [
+        "wide_grand_total",
+        "halfcent_tax",
+        "count_less"
+      ]
+    },
+    {
+      "index": 849,
+      "verdict": "STRUCTURE",
+      "categories": [
+        "STRUCTURE"
+      ],
+      "rules": [
+        "D5"
+      ],
+      "tags": [
+        "boundary_subtotal",
+        "zero_price",
+        "halfcent_tax"
+      ]
+    },
+    {
+      "index": 851,
+      "verdict": "PY_REJECT",
+      "categories": [
+        "PY_REJECT"
+      ],
+      "rules": [
+        "D7",
+        "D9"
+      ],
+      "tags": [
+        "junk_numeric",
+        "leading_space_text",
+        "halfcent_tax"
+      ]
+    },
+    {
+      "index": 852,
+      "verdict": "COBOL_FAIL",
+      "categories": [
+        "COBOL_FAIL"
+      ],
+      "rules": [
+        "D3",
+        "D4",
+        "D4b",
+        "D5",
+        "D6",
+        "D9"
+      ],
+      "tags": [
+        "leading_space_text",
+        "wide_grand_total",
+        "max_fields"
+      ]
+    },
+    {
+      "index": 854,
+      "verdict": "FINANCIAL",
+      "categories": [
+        "STRUCTURE",
+        "FINANCIAL"
+      ],
+      "rules": [
+        "D4",
+        "D5"
+      ],
+      "tags": [
+        "wide_line_total",
+        "valid_random",
+        "halfcent_disc"
+      ]
+    },
+    {
+      "index": 855,
+      "verdict": "FINANCIAL",
+      "categories": [
+        "STRUCTURE",
+        "FINANCIAL"
+      ],
+      "rules": [
+        "D2"
+      ],
+      "tags": [
+        "valid_random",
+        "count_more",
+        "count_less"
+      ]
+    },
+    {
+      "index": 856,
+      "verdict": "FINANCIAL",
+      "categories": [
+        "STRUCTURE",
+        "FINANCIAL"
+      ],
+      "rules": [
+        "D2"
+      ],
+      "tags": [
+        "count_more"
+      ]
+    },
+    {
+      "index": 860,
+      "verdict": "COBOL_FAIL",
+      "categories": [
+        "COBOL_FAIL"
+      ],
+      "rules": [
+        "D3",
+        "D4",
+        "D4b",
+        "D5",
+        "D8"
+      ],
+      "tags": [
+        "wide_line_total",
+        "junk_numeric",
+        "truncated_eof"
+      ]
+    },
+    {
+      "index": 861,
+      "verdict": "FINANCIAL",
+      "categories": [
+        "STRUCTURE",
+        "FINANCIAL"
+      ],
+      "rules": [
+        "D2"
+      ],
+      "tags": [
+        "count_more",
+        "count_more",
+        "boundary_subtotal"
+      ]
+    },
+    {
+      "index": 863,
+      "verdict": "FINANCIAL",
+      "categories": [
+        "STRUCTURE",
+        "FINANCIAL"
+      ],
+      "rules": [
+        "D4",
+        "D4b",
+        "D5"
+      ],
+      "tags": [
+        "wide_line_total",
+        "zero_price"
+      ]
+    },
+    {
+      "index": 865,
+      "verdict": "COBOL_FAIL",
+      "categories": [
+        "COBOL_FAIL"
+      ],
+      "rules": [
+        "D3",
+        "D6"
+      ],
+      "tags": [
+        "wide_grand_total",
+        "zero_qty",
+        "truncated_eof"
+      ]
+    },
+    {
+      "index": 866,
+      "verdict": "FINANCIAL",
+      "categories": [
+        "STRUCTURE",
+        "FINANCIAL"
+      ],
+      "rules": [
+        "D2"
+      ],
+      "tags": [
+        "count_more",
+        "zero_count"
+      ]
+    },
+    {
+      "index": 868,
+      "verdict": "STRUCTURE",
+      "categories": [
+        "STRUCTURE"
+      ],
+      "rules": [
+        "D5"
+      ],
+      "tags": [
+        "boundary_subtotal"
+      ]
+    },
+    {
+      "index": 869,
+      "verdict": "FINANCIAL",
+      "categories": [
+        "FINANCIAL"
+      ],
+      "rules": [
+        "D1",
+        "D6"
+      ],
+      "tags": [
+        "valid_random",
+        "blank_or_unknown",
+        "wide_grand_total"
+      ]
+    },
+    {
+      "index": 871,
+      "verdict": "FINANCIAL",
+      "categories": [
+        "STRUCTURE",
+        "FINANCIAL"
+      ],
+      "rules": [
+        "D4",
+        "D4b",
+        "D5",
+        "D9"
+      ],
+      "tags": [
+        "wide_line_total",
+        "leading_space_text"
+      ]
+    },
+    {
+      "index": 877,
+      "verdict": "PY_REJECT",
+      "categories": [
+        "PY_REJECT"
+      ],
+      "rules": [
+        "D8"
+      ],
+      "tags": [
+        "junk_numeric",
+        "boundary_subtotal"
+      ]
+    },
+    {
+      "index": 879,
+      "verdict": "FINANCIAL",
+      "categories": [
+        "FINANCIAL"
+      ],
+      "rules": [
+        "D6"
+      ],
+      "tags": [
+        "wide_grand_total",
+        "zero_qty",
+        "halfcent_tax"
+      ]
+    },
+    {
+      "index": 883,
+      "verdict": "COBOL_FAIL",
+      "categories": [
+        "COBOL_FAIL"
+      ],
+      "rules": [
+        "D3",
+        "D4",
+        "D4b",
+        "D5"
+      ],
+      "tags": [
+        "max_fields"
+      ]
+    },
+    {
+      "index": 886,
+      "verdict": "COBOL_FAIL",
+      "categories": [
+        "COBOL_FAIL"
+      ],
+      "rules": [
+        "D3"
+      ],
+      "tags": [
+        "empty_customer_recovery",
+        "zero_price",
+        "halfcent_disc",
+        "truncated_eof"
+      ]
+    },
+    {
+      "index": 887,
+      "verdict": "COBOL_FAIL",
+      "categories": [
+        "COBOL_FAIL"
+      ],
+      "rules": [
+        "D1",
+        "D3"
+      ],
+      "tags": [
+        "valid_random",
+        "zero_price",
+        "blank_or_unknown",
+        "truncated_eof"
+      ]
+    },
+    {
+      "index": 890,
+      "verdict": "FINANCIAL",
+      "categories": [
+        "STRUCTURE",
+        "FINANCIAL"
+      ],
+      "rules": [
+        "D4",
+        "D4b",
+        "D5"
+      ],
+      "tags": [
+        "halfcent_disc",
+        "wide_line_total"
+      ]
+    },
+    {
+      "index": 892,
+      "verdict": "FINANCIAL",
+      "categories": [
+        "STRUCTURE",
+        "FINANCIAL"
+      ],
+      "rules": [
+        "D2"
+      ],
+      "tags": [
+        "halfcent_disc",
+        "count_more"
+      ]
+    },
+    {
+      "index": 893,
+      "verdict": "PY_REJECT",
+      "categories": [
+        "PY_REJECT"
+      ],
+      "rules": [
+        "D7",
+        "D8"
+      ],
+      "tags": [
+        "halfcent_disc",
+        "junk_numeric",
+        "junk_numeric"
+      ]
+    },
+    {
+      "index": 898,
+      "verdict": "FINANCIAL",
+      "categories": [
+        "STRUCTURE",
+        "FINANCIAL"
+      ],
+      "rules": [
+        "D4",
+        "D4b",
+        "D5"
+      ],
+      "tags": [
+        "wide_line_total",
+        "halfcent_disc"
+      ]
+    },
+    {
+      "index": 900,
+      "verdict": "PY_REJECT",
+      "categories": [
+        "PY_REJECT"
+      ],
+      "rules": [
+        "D8"
+      ],
+      "tags": [
+        "junk_numeric",
+        "zero_count"
+      ]
+    },
+    {
+      "index": 904,
+      "verdict": "FINANCIAL",
+      "categories": [
+        "STRUCTURE",
+        "FINANCIAL"
+      ],
+      "rules": [
+        "D4",
+        "D4b",
+        "D5",
+        "D9"
+      ],
+      "tags": [
+        "leading_space_text",
+        "wide_line_total"
+      ]
+    },
+    {
+      "index": 907,
+      "verdict": "FINANCIAL",
+      "categories": [
+        "FINANCIAL"
+      ],
+      "rules": [
+        "D6"
+      ],
+      "tags": [
+        "halfcent_disc",
+        "valid_random",
+        "wide_grand_total"
+      ]
+    },
+    {
+      "index": 911,
+      "verdict": "COBOL_FAIL",
+      "categories": [
+        "COBOL_FAIL"
+      ],
+      "rules": [
+        "D2",
+        "D4",
+        "D4b",
+        "D5"
+      ],
+      "tags": [
+        "max_fields",
+        "zero_price"
+      ]
+    },
+    {
+      "index": 913,
+      "verdict": "FINANCIAL",
+      "categories": [
+        "FINANCIAL"
+      ],
+      "rules": [
+        "D6"
+      ],
+      "tags": [
+        "wide_grand_total"
+      ]
+    },
+    {
+      "index": 914,
+      "verdict": "COBOL_FAIL",
+      "categories": [
+        "COBOL_FAIL"
+      ],
+      "rules": [
+        "D3",
+        "D9"
+      ],
+      "tags": [
+        "leading_space_text",
+        "truncated_eof"
+      ]
+    },
+    {
+      "index": 916,
+      "verdict": "STRUCTURE",
+      "categories": [
+        "STRUCTURE"
+      ],
+      "rules": [
+        "D5",
+        "D9"
+      ],
+      "tags": [
+        "boundary_subtotal",
+        "leading_space_text"
+      ]
+    },
+    {
+      "index": 918,
+      "verdict": "FINANCIAL",
+      "categories": [
+        "STRUCTURE",
+        "FINANCIAL"
+      ],
+      "rules": [
+        "D2"
+      ],
+      "tags": [
+        "count_more",
+        "boundary_subtotal",
+        "halfcent_disc"
+      ]
+    },
+    {
+      "index": 919,
+      "verdict": "FINANCIAL",
+      "categories": [
+        "FINANCIAL"
+      ],
+      "rules": [
+        "D6"
+      ],
+      "tags": [
+        "wide_grand_total"
+      ]
+    },
+    {
+      "index": 920,
+      "verdict": "FINANCIAL",
+      "categories": [
+        "FINANCIAL"
+      ],
+      "rules": [
+        "D6"
+      ],
+      "tags": [
+        "wide_grand_total"
+      ]
+    },
+    {
+      "index": 924,
+      "verdict": "COBOL_FAIL",
+      "categories": [
+        "COBOL_FAIL"
+      ],
+      "rules": [
+        "D2",
+        "D4",
+        "D4b",
+        "D5"
+      ],
+      "tags": [
+        "max_fields",
+        "boundary_subtotal"
+      ]
+    },
+    {
+      "index": 925,
+      "verdict": "FINANCIAL",
+      "categories": [
+        "STRUCTURE",
+        "FINANCIAL"
+      ],
+      "rules": [
+        "D2"
+      ],
+      "tags": [
+        "count_more"
+      ]
+    },
+    {
+      "index": 926,
+      "verdict": "PY_REJECT",
+      "categories": [
+        "PY_REJECT"
+      ],
+      "rules": [
+        "D7"
+      ],
+      "tags": [
+        "junk_numeric",
+        "empty_customer_recovery",
+        "short_record"
+      ]
+    },
+    {
+      "index": 928,
+      "verdict": "FINANCIAL",
+      "categories": [
+        "STRUCTURE",
+        "FINANCIAL"
+      ],
+      "rules": [
+        "D4",
+        "D5"
+      ],
+      "tags": [
+        "wide_line_total"
+      ]
+    },
+    {
+      "index": 940,
+      "verdict": "COBOL_FAIL",
+      "categories": [
+        "COBOL_FAIL"
+      ],
+      "rules": [
+        "D3",
+        "D4",
+        "D4b",
+        "D5",
+        "D7"
+      ],
+      "tags": [
+        "wide_line_total",
+        "zero_count",
+        "junk_numeric",
+        "truncated_eof"
+      ]
+    },
+    {
+      "index": 942,
+      "verdict": "PY_REJECT",
+      "categories": [
+        "PY_REJECT"
+      ],
+      "rules": [
+        "D8"
+      ],
+      "tags": [
+        "junk_numeric"
+      ]
+    },
+    {
+      "index": 943,
+      "verdict": "PY_REJECT",
+      "categories": [
+        "PY_REJECT"
+      ],
+      "rules": [
+        "D5",
+        "D8"
+      ],
+      "tags": [
+        "junk_numeric",
+        "valid_random",
+        "boundary_subtotal"
+      ]
+    },
+    {
+      "index": 945,
+      "verdict": "FINANCIAL",
+      "categories": [
+        "STRUCTURE",
+        "FINANCIAL"
+      ],
+      "rules": [
+        "D2",
+        "D4",
+        "D4b",
+        "D5"
+      ],
+      "tags": [
+        "wide_line_total",
+        "count_more"
+      ]
+    },
+    {
+      "index": 947,
+      "verdict": "PY_REJECT",
+      "categories": [
+        "PY_REJECT"
+      ],
+      "rules": [
+        "D8"
+      ],
+      "tags": [
+        "halfcent_tax",
+        "junk_numeric"
+      ]
+    },
+    {
+      "index": 949,
+      "verdict": "FINANCIAL",
+      "categories": [
+        "FINANCIAL"
+      ],
+      "rules": [
+        "D6"
+      ],
+      "tags": [
+        "halfcent_tax",
+        "wide_grand_total"
+      ]
+    },
+    {
+      "index": 950,
+      "verdict": "PY_REJECT",
+      "categories": [
+        "PY_REJECT"
+      ],
+      "rules": [
+        "D2",
+        "D7"
+      ],
+      "tags": [
+        "count_more",
+        "junk_numeric",
+        "halfcent_disc"
+      ]
+    },
+    {
+      "index": 952,
+      "verdict": "FINANCIAL",
+      "categories": [
+        "FINANCIAL"
+      ],
+      "rules": [
+        "D6"
+      ],
+      "tags": [
+        "wide_grand_total"
+      ]
+    },
+    {
+      "index": 954,
+      "verdict": "PY_REJECT",
+      "categories": [
+        "PY_REJECT"
+      ],
+      "rules": [
+        "D7"
+      ],
+      "tags": [
+        "short_record",
+        "junk_numeric"
+      ]
+    },
+    {
+      "index": 956,
+      "verdict": "COBOL_FAIL",
+      "categories": [
+        "COBOL_FAIL"
+      ],
+      "rules": [
+        "D3"
+      ],
+      "tags": [
+        "count_less",
+        "truncated_eof"
+      ]
+    },
+    {
+      "index": 958,
+      "verdict": "PY_REJECT",
+      "categories": [
+        "PY_REJECT"
+      ],
+      "rules": [
+        "D8"
+      ],
+      "tags": [
+        "junk_numeric"
+      ]
+    },
+    {
+      "index": 959,
+      "verdict": "COBOL_FAIL",
+      "categories": [
+        "COBOL_FAIL"
+      ],
+      "rules": [
+        "D3"
+      ],
+      "tags": [
+        "halfcent_disc",
+        "truncated_eof"
+      ]
+    },
+    {
+      "index": 960,
+      "verdict": "COBOL_FAIL",
+      "categories": [
+        "COBOL_FAIL"
+      ],
+      "rules": [
+        "D3",
+        "D4",
+        "D4b",
+        "D5"
+      ],
+      "tags": [
+        "valid_random",
+        "max_fields"
+      ]
+    },
+    {
+      "index": 961,
+      "verdict": "FINANCIAL",
+      "categories": [
+        "STRUCTURE",
+        "FINANCIAL"
+      ],
+      "rules": [
+        "D2",
+        "D4",
+        "D4b",
+        "D5"
+      ],
+      "tags": [
+        "count_more",
+        "zero_price",
+        "wide_line_total"
+      ]
+    },
+    {
+      "index": 969,
+      "verdict": "PY_REJECT",
+      "categories": [
+        "PY_REJECT"
+      ],
+      "rules": [
+        "D7"
+      ],
+      "tags": [
+        "junk_numeric"
+      ]
+    },
+    {
+      "index": 972,
+      "verdict": "STRUCTURE",
+      "categories": [
+        "STRUCTURE"
+      ],
+      "rules": [
+        "D5"
+      ],
+      "tags": [
+        "zero_count",
+        "valid_random",
+        "boundary_subtotal"
+      ]
+    },
+    {
+      "index": 973,
+      "verdict": "COBOL_FAIL",
+      "categories": [
+        "COBOL_FAIL"
+      ],
+      "rules": [
+        "D3"
+      ],
+      "tags": [
+        "boundary_subtotal",
+        "halfcent_disc",
+        "truncated_eof"
+      ]
+    },
+    {
+      "index": 977,
+      "verdict": "COBOL_FAIL",
+      "categories": [
+        "COBOL_FAIL"
+      ],
+      "rules": [
+        "D3"
+      ],
+      "tags": [
+        "junk_numeric"
+      ]
+    },
+    {
+      "index": 984,
+      "verdict": "COBOL_FAIL",
+      "categories": [
+        "COBOL_FAIL"
+      ],
+      "rules": [
+        "D3"
+      ],
+      "tags": [
+        "valid_random",
+        "truncated_eof"
+      ]
+    },
+    {
+      "index": 986,
+      "verdict": "FINANCIAL",
+      "categories": [
+        "FINANCIAL"
+      ],
+      "rules": [
+        "D6"
+      ],
+      "tags": [
+        "wide_grand_total"
+      ]
+    },
+    {
+      "index": 988,
+      "verdict": "STRUCTURE",
+      "categories": [
+        "STRUCTURE"
+      ],
+      "rules": [
+        "D5"
+      ],
+      "tags": [
+        "boundary_subtotal",
+        "empty_customer_recovery",
+        "halfcent_tax"
+      ]
+    },
+    {
+      "index": 990,
+      "verdict": "FINANCIAL",
+      "categories": [
+        "STRUCTURE",
+        "FINANCIAL"
+      ],
+      "rules": [
+        "D2"
+      ],
+      "tags": [
+        "count_more",
+        "valid_random"
+      ]
+    },
+    {
+      "index": 995,
+      "verdict": "COBOL_FAIL",
+      "categories": [
+        "COBOL_FAIL"
+      ],
+      "rules": [
+        "D1",
+        "D2",
+        "D3",
+        "D4",
+        "D4b",
+        "D5"
+      ],
+      "tags": [
+        "blank_or_unknown",
+        "max_fields",
+        "truncated_eof"
+      ]
+    }
+  ],
+  "first_counterexample_by_category": {
+    "PY_REJECT": {
+      "category": "PY_REJECT",
+      "seed": 2026,
+      "case_index": 0,
+      "profile": "adversarial",
+      "strategy_tags": [
+        "junk_numeric",
+        "boundary_subtotal",
+        "halfcent_disc"
+      ],
+      "original_record_count": 6,
+      "shrunk_record_count": 2,
+      "shrink_oracle_runs": 11,
+      "input_records": [
+        "H204071CUSTOMER                      0159341 2                                  ",
+        "IITEM                001200073835                                               "
+      ],
+      "verdict": "PY_REJECT",
+      "differing_fields": [],
+      "cobol_output": [
+        "--------------------------------------------------------------------------------",
+        "  REVIVE INVOICE PROCESSING SYSTEM",
+        "  Kiroween 2026 -- Resurrection Category",
+        "--------------------------------------------------------------------------------",
+        "--------------------------------------------------------------------------------",
+        "  Invoice: 204071  Customer: CUSTOMER",
+        "  Discount: 59.34%",
+        "  Tax rate:  0.12%",
+        "  Items:",
+        "    ITEM  qty=0012  total=   8860.20",
+        "  Subtotal:           8860.20",
+        "  Discount amount:    5257.64",
+        "  After discount:     3602.56",
+        "  Tax amount:            4.32",
+        "  TOTAL:              3606.88",
+        "--------------------------------------------------------------------------------",
+        "  GRAND TOTAL (   1 invoices):    3606.88",
+        "  Errors/warnings:    0",
+        "--------------------------------------------------------------------------------"
+      ],
+      "python_output": null,
+      "cobol_error": null,
+      "python_error": "RecordFormatError: record 1: field tax_rate='1 2 ' is not an unsigned number",
+      "original_verdict": "PY_REJECT",
+      "replay": "python fuzz\\replay.py evidence\\counterexamples\\cx-adversarial-s2026-i0-py_reject-r2.dat",
+      "regenerate": "python fuzz\\run_fuzz.py --seed 2026 --profile adversarial --only-index 0 --no-save",
+      "dat_file": "evidence\\counterexamples\\cx-adversarial-s2026-i0-py_reject-r2.dat"
+    },
+    "COBOL_FAIL": {
+      "category": "COBOL_FAIL",
+      "seed": 2026,
+      "case_index": 4,
+      "profile": "adversarial",
+      "strategy_tags": [
+        "halfcent_tax",
+        "truncated_eof"
+      ],
+      "original_record_count": 4,
+      "shrunk_record_count": 1,
+      "shrink_oracle_runs": 4,
+      "input_records": [
+        "H616402CUSTOMER                      0305000500                                 "
+      ],
+      "verdict": "COBOL_FAIL",
+      "differing_fields": [],
+      "cobol_output": null,
+      "python_output": [
+        "--------------------------------------------------------------------------------",
+        "  REVIVE INVOICE PROCESSING SYSTEM",
+        "  Kiroween 2026 -- Resurrection Category",
+        "--------------------------------------------------------------------------------",
+        "--------------------------------------------------------------------------------",
+        "  Invoice: 616402  Customer: CUSTOMER",
+        "  Discount:  5.00%",
+        "  Tax rate:  5.00%",
+        "  Items:",
+        "  Subtotal:              0.00",
+        "  Discount amount:       0.00",
+        "  After discount:        0.00",
+        "  Tax amount:            0.00",
+        "  TOTAL:                 0.00",
+        "--------------------------------------------------------------------------------",
+        "  GRAND TOTAL (   1 invoices):       0.00",
+        "  Errors/warnings:    0",
+        "--------------------------------------------------------------------------------"
+      ],
+      "cobol_error": "exit 1: libcob: error: READ after unsuccessful READ/START (status = 46) for file INPUT-FILE ('input_dat' => input.dat)\nlibcob: warning: implicit CLOSE of REPORT-FILE ('output.txt')\nlibcob: warning: implicit CLOSE of INPUT-FILE ('input.dat')",
+      "python_error": null,
+      "original_verdict": "COBOL_FAIL",
+      "replay": "python fuzz\\replay.py evidence\\counterexamples\\cx-adversarial-s2026-i4-cobol_fail-r4.dat",
+      "regenerate": "python fuzz\\run_fuzz.py --seed 2026 --profile adversarial --only-index 4 --no-save",
+      "dat_file": "evidence\\counterexamples\\cx-adversarial-s2026-i4-cobol_fail-r4.dat"
+    },
+    "FINANCIAL": {
+      "category": "FINANCIAL",
+      "seed": 2026,
+      "case_index": 5,
+      "profile": "adversarial",
+      "strategy_tags": [
+        "zero_price",
+        "count_more",
+        "zero_count"
+      ],
+      "original_record_count": 9,
+      "shrunk_record_count": 4,
+      "shrink_oracle_runs": 30,
+      "input_records": [
+        "H553656CUSTOMER                      0339996439                                 ",
+        "IITEM                000100001000                                               ",
+        "H553657CUSTOMER                      0200000000                                 ",
+        "IITEM                000200002500                                               "
+      ],
+      "verdict": "FINANCIAL",
+      "differing_fields": [
+        {
+          "cobol_line_no": null,
+          "python_line_no": 11,
+          "cobol": null,
+          "python": "  Subtotal:             10.00",
+          "kind": "subtotal",
+          "fields": {},
+          "category": "STRUCTURE"
+        },
+        {
+          "cobol_line_no": null,
+          "python_line_no": 12,
+          "cobol": null,
+          "python": "  Discount amount:       4.00",
+          "kind": "discount_amount",
+          "fields": {},
+          "category": "STRUCTURE"
+        },
+        {
+          "cobol_line_no": null,
+          "python_line_no": 13,
+          "cobol": null,
+          "python": "  After discount:        6.00",
+          "kind": "after_discount",
+          "fields": {},
+          "category": "STRUCTURE"
+        },
+        {
+          "cobol_line_no": null,
+          "python_line_no": 14,
+          "cobol": null,
+          "python": "  Tax amount:            3.86",
+          "kind": "tax_amount",
+          "fields": {},
+          "category": "STRUCTURE"
+        },
+        {
+          "cobol_line_no": null,
+          "python_line_no": 15,
+          "cobol": null,
+          "python": "  TOTAL:                 9.86",
+          "kind": "total",
+          "fields": {},
+          "category": "STRUCTURE"
+        },
+        {
+          "cobol_line_no": null,
+          "python_line_no": 16,
+          "cobol": null,
+          "python": "--------------------------------------------------------------------------------",
+          "kind": "sep",
+          "fields": {},
+          "category": "STRUCTURE"
+        },
+        {
+          "cobol_line_no": null,
+          "python_line_no": 17,
+          "cobol": null,
+          "python": "  Invoice: 553657  Customer: CUSTOMER",
+          "kind": "invoice",
+          "fields": {},
+          "category": "STRUCTURE"
+        },
+        {
+          "cobol_line_no": null,
+          "python_line_no": 18,
+          "cobol": null,
+          "python": "  Discount:  0.00%",
+          "kind": "disc_rate",
+          "fields": {},
+          "category": "STRUCTURE"
+        },
+        {
+          "cobol_line_no": null,
+          "python_line_no": 19,
+          "cobol": null,
+          "python": "  Tax rate:  0.00%",
+          "kind": "tax_rate",
+          "fields": {},
+          "category": "STRUCTURE"
+        },
+        {
+          "cobol_line_no": null,
+          "python_line_no": 20,
+          "cobol": null,
+          "python": "  Items:",
+          "kind": "items_hdr",
+          "fields": {},
+          "category": "STRUCTURE"
+        },
+        {
+          "cobol_line_no": 12,
+          "python_line_no": 22,
+          "cobol": "  Subtotal:             60.00",
+          "python": "  Subtotal:             50.00",
+          "kind": "subtotal",
+          "fields": {
+            "subtotal": {
+              "cobol": "     60.00",
+              "python": "     50.00",
+              "category": "FINANCIAL",
+              "delta_python_minus_cobol": "-10.00"
+            }
+          },
+          "category": "FINANCIAL"
+        },
+        {
+          "cobol_line_no": 13,
+          "python_line_no": 23,
+          "cobol": "  Discount amount:      23.99",
+          "python": "  Discount amount:       0.00",
+          "kind": "discount_amount",
+          "fields": {
+            "discount_amount": {
+              "cobol": "     23.99",
+              "python": "      0.00",
+              "category": "FINANCIAL",
+              "delta_python_minus_cobol": "-23.99"
+            }
+          },
+          "category": "FINANCIAL"
+        },
+        {
+          "cobol_line_no": 14,
+          "python_line_no": 24,
+          "cobol": "  After discount:       36.01",
+          "python": "  After discount:       50.00",
+          "kind": "after_discount",
+          "fields": {
+            "after_discount": {
+              "cobol": "     36.01",
+              "python": "     50.00",
+              "category": "FINANCIAL",
+              "delta_python_minus_cobol": "13.99"
+            }
+          },
+          "category": "FINANCIAL"
+        },
+        {
+          "cobol_line_no": 15,
+          "python_line_no": 25,
+          "cobol": "  Tax amount:           23.19",
+          "python": "  Tax amount:            0.00",
+          "kind": "tax_amount",
+          "fields": {
+            "tax_amount": {
+              "cobol": "     23.19",
+              "python": "      0.00",
+              "category": "FINANCIAL",
+              "delta_python_minus_cobol": "-23.19"
+            }
+          },
+          "category": "FINANCIAL"
+        },
+        {
+          "cobol_line_no": 16,
+          "python_line_no": 26,
+          "cobol": "  TOTAL:                59.20",
+          "python": "  TOTAL:                50.00",
+          "kind": "total",
+          "fields": {
+            "total": {
+              "cobol": "     59.20",
+              "python": "     50.00",
+              "category": "FINANCIAL",
+              "delta_python_minus_cobol": "-9.20"
+            }
+          },
+          "category": "FINANCIAL"
+        },
+        {
+          "cobol_line_no": 18,
+          "python_line_no": 28,
+          "cobol": "  GRAND TOTAL (   1 invoices):      59.20",
+          "python": "  GRAND TOTAL (   2 invoices):      59.86",
+          "kind": "grand",
+          "fields": {
+            "grand_total": {
+              "cobol": "     59.20",
+              "python": "     59.86",
+              "category": "FINANCIAL",
+              "delta_python_minus_cobol": "0.66"
+            },
+            "invoice_count": {
+              "cobol": "   1",
+              "python": "   2",
+              "category": "FINANCIAL",
+              "delta_python_minus_cobol": "1"
+            }
+          },
+          "category": "FINANCIAL"
+        }
+      ],
+      "cobol_output": [
+        "--------------------------------------------------------------------------------",
+        "  REVIVE INVOICE PROCESSING SYSTEM",
+        "  Kiroween 2026 -- Resurrection Category",
+        "--------------------------------------------------------------------------------",
+        "--------------------------------------------------------------------------------",
+        "  Invoice: 553656  Customer: CUSTOMER",
+        "  Discount: 39.99%",
+        "  Tax rate: 64.39%",
+        "  Items:",
+        "    ITEM  qty=0001  total=     10.00",
+        "    ITEM  qty=0002  total=     50.00",
+        "  Subtotal:             60.00",
+        "  Discount amount:      23.99",
+        "  After discount:       36.01",
+        "  Tax amount:           23.19",
+        "  TOTAL:                59.20",
+        "--------------------------------------------------------------------------------",
+        "  GRAND TOTAL (   1 invoices):      59.20",
+        "  Errors/warnings:    0",
+        "--------------------------------------------------------------------------------"
+      ],
+      "python_output": [
+        "--------------------------------------------------------------------------------",
+        "  REVIVE INVOICE PROCESSING SYSTEM",
+        "  Kiroween 2026 -- Resurrection Category",
+        "--------------------------------------------------------------------------------",
+        "--------------------------------------------------------------------------------",
+        "  Invoice: 553656  Customer: CUSTOMER",
+        "  Discount: 39.99%",
+        "  Tax rate: 64.39%",
+        "  Items:",
+        "    ITEM  qty=0001  total=     10.00",
+        "  Subtotal:             10.00",
+        "  Discount amount:       4.00",
+        "  After discount:        6.00",
+        "  Tax amount:            3.86",
+        "  TOTAL:                 9.86",
+        "--------------------------------------------------------------------------------",
+        "  Invoice: 553657  Customer: CUSTOMER",
+        "  Discount:  0.00%",
+        "  Tax rate:  0.00%",
+        "  Items:",
+        "    ITEM  qty=0002  total=     50.00",
+        "  Subtotal:             50.00",
+        "  Discount amount:       0.00",
+        "  After discount:       50.00",
+        "  Tax amount:            0.00",
+        "  TOTAL:                50.00",
+        "--------------------------------------------------------------------------------",
+        "  GRAND TOTAL (   2 invoices):      59.86",
+        "  Errors/warnings:    0",
+        "--------------------------------------------------------------------------------"
+      ],
+      "cobol_error": null,
+      "python_error": null,
+      "original_verdict": "FINANCIAL",
+      "replay": "python fuzz\\replay.py evidence\\counterexamples\\cx-adversarial-s2026-i5-financial-r3.dat",
+      "regenerate": "python fuzz\\run_fuzz.py --seed 2026 --profile adversarial --only-index 5 --no-save",
+      "dat_file": "evidence\\counterexamples\\cx-adversarial-s2026-i5-financial-r3.dat"
+    },
+    "STRUCTURE": {
+      "category": "STRUCTURE",
+      "seed": 2026,
+      "case_index": 60,
+      "profile": "adversarial",
+      "strategy_tags": [
+        "boundary_subtotal"
+      ],
+      "original_record_count": 3,
+      "shrunk_record_count": 3,
+      "shrink_oracle_runs": 13,
+      "input_records": [
+        "H559560CUSTOMER                      0233585674                                 ",
+        "IITEM                000199999999                                               ",
+        "IITEM                000100000001                                               "
+      ],
+      "verdict": "STRUCTURE",
+      "differing_fields": [
+        {
+          "cobol_line_no": 13,
+          "python_line_no": null,
+          "cobol": "  Subtotal:        1000000.00",
+          "python": null,
+          "kind": "subtotal",
+          "fields": {},
+          "category": "STRUCTURE"
+        },
+        {
+          "cobol_line_no": 14,
+          "python_line_no": null,
+          "cobol": "  Discount amount:       0.00",
+          "python": null,
+          "kind": "discount_amount",
+          "fields": {},
+          "category": "STRUCTURE"
+        },
+        {
+          "cobol_line_no": 15,
+          "python_line_no": null,
+          "cobol": "  After discount:        0.00",
+          "python": null,
+          "kind": "after_discount",
+          "fields": {},
+          "category": "STRUCTURE"
+        },
+        {
+          "cobol_line_no": 16,
+          "python_line_no": null,
+          "cobol": "  Tax amount:            0.00",
+          "python": null,
+          "kind": "tax_amount",
+          "fields": {},
+          "category": "STRUCTURE"
+        },
+        {
+          "cobol_line_no": 17,
+          "python_line_no": null,
+          "cobol": "  TOTAL:                 0.00",
+          "python": null,
+          "kind": "total",
+          "fields": {},
+          "category": "STRUCTURE"
+        }
+      ],
+      "cobol_output": [
+        "--------------------------------------------------------------------------------",
+        "  REVIVE INVOICE PROCESSING SYSTEM",
+        "  Kiroween 2026 -- Resurrection Category",
+        "--------------------------------------------------------------------------------",
+        "--------------------------------------------------------------------------------",
+        "  Invoice: 559560  Customer: CUSTOMER",
+        "  Discount: 33.58%",
+        "  Tax rate: 56.74%",
+        "  Items:",
+        "    ITEM  qty=0001  total= 999999.99",
+        "    ITEM  qty=0001  total=      0.01",
+        "  OVERFLOW INV#559560: SUBTOTAL EXCEEDS MAX",
+        "  Subtotal:        1000000.00",
+        "  Discount amount:       0.00",
+        "  After discount:        0.00",
+        "  Tax amount:            0.00",
+        "  TOTAL:                 0.00",
+        "--------------------------------------------------------------------------------",
+        "  GRAND TOTAL (   0 invoices):       0.00",
+        "  Errors/warnings:    1",
+        "--------------------------------------------------------------------------------"
+      ],
+      "python_output": [
+        "--------------------------------------------------------------------------------",
+        "  REVIVE INVOICE PROCESSING SYSTEM",
+        "  Kiroween 2026 -- Resurrection Category",
+        "--------------------------------------------------------------------------------",
+        "--------------------------------------------------------------------------------",
+        "  Invoice: 559560  Customer: CUSTOMER",
+        "  Discount: 33.58%",
+        "  Tax rate: 56.74%",
+        "  Items:",
+        "    ITEM  qty=0001  total= 999999.99",
+        "    ITEM  qty=0001  total=      0.01",
+        "  OVERFLOW INV#559560: SUBTOTAL EXCEEDS MAX",
+        "--------------------------------------------------------------------------------",
+        "  GRAND TOTAL (   0 invoices):       0.00",
+        "  Errors/warnings:    1",
+        "--------------------------------------------------------------------------------"
+      ],
+      "cobol_error": null,
+      "python_error": null,
+      "original_verdict": "STRUCTURE",
+      "replay": "python fuzz\\replay.py evidence\\counterexamples\\cx-adversarial-s2026-i60-structure-r4.dat",
+      "regenerate": "python fuzz\\run_fuzz.py --seed 2026 --profile adversarial --only-index 60 --no-save",
+      "dat_file": "evidence\\counterexamples\\cx-adversarial-s2026-i60-structure-r4.dat"
+    }
+  },
+  "limitations": [
+    "Bounded, seeded sample: agreement on these cases is not proof of equivalence on all inputs.",
+    "Only CR/LF line terminators are stripped before comparison."
+  ],
+  "reproduce": "python fuzz\\run_fuzz.py --seed 2026 --count 1000 --profile adversarial --stop-on none"
+}

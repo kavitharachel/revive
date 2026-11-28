@@ -35,7 +35,8 @@ from fuzz.oracle import cobc_version, free_mb  # noqa: E402
 TEST_FILES = [
     'tests/test_differential.py', 'tests/test_property.py', 'tests/test_mutation.py', 'tests/test_server.py',
     'tests/test_fuzz_smoke.py', 'tests/test_mutation_engine.py', 'tests/test_phaseA_corrections.py',
-    'tests/test_trace_api.py',
+    'tests/test_trace_api.py', 'tests/test_evidence_select.py', 'tests/test_counterfactual.py',
+    'tests/test_casefile.py',
 ]
 BASELINE_TESTS = TEST_FILES[:4]
 PROTECTED = (['cobol/invoice.cob', 'cobol/invoice.exe', 'cobol/input.dat', 'cobol/output.txt']
@@ -71,6 +72,16 @@ def wait_memory(min_mb: int, wait_s: int) -> int:
         time.sleep(5)
 
 
+def _redact(s: str) -> str:
+    """Privacy: evidence files are published, so failure tails must not carry the local
+    home directory or the Windows user name (tracebacks and pytest tmp paths do)."""
+    home = os.path.expanduser('~')
+    user = os.path.basename(home)
+    for h in (home, home.replace('\\', '/'), home.replace('\\', '\\\\')):
+        s = s.replace(h, '~')
+    return s.replace(f'pytest-of-{user}', 'pytest-of-<user>') if user else s
+
+
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument('--keep', action='store_true')
@@ -94,7 +105,7 @@ def main(argv=None) -> int:
             t1 = time.perf_counter()
             p = subprocess.run([sys.executable, '-m', 'pytest', tf, '-q', '-p', 'no:cacheprovider', '-rfE'],
                                cwd=work, env=env, capture_output=True, text=True, timeout=1200)
-            tail = (p.stdout or '').strip().splitlines()[-12:]
+            tail = [_redact(ln) for ln in (p.stdout or '').strip().splitlines()[-12:]]
             summary = next((ln for ln in reversed(tail) if re.search(r'\d+ (passed|failed|error)', ln)), '')
             counts = {k: int(n) for n, k in re.findall(r'(\d+) (passed|failed|skipped|errors?|xfailed|xpassed)', summary)}
             results.append({'file': tf, 'status': 'PASS' if p.returncode == 0 else 'FAIL', 'exit_code': p.returncode,
@@ -127,4 +138,6 @@ def main(argv=None) -> int:
 
 
 if __name__ == '__main__':
+    from fuzz.console import utf8_console
+    utf8_console()
     sys.exit(main())

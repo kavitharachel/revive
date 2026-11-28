@@ -275,6 +275,12 @@
   .verdict.MATCH { color:#74c99e; background:rgba(116,201,158,.1); }
   .verdict.TEXT, .verdict.STATUS, .verdict.PY_REJECT { color:var(--gold); background:rgba(232,201,109,.08); }
   .verdict.STRUCTURE, .verdict.FINANCIAL, .verdict.PY_CRASH, .verdict.COBOL_FAIL { color:var(--warn); background:rgba(212,107,79,.12); }
+  .verdict.FAITHFUL { color:#74c99e; background:rgba(116,201,158,.1); }
+  .verdict.APPROVED_DIVERGENCE { color:var(--gold); background:rgba(232,201,109,.08); }
+  .verdict.PORT_DEFECT { color:var(--warn); background:rgba(212,107,79,.12); }
+  .verdict.UNRESOLVED { color:var(--muted); background:rgba(122,110,104,.12); }
+  .case-banner { border:1px solid var(--border); padding:.7rem .9rem; margin:.6rem 0; font-size:.8rem; }
+  .case-banner .verdict { font-size:.9rem; }
   textarea.records { width:100%; min-height:150px; background:#1a1015; color:var(--text);
                      border:1px solid var(--border); border-radius:3px; font-family:var(--font-mono);
                      font-size:.72rem; padding:.6rem; white-space:pre; overflow-x:auto; resize:vertical; }
@@ -424,6 +430,33 @@
       <button class="btn btn-muted" onclick="exportEvidence('trace')">Export trace JSON</button>
     </div>
     <div id="trace-out" style="margin-top:1rem"></div>
+  </section>
+
+  <!-- ── Forensic Case File (spec: .kiro/specs/forensic-case-file) ────── -->
+  <section class="panel" aria-labelledby="case-title">
+    <div class="panel-title" id="case-title">☽ Forensic Case File — who is wrong, and can we prove it?</div>
+    <p class="muted" style="font-size:.72rem;margin-bottom:.7rem">
+      Runs the real GnuCOBOL binary and the port <b>now</b>, then <b>counterfactual replay</b>: each COBOL behaviour
+      the port deliberately does not copy is re-created, one at a time, inside an isolated copy of the port.
+      A COBOL defect is only called the cause when that copy reproduces the COBOL report <b>byte for byte</b>.
+      Verdict: <span class="verdict FAITHFUL">FAITHFUL</span> · <span class="verdict PORT_DEFECT">PORT DEFECT</span> ·
+      <span class="verdict APPROVED_DIVERGENCE">APPROVED DIVERGENCE</span>. Records come from the Séance Trace box above.
+    </p>
+    <div class="form-grid" style="margin-bottom:.6rem">
+      <div class="field">
+        <label for="case-cx">Case (saved counterexample)</label>
+        <select id="case-cx"><option value="">— use the records in the trace box —</option></select>
+      </div>
+      <div class="field">
+        <label for="case-port">Port under test</label>
+        <select id="case-port"><option value="canonical">python/invoice.py (canonical port)</option></select>
+      </div>
+    </div>
+    <div class="btn-row">
+      <button class="btn btn-primary" onclick="runCaseFile()">🕯 Open case file (LIVE)</button>
+      <button class="btn btn-muted" onclick="downloadBundle()">Download verdict bundle</button>
+    </div>
+    <div id="case-out" style="margin-top:1rem"></div>
   </section>
 
   <!-- ── Signature demonstration ─────────────────────────────────────── -->
@@ -957,7 +990,8 @@ const verdictTag = v => `<span class="verdict ${esc(v)}">${esc(v)}</span>`;
 
 async function api(path, body) {
   const opt = body === undefined ? {} : {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify(body)};
-  const r = await fetch(API + path, {...opt, signal: AbortSignal.timeout(body && path === '/api/demo' ? 120000 : 20000)});
+  const slow = body && (path === '/api/demo' || path === '/api/casefile');
+  const r = await fetch(API + path, {...opt, signal: AbortSignal.timeout(slow ? 120000 : 20000)});
   const j = await r.json().catch(() => ({error: `HTTP ${r.status}`}));
   if (!r.ok) throw new Error(j.error || `HTTP ${r.status}`);
   return j;
@@ -1100,6 +1134,104 @@ async function loadCx() {
   }
 }
 
+// ── Forensic Case File ───────────────────────────────────────────────────────
+async function loadCasePickers() {
+  try {
+    const cx = await api('/api/counterexamples');
+    document.getElementById('case-cx').innerHTML = '<option value="">— use the records in the trace box —</option>' +
+      cx.items.map(it => `<option value="${esc(it.file)}">${it.rules.length ? esc(it.rules.join('+')) + ' — ' : ''}${esc(it.file)}</option>`).join('');
+    const p = await api('/api/ports');
+    document.getElementById('case-port').innerHTML = p.ports.map(x => `<option value="${esc(x.id)}">${esc(x.name)}</option>`).join('');
+  } catch (_) { /* server not running */ }
+}
+
+async function runCaseFile() {
+  if (!backendMode) return needServer('case-out');
+  const out = document.getElementById('case-out');
+  const file = document.getElementById('case-cx').value;
+  const port = document.getElementById('case-port').value || 'canonical';
+  let records, label = null;
+  try {
+    if (file) { records = (await api('/api/counterexample?file=' + encodeURIComponent(file))).records; label = file; }
+    else records = readTraceInput();
+    if (!records.length) { out.innerHTML = '<span class="bad-txt">No records: pick a case or fill the trace box.</span>'; return; }
+    out.innerHTML = `${modeTag('LIVE')} <span class="muted">Running invoice.exe, the port and its legacy shadows…</span>`;
+    const r = await api('/api/casefile', {records, port, label});
+    SAVED.casefile = r;
+    renderCaseFile(r);
+  } catch (e) {
+    out.innerHTML = `<span class="bad-txt">Case file failed: ${esc(e.message)}</span>`;
+  }
+}
+
+function downloadBundle() {
+  const c = SAVED.casefile;
+  if (!c) { alert('Open a case file first.'); return; }
+  const blob = new Blob([JSON.stringify(c, null, 2)], {type: 'application/json'});
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = `case-${(c.label || 'input').replace(/\.dat$/, '')}-${c.port}-${c.input.sha256.slice(0, 12)}.json`;
+  a.click();
+  URL.revokeObjectURL(a.href);
+}
+
+const PROOF_TEXT = {
+  NONE_NEEDED: 'Nothing to explain: the reports are identical.',
+  PROVEN: 'Proven: re-creating only the causal COBOL behaviour reproduces the COBOL report byte for byte.',
+  PARTIAL_PROVEN: 'COBOL stopped early. Every line it wrote is reproduced byte for byte by the causal behaviour.',
+  NO_ORACLE: 'COBOL produced no complete report, so there is nothing complete to compare with.',
+  REFUSAL_ONLY: 'The port refused the input. Not verified that the refusal is the only difference.',
+  NOT_REPRODUCED: 'No approved COBOL behaviour reproduces the COBOL report. The difference is not explained.',
+  PARTIAL_NOT_REPRODUCED: 'COBOL stopped early, and no approved behaviour reproduces the lines it wrote.',
+  SHADOW_INVALID: 'A legacy behaviour could not be re-created in this port, so nothing can be concluded.',
+};
+
+function renderCaseFile(c) {
+  const cf = c.counterfactual, fi = c.financial_impact, pv = c.provenance;
+  const yes = b => b === true ? '<span class="ok-txt">yes</span>' : b === false ? '<span class="bad-txt">no</span>' : '—';
+  let h = `<div class="case-banner">${modeTag(c.mode)} <span class="verdict ${esc(c.verdict)}">${esc(c.verdict.replace('_', ' '))}</span>
+    <span class="muted"> · ${esc(c.label || 'trace-box input')} · port ${esc(c.port)} · ${esc(c.generated_utc)}</span>
+    <p style="margin-top:.4rem">${esc(c.verdict_reason)}</p>
+    <p class="muted" style="font-size:.7rem">Proof: <b>${esc(cf.proof)}</b> — ${esc(PROOF_TEXT[cf.proof] || '')}</p></div>`;
+  if (cf.causal_rules.length) h += `<p>Cause: <b>${esc(cf.causal_rules.join(', '))}</b> via ${cf.causal_switches.map(s => `<code>${esc(s)}</code>`).join(', ')}</p>`;
+  h += `<details ${cf.variants.length ? 'open' : ''}><summary>Counterfactual runs (${cf.variants.length})</summary>
+    <table class="t"><tr><th>Legacy behaviours switched on</th><th>Matches COBOL</th><th>Matches COBOL's partial report</th><th>Shadow SHA-256</th><th>Error</th></tr>` +
+    cf.variants.map(v => `<tr><td>${v.switches.length ? esc(v.switches.join(' + ')) : '<i>none (the port itself)</i>'}</td>
+      <td>${yes(v.matches_cobol)}</td><td>${yes(v.matches_cobol_partial)}</td><td><code>${esc((v.shadow_sha256 || '').slice(0, 12))}</code></td>
+      <td class="muted">${esc(v.error || '')}</td></tr>`).join('') + '</table></details>';
+  if (c.comparison.diffs.length) h += `<details><summary>Field deltas (${c.comparison.diffs.length}) — ${verdictTag(c.comparison.verdict)}</summary>
+    <table class="t"><tr><th>Line</th><th>Field</th><th>Category</th><th>COBOL</th><th>Port</th><th>Δ Port−COBOL</th></tr>${fieldRows(c.comparison.diffs)}</table></details>`;
+  h += '<h4 class="muted" style="font-size:.66rem;letter-spacing:.2em;margin-top:.8rem">FINANCIAL IMPACT — OBSERVED IN THIS RUN ONLY</h4>';
+  if (!fi.observed) h += `<p class="muted">${esc(fi.reason)}</p>`;
+  else {
+    h += fi.grand_total ? `<p>Grand total: COBOL <b>${esc(fi.grand_total.cobol)}</b> · port <b>${esc(fi.grand_total.port)}</b>
+      · Δ port−COBOL <b>${esc(fi.grand_total.delta_port_minus_cobol)}</b></p>` : '';
+    h += fi.fields.length ? `<table class="t"><tr><th>COBOL line</th><th>Field</th><th>COBOL</th><th>Port</th><th>Δ</th></tr>` +
+      fi.fields.map(f => `<tr><td class="num">${f.cobol_line ?? '—'}</td><td>${esc(f.field)}</td><td class="num">${esc(f.cobol)}</td>
+        <td class="num">${esc(f.port)}</td><td class="num">${esc(f.delta_port_minus_cobol ?? '—')}</td></tr>`).join('') + '</table>'
+      : '<p class="muted">No money field differs.</p>';
+    h += `<p class="muted" style="font-size:.66rem">${esc(fi.basis)} No projections or estimates are shown.</p>`;
+  }
+  h += '<h4 class="muted" style="font-size:.66rem;letter-spacing:.2em;margin-top:.8rem">EVIDENCE CHAIN</h4><ol class="steps">';
+  h += `<li>Input: ${c.input.records.length} record(s), SHA-256 <code>${esc(c.input.sha256.slice(0, 16))}…</code>${c.label ? ` (evidence/counterexamples/${esc(c.label)})` : ''}</li>`;
+  h += `<li>COBOL ${modeTag(c.cobol.mode)}: ${c.cobol.error ? `<span class="bad-txt">${esc(c.cobol.error.split('\n')[0])}</span>` : `${c.cobol.lines.length} lines, SHA-256 <code>${esc(c.cobol.sha256.slice(0, 16))}…</code>`}</li>`;
+  h += `<li>Port ${modeTag(c.python.mode)} (${esc(c.python.source)}): ${c.python.error ? `<span class="bad-txt">${esc(c.python.error)}</span>` : `${c.python.lines.length} lines, SHA-256 <code>${esc(c.python.sha256.slice(0, 16))}…</code>`}</li>`;
+  h += `<li>Rules seen in the input: ${c.detected_rules.length ? c.detected_rules.map(r => `<b>${esc(r.rule)}</b> (${esc(r.detail)})`).join('; ') : 'none'}</li>`;
+  h += `<li>Counterfactual proof: <b>${esc(cf.proof)}</b>${cf.causal_rules.length ? ' — cause ' + esc(cf.causal_rules.join(', ')) : ''}</li>`;
+  if (c.approvals.length) h += `<li>Approved by: ${c.approvals.map(a => `<b>${esc(a.rule)}</b> — ${esc(a.decision)} <code>${esc(a.record)}</code>`).join('<br>')}</li>`;
+  h += '</ol>';
+  h += `<details><summary>Provenance (SHA-256, versions)</summary><table class="t">` +
+    Object.entries(pv.sha256).map(([k, v]) => `<tr><td>${esc(k)}</td><td><code>${esc(v || 'missing')}</code></td></tr>`).join('') +
+    `<tr><td>Python / cobc</td><td>${esc(pv.python)} / ${esc(pv.cobc)}</td></tr><tr><td>Runner</td><td>${esc(pv.runner)}</td></tr>
+     <tr><td>Oracle</td><td>${esc(pv.oracle)}</td></tr></table></details>
+    <div class="output-grid"><div class="output-panel"><div class="output-header cobol">👻 COBOL ${modeTag(c.cobol.mode)}</div>
+      <pre class="output-pre ghost-text">${esc((c.cobol.lines || c.cobol.partial_lines || [c.cobol.error || '']).join('\n'))}</pre></div>
+    <div class="output-panel"><div class="output-header python">🐍 Port ${modeTag(c.python.mode)}</div>
+      <pre class="output-pre python-text">${esc((c.python.lines || [c.python.error || '']).join('\n'))}</pre></div></div>
+    <p class="muted" style="font-size:.66rem">Re-check a downloaded bundle: <code>python scripts\\verify_verdict.py case-….json</code></p>`;
+  document.getElementById('case-out').innerHTML = h;
+}
+
 async function runDemo() {
   if (!backendMode) return needServer('demo-out');
   const out = document.getElementById('demo-out');
@@ -1151,7 +1283,19 @@ async function loadEvidence() {
 
 function renderEvidence(e) {
   const cur = e.hashes_now['python/invoice.py'];
-  const stale = h => h && cur && h !== cur ? ' <span class="bad-txt">(recorded with an older invoice.py)</span>' : '';
+  const stale = h => h && cur && h.toLowerCase() !== cur.toLowerCase() ? ' <span class="bad-txt">(recorded with an older invoice.py)</span>' : '';
+  const cfStat = (label, f) => {
+    if (!f) return '';
+    const v = f.forensic_verdicts || {}, a = f.accounting || {};
+    return `<div class="stat"><div class="v">${v.PORT_DEFECT || 0} / ${v.UNRESOLVED || 0}</div>
+      <div class="l">${label}: port defects / unresolved</div><div class="muted" style="font-size:.62rem">
+      FAITHFUL ${v.FAITHFUL || 0} · APPROVED DIVERGENCE ${v.APPROVED_DIVERGENCE || 0} · proofs ${esc(JSON.stringify(f.proof_counts))}
+      <br>accounted ${a.classified}/${a.executed}${a.balanced ? '' : ' <span class="bad-txt">NOT balanced</span>'}${stale(f.invoice_py_sha256)}</div></div>`;
+  };
+  const ncStat = n => !n ? '' : `<div class="stat"><div class="v">${n.summary.caught}/${n.summary.mutants}</div>
+      <div class="l">Seeded flaws judged PORT DEFECT (negative control)</div><div class="muted" style="font-size:.62rem">
+      not caught: ${esc(n.summary.not_caught.join(', ') || 'none')} · defect cases an input-only explainer would have excused:
+      ${n.summary.hidden_by_input_rules_total}${stale(n.invoice_py_sha256)}</div></div>`;
   const acct = f => !f.accounting ? '<br><span class="bad-txt">older run: rejections not yet separated from crashes</span>'
     : `<br>genuine Python crashes: <b class="${f.accounting.genuine_python_crashes ? 'bad-txt' : 'ok-txt'}">${f.accounting.genuine_python_crashes}</b>
        · intended rejections (PY_REJECT): ${f.accounting.intended_python_rejections}
@@ -1165,6 +1309,8 @@ function renderEvidence(e) {
     ${fz('Valid-profile fuzz', e.fuzz_valid)}${fz('Adversarial fuzz', e.fuzz_adversarial)}
     ${ms ? `<div class="stat"><div class="v">${ms.percent}%</div><div class="l">Mutation score (${ms.killed}/${ms.non_equivalent_valid})</div>
       <div class="muted" style="font-size:.62rem">oracle-only ${ms.oracle_only ? ms.oracle_only.percent + '%' : 'n/a'}${stale(m.invoice_py_sha256)}</div></div>` : ''}
+    ${cfStat('Counterfactual audit — valid', e.counterfactual_valid)}${cfStat('Counterfactual audit — adversarial', e.counterfactual_adversarial)}
+    ${ncStat(e.counterfactual_negative_control)}
     </div>`;
   if (m) {
     h += `<details><summary>Mutants (${esc(m.file)})</summary><table class="t"><tr><th>ID</th><th>Mutation</th><th>Status</th><th>Golden</th><th>Fuzz</th><th>Footer</th><th>Contract</th></tr>` +
@@ -1181,6 +1327,12 @@ function renderEvidence(e) {
   if (e.fuzz_valid) b.push(`<div class="badge pass">${modeTag('REPLAY')} valid fuzz ${e.fuzz_valid.passed}/${e.fuzz_valid.comparisons} match</div>`);
   if (e.fuzz_adversarial) b.push(`<div class="badge info">adversarial fuzz ${e.fuzz_adversarial.passed}/${e.fuzz_adversarial.comparisons} match</div>`);
   if (ms) b.push(`<div class="badge info">mutation score ${ms.percent}% (${ms.killed}/${ms.non_equivalent_valid})</div>`);
+  const cfv = [e.counterfactual_valid, e.counterfactual_adversarial].filter(Boolean);
+  if (cfv.length) {
+    const n = cfv.reduce((s, f) => s + (f.executed || 0), 0);
+    const bad = cfv.reduce((s, f) => s + ((f.forensic_verdicts || {}).PORT_DEFECT || 0) + ((f.forensic_verdicts || {}).UNRESOLVED || 0), 0);
+    b.push(`<div class="badge ${bad ? 'info' : 'pass'}">forensic audit: ${bad} port defects/unresolved in ${n} cases</div>`);
+  }
   b.push(`<div class="badge info">${Object.keys(e.rules).length} documented discrepancies</div>`);
   document.getElementById('badge-strip').innerHTML = b.join('');
 }
@@ -1202,7 +1354,7 @@ document.getElementById('trace-input').value = [
   'H000101TRUNCATION TEST CO            0100000000'.padEnd(80),
   'IBIG ORDER           100010000001'.padEnd(80),
 ].join('\n');
-probeBackend().then(() => { if (backendMode) { loadEvidence(); loadCxList(); } });
+probeBackend().then(() => { if (backendMode) { loadEvidence(); loadCxList(); loadCasePickers(); } });
 </script>
 </body>
 </html>

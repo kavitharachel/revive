@@ -47,3 +47,14 @@ Three independent layers prove behavioral parity between COBOL and Python.
 - Layer 5 Phase A regression + Séance Trace API — tests/test_phaseA_corrections.py, tests/test_trace_api.py
 - One command: `python scripts\verify_all.py` (scratch copy, one test file at a time, hashes checked).
 - Independent auditor policy: a change is accepted only if the COBOL oracle, not the author, agrees.
+
+## Causal proof and forensic verdicts (2026-11-22)
+
+- A COBOL defect may be named as the cause of a difference only when counterfactual replay reproduces the
+  real COBOL output byte for byte (`fuzz/counterfactual.py`). Input-shape rules alone are not proof.
+- Forensic verdicts: FAITHFUL, APPROVED_DIVERGENCE (approved decision + proof), PORT_DEFECT; UNRESOLVED
+  means a human must look and is never a pass.
+- Legacy switches live only in `fuzz/legacy_switches.py`, run only in `fuzz/shadow_worker.py`
+  (`python -I`, timeout), and never change `python/invoice.py`. Requests may name switch or mutant ids,
+  never supply code.
+- Financial impact shows only amounts read from both reports of the same run. No estimates.

@@ -19,6 +19,26 @@
                 server.py (127.0.0.1 only, stdlib) → ui/seance.html (Séance Trace 2.0)
 ```
 
+### Counterfactual replay and the Forensic Case File (2026-11-22)
+
+```
+records ─► invoice.exe (LIVE, temp dir) ──────────────────────────────► COBOL report (or partial + error)
+        └► fuzz/shadow_worker.py  (separate `python -I` process, timeout, writes nothing)
+             port  = invoice.py  [+ one catalogue mutant, by id]
+             shadow = port + legacy switches (fuzz/legacy_switches.py, fixed allow-list):
+               MERGE_ON_HEADER D2 · PIC9_8V99_WRAP D4 · EDIT_7_DIGITS D4b/D6 · STALE_FOOTER D5 · NUMVAL_LENIENT D7/D8
+                              │ byte-for-byte comparison with COBOL
+             fuzz/counterfactual.py ─► proof: NONE_NEEDED · PROVEN · PARTIAL_PROVEN · NO_ORACLE · REFUSAL_ONLY ·
+                                               NOT_REPRODUCED · PARTIAL_NOT_REPRODUCED · SHADOW_INVALID
+             fuzz/casefile.py ─► FAITHFUL · APPROVED_DIVERGENCE · PORT_DEFECT  (+ UNRESOLVED: needs a human)
+                                 + observed money deltas + provenance hashes ─► JSON bundle
+             scripts/verify_verdict.py bundle.json ─► re-run live, exit 0 only if reproduced
+```
+
+A COBOL defect is credited as the cause of a difference only when the shadow with that one behaviour
+switched on reproduces the real COBOL report byte for byte. The switches are reviewed source patches; no
+request can supply code. `python/invoice.py` is never modified by this path.
+
 ## Components
 
 | Part | Job |
@@ -38,6 +58,16 @@
 | `ui/seance.html` | Single-file UI. Labels every result LIVE, REPLAY or SIMULATION. |
 | `scripts/verify_all.py` | Scratch-copy, one-file-at-a-time regression with hash check. |
 | `scripts/build_report.py` | Builds `evidence/report.json` and `report.html` from saved evidence. |
+| `fuzz/legacy_switches.py` | Allow-list of approved COBOL behaviours as exact-once source patches (shadow only). |
+| `fuzz/shadow_worker.py` | Runs the port / mutant / shadows in an isolated `python -I` process with a timeout. |
+| `fuzz/counterfactual.py` | Proof logic: byte-exact match, leave-one-out minimal cause, partial-report prefix proof. |
+| `fuzz/casefile.py` | Forensic Case File: three-way verdict, observed financial impact, provenance, bundle. |
+| `fuzz/evidence_select.py` | Picks evidence files by content (invoice.py hash, revision), never by mtime. |
+| `fuzz/console.py` | UTF-8 console output for every command-line tool (Windows cp1252 fix). |
+| `scripts/counterfactual_audit.py` | Counterfactual + verdict over the 2 × 1,000 seeded cases; balanced accounting. |
+| `scripts/counterfactual_negative_control.py` | Every catalogue mutant judged by the same verdict logic. |
+| `scripts/verify_verdict.py` | Re-checks a saved case-file bundle live. |
+| `scripts/hook_verify.py` | Fast check the Kiro hook runs; logs each run in `evidence/hook-runs/`. |
 
 ## API
 
@@ -47,7 +77,9 @@
 | POST | `/api/compare` | LIVE | Form invoice → both programs → line diff (original Phase 4.1 API) |
 | POST | `/api/trace` | LIVE | Raw records → field diffs, verdict, rule explanation, record inspector |
 | POST | `/api/demo` | LIVE | Signature demonstration (bounded: 40 cases, 30 shrink runs) |
-| GET | `/api/evidence` | REPLAY | Saved fuzz, mutation and demo evidence + hashes computed now |
+| POST | `/api/casefile` | LIVE | `{records, port, label}` → Forensic Case File (one at a time; `port` = `canonical` or `M1`–`M21`) |
+| GET | `/api/ports` | — | Port ids a case file can test |
+| GET | `/api/evidence` | REPLAY | Saved fuzz, mutation, counterfactual and demo evidence + hashes computed now |
 | GET | `/api/counterexamples` | REPLAY | List of saved counterexamples and the rule each shows |
 | GET | `/api/counterexample?file=X.dat` | REPLAY | One counterexample and its recorded outputs |
 

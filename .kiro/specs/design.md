@@ -1,3 +1,14 @@
+> **Correction (2026-11-22).** This is the original Phase 1 spec (2026-11-09). Parts of it were written
+> before the compiled COBOL program was run and are **wrong**; they are kept unchanged below as history.
+> Verified behaviour (see `.kiro/steering/cobol-rules.md`, "Verified behaviour"):
+> - `ROUNDED` behaves as **HALF_UP**, not NEAREST-EVEN / banker's rounding (golden `output_rounding.txt`).
+> - Records carry an `H` / `I` type byte in column 1; amounts are parsed with `FUNCTION NUMVAL`.
+> - Unit price is `PIC 9(6)V99`, line total and subtotal `PIC 9(8)V99` with no ON SIZE ERROR (D4).
+> - Known COBOL defects D2–D6 are deliberately not copied (`docs/CHANGES-phaseA.md`, `docs/D2-DECISION.md`).
+>
+> Current specs, one folder per feature: `.kiro/specs/counterfactual-replay/`,
+> `.kiro/specs/forensic-case-file/`, `.kiro/specs/evidence-selection-fix/`.
+
 # Design: REVIVE Invoice Processor
 
 ## Architecture

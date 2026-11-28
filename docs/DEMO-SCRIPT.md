@@ -18,13 +18,13 @@ Close other apps. Record at 1920×1080, browser zoom 90%.
 
 | Time | Screen | Say |
 |---|---|---|
-| 0:00–0:15 | Title, candles | "This is a real 1990s-style COBOL invoice program. We moved it to Python. How do you know the money is still right?" |
-| 0:15–0:40 | Fill the form → **Perform the Séance** | "Each run executes the real GnuCOBOL binary and the Python port. Same input, two ghosts, compared field by field. LIVE means it really ran." |
-| 0:40–1:25 | **Signature demonstration → Run live** | "Here is a translation with one wrong character: `>=` instead of `>`. It passes all four golden tests. REVIVE generates seeded invoices, runs COBOL, finds an invoice with a subtotal of exactly 999,999.99 (3 × 333,333.33) that the flawed port refuses to bill, shrinks it to 2 records, and shows the exact field: grand total 1,156,068.82 in COBOL, 0.00 in the flawed port. The correct port then passes the same checks." |
-| 1:25–2:05 | **Séance Trace** with the preloaded records → **Run live trace** | "The original isn't perfect either. 1,000 items at 100,000.01: COBOL bills 10.00. Its field is 8 digits and the top digits fall off. REVIVE names the rule, D4, and the COBOL line, 63. We did not copy this into Python." |
-| 2:05–2:30 | Choose **D2 — count_more** → Load (REPLAY) → Run live | "REPLAY shows what was recorded. Run live shows today's Python. Some differences we fixed, like blank lines. Some are COBOL defects we refuse to copy, and we say so." |
-| 2:30–2:50 | **Evidence ledger** | "Every number comes from an evidence file: 2,000 seeded comparisons, 21 mutants with equivalents proven, and SHA-256 hashes showing COBOL and golden files never changed." |
-| 2:50–3:00 | Kiro `.kiro/` tree | "Built spec-first with Kiro: steering rules, specs, and a verify hook." |
+| 0:00–0:15 | Title, candles | "A COBOL invoice program, compiled with the real GnuCOBOL compiler, moved to Python. How do you know the money is still right — and what if the COBOL is the one that's wrong?" |
+| 0:15–0:35 | Fill the form → **Perform the Séance** | "Each run executes the real binary and the Python port. LIVE means it really ran, just now." |
+| 0:35–1:10 | **Signature demonstration → Run live** | "One wrong character, `>=` instead of `>`. It passes all four golden tests. REVIVE finds a seeded invoice it gets wrong, shrinks it to 2 records: COBOL bills 1,156,068.82, the flawed port 0.00." |
+| 1:10–1:55 | **Forensic Case File**: case *D4 — manual-d4-line-total-wraps* → **Open case file** | "Here the COBOL is wrong: it bills a 100,000,010.00 line as 10.00. We don't just say so. REVIVE re-creates only that COBOL defect inside an isolated copy of the port — and the outputs become identical, byte for byte. That is the proof. Verdict: approved divergence, with the decision record." |
+| 1:55–2:25 | Same case, **Port under test = M2** (or `mut-M8` with M8) → Open | "Now a real bug hides inside a case that also has a COBOL defect. Re-creating the COBOL defect does not explain it, so the verdict is PORT DEFECT. A real bug can't hide behind the oracle's own bugs." |
+| 2:25–2:50 | **Evidence ledger** | "2,000 seeded cases: every one is faithful or proven approved — 0 port defects, 0 unresolved. And 17 of 21 seeded bugs are caught by the same verdict. Every number comes from an evidence file." |
+| 2:50–3:00 | `.kiro/specs/` and the hook | "Specs first — requirements, design, tasks — then code. The hook re-runs this check on every edit." (Only say the hook fired if you recorded it firing.) |
 
 ## Rules for the video
 
@@ -37,7 +37,9 @@ Close other apps. Record at 1920×1080, browser zoom 90%.
 
 1. LIVE banner + form result (both panels).
 2. Demonstration steps 1–6 expanded.
-3. D4 trace: the differences table showing COBOL 10.00 vs Python OVERFLOW, plus the D4 rule card.
+3. Forensic Case File for D4: APPROVED DIVERGENCE banner, the counterfactual table with the matching row,
+   financial impact (COBOL 10.00 vs port 0.00).
+3b. Forensic Case File for the same D5 case with port M2: PORT DEFECT.
 4. Evidence ledger with the mutant table open.
 5. `evidence/report.html` in the browser.
 

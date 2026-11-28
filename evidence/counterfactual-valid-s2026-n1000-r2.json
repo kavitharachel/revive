@@ -1,0 +1,2077 @@
+{
+  "tool": "scripts/counterfactual_audit.py",
+  "observed": true,
+  "utc": "2026-11-22T02:46:20Z",
+  "spec": ".kiro/specs/counterfactual-replay/",
+  "seed": 2026,
+  "profile": "valid",
+  "requested": 1000,
+  "executed": 1000,
+  "port": "canonical",
+  "stop_reason": "completed",
+  "duration_seconds": 223.5,
+  "min_free_mb_seen": 648,
+  "memory_pauses": [
+    {
+      "before_case": 100,
+      "waited_s": 5,
+      "free_mb_after": 825
+    }
+  ],
+  "hashes_sha256": {
+    "cobol/invoice.cob": "c8287b7e539f71c620ae9fb63372621e889b9087ce5e7b7be41ddb9eb6250183",
+    "cobol/invoice.exe": "b3575ef5cf3d7f94fe21d89ae3c01d554ef6e0780b2fa6f0390e2c1e8b7cda12",
+    "python/invoice.py": "8d8dc3322861697b025ca68b5f1b8b913f8084b6b781a43f490a82bc4abf39a3",
+    "fuzz/legacy_switches.py": "10b081f0b2bca3b4d6e633cf9e0342f595027c091676f30f8391ce5803cf83b8"
+  },
+  "cobc": "cobc (GnuCOBOL) 3.2.0",
+  "forensic_verdicts": {
+    "FAITHFUL": 909,
+    "APPROVED_DIVERGENCE": 91
+  },
+  "proof_counts": {
+    "NONE_NEEDED": 909,
+    "PROVEN": 91
+  },
+  "causal_rule_counts": {
+    "D5": 91
+  },
+  "detector_agreement": {
+    "detector_named_cause": 91
+  },
+  "accounting": {
+    "executed": 1000,
+    "classified": 1000,
+    "balanced": true,
+    "port_defects": 0,
+    "unresolved": 0
+  },
+  "cases": [
+    {
+      "index": 2,
+      "tags": [
+        "boundary_subtotal",
+        "boundary_subtotal",
+        "empty_customer_recovery"
+      ],
+      "comparison": "STRUCTURE",
+      "detected_rules": [
+        "D5"
+      ],
+      "proof": "PROVEN",
+      "causal_rules": [
+        "D5"
+      ],
+      "causal_switches": [
+        "STALE_FOOTER"
+      ],
+      "partial_prefix_agrees": null,
+      "verdict": "APPROVED_DIVERGENCE",
+      "reason": "Proven by counterfactual replay: re-creating only D5 inside the port reproduces the COBOL report byte for byte.",
+      "port_error": null
+    },
+    {
+      "index": 27,
+      "tags": [
+        "boundary_subtotal",
+        "boundary_subtotal",
+        "boundary_subtotal"
+      ],
+      "comparison": "STRUCTURE",
+      "detected_rules": [
+        "D5"
+      ],
+      "proof": "PROVEN",
+      "causal_rules": [
+        "D5"
+      ],
+      "causal_switches": [
+        "STALE_FOOTER"
+      ],
+      "partial_prefix_agrees": null,
+      "verdict": "APPROVED_DIVERGENCE",
+      "reason": "Proven by counterfactual replay: re-creating only D5 inside the port reproduces the COBOL report byte for byte.",
+      "port_error": null
+    },
+    {
+      "index": 31,
+      "tags": [
+        "boundary_subtotal"
+      ],
+      "comparison": "STRUCTURE",
+      "detected_rules": [
+        "D5"
+      ],
+      "proof": "PROVEN",
+      "causal_rules": [
+        "D5"
+      ],
+      "causal_switches": [
+        "STALE_FOOTER"
+      ],
+      "partial_prefix_agrees": null,
+      "verdict": "APPROVED_DIVERGENCE",
+      "reason": "Proven by counterfactual replay: re-creating only D5 inside the port reproduces the COBOL report byte for byte.",
+      "port_error": null
+    },
+    {
+      "index": 60,
+      "tags": [
+        "boundary_subtotal"
+      ],
+      "comparison": "STRUCTURE",
+      "detected_rules": [
+        "D5"
+      ],
+      "proof": "PROVEN",
+      "causal_rules": [
+        "D5"
+      ],
+      "causal_switches": [
+        "STALE_FOOTER"
+      ],
+      "partial_prefix_agrees": null,
+      "verdict": "APPROVED_DIVERGENCE",
+      "reason": "Proven by counterfactual replay: re-creating only D5 inside the port reproduces the COBOL report byte for byte.",
+      "port_error": null
+    },
+    {
+      "index": 80,
+      "tags": [
+        "boundary_subtotal",
+        "halfcent_disc",
+        "halfcent_disc"
+      ],
+      "comparison": "STRUCTURE",
+      "detected_rules": [
+        "D5"
+      ],
+      "proof": "PROVEN",
+      "causal_rules": [
+        "D5"
+      ],
+      "causal_switches": [
+        "STALE_FOOTER"
+      ],
+      "partial_prefix_agrees": null,
+      "verdict": "APPROVED_DIVERGENCE",
+      "reason": "Proven by counterfactual replay: re-creating only D5 inside the port reproduces the COBOL report byte for byte.",
+      "port_error": null
+    },
+    {
+      "index": 97,
+      "tags": [
+        "halfcent_tax",
+        "boundary_subtotal"
+      ],
+      "comparison": "STRUCTURE",
+      "detected_rules": [
+        "D5"
+      ],
+      "proof": "PROVEN",
+      "causal_rules": [
+        "D5"
+      ],
+      "causal_switches": [
+        "STALE_FOOTER"
+      ],
+      "partial_prefix_agrees": null,
+      "verdict": "APPROVED_DIVERGENCE",
+      "reason": "Proven by counterfactual replay: re-creating only D5 inside the port reproduces the COBOL report byte for byte.",
+      "port_error": null
+    },
+    {
+      "index": 106,
+      "tags": [
+        "boundary_subtotal",
+        "halfcent_disc",
+        "valid_random"
+      ],
+      "comparison": "STRUCTURE",
+      "detected_rules": [
+        "D5"
+      ],
+      "proof": "PROVEN",
+      "causal_rules": [
+        "D5"
+      ],
+      "causal_switches": [
+        "STALE_FOOTER"
+      ],
+      "partial_prefix_agrees": null,
+      "verdict": "APPROVED_DIVERGENCE",
+      "reason": "Proven by counterfactual replay: re-creating only D5 inside the port reproduces the COBOL report byte for byte.",
+      "port_error": null
+    },
+    {
+      "index": 109,
+      "tags": [
+        "boundary_subtotal",
+        "halfcent_disc",
+        "halfcent_disc"
+      ],
+      "comparison": "STRUCTURE",
+      "detected_rules": [
+        "D5"
+      ],
+      "proof": "PROVEN",
+      "causal_rules": [
+        "D5"
+      ],
+      "causal_switches": [
+        "STALE_FOOTER"
+      ],
+      "partial_prefix_agrees": null,
+      "verdict": "APPROVED_DIVERGENCE",
+      "reason": "Proven by counterfactual replay: re-creating only D5 inside the port reproduces the COBOL report byte for byte.",
+      "port_error": null
+    },
+    {
+      "index": 120,
+      "tags": [
+        "boundary_subtotal"
+      ],
+      "comparison": "STRUCTURE",
+      "detected_rules": [
+        "D5"
+      ],
+      "proof": "PROVEN",
+      "causal_rules": [
+        "D5"
+      ],
+      "causal_switches": [
+        "STALE_FOOTER"
+      ],
+      "partial_prefix_agrees": null,
+      "verdict": "APPROVED_DIVERGENCE",
+      "reason": "Proven by counterfactual replay: re-creating only D5 inside the port reproduces the COBOL report byte for byte.",
+      "port_error": null
+    },
+    {
+      "index": 125,
+      "tags": [
+        "valid_random",
+        "boundary_subtotal",
+        "halfcent_disc"
+      ],
+      "comparison": "STRUCTURE",
+      "detected_rules": [
+        "D5"
+      ],
+      "proof": "PROVEN",
+      "causal_rules": [
+        "D5"
+      ],
+      "causal_switches": [
+        "STALE_FOOTER"
+      ],
+      "partial_prefix_agrees": null,
+      "verdict": "APPROVED_DIVERGENCE",
+      "reason": "Proven by counterfactual replay: re-creating only D5 inside the port reproduces the COBOL report byte for byte.",
+      "port_error": null
+    },
+    {
+      "index": 126,
+      "tags": [
+        "boundary_subtotal"
+      ],
+      "comparison": "STRUCTURE",
+      "detected_rules": [
+        "D5"
+      ],
+      "proof": "PROVEN",
+      "causal_rules": [
+        "D5"
+      ],
+      "causal_switches": [
+        "STALE_FOOTER"
+      ],
+      "partial_prefix_agrees": null,
+      "verdict": "APPROVED_DIVERGENCE",
+      "reason": "Proven by counterfactual replay: re-creating only D5 inside the port reproduces the COBOL report byte for byte.",
+      "port_error": null
+    },
+    {
+      "index": 128,
+      "tags": [
+        "halfcent_disc",
+        "boundary_subtotal"
+      ],
+      "comparison": "STRUCTURE",
+      "detected_rules": [
+        "D5"
+      ],
+      "proof": "PROVEN",
+      "causal_rules": [
+        "D5"
+      ],
+      "causal_switches": [
+        "STALE_FOOTER"
+      ],
+      "partial_prefix_agrees": null,
+      "verdict": "APPROVED_DIVERGENCE",
+      "reason": "Proven by counterfactual replay: re-creating only D5 inside the port reproduces the COBOL report byte for byte.",
+      "port_error": null
+    },
+    {
+      "index": 129,
+      "tags": [
+        "boundary_subtotal",
+        "halfcent_disc",
+        "zero_qty"
+      ],
+      "comparison": "STRUCTURE",
+      "detected_rules": [
+        "D5"
+      ],
+      "proof": "PROVEN",
+      "causal_rules": [
+        "D5"
+      ],
+      "causal_switches": [
+        "STALE_FOOTER"
+      ],
+      "partial_prefix_agrees": null,
+      "verdict": "APPROVED_DIVERGENCE",
+      "reason": "Proven by counterfactual replay: re-creating only D5 inside the port reproduces the COBOL report byte for byte.",
+      "port_error": null
+    },
+    {
+      "index": 133,
+      "tags": [
+        "halfcent_disc",
+        "zero_qty",
+        "boundary_subtotal"
+      ],
+      "comparison": "STRUCTURE",
+      "detected_rules": [
+        "D5"
+      ],
+      "proof": "PROVEN",
+      "causal_rules": [
+        "D5"
+      ],
+      "causal_switches": [
+        "STALE_FOOTER"
+      ],
+      "partial_prefix_agrees": null,
+      "verdict": "APPROVED_DIVERGENCE",
+      "reason": "Proven by counterfactual replay: re-creating only D5 inside the port reproduces the COBOL report byte for byte.",
+      "port_error": null
+    },
+    {
+      "index": 134,
+      "tags": [
+        "boundary_subtotal",
+        "zero_qty"
+      ],
+      "comparison": "STRUCTURE",
+      "detected_rules": [
+        "D5"
+      ],
+      "proof": "PROVEN",
+      "causal_rules": [
+        "D5"
+      ],
+      "causal_switches": [
+        "STALE_FOOTER"
+      ],
+      "partial_prefix_agrees": null,
+      "verdict": "APPROVED_DIVERGENCE",
+      "reason": "Proven by counterfactual replay: re-creating only D5 inside the port reproduces the COBOL report byte for byte.",
+      "port_error": null
+    },
+    {
+      "index": 136,
+      "tags": [
+        "boundary_subtotal",
+        "halfcent_tax"
+      ],
+      "comparison": "STRUCTURE",
+      "detected_rules": [
+        "D5"
+      ],
+      "proof": "PROVEN",
+      "causal_rules": [
+        "D5"
+      ],
+      "causal_switches": [
+        "STALE_FOOTER"
+      ],
+      "partial_prefix_agrees": null,
+      "verdict": "APPROVED_DIVERGENCE",
+      "reason": "Proven by counterfactual replay: re-creating only D5 inside the port reproduces the COBOL report byte for byte.",
+      "port_error": null
+    },
+    {
+      "index": 152,
+      "tags": [
+        "halfcent_tax",
+        "boundary_subtotal"
+      ],
+      "comparison": "STRUCTURE",
+      "detected_rules": [
+        "D5"
+      ],
+      "proof": "PROVEN",
+      "causal_rules": [
+        "D5"
+      ],
+      "causal_switches": [
+        "STALE_FOOTER"
+      ],
+      "partial_prefix_agrees": null,
+      "verdict": "APPROVED_DIVERGENCE",
+      "reason": "Proven by counterfactual replay: re-creating only D5 inside the port reproduces the COBOL report byte for byte.",
+      "port_error": null
+    },
+    {
+      "index": 153,
+      "tags": [
+        "boundary_subtotal"
+      ],
+      "comparison": "STRUCTURE",
+      "detected_rules": [
+        "D5"
+      ],
+      "proof": "PROVEN",
+      "causal_rules": [
+        "D5"
+      ],
+      "causal_switches": [
+        "STALE_FOOTER"
+      ],
+      "partial_prefix_agrees": null,
+      "verdict": "APPROVED_DIVERGENCE",
+      "reason": "Proven by counterfactual replay: re-creating only D5 inside the port reproduces the COBOL report byte for byte.",
+      "port_error": null
+    },
+    {
+      "index": 165,
+      "tags": [
+        "boundary_subtotal",
+        "empty_customer_recovery",
+        "zero_qty"
+      ],
+      "comparison": "STRUCTURE",
+      "detected_rules": [
+        "D5"
+      ],
+      "proof": "PROVEN",
+      "causal_rules": [
+        "D5"
+      ],
+      "causal_switches": [
+        "STALE_FOOTER"
+      ],
+      "partial_prefix_agrees": null,
+      "verdict": "APPROVED_DIVERGENCE",
+      "reason": "Proven by counterfactual replay: re-creating only D5 inside the port reproduces the COBOL report byte for byte.",
+      "port_error": null
+    },
+    {
+      "index": 196,
+      "tags": [
+        "halfcent_tax",
+        "boundary_subtotal"
+      ],
+      "comparison": "STRUCTURE",
+      "detected_rules": [
+        "D5"
+      ],
+      "proof": "PROVEN",
+      "causal_rules": [
+        "D5"
+      ],
+      "causal_switches": [
+        "STALE_FOOTER"
+      ],
+      "partial_prefix_agrees": null,
+      "verdict": "APPROVED_DIVERGENCE",
+      "reason": "Proven by counterfactual replay: re-creating only D5 inside the port reproduces the COBOL report byte for byte.",
+      "port_error": null
+    },
+    {
+      "index": 221,
+      "tags": [
+        "valid_random",
+        "boundary_subtotal"
+      ],
+      "comparison": "STRUCTURE",
+      "detected_rules": [
+        "D5"
+      ],
+      "proof": "PROVEN",
+      "causal_rules": [
+        "D5"
+      ],
+      "causal_switches": [
+        "STALE_FOOTER"
+      ],
+      "partial_prefix_agrees": null,
+      "verdict": "APPROVED_DIVERGENCE",
+      "reason": "Proven by counterfactual replay: re-creating only D5 inside the port reproduces the COBOL report byte for byte.",
+      "port_error": null
+    },
+    {
+      "index": 227,
+      "tags": [
+        "boundary_subtotal"
+      ],
+      "comparison": "STRUCTURE",
+      "detected_rules": [
+        "D5"
+      ],
+      "proof": "PROVEN",
+      "causal_rules": [
+        "D5"
+      ],
+      "causal_switches": [
+        "STALE_FOOTER"
+      ],
+      "partial_prefix_agrees": null,
+      "verdict": "APPROVED_DIVERGENCE",
+      "reason": "Proven by counterfactual replay: re-creating only D5 inside the port reproduces the COBOL report byte for byte.",
+      "port_error": null
+    },
+    {
+      "index": 228,
+      "tags": [
+        "boundary_subtotal",
+        "valid_random"
+      ],
+      "comparison": "STRUCTURE",
+      "detected_rules": [
+        "D5"
+      ],
+      "proof": "PROVEN",
+      "causal_rules": [
+        "D5"
+      ],
+      "causal_switches": [
+        "STALE_FOOTER"
+      ],
+      "partial_prefix_agrees": null,
+      "verdict": "APPROVED_DIVERGENCE",
+      "reason": "Proven by counterfactual replay: re-creating only D5 inside the port reproduces the COBOL report byte for byte.",
+      "port_error": null
+    },
+    {
+      "index": 271,
+      "tags": [
+        "valid_random",
+        "halfcent_tax",
+        "boundary_subtotal"
+      ],
+      "comparison": "STRUCTURE",
+      "detected_rules": [
+        "D5"
+      ],
+      "proof": "PROVEN",
+      "causal_rules": [
+        "D5"
+      ],
+      "causal_switches": [
+        "STALE_FOOTER"
+      ],
+      "partial_prefix_agrees": null,
+      "verdict": "APPROVED_DIVERGENCE",
+      "reason": "Proven by counterfactual replay: re-creating only D5 inside the port reproduces the COBOL report byte for byte.",
+      "port_error": null
+    },
+    {
+      "index": 289,
+      "tags": [
+        "halfcent_tax",
+        "boundary_subtotal",
+        "boundary_subtotal"
+      ],
+      "comparison": "STRUCTURE",
+      "detected_rules": [
+        "D5"
+      ],
+      "proof": "PROVEN",
+      "causal_rules": [
+        "D5"
+      ],
+      "causal_switches": [
+        "STALE_FOOTER"
+      ],
+      "partial_prefix_agrees": null,
+      "verdict": "APPROVED_DIVERGENCE",
+      "reason": "Proven by counterfactual replay: re-creating only D5 inside the port reproduces the COBOL report byte for byte.",
+      "port_error": null
+    },
+    {
+      "index": 296,
+      "tags": [
+        "zero_qty",
+        "boundary_subtotal"
+      ],
+      "comparison": "STRUCTURE",
+      "detected_rules": [
+        "D5"
+      ],
+      "proof": "PROVEN",
+      "causal_rules": [
+        "D5"
+      ],
+      "causal_switches": [
+        "STALE_FOOTER"
+      ],
+      "partial_prefix_agrees": null,
+      "verdict": "APPROVED_DIVERGENCE",
+      "reason": "Proven by counterfactual replay: re-creating only D5 inside the port reproduces the COBOL report byte for byte.",
+      "port_error": null
+    },
+    {
+      "index": 298,
+      "tags": [
+        "boundary_subtotal"
+      ],
+      "comparison": "STRUCTURE",
+      "detected_rules": [
+        "D5"
+      ],
+      "proof": "PROVEN",
+      "causal_rules": [
+        "D5"
+      ],
+      "causal_switches": [
+        "STALE_FOOTER"
+      ],
+      "partial_prefix_agrees": null,
+      "verdict": "APPROVED_DIVERGENCE",
+      "reason": "Proven by counterfactual replay: re-creating only D5 inside the port reproduces the COBOL report byte for byte.",
+      "port_error": null
+    },
+    {
+      "index": 303,
+      "tags": [
+        "halfcent_tax",
+        "boundary_subtotal",
+        "halfcent_disc"
+      ],
+      "comparison": "STRUCTURE",
+      "detected_rules": [
+        "D5"
+      ],
+      "proof": "PROVEN",
+      "causal_rules": [
+        "D5"
+      ],
+      "causal_switches": [
+        "STALE_FOOTER"
+      ],
+      "partial_prefix_agrees": null,
+      "verdict": "APPROVED_DIVERGENCE",
+      "reason": "Proven by counterfactual replay: re-creating only D5 inside the port reproduces the COBOL report byte for byte.",
+      "port_error": null
+    },
+    {
+      "index": 309,
+      "tags": [
+        "halfcent_tax",
+        "halfcent_disc",
+        "boundary_subtotal"
+      ],
+      "comparison": "STRUCTURE",
+      "detected_rules": [
+        "D5"
+      ],
+      "proof": "PROVEN",
+      "causal_rules": [
+        "D5"
+      ],
+      "causal_switches": [
+        "STALE_FOOTER"
+      ],
+      "partial_prefix_agrees": null,
+      "verdict": "APPROVED_DIVERGENCE",
+      "reason": "Proven by counterfactual replay: re-creating only D5 inside the port reproduces the COBOL report byte for byte.",
+      "port_error": null
+    },
+    {
+      "index": 339,
+      "tags": [
+        "halfcent_tax",
+        "boundary_subtotal",
+        "valid_random"
+      ],
+      "comparison": "STRUCTURE",
+      "detected_rules": [
+        "D5"
+      ],
+      "proof": "PROVEN",
+      "causal_rules": [
+        "D5"
+      ],
+      "causal_switches": [
+        "STALE_FOOTER"
+      ],
+      "partial_prefix_agrees": null,
+      "verdict": "APPROVED_DIVERGENCE",
+      "reason": "Proven by counterfactual replay: re-creating only D5 inside the port reproduces the COBOL report byte for byte.",
+      "port_error": null
+    },
+    {
+      "index": 347,
+      "tags": [
+        "zero_price",
+        "boundary_subtotal"
+      ],
+      "comparison": "STRUCTURE",
+      "detected_rules": [
+        "D5"
+      ],
+      "proof": "PROVEN",
+      "causal_rules": [
+        "D5"
+      ],
+      "causal_switches": [
+        "STALE_FOOTER"
+      ],
+      "partial_prefix_agrees": null,
+      "verdict": "APPROVED_DIVERGENCE",
+      "reason": "Proven by counterfactual replay: re-creating only D5 inside the port reproduces the COBOL report byte for byte.",
+      "port_error": null
+    },
+    {
+      "index": 355,
+      "tags": [
+        "boundary_subtotal",
+        "valid_random",
+        "boundary_subtotal"
+      ],
+      "comparison": "STRUCTURE",
+      "detected_rules": [
+        "D5"
+      ],
+      "proof": "PROVEN",
+      "causal_rules": [
+        "D5"
+      ],
+      "causal_switches": [
+        "STALE_FOOTER"
+      ],
+      "partial_prefix_agrees": null,
+      "verdict": "APPROVED_DIVERGENCE",
+      "reason": "Proven by counterfactual replay: re-creating only D5 inside the port reproduces the COBOL report byte for byte.",
+      "port_error": null
+    },
+    {
+      "index": 365,
+      "tags": [
+        "boundary_subtotal",
+        "halfcent_tax"
+      ],
+      "comparison": "STRUCTURE",
+      "detected_rules": [
+        "D5"
+      ],
+      "proof": "PROVEN",
+      "causal_rules": [
+        "D5"
+      ],
+      "causal_switches": [
+        "STALE_FOOTER"
+      ],
+      "partial_prefix_agrees": null,
+      "verdict": "APPROVED_DIVERGENCE",
+      "reason": "Proven by counterfactual replay: re-creating only D5 inside the port reproduces the COBOL report byte for byte.",
+      "port_error": null
+    },
+    {
+      "index": 377,
+      "tags": [
+        "boundary_subtotal"
+      ],
+      "comparison": "STRUCTURE",
+      "detected_rules": [
+        "D5"
+      ],
+      "proof": "PROVEN",
+      "causal_rules": [
+        "D5"
+      ],
+      "causal_switches": [
+        "STALE_FOOTER"
+      ],
+      "partial_prefix_agrees": null,
+      "verdict": "APPROVED_DIVERGENCE",
+      "reason": "Proven by counterfactual replay: re-creating only D5 inside the port reproduces the COBOL report byte for byte.",
+      "port_error": null
+    },
+    {
+      "index": 385,
+      "tags": [
+        "halfcent_tax",
+        "boundary_subtotal"
+      ],
+      "comparison": "STRUCTURE",
+      "detected_rules": [
+        "D5"
+      ],
+      "proof": "PROVEN",
+      "causal_rules": [
+        "D5"
+      ],
+      "causal_switches": [
+        "STALE_FOOTER"
+      ],
+      "partial_prefix_agrees": null,
+      "verdict": "APPROVED_DIVERGENCE",
+      "reason": "Proven by counterfactual replay: re-creating only D5 inside the port reproduces the COBOL report byte for byte.",
+      "port_error": null
+    },
+    {
+      "index": 386,
+      "tags": [
+        "empty_customer_recovery",
+        "valid_random",
+        "boundary_subtotal"
+      ],
+      "comparison": "STRUCTURE",
+      "detected_rules": [
+        "D5"
+      ],
+      "proof": "PROVEN",
+      "causal_rules": [
+        "D5"
+      ],
+      "causal_switches": [
+        "STALE_FOOTER"
+      ],
+      "partial_prefix_agrees": null,
+      "verdict": "APPROVED_DIVERGENCE",
+      "reason": "Proven by counterfactual replay: re-creating only D5 inside the port reproduces the COBOL report byte for byte.",
+      "port_error": null
+    },
+    {
+      "index": 388,
+      "tags": [
+        "valid_random",
+        "boundary_subtotal"
+      ],
+      "comparison": "STRUCTURE",
+      "detected_rules": [
+        "D5"
+      ],
+      "proof": "PROVEN",
+      "causal_rules": [
+        "D5"
+      ],
+      "causal_switches": [
+        "STALE_FOOTER"
+      ],
+      "partial_prefix_agrees": null,
+      "verdict": "APPROVED_DIVERGENCE",
+      "reason": "Proven by counterfactual replay: re-creating only D5 inside the port reproduces the COBOL report byte for byte.",
+      "port_error": null
+    },
+    {
+      "index": 391,
+      "tags": [
+        "boundary_subtotal",
+        "valid_random"
+      ],
+      "comparison": "STRUCTURE",
+      "detected_rules": [
+        "D5"
+      ],
+      "proof": "PROVEN",
+      "causal_rules": [
+        "D5"
+      ],
+      "causal_switches": [
+        "STALE_FOOTER"
+      ],
+      "partial_prefix_agrees": null,
+      "verdict": "APPROVED_DIVERGENCE",
+      "reason": "Proven by counterfactual replay: re-creating only D5 inside the port reproduces the COBOL report byte for byte.",
+      "port_error": null
+    },
+    {
+      "index": 411,
+      "tags": [
+        "valid_random",
+        "boundary_subtotal"
+      ],
+      "comparison": "STRUCTURE",
+      "detected_rules": [
+        "D5"
+      ],
+      "proof": "PROVEN",
+      "causal_rules": [
+        "D5"
+      ],
+      "causal_switches": [
+        "STALE_FOOTER"
+      ],
+      "partial_prefix_agrees": null,
+      "verdict": "APPROVED_DIVERGENCE",
+      "reason": "Proven by counterfactual replay: re-creating only D5 inside the port reproduces the COBOL report byte for byte.",
+      "port_error": null
+    },
+    {
+      "index": 423,
+      "tags": [
+        "boundary_subtotal",
+        "valid_random"
+      ],
+      "comparison": "STRUCTURE",
+      "detected_rules": [
+        "D5"
+      ],
+      "proof": "PROVEN",
+      "causal_rules": [
+        "D5"
+      ],
+      "causal_switches": [
+        "STALE_FOOTER"
+      ],
+      "partial_prefix_agrees": null,
+      "verdict": "APPROVED_DIVERGENCE",
+      "reason": "Proven by counterfactual replay: re-creating only D5 inside the port reproduces the COBOL report byte for byte.",
+      "port_error": null
+    },
+    {
+      "index": 438,
+      "tags": [
+        "boundary_subtotal"
+      ],
+      "comparison": "STRUCTURE",
+      "detected_rules": [
+        "D5"
+      ],
+      "proof": "PROVEN",
+      "causal_rules": [
+        "D5"
+      ],
+      "causal_switches": [
+        "STALE_FOOTER"
+      ],
+      "partial_prefix_agrees": null,
+      "verdict": "APPROVED_DIVERGENCE",
+      "reason": "Proven by counterfactual replay: re-creating only D5 inside the port reproduces the COBOL report byte for byte.",
+      "port_error": null
+    },
+    {
+      "index": 442,
+      "tags": [
+        "valid_random",
+        "boundary_subtotal",
+        "halfcent_tax"
+      ],
+      "comparison": "STRUCTURE",
+      "detected_rules": [
+        "D5"
+      ],
+      "proof": "PROVEN",
+      "causal_rules": [
+        "D5"
+      ],
+      "causal_switches": [
+        "STALE_FOOTER"
+      ],
+      "partial_prefix_agrees": null,
+      "verdict": "APPROVED_DIVERGENCE",
+      "reason": "Proven by counterfactual replay: re-creating only D5 inside the port reproduces the COBOL report byte for byte.",
+      "port_error": null
+    },
+    {
+      "index": 444,
+      "tags": [
+        "zero_price",
+        "boundary_subtotal"
+      ],
+      "comparison": "STRUCTURE",
+      "detected_rules": [
+        "D5"
+      ],
+      "proof": "PROVEN",
+      "causal_rules": [
+        "D5"
+      ],
+      "causal_switches": [
+        "STALE_FOOTER"
+      ],
+      "partial_prefix_agrees": null,
+      "verdict": "APPROVED_DIVERGENCE",
+      "reason": "Proven by counterfactual replay: re-creating only D5 inside the port reproduces the COBOL report byte for byte.",
+      "port_error": null
+    },
+    {
+      "index": 446,
+      "tags": [
+        "boundary_subtotal",
+        "halfcent_tax",
+        "halfcent_disc"
+      ],
+      "comparison": "STRUCTURE",
+      "detected_rules": [
+        "D5"
+      ],
+      "proof": "PROVEN",
+      "causal_rules": [
+        "D5"
+      ],
+      "causal_switches": [
+        "STALE_FOOTER"
+      ],
+      "partial_prefix_agrees": null,
+      "verdict": "APPROVED_DIVERGENCE",
+      "reason": "Proven by counterfactual replay: re-creating only D5 inside the port reproduces the COBOL report byte for byte.",
+      "port_error": null
+    },
+    {
+      "index": 455,
+      "tags": [
+        "boundary_subtotal",
+        "halfcent_disc",
+        "zero_qty"
+      ],
+      "comparison": "STRUCTURE",
+      "detected_rules": [
+        "D5"
+      ],
+      "proof": "PROVEN",
+      "causal_rules": [
+        "D5"
+      ],
+      "causal_switches": [
+        "STALE_FOOTER"
+      ],
+      "partial_prefix_agrees": null,
+      "verdict": "APPROVED_DIVERGENCE",
+      "reason": "Proven by counterfactual replay: re-creating only D5 inside the port reproduces the COBOL report byte for byte.",
+      "port_error": null
+    },
+    {
+      "index": 467,
+      "tags": [
+        "boundary_subtotal",
+        "halfcent_disc",
+        "halfcent_disc"
+      ],
+      "comparison": "STRUCTURE",
+      "detected_rules": [
+        "D5"
+      ],
+      "proof": "PROVEN",
+      "causal_rules": [
+        "D5"
+      ],
+      "causal_switches": [
+        "STALE_FOOTER"
+      ],
+      "partial_prefix_agrees": null,
+      "verdict": "APPROVED_DIVERGENCE",
+      "reason": "Proven by counterfactual replay: re-creating only D5 inside the port reproduces the COBOL report byte for byte.",
+      "port_error": null
+    },
+    {
+      "index": 470,
+      "tags": [
+        "valid_random",
+        "boundary_subtotal"
+      ],
+      "comparison": "STRUCTURE",
+      "detected_rules": [
+        "D5"
+      ],
+      "proof": "PROVEN",
+      "causal_rules": [
+        "D5"
+      ],
+      "causal_switches": [
+        "STALE_FOOTER"
+      ],
+      "partial_prefix_agrees": null,
+      "verdict": "APPROVED_DIVERGENCE",
+      "reason": "Proven by counterfactual replay: re-creating only D5 inside the port reproduces the COBOL report byte for byte.",
+      "port_error": null
+    },
+    {
+      "index": 484,
+      "tags": [
+        "boundary_subtotal",
+        "zero_price"
+      ],
+      "comparison": "STRUCTURE",
+      "detected_rules": [
+        "D5"
+      ],
+      "proof": "PROVEN",
+      "causal_rules": [
+        "D5"
+      ],
+      "causal_switches": [
+        "STALE_FOOTER"
+      ],
+      "partial_prefix_agrees": null,
+      "verdict": "APPROVED_DIVERGENCE",
+      "reason": "Proven by counterfactual replay: re-creating only D5 inside the port reproduces the COBOL report byte for byte.",
+      "port_error": null
+    },
+    {
+      "index": 487,
+      "tags": [
+        "boundary_subtotal"
+      ],
+      "comparison": "STRUCTURE",
+      "detected_rules": [
+        "D5"
+      ],
+      "proof": "PROVEN",
+      "causal_rules": [
+        "D5"
+      ],
+      "causal_switches": [
+        "STALE_FOOTER"
+      ],
+      "partial_prefix_agrees": null,
+      "verdict": "APPROVED_DIVERGENCE",
+      "reason": "Proven by counterfactual replay: re-creating only D5 inside the port reproduces the COBOL report byte for byte.",
+      "port_error": null
+    },
+    {
+      "index": 502,
+      "tags": [
+        "valid_random",
+        "boundary_subtotal"
+      ],
+      "comparison": "STRUCTURE",
+      "detected_rules": [
+        "D5"
+      ],
+      "proof": "PROVEN",
+      "causal_rules": [
+        "D5"
+      ],
+      "causal_switches": [
+        "STALE_FOOTER"
+      ],
+      "partial_prefix_agrees": null,
+      "verdict": "APPROVED_DIVERGENCE",
+      "reason": "Proven by counterfactual replay: re-creating only D5 inside the port reproduces the COBOL report byte for byte.",
+      "port_error": null
+    },
+    {
+      "index": 509,
+      "tags": [
+        "valid_random",
+        "zero_qty",
+        "boundary_subtotal"
+      ],
+      "comparison": "STRUCTURE",
+      "detected_rules": [
+        "D5"
+      ],
+      "proof": "PROVEN",
+      "causal_rules": [
+        "D5"
+      ],
+      "causal_switches": [
+        "STALE_FOOTER"
+      ],
+      "partial_prefix_agrees": null,
+      "verdict": "APPROVED_DIVERGENCE",
+      "reason": "Proven by counterfactual replay: re-creating only D5 inside the port reproduces the COBOL report byte for byte.",
+      "port_error": null
+    },
+    {
+      "index": 511,
+      "tags": [
+        "valid_random",
+        "boundary_subtotal",
+        "halfcent_disc"
+      ],
+      "comparison": "STRUCTURE",
+      "detected_rules": [
+        "D5"
+      ],
+      "proof": "PROVEN",
+      "causal_rules": [
+        "D5"
+      ],
+      "causal_switches": [
+        "STALE_FOOTER"
+      ],
+      "partial_prefix_agrees": null,
+      "verdict": "APPROVED_DIVERGENCE",
+      "reason": "Proven by counterfactual replay: re-creating only D5 inside the port reproduces the COBOL report byte for byte.",
+      "port_error": null
+    },
+    {
+      "index": 517,
+      "tags": [
+        "zero_qty",
+        "boundary_subtotal"
+      ],
+      "comparison": "STRUCTURE",
+      "detected_rules": [
+        "D5"
+      ],
+      "proof": "PROVEN",
+      "causal_rules": [
+        "D5"
+      ],
+      "causal_switches": [
+        "STALE_FOOTER"
+      ],
+      "partial_prefix_agrees": null,
+      "verdict": "APPROVED_DIVERGENCE",
+      "reason": "Proven by counterfactual replay: re-creating only D5 inside the port reproduces the COBOL report byte for byte.",
+      "port_error": null
+    },
+    {
+      "index": 551,
+      "tags": [
+        "zero_qty",
+        "boundary_subtotal"
+      ],
+      "comparison": "STRUCTURE",
+      "detected_rules": [
+        "D5"
+      ],
+      "proof": "PROVEN",
+      "causal_rules": [
+        "D5"
+      ],
+      "causal_switches": [
+        "STALE_FOOTER"
+      ],
+      "partial_prefix_agrees": null,
+      "verdict": "APPROVED_DIVERGENCE",
+      "reason": "Proven by counterfactual replay: re-creating only D5 inside the port reproduces the COBOL report byte for byte.",
+      "port_error": null
+    },
+    {
+      "index": 558,
+      "tags": [
+        "boundary_subtotal",
+        "halfcent_disc"
+      ],
+      "comparison": "STRUCTURE",
+      "detected_rules": [
+        "D5"
+      ],
+      "proof": "PROVEN",
+      "causal_rules": [
+        "D5"
+      ],
+      "causal_switches": [
+        "STALE_FOOTER"
+      ],
+      "partial_prefix_agrees": null,
+      "verdict": "APPROVED_DIVERGENCE",
+      "reason": "Proven by counterfactual replay: re-creating only D5 inside the port reproduces the COBOL report byte for byte.",
+      "port_error": null
+    },
+    {
+      "index": 565,
+      "tags": [
+        "boundary_subtotal",
+        "valid_random",
+        "halfcent_disc"
+      ],
+      "comparison": "STRUCTURE",
+      "detected_rules": [
+        "D5"
+      ],
+      "proof": "PROVEN",
+      "causal_rules": [
+        "D5"
+      ],
+      "causal_switches": [
+        "STALE_FOOTER"
+      ],
+      "partial_prefix_agrees": null,
+      "verdict": "APPROVED_DIVERGENCE",
+      "reason": "Proven by counterfactual replay: re-creating only D5 inside the port reproduces the COBOL report byte for byte.",
+      "port_error": null
+    },
+    {
+      "index": 587,
+      "tags": [
+        "boundary_subtotal"
+      ],
+      "comparison": "STRUCTURE",
+      "detected_rules": [
+        "D5"
+      ],
+      "proof": "PROVEN",
+      "causal_rules": [
+        "D5"
+      ],
+      "causal_switches": [
+        "STALE_FOOTER"
+      ],
+      "partial_prefix_agrees": null,
+      "verdict": "APPROVED_DIVERGENCE",
+      "reason": "Proven by counterfactual replay: re-creating only D5 inside the port reproduces the COBOL report byte for byte.",
+      "port_error": null
+    },
+    {
+      "index": 605,
+      "tags": [
+        "boundary_subtotal"
+      ],
+      "comparison": "STRUCTURE",
+      "detected_rules": [
+        "D5"
+      ],
+      "proof": "PROVEN",
+      "causal_rules": [
+        "D5"
+      ],
+      "causal_switches": [
+        "STALE_FOOTER"
+      ],
+      "partial_prefix_agrees": null,
+      "verdict": "APPROVED_DIVERGENCE",
+      "reason": "Proven by counterfactual replay: re-creating only D5 inside the port reproduces the COBOL report byte for byte.",
+      "port_error": null
+    },
+    {
+      "index": 615,
+      "tags": [
+        "boundary_subtotal",
+        "halfcent_disc"
+      ],
+      "comparison": "STRUCTURE",
+      "detected_rules": [
+        "D5"
+      ],
+      "proof": "PROVEN",
+      "causal_rules": [
+        "D5"
+      ],
+      "causal_switches": [
+        "STALE_FOOTER"
+      ],
+      "partial_prefix_agrees": null,
+      "verdict": "APPROVED_DIVERGENCE",
+      "reason": "Proven by counterfactual replay: re-creating only D5 inside the port reproduces the COBOL report byte for byte.",
+      "port_error": null
+    },
+    {
+      "index": 616,
+      "tags": [
+        "valid_random",
+        "boundary_subtotal"
+      ],
+      "comparison": "STRUCTURE",
+      "detected_rules": [
+        "D5"
+      ],
+      "proof": "PROVEN",
+      "causal_rules": [
+        "D5"
+      ],
+      "causal_switches": [
+        "STALE_FOOTER"
+      ],
+      "partial_prefix_agrees": null,
+      "verdict": "APPROVED_DIVERGENCE",
+      "reason": "Proven by counterfactual replay: re-creating only D5 inside the port reproduces the COBOL report byte for byte.",
+      "port_error": null
+    },
+    {
+      "index": 632,
+      "tags": [
+        "boundary_subtotal",
+        "boundary_subtotal",
+        "valid_random"
+      ],
+      "comparison": "STRUCTURE",
+      "detected_rules": [
+        "D5"
+      ],
+      "proof": "PROVEN",
+      "causal_rules": [
+        "D5"
+      ],
+      "causal_switches": [
+        "STALE_FOOTER"
+      ],
+      "partial_prefix_agrees": null,
+      "verdict": "APPROVED_DIVERGENCE",
+      "reason": "Proven by counterfactual replay: re-creating only D5 inside the port reproduces the COBOL report byte for byte.",
+      "port_error": null
+    },
+    {
+      "index": 658,
+      "tags": [
+        "halfcent_disc",
+        "boundary_subtotal",
+        "boundary_subtotal"
+      ],
+      "comparison": "STRUCTURE",
+      "detected_rules": [
+        "D5"
+      ],
+      "proof": "PROVEN",
+      "causal_rules": [
+        "D5"
+      ],
+      "causal_switches": [
+        "STALE_FOOTER"
+      ],
+      "partial_prefix_agrees": null,
+      "verdict": "APPROVED_DIVERGENCE",
+      "reason": "Proven by counterfactual replay: re-creating only D5 inside the port reproduces the COBOL report byte for byte.",
+      "port_error": null
+    },
+    {
+      "index": 676,
+      "tags": [
+        "zero_qty",
+        "boundary_subtotal"
+      ],
+      "comparison": "STRUCTURE",
+      "detected_rules": [
+        "D5"
+      ],
+      "proof": "PROVEN",
+      "causal_rules": [
+        "D5"
+      ],
+      "causal_switches": [
+        "STALE_FOOTER"
+      ],
+      "partial_prefix_agrees": null,
+      "verdict": "APPROVED_DIVERGENCE",
+      "reason": "Proven by counterfactual replay: re-creating only D5 inside the port reproduces the COBOL report byte for byte.",
+      "port_error": null
+    },
+    {
+      "index": 690,
+      "tags": [
+        "valid_random",
+        "boundary_subtotal",
+        "halfcent_disc"
+      ],
+      "comparison": "STRUCTURE",
+      "detected_rules": [
+        "D5"
+      ],
+      "proof": "PROVEN",
+      "causal_rules": [
+        "D5"
+      ],
+      "causal_switches": [
+        "STALE_FOOTER"
+      ],
+      "partial_prefix_agrees": null,
+      "verdict": "APPROVED_DIVERGENCE",
+      "reason": "Proven by counterfactual replay: re-creating only D5 inside the port reproduces the COBOL report byte for byte.",
+      "port_error": null
+    },
+    {
+      "index": 712,
+      "tags": [
+        "boundary_subtotal"
+      ],
+      "comparison": "STRUCTURE",
+      "detected_rules": [
+        "D5"
+      ],
+      "proof": "PROVEN",
+      "causal_rules": [
+        "D5"
+      ],
+      "causal_switches": [
+        "STALE_FOOTER"
+      ],
+      "partial_prefix_agrees": null,
+      "verdict": "APPROVED_DIVERGENCE",
+      "reason": "Proven by counterfactual replay: re-creating only D5 inside the port reproduces the COBOL report byte for byte.",
+      "port_error": null
+    },
+    {
+      "index": 739,
+      "tags": [
+        "boundary_subtotal",
+        "empty_customer_recovery",
+        "valid_random"
+      ],
+      "comparison": "STRUCTURE",
+      "detected_rules": [
+        "D5"
+      ],
+      "proof": "PROVEN",
+      "causal_rules": [
+        "D5"
+      ],
+      "causal_switches": [
+        "STALE_FOOTER"
+      ],
+      "partial_prefix_agrees": null,
+      "verdict": "APPROVED_DIVERGENCE",
+      "reason": "Proven by counterfactual replay: re-creating only D5 inside the port reproduces the COBOL report byte for byte.",
+      "port_error": null
+    },
+    {
+      "index": 751,
+      "tags": [
+        "boundary_subtotal",
+        "zero_qty",
+        "halfcent_tax"
+      ],
+      "comparison": "STRUCTURE",
+      "detected_rules": [
+        "D5"
+      ],
+      "proof": "PROVEN",
+      "causal_rules": [
+        "D5"
+      ],
+      "causal_switches": [
+        "STALE_FOOTER"
+      ],
+      "partial_prefix_agrees": null,
+      "verdict": "APPROVED_DIVERGENCE",
+      "reason": "Proven by counterfactual replay: re-creating only D5 inside the port reproduces the COBOL report byte for byte.",
+      "port_error": null
+    },
+    {
+      "index": 762,
+      "tags": [
+        "boundary_subtotal"
+      ],
+      "comparison": "STRUCTURE",
+      "detected_rules": [
+        "D5"
+      ],
+      "proof": "PROVEN",
+      "causal_rules": [
+        "D5"
+      ],
+      "causal_switches": [
+        "STALE_FOOTER"
+      ],
+      "partial_prefix_agrees": null,
+      "verdict": "APPROVED_DIVERGENCE",
+      "reason": "Proven by counterfactual replay: re-creating only D5 inside the port reproduces the COBOL report byte for byte.",
+      "port_error": null
+    },
+    {
+      "index": 778,
+      "tags": [
+        "boundary_subtotal",
+        "valid_random",
+        "valid_random"
+      ],
+      "comparison": "STRUCTURE",
+      "detected_rules": [
+        "D5"
+      ],
+      "proof": "PROVEN",
+      "causal_rules": [
+        "D5"
+      ],
+      "causal_switches": [
+        "STALE_FOOTER"
+      ],
+      "partial_prefix_agrees": null,
+      "verdict": "APPROVED_DIVERGENCE",
+      "reason": "Proven by counterfactual replay: re-creating only D5 inside the port reproduces the COBOL report byte for byte.",
+      "port_error": null
+    },
+    {
+      "index": 780,
+      "tags": [
+        "boundary_subtotal"
+      ],
+      "comparison": "STRUCTURE",
+      "detected_rules": [
+        "D5"
+      ],
+      "proof": "PROVEN",
+      "causal_rules": [
+        "D5"
+      ],
+      "causal_switches": [
+        "STALE_FOOTER"
+      ],
+      "partial_prefix_agrees": null,
+      "verdict": "APPROVED_DIVERGENCE",
+      "reason": "Proven by counterfactual replay: re-creating only D5 inside the port reproduces the COBOL report byte for byte.",
+      "port_error": null
+    },
+    {
+      "index": 803,
+      "tags": [
+        "valid_random",
+        "boundary_subtotal",
+        "halfcent_disc"
+      ],
+      "comparison": "STRUCTURE",
+      "detected_rules": [
+        "D5"
+      ],
+      "proof": "PROVEN",
+      "causal_rules": [
+        "D5"
+      ],
+      "causal_switches": [
+        "STALE_FOOTER"
+      ],
+      "partial_prefix_agrees": null,
+      "verdict": "APPROVED_DIVERGENCE",
+      "reason": "Proven by counterfactual replay: re-creating only D5 inside the port reproduces the COBOL report byte for byte.",
+      "port_error": null
+    },
+    {
+      "index": 814,
+      "tags": [
+        "boundary_subtotal",
+        "valid_random"
+      ],
+      "comparison": "STRUCTURE",
+      "detected_rules": [
+        "D5"
+      ],
+      "proof": "PROVEN",
+      "causal_rules": [
+        "D5"
+      ],
+      "causal_switches": [
+        "STALE_FOOTER"
+      ],
+      "partial_prefix_agrees": null,
+      "verdict": "APPROVED_DIVERGENCE",
+      "reason": "Proven by counterfactual replay: re-creating only D5 inside the port reproduces the COBOL report byte for byte.",
+      "port_error": null
+    },
+    {
+      "index": 819,
+      "tags": [
+        "boundary_subtotal",
+        "halfcent_disc"
+      ],
+      "comparison": "STRUCTURE",
+      "detected_rules": [
+        "D5"
+      ],
+      "proof": "PROVEN",
+      "causal_rules": [
+        "D5"
+      ],
+      "causal_switches": [
+        "STALE_FOOTER"
+      ],
+      "partial_prefix_agrees": null,
+      "verdict": "APPROVED_DIVERGENCE",
+      "reason": "Proven by counterfactual replay: re-creating only D5 inside the port reproduces the COBOL report byte for byte.",
+      "port_error": null
+    },
+    {
+      "index": 826,
+      "tags": [
+        "halfcent_tax",
+        "boundary_subtotal",
+        "valid_random"
+      ],
+      "comparison": "STRUCTURE",
+      "detected_rules": [
+        "D5"
+      ],
+      "proof": "PROVEN",
+      "causal_rules": [
+        "D5"
+      ],
+      "causal_switches": [
+        "STALE_FOOTER"
+      ],
+      "partial_prefix_agrees": null,
+      "verdict": "APPROVED_DIVERGENCE",
+      "reason": "Proven by counterfactual replay: re-creating only D5 inside the port reproduces the COBOL report byte for byte.",
+      "port_error": null
+    },
+    {
+      "index": 829,
+      "tags": [
+        "halfcent_tax",
+        "halfcent_disc",
+        "boundary_subtotal"
+      ],
+      "comparison": "STRUCTURE",
+      "detected_rules": [
+        "D5"
+      ],
+      "proof": "PROVEN",
+      "causal_rules": [
+        "D5"
+      ],
+      "causal_switches": [
+        "STALE_FOOTER"
+      ],
+      "partial_prefix_agrees": null,
+      "verdict": "APPROVED_DIVERGENCE",
+      "reason": "Proven by counterfactual replay: re-creating only D5 inside the port reproduces the COBOL report byte for byte.",
+      "port_error": null
+    },
+    {
+      "index": 830,
+      "tags": [
+        "boundary_subtotal",
+        "zero_qty",
+        "empty_customer_recovery"
+      ],
+      "comparison": "STRUCTURE",
+      "detected_rules": [
+        "D5"
+      ],
+      "proof": "PROVEN",
+      "causal_rules": [
+        "D5"
+      ],
+      "causal_switches": [
+        "STALE_FOOTER"
+      ],
+      "partial_prefix_agrees": null,
+      "verdict": "APPROVED_DIVERGENCE",
+      "reason": "Proven by counterfactual replay: re-creating only D5 inside the port reproduces the COBOL report byte for byte.",
+      "port_error": null
+    },
+    {
+      "index": 840,
+      "tags": [
+        "valid_random",
+        "boundary_subtotal"
+      ],
+      "comparison": "STRUCTURE",
+      "detected_rules": [
+        "D5"
+      ],
+      "proof": "PROVEN",
+      "causal_rules": [
+        "D5"
+      ],
+      "causal_switches": [
+        "STALE_FOOTER"
+      ],
+      "partial_prefix_agrees": null,
+      "verdict": "APPROVED_DIVERGENCE",
+      "reason": "Proven by counterfactual replay: re-creating only D5 inside the port reproduces the COBOL report byte for byte.",
+      "port_error": null
+    },
+    {
+      "index": 849,
+      "tags": [
+        "boundary_subtotal",
+        "zero_qty",
+        "valid_random"
+      ],
+      "comparison": "STRUCTURE",
+      "detected_rules": [
+        "D5"
+      ],
+      "proof": "PROVEN",
+      "causal_rules": [
+        "D5"
+      ],
+      "causal_switches": [
+        "STALE_FOOTER"
+      ],
+      "partial_prefix_agrees": null,
+      "verdict": "APPROVED_DIVERGENCE",
+      "reason": "Proven by counterfactual replay: re-creating only D5 inside the port reproduces the COBOL report byte for byte.",
+      "port_error": null
+    },
+    {
+      "index": 868,
+      "tags": [
+        "boundary_subtotal"
+      ],
+      "comparison": "STRUCTURE",
+      "detected_rules": [
+        "D5"
+      ],
+      "proof": "PROVEN",
+      "causal_rules": [
+        "D5"
+      ],
+      "causal_switches": [
+        "STALE_FOOTER"
+      ],
+      "partial_prefix_agrees": null,
+      "verdict": "APPROVED_DIVERGENCE",
+      "reason": "Proven by counterfactual replay: re-creating only D5 inside the port reproduces the COBOL report byte for byte.",
+      "port_error": null
+    },
+    {
+      "index": 878,
+      "tags": [
+        "boundary_subtotal"
+      ],
+      "comparison": "STRUCTURE",
+      "detected_rules": [
+        "D5"
+      ],
+      "proof": "PROVEN",
+      "causal_rules": [
+        "D5"
+      ],
+      "causal_switches": [
+        "STALE_FOOTER"
+      ],
+      "partial_prefix_agrees": null,
+      "verdict": "APPROVED_DIVERGENCE",
+      "reason": "Proven by counterfactual replay: re-creating only D5 inside the port reproduces the COBOL report byte for byte.",
+      "port_error": null
+    },
+    {
+      "index": 897,
+      "tags": [
+        "zero_price",
+        "boundary_subtotal"
+      ],
+      "comparison": "STRUCTURE",
+      "detected_rules": [
+        "D5"
+      ],
+      "proof": "PROVEN",
+      "causal_rules": [
+        "D5"
+      ],
+      "causal_switches": [
+        "STALE_FOOTER"
+      ],
+      "partial_prefix_agrees": null,
+      "verdict": "APPROVED_DIVERGENCE",
+      "reason": "Proven by counterfactual replay: re-creating only D5 inside the port reproduces the COBOL report byte for byte.",
+      "port_error": null
+    },
+    {
+      "index": 908,
+      "tags": [
+        "boundary_subtotal",
+        "boundary_subtotal",
+        "halfcent_tax"
+      ],
+      "comparison": "STRUCTURE",
+      "detected_rules": [
+        "D5"
+      ],
+      "proof": "PROVEN",
+      "causal_rules": [
+        "D5"
+      ],
+      "causal_switches": [
+        "STALE_FOOTER"
+      ],
+      "partial_prefix_agrees": null,
+      "verdict": "APPROVED_DIVERGENCE",
+      "reason": "Proven by counterfactual replay: re-creating only D5 inside the port reproduces the COBOL report byte for byte.",
+      "port_error": null
+    },
+    {
+      "index": 909,
+      "tags": [
+        "halfcent_tax",
+        "boundary_subtotal"
+      ],
+      "comparison": "STRUCTURE",
+      "detected_rules": [
+        "D5"
+      ],
+      "proof": "PROVEN",
+      "causal_rules": [
+        "D5"
+      ],
+      "causal_switches": [
+        "STALE_FOOTER"
+      ],
+      "partial_prefix_agrees": null,
+      "verdict": "APPROVED_DIVERGENCE",
+      "reason": "Proven by counterfactual replay: re-creating only D5 inside the port reproduces the COBOL report byte for byte.",
+      "port_error": null
+    },
+    {
+      "index": 916,
+      "tags": [
+        "boundary_subtotal",
+        "halfcent_tax"
+      ],
+      "comparison": "STRUCTURE",
+      "detected_rules": [
+        "D5"
+      ],
+      "proof": "PROVEN",
+      "causal_rules": [
+        "D5"
+      ],
+      "causal_switches": [
+        "STALE_FOOTER"
+      ],
+      "partial_prefix_agrees": null,
+      "verdict": "APPROVED_DIVERGENCE",
+      "reason": "Proven by counterfactual replay: re-creating only D5 inside the port reproduces the COBOL report byte for byte.",
+      "port_error": null
+    },
+    {
+      "index": 922,
+      "tags": [
+        "valid_random",
+        "boundary_subtotal",
+        "valid_random"
+      ],
+      "comparison": "STRUCTURE",
+      "detected_rules": [
+        "D5"
+      ],
+      "proof": "PROVEN",
+      "causal_rules": [
+        "D5"
+      ],
+      "causal_switches": [
+        "STALE_FOOTER"
+      ],
+      "partial_prefix_agrees": null,
+      "verdict": "APPROVED_DIVERGENCE",
+      "reason": "Proven by counterfactual replay: re-creating only D5 inside the port reproduces the COBOL report byte for byte.",
+      "port_error": null
+    },
+    {
+      "index": 938,
+      "tags": [
+        "boundary_subtotal",
+        "halfcent_tax"
+      ],
+      "comparison": "STRUCTURE",
+      "detected_rules": [
+        "D5"
+      ],
+      "proof": "PROVEN",
+      "causal_rules": [
+        "D5"
+      ],
+      "causal_switches": [
+        "STALE_FOOTER"
+      ],
+      "partial_prefix_agrees": null,
+      "verdict": "APPROVED_DIVERGENCE",
+      "reason": "Proven by counterfactual replay: re-creating only D5 inside the port reproduces the COBOL report byte for byte.",
+      "port_error": null
+    },
+    {
+      "index": 943,
+      "tags": [
+        "halfcent_tax",
+        "boundary_subtotal",
+        "valid_random"
+      ],
+      "comparison": "STRUCTURE",
+      "detected_rules": [
+        "D5"
+      ],
+      "proof": "PROVEN",
+      "causal_rules": [
+        "D5"
+      ],
+      "causal_switches": [
+        "STALE_FOOTER"
+      ],
+      "partial_prefix_agrees": null,
+      "verdict": "APPROVED_DIVERGENCE",
+      "reason": "Proven by counterfactual replay: re-creating only D5 inside the port reproduces the COBOL report byte for byte.",
+      "port_error": null
+    },
+    {
+      "index": 944,
+      "tags": [
+        "boundary_subtotal",
+        "halfcent_tax",
+        "halfcent_disc"
+      ],
+      "comparison": "STRUCTURE",
+      "detected_rules": [
+        "D5"
+      ],
+      "proof": "PROVEN",
+      "causal_rules": [
+        "D5"
+      ],
+      "causal_switches": [
+        "STALE_FOOTER"
+      ],
+      "partial_prefix_agrees": null,
+      "verdict": "APPROVED_DIVERGENCE",
+      "reason": "Proven by counterfactual replay: re-creating only D5 inside the port reproduces the COBOL report byte for byte.",
+      "port_error": null
+    },
+    {
+      "index": 950,
+      "tags": [
+        "empty_customer_recovery",
+        "boundary_subtotal",
+        "valid_random"
+      ],
+      "comparison": "STRUCTURE",
+      "detected_rules": [
+        "D5"
+      ],
+      "proof": "PROVEN",
+      "causal_rules": [
+        "D5"
+      ],
+      "causal_switches": [
+        "STALE_FOOTER"
+      ],
+      "partial_prefix_agrees": null,
+      "verdict": "APPROVED_DIVERGENCE",
+      "reason": "Proven by counterfactual replay: re-creating only D5 inside the port reproduces the COBOL report byte for byte.",
+      "port_error": null
+    },
+    {
+      "index": 988,
+      "tags": [
+        "boundary_subtotal",
+        "empty_customer_recovery",
+        "halfcent_disc"
+      ],
+      "comparison": "STRUCTURE",
+      "detected_rules": [
+        "D5"
+      ],
+      "proof": "PROVEN",
+      "causal_rules": [
+        "D5"
+      ],
+      "causal_switches": [
+        "STALE_FOOTER"
+      ],
+      "partial_prefix_agrees": null,
+      "verdict": "APPROVED_DIVERGENCE",
+      "reason": "Proven by counterfactual replay: re-creating only D5 inside the port reproduces the COBOL report byte for byte.",
+      "port_error": null
+    },
+    {
+      "index": 999,
+      "tags": [
+        "zero_price",
+        "boundary_subtotal"
+      ],
+      "comparison": "STRUCTURE",
+      "detected_rules": [
+        "D5"
+      ],
+      "proof": "PROVEN",
+      "causal_rules": [
+        "D5"
+      ],
+      "causal_switches": [
+        "STALE_FOOTER"
+      ],
+      "partial_prefix_agrees": null,
+      "verdict": "APPROVED_DIVERGENCE",
+      "reason": "Proven by counterfactual replay: re-creating only D5 inside the port reproduces the COBOL report byte for byte.",
+      "port_error": null
+    }
+  ],
+  "reproduce": "python scripts\\counterfactual_audit.py --profile valid --count 1000 --seed 2026"
+}

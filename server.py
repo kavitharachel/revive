@@ -8,6 +8,8 @@ Binds to 127.0.0.1 ONLY. Exposes:
   POST /api/compare → Run real COBOL + Python on submitted invoice, return diff
   POST /api/trace   → LIVE: raw 80-col records -> field-level diff + rule explanations
   POST /api/demo    → LIVE: signature demonstration (fuzz/demo.py), bounded
+  POST /api/casefile → LIVE: Forensic Case File (three-way verdict + counterfactual proof)
+  GET  /api/ports    → ports a case file can test: canonical + catalogue mutant ids
   GET  /api/evidence        → REPLAY: summary of saved evidence files + live hashes
   GET  /api/counterexamples → REPLAY: saved counterexample list
   GET  /api/counterexample?file=NAME.dat → REPLAY: one saved counterexample
@@ -65,6 +67,7 @@ CX_DIR = os.path.join(EVIDENCE_DIR, 'counterexamples')
 CX_NAME = re.compile(r'^[A-Za-z0-9_.-]{1,120}\.dat$')
 LOCAL_ORIGIN = re.compile(r'^http://(127\.0\.0\.1|localhost)(:\d{1,5})?$')
 _DEMO_LOCK = threading.Lock()
+_CASE_LOCK = threading.Lock()
 
 if ROOT not in sys.path:
     sys.path.insert(0, ROOT)
@@ -359,9 +362,14 @@ def _load_json(path: str) -> dict | None:
         return None
 
 
+def _select(paths: list[str], require=None) -> str | None:
+    """Pick the best evidence file by content, never mtime (B1; fuzz/evidence_select.py)."""
+    from fuzz.evidence_select import select
+    return select(paths, _sha(os.path.join(PYTHON_DIR, 'invoice.py')), require)[0]
+
+
 def _latest(pattern: str) -> str | None:
-    files = sorted(glob.glob(os.path.join(EVIDENCE_DIR, pattern)), key=os.path.getmtime)
-    return files[-1] if files else None
+    return _select(glob.glob(os.path.join(EVIDENCE_DIR, pattern)))
 
 
 def evidence_summary() -> dict:
@@ -392,8 +400,31 @@ def evidence_summary() -> dict:
                             for m in d.get('mutants', [])],
                 'reproduce': d.get('reproduce')}
 
-    muts = [p for p in sorted(glob.glob(os.path.join(EVIDENCE_DIR, 'mutations-*.json')), key=os.path.getmtime)
-            if (_load_json(p) or {}).get('stop_reason') == 'completed']
+    def cf_brief(path):
+        d = _load_json(path) if path else None
+        if not d or d.get('port') != 'canonical':
+            return None
+        return {'file': os.path.relpath(path, ROOT), 'executed': d.get('executed'),
+                'forensic_verdicts': d.get('forensic_verdicts'), 'proof_counts': d.get('proof_counts'),
+                'causal_rule_counts': d.get('causal_rule_counts'), 'detector_agreement': d.get('detector_agreement'),
+                'accounting': d.get('accounting'), 'stop_reason': d.get('stop_reason'),
+                'invoice_py_sha256': (d.get('hashes_sha256') or {}).get('python/invoice.py'),
+                'reproduce': d.get('reproduce')}
+
+    def nc_brief(path):
+        d = _load_json(path) if path else None
+        if not d:
+            return None
+        return {'file': os.path.relpath(path, ROOT), 'summary': d.get('summary'), 'count': d.get('count'),
+                'stop_reason': d.get('stop_reason'),
+                'invoice_py_sha256': (d.get('hashes_sha256') or {}).get('python/invoice.py'),
+                'mutants': [{k: m.get(k) for k in ('id', 'name', 'verdicts', 'port_defect_cases',
+                                                   'hidden_by_input_rules', 'caught', 'expected_equivalent')}
+                            for m in d.get('mutants', [])],
+                'reproduce': d.get('reproduce')}
+
+    mut_path = _select(glob.glob(os.path.join(EVIDENCE_DIR, 'mutations-*.json')),
+                       require=lambda d: d.get('stop_reason') == 'completed')
     report = _load_json(os.path.join(EVIDENCE_DIR, 'report.json'))
     return {
         'mode': 'REPLAY',
@@ -401,7 +432,10 @@ def evidence_summary() -> dict:
                 'Nothing here was executed by this request except the SHA-256 hashes.',
         'fuzz_valid': fuzz_brief(_latest('fuzz-valid-s*-n1000-*.json')),
         'fuzz_adversarial': fuzz_brief(_latest('fuzz-adversarial-s*-n1000-*.json')),
-        'mutations': mut_brief(muts[-1] if muts else None),
+        'mutations': mut_brief(mut_path),
+        'counterfactual_valid': cf_brief(_latest('counterfactual-valid-s*-n1000*.json')),
+        'counterfactual_adversarial': cf_brief(_latest('counterfactual-adversarial-s*-n1000*.json')),
+        'counterfactual_negative_control': nc_brief(_latest('counterfactual-negative-control-*.json')),
         'demo': _load_json(_latest('demo-signature-*.json')) if _latest('demo-signature-*.json') else None,
         'report': {k: report.get(k) for k in ('generated_at', 'gates', 'tests')} if report else None,
         'rules': RULES,
@@ -513,13 +547,17 @@ class SeanceHandler(BaseHTTPRequestHandler):
                 'status':  'ok',
                 'cobol':   cobol_available(),
                 'python':  python_available(),
-                'version': 'REVIVE 1.1 · Kiroween 2026',
-                'features': ['compare', 'trace', 'demo', 'evidence', 'counterexamples'],
+                'version': 'REVIVE 1.2 · Kiroween 2026',
+                'features': ['compare', 'trace', 'demo', 'evidence', 'counterexamples', 'casefile'],
             })
         elif url.path == '/api/evidence':
             self._send_json(200, evidence_summary())
         elif url.path == '/api/counterexamples':
             self._send_json(200, list_counterexamples())
+        elif url.path == '/api/ports':
+            from mutations.catalog import MUTANTS
+            self._send_json(200, {'ports': [{'id': 'canonical', 'name': 'python/invoice.py (canonical port)'}]
+                                  + [{'id': m['id'], 'name': f"{m['id']}: {m['name']} (seeded flaw)"} for m in MUTANTS]})
         elif url.path == '/api/counterexample':
             name = (parse_qs(url.query).get('file') or [''])[0]
             body, err = load_counterexample(name)
@@ -547,6 +585,14 @@ class SeanceHandler(BaseHTTPRequestHandler):
     def do_POST(self):
         path = urlparse(self.path).path
         if not self._origin_ok():
+            # Drain a small body first. Closing with unread bytes makes Windows
+            # reset the socket, so the client may never see the 403.
+            try:
+                length = int(self.headers.get('Content-Length', 0))
+            except ValueError:
+                length = 0
+            if 0 < length <= MAX_REQUEST_BYTES:
+                self.rfile.read(length)
             self._send_json(403, {'error': 'cross-origin request refused'})
             return
         if path == '/api/trace':
@@ -561,6 +607,32 @@ class SeanceHandler(BaseHTTPRequestHandler):
                 self._send_json(200, trace_records(records))
             except Exception as e:  # noqa: BLE001
                 self._send_json(500, {'error': f'trace failed: {type(e).__name__}: {e}'})
+            return
+        if path == '/api/casefile':
+            data, sent = self._read_json()
+            if sent:
+                return
+            records, err = validate_records(data)
+            port = data.get('port', 'canonical') if isinstance(data, dict) else 'canonical'
+            label = data.get('label') if isinstance(data, dict) else None
+            from fuzz.shadow_worker import valid_port
+            if not err and not valid_port(port):
+                err = 'port must be "canonical" or a catalogue mutant id (M1-M21)'
+            if not err and label is not None and not (isinstance(label, str) and CX_NAME.match(label)):
+                label = None
+            if err:
+                self._send_json(400, {'error': err})
+                return
+            if not _CASE_LOCK.acquire(blocking=False):
+                self._send_json(409, {'error': 'a case file is already running'})
+                return
+            try:
+                from fuzz.casefile import build_case_file
+                self._send_json(200, build_case_file(records, port, label))
+            except Exception as e:  # noqa: BLE001
+                self._send_json(500, {'error': f'case file failed: {type(e).__name__}: {e}'})
+            finally:
+                _CASE_LOCK.release()
             return
         if path == '/api/demo':
             data, sent = self._read_json()
@@ -641,5 +713,7 @@ def main(port: int = 7878) -> None:
 
 
 if __name__ == '__main__':
+    from fuzz.console import utf8_console
+    utf8_console()
     port = int(sys.argv[1]) if len(sys.argv) > 1 else 7878
     main(port)
