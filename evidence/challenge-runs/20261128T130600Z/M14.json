@@ -1,0 +1,61 @@
+{
+  "port": "M14",
+  "kind": "regression",
+  "equivalent": false,
+  "title": "M14: Grand total overwritten instead of accumulated",
+  "expected": "PORT_DEFECT",
+  "verdict": "PORT_DEFECT",
+  "outcome": "CORRECT (regression caught)",
+  "golden": {
+    "basic": false
+  },
+  "golden_all_pass": false,
+  "cases_run": 1,
+  "by_strategy": {
+    "golden": 1
+  },
+  "cobol_runs": 47,
+  "discrepancies_found": 1,
+  "stop_reason": "found a discrepancy that no declared correction covers",
+  "first_found_by": "golden",
+  "first_found_at_case": 1,
+  "shrink": {
+    "from_records": 9,
+    "to_records": 5,
+    "oracle_runs": 46
+  },
+  "cases": [
+    {
+      "strategy": "golden",
+      "found_at_case": 1,
+      "verdict": "PORT_DEFECT",
+      "verdict_reason": "The outputs differ and no approved COBOL behaviour reproduces the COBOL report. Rules present in the input do not explain it.",
+      "ledger_rules_input": [],
+      "shrink": {
+        "from_records": 9,
+        "to_records": 5,
+        "oracle_runs": 46
+      },
+      "money": [
+        {
+          "cobol_line": 29,
+          "port_line": 29,
+          "field": "grand_total",
+          "cobol": "      0.03",
+          "port": "      0.01",
+          "delta_port_minus_cobol": "-0.02"
+        }
+      ],
+      "minimal_records": [
+        "H000002CUSTOMER                      0200000000                                 ",
+        "IITEM                000100000001                                               ",
+        "IITEM                000100000001                                               ",
+        "H000003CUSTOMER                      0100010001                                 ",
+        "IITEM                000100000001                                               "
+      ]
+    }
+  ],
+  "seconds": 2.8,
+  "free_mb_after": 880,
+  "finished_utc": "2026-11-28T13:06:57Z"
+}

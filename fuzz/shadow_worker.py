@@ -3,8 +3,8 @@ Isolated runner for the port and its legacy shadows.
 
 Spec: .kiro/specs/counterfactual-replay/ (requirements 2.1-2.3).
 
-Run only through run_variants() below, which starts
-    python -I fuzz/shadow_worker.py
+Run only through run_variants() below, which starts the shared isolated worker
+    python -I engine/shadow_worker.py   (pair cobol-python)
 (isolated mode: no PYTHONPATH, no user site, script dir not trusted for
 imports) with a timeout. The worker:
   * accepts only a port id (canonical or a catalogue mutant id) and switch ids
@@ -14,11 +14,7 @@ imports) with a timeout. The worker:
 """
 from __future__ import annotations
 
-import json
 import os
-import subprocess
-import sys
-import types
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..'))
 INVOICE_PY = os.path.join(ROOT, 'python', 'invoice.py')
@@ -29,33 +25,21 @@ FIX_PREFIX = 'FIX-'
 
 
 def refusal_switches() -> frozenset:
-    """Switches that re-create a COBOL behaviour whose ledger decision is REFUSE_INPUT (D7/D8).
-    The declared port behaviour there is to REFUSE the record, so no approved release copies it."""
+    """Switches re-creating a REFUSE_INPUT behaviour (D7/D8): never built into an approved release."""
+    from engine.challenge import refusal_switches as _rs
     from fuzz.ledger import load
-    led = load()
-    return frozenset(sw for sw, rules in led['by_switch'].items()
-                     if all(led['by_rule'][r]['decision'] == 'REFUSE_INPUT' for r in rules))
+    return _rs(load())
 
 
 def fix_base_switches(port: str) -> tuple[str, ...]:
-    """A `FIX-<SWITCH>` release copies every COBOL behaviour in legacy_switches EXCEPT the one
-    declared correction <SWITCH> (blind-defect-challenge design, "Ports behind cards"), and keeps
-    the declared REFUSAL of malformed numeric fields (it never copies a REFUSE_INPUT behaviour).
-    Returns the switches built into it; () for any other port.
-
-    Why the refusal is kept (measured 2026-11-28, evidence/challenge-results-20261128T122250Z.json):
-    releases that copied NUMVAL_LENIENT printed invoice number 000000 for the field '  12A4'
-    where the real COBOL binary prints 000124. The switch does not reproduce COBOL on every
-    malformed field, so such a release differs from COBOL in a way no ledger entry declares, and
-    copying lenient parsing is not the declared behaviour anyway (REFUSE_INPUT)."""
-    if not (isinstance(port, str) and port.startswith(FIX_PREFIX)):
-        return ()
-    from fuzz.legacy_switches import ORDER, canonical
-    left_out = port[len(FIX_PREFIX):]
-    if left_out not in ORDER:
-        raise ValueError(f'unknown port {port!r}')
-    keep_refusal = refusal_switches()
-    return canonical([s for s in ORDER if s != left_out and s not in keep_refusal])
+    """A `FIX-<SWITCH>` release copies every COBOL behaviour EXCEPT <SWITCH> and keeps the declared
+    refusal of malformed numbers (engine/challenge.py fix_base; measured reason in its history:
+    NUMVAL_LENIENT printed invoice 000000 where COBOL prints 000124 for '  12A4')."""
+    from engine.challenge import fix_base
+    from fuzz.legacy_switches import SWITCHES
+    from fuzz.ledger import load
+    from engine.switchset import SwitchSet
+    return fix_base(SwitchSet(SWITCHES), load(), port)
 
 
 def port_source(port: str) -> str:
@@ -90,84 +74,8 @@ def valid_port(port) -> bool:
     return isinstance(port, str) and any(m['id'] == port for m in MUTANTS)
 
 
-def _work(req: dict) -> dict:
-    from fuzz.legacy_switches import build_shadow, canonical, key, sha256_text
-    port = req.get('port', 'canonical')
-    if not valid_port(port):
-        raise ValueError(f'unknown port {port!r}')
-    base = port_source(port)
-    built_in = fix_base_switches(port)
-    if built_in:
-        # A FIX- release is canonical + built_in; its shadow for switches S is canonical +
-        # (built_in | S), so no patch is ever applied twice.
-        with open(INVOICE_PY, encoding='utf-8') as f:
-            origin = f.read()
-    mods: dict[str, tuple] = {}
-    shadows: dict[str, dict] = {}
-    results = []
-    for job in req['jobs']:
-        sw = canonical(job.get('switches') or [])
-        k = key(sw)
-        if k not in mods:
-            if built_in:
-                src, err = build_shadow(origin, canonical(set(built_in) | set(sw)))
-            else:
-                src, err = build_shadow(base, sw)
-            mod = None
-            if src is not None:
-                mod = types.ModuleType('shadow_' + k.replace('+', '_'))
-                mod.__file__ = INVOICE_PY
-                try:
-                    exec(compile(src, f'<shadow {k}>', 'exec'), mod.__dict__)
-                except Exception as e:  # noqa: BLE001
-                    mod, err = None, f'compile: {type(e).__name__}: {e}'
-            mods[k] = (mod, err)
-            shadows[k] = {'switches': list(sw), 'sha256': sha256_text(src) if src else None, 'error': err}
-        mod, err = mods[k]
-        if mod is None:
-            results.append({'id': job['id'], 'key': k, 'lines': None, 'error': f'SHADOW_INVALID: {err}'})
-            continue
-        try:
-            lines = list(mod.process(list(job['records'])))
-            results.append({'id': job['id'], 'key': k, 'lines': lines, 'error': None})
-        except Exception as e:  # noqa: BLE001
-            results.append({'id': job['id'], 'key': k, 'lines': None, 'error': f'{type(e).__name__}: {e}'})
-    return {'port': port, 'port_sha256': sha256_text(base), 'shadows': shadows, 'results': results}
-
-
 def run_variants(jobs: list[dict], port: str = 'canonical', timeout: int = WORKER_TIMEOUT_SEC) -> dict:
-    """Parent side: run jobs in a fresh isolated process. Never raises on worker failure."""
-    from fuzz.legacy_switches import canonical
-    if not valid_port(port):
-        raise ValueError(f'unknown port {port!r}')
-    for j in jobs:
-        canonical(j.get('switches') or [])  # validate ids before starting anything
-    env = {k: v for k, v in os.environ.items() if k.upper() in ('SYSTEMROOT', 'PATH', 'TEMP', 'TMP')}
-    env['PYTHONIOENCODING'] = 'utf-8'
-    env['PYTHONDONTWRITEBYTECODE'] = '1'
-    payload = json.dumps({'port': port, 'jobs': jobs})
-    try:
-        r = subprocess.run([sys.executable, '-I', os.path.join(ROOT, 'fuzz', 'shadow_worker.py')],
-                           input=payload, capture_output=True, text=True, encoding='utf-8',
-                           timeout=timeout, cwd=ROOT, env=env)
-        if r.returncode != 0:
-            raise RuntimeError(f'worker exit {r.returncode}: {r.stderr.strip()[-300:]}')
-        return json.loads(r.stdout)
-    except (subprocess.TimeoutExpired, RuntimeError, ValueError) as e:
-        msg = f'WORKER_ERROR: {type(e).__name__}: {str(e)[:300]}'
-        return {'port': port, 'port_sha256': None, 'shadows': {}, 'worker_error': msg,
-                'results': [{'id': j['id'], 'key': None, 'lines': None, 'error': msg} for j in jobs]}
-
-
-def main() -> int:
-    if ROOT not in sys.path:
-        sys.path.insert(0, ROOT)  # -I removed it on purpose; add only the project root
-    req = json.loads(sys.stdin.buffer.read().decode('utf-8'))  # -I ignores PYTHONIOENCODING
-    out = _work(req)
-    sys.stdout.reconfigure(encoding='utf-8')
-    sys.stdout.write(json.dumps(out))
-    return 0
-
-
-if __name__ == '__main__':
-    sys.exit(main())
+    """Run jobs in a fresh isolated process: the shared engine worker (engine/shadow_worker.py)
+    with the COBOL -> Python pair. Never raises on worker failure."""
+    from engine.shadow_worker import run_variants as _run
+    return _run('cobol-python', jobs, port=port, timeout=timeout)

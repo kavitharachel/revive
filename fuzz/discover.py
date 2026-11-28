@@ -19,45 +19,37 @@ Verdicts are not decided here: discrepancies are handed to fuzz/casefile.py by t
 from __future__ import annotations
 
 import os
-import time
 
+from engine import discover as _engine
 from fuzz.boundary import boundary_cases, tie_cases
-from fuzz.compare import classify
 from fuzz.explain import explain
 from fuzz.generator import JUNK, H, I, make_case
 from fuzz.ledger import load as load_ledger
-from fuzz.oracle import CobolOracle
-from fuzz.shrink import Budget, ddmin, simplify_fields
+from fuzz.shrink import Budget
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..'))
 SCENARIOS = ('basic', 'edge', 'invalid', 'rounding')
-MAX_FORWARD = 3
+MAX_FORWARD = _engine.MAX_FORWARD
 
 
 def correction_rules() -> frozenset:
-    """Rules for which the ledger declares a CORRECTION (any decision except PRESERVE_LEGACY).
-    Only these can ever excuse a difference; a PRESERVE_LEGACY rule (D1, D9) never can."""
-    return frozenset(r for r, e in load_ledger()['by_rule'].items() if e['decision'] != 'PRESERVE_LEGACY')
+    """Rules for which the ledger declares a CORRECTION (any decision except PRESERVE_LEGACY)."""
+    return _engine.correction_rules(load_ledger())
 
 
 def refuse_rules() -> frozenset:
     """Rules whose declared port behaviour is to REFUSE the record (observable from outside)."""
-    return frozenset(r for r, e in load_ledger()['by_rule'].items() if e['decision'] == 'REFUSE_INPUT')
+    return _engine.refuse_rules(load_ledger())
 
 
-REJECT_PREFIX = 'RecordFormatError:'
+REJECT_PREFIX = _engine.REJECT_PREFIX
 
 
 def covered(rules, corr=None, port_error=None, refuse=None) -> bool:
-    """True if the input triggers a declared correction that the port visibly honours, so the
-    difference MIGHT be approved. A port that meets a REFUSE_INPUT rule (D7/D8) but does not refuse
-    the record breaks its own declaration: that difference is NOT covered."""
+    """Shared engine rule (engine/discover.py covered), bound to the COBOL ledger."""
     corr = corr if corr is not None else correction_rules()
     refuse = refuse if refuse is not None else refuse_rules()
-    rules = set(rules)
-    if rules & refuse and not (port_error or '').startswith(REJECT_PREFIX):
-        return False
-    return bool(rules & corr)
+    return _engine.covered(rules, corr, port_error, refuse)
 
 
 def _read(path: str) -> list[str]:
@@ -152,106 +144,12 @@ def simplify_numbers(records: list[str], failing, budget: Budget) -> list[str]:
 
 def discover(run_port, *, seed: int = 2026, on_event=None, should_stop=None, shrink_budget: int = 80,
              time_limit: float = 120.0, plan: dict | None = None) -> dict:
-    """Black-box search. `run_port` is the ONLY information about the port (see module doc)."""
-    t0 = time.perf_counter()
-    emit = on_event or (lambda e: None)
-    plan = plan or {}
-    found: list[dict] = []
-    golden: dict[str, bool] = {}
-    counts: dict[str, int] = {}
-    stop_reason = 'schedule complete'
-    corr, refuse = correction_rules(), refuse_rules()
-    with CobolOracle() as oracle:
-        def differs(recs):
-            c = oracle.run(recs)
-            p = run_port(recs)
-            return classify(c, p), c, p
-
-        step = None
-        for strategy, idx, recs, why in schedule(seed, **plan):
-            if should_stop and should_stop():
-                stop_reason = 'stopped by request'
-                break
-            if time.perf_counter() - t0 > time_limit:
-                stop_reason = f'time limit {time_limit:.0f} s'
-                break
-            if strategy != step:
-                step = strategy
-                emit({'type': 'step', 'step': strategy, 'cobol_runs': oracle.runs})
-            counts[strategy] = counts.get(strategy, 0) + 1
-            res, c, p = differs(recs)
-            if strategy == 'golden':
-                with open(os.path.join(ROOT, 'golden', f'output_{idx}.txt'), encoding='ascii') as f:
-                    golden[idx] = p.get('lines') == [ln.rstrip('\r\n') for ln in f]
-                emit({'type': 'golden', 'scenario': idx, 'pass': golden[idx]})
-            if counts[strategy] % 10 == 0:
-                emit({'type': 'progress', 'step': strategy, 'cases': sum(counts.values()), 'cobol_runs': oracle.runs,
-                      'discrepancies': len(found)})
-            if res['verdict'] == 'MATCH':
-                continue
-            rules = rules_of(recs, p.get('lines'))
-            d = {'strategy': strategy, 'index': idx, 'why': why, 'records': recs, 'rules': rules,
-                 'verdict': res['verdict'], 'categories': res['categories'],
-                 'case_number': sum(counts.values()), 'port_error': p.get('error')}
-            found.append(d)
-            emit({'type': 'discrepancy', 'strategy': strategy, 'case_number': d['case_number'], 'why': why,
-                  'compare_verdict': res['verdict'], 'ledger_rules': rules, 'records': len(recs),
-                  'covered_by_declared_correction': covered(rules, corr, p.get('error'), refuse)})
-            d['covered'] = covered(rules, corr, p.get('error'), refuse)
-            if not d['covered']:   # no declared correction could explain it: minimise this one and stop
-                stop_reason = 'found a discrepancy that no declared correction covers'
-                break
-
-        cases_run = sum(counts.values())
-        forward = pick(found, corr)
-        for d in forward:
-            if should_stop and should_stop():
-                break
-            orig_rules = set(d['rules'])
-
-            def failing(rs, _orig=orig_rules, _uncovered=not d['covered']):
-                # Keep a smaller input only if it still differs, triggers no rule the original did
-                # not, and - when the original was NOT covered by any declared correction - is still
-                # not covered. (Measured 2026-11-28: without the last condition M21 shrank from an
-                # uncovered input to a covered D8-only one, and was then approved.)
-                r, _c, p = differs(rs)
-                if r['verdict'] == 'MATCH':
-                    return False
-                rl = set(rules_of(rs, p.get('lines')))
-                if not rl <= _orig:
-                    return False
-                return not (_uncovered and covered(rl, corr, p.get('error'), refuse))
-
-            before = oracle.runs
-            emit({'type': 'shrink_start', 'strategy': d['strategy'], 'records': len(d['records'])})
-            b = Budget(shrink_budget)
-            m = ddmin(list(d['records']), failing, b)
-            m = simplify_fields(m, failing, b)
-            m = simplify_numbers(m, failing, b)
-            if not failing(m):   # never forward an input that no longer fails
-                m = d['records']
-            d['minimal'] = m
-            d['shrink'] = {'from_records': len(d['records']), 'to_records': len(m), 'oracle_runs': oracle.runs - before}
-            d['minimal_rules'] = rules_of(m, run_port(m).get('lines'))
-            emit({'type': 'shrink_done', **d['shrink']})
-        total_runs = oracle.runs
-    return {'golden': golden, 'golden_all_pass': bool(golden) and all(golden.values()),
-            'cases_run': cases_run, 'by_strategy': counts, 'cobol_runs': total_runs,
-            'discrepancies_found': len(found), 'forwarded': forward, 'stop_reason': stop_reason,
-            'seconds': round(time.perf_counter() - t0, 2)}
+    """Black-box search: the shared engine (engine/discover.py) with the COBOL -> Python pair.
+    `run_port` is the ONLY information about the port (see module doc)."""
+    from engine.pairs import get_pair
+    return _engine.discover(run_port, get_pair('cobol-python'), seed=seed, on_event=on_event,
+                            should_stop=should_stop, shrink_budget=shrink_budget, time_limit=time_limit, plan=plan)
 
 
 def pick(found: list[dict], corr=None) -> list[dict]:
-    """At most MAX_FORWARD distinct discrepancies, the ones no declared correction can explain
-    first, then one per distinct set of ledger rules (earliest found)."""
-    corr = corr if corr is not None else correction_rules()
-    out, seen = [], set()
-    for d in sorted(found, key=lambda d: (d['covered'], d['case_number'])):
-        sig = tuple(d['rules']) if d['covered'] else ('UNDECLARED', tuple(d['rules']), d['verdict'])
-        if sig in seen:
-            continue
-        seen.add(sig)
-        out.append(d)
-        if len(out) == MAX_FORWARD:
-            break
-    return out
+    return _engine.pick(found)

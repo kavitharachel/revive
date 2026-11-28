@@ -64,6 +64,17 @@ def _refuse_input_rules() -> frozenset:
 
 REFUSE_INPUT_RULES = _refuse_input_rules()
 
+from engine.verdict import forensic_verdict as _forensic_verdict, rule_sets as _rule_sets  # noqa: E402
+
+
+def _cobol_rulesets() -> dict:
+    from fuzz.ledger import load
+    return _rule_sets(load())
+
+
+_COBOL_RULESETS = _cobol_rulesets()
+assert _COBOL_RULESETS['approved'] == frozenset(APPROVED), 'ledger and APPROVED table disagree'
+
 
 def _sha_text(lines) -> str | None:
     if lines is None:
@@ -134,54 +145,9 @@ def post_run_rules(records, port_lines, cobol_res) -> list[dict]:
 
 
 def forensic_verdict(cmp_verdict: str, port_error: str | None, proof: dict, detected: list[str]) -> tuple[str, str]:
-    """Return (verdict, reason). Pure function; see design table."""
-    p = proof.get('proof')
-    if proof.get('worker_error'):
-        return 'UNRESOLVED', 'The isolated port runner failed; nothing can be concluded. ' + proof['worker_error']
-    if cmp_verdict == 'MATCH' or p == 'NONE_NEEDED':
-        return 'FAITHFUL', 'The port output equals the COBOL output byte for byte.'
-    if port_error and not port_error.startswith(REJECT_PREFIX):
-        return 'PORT_DEFECT', f'The port crashed: {port_error}'
-    if p == 'SHADOW_INVALID':
-        return 'UNRESOLVED', ('A legacy switch could not be applied to this port (its source differs at the patch '
-                              'point), so it cannot be shown that no approved behaviour explains the difference.')
-    if p == 'PARTIAL_NOT_REPRODUCED':
-        if 'D3' in detected:
-            return 'PORT_DEFECT', ('COBOL stopped before finishing (D3), but the lines it did write differ from the '
-                                   'port and no approved behaviour reproduces them.')
-        return 'UNRESOLVED', 'COBOL produced no complete report and no approved rule explains why. Needs review.'
-    if p in ('NO_ORACLE', 'PARTIAL_PROVEN'):
-        if 'D3' not in detected:
-            return 'UNRESOLVED', 'COBOL produced no complete report and no approved rule explains why. Needs review.'
-        head = 'COBOL stopped before finishing (D3, no full oracle). Approved: keep Python.'
-        if p == 'PARTIAL_PROVEN':
-            rules = proof.get('causal_rules') or []
-            if not all(r in APPROVED for r in rules):
-                return 'PORT_DEFECT', 'The lines COBOL wrote are reproduced only by a behaviour that is not approved.'
-            return 'APPROVED_DIVERGENCE', (head + ' Every line COBOL wrote before stopping is reproduced byte for '
-                                           'byte by re-creating only ' + ', '.join(rules) + ' inside the port.')
-        pre = proof.get('partial_prefix_agrees')
-        extra = ' The port output starts with every line COBOL wrote before stopping.' if pre else ''
-        return 'APPROVED_DIVERGENCE', head + extra
-    if p == 'PROVEN':
-        rules = proof.get('causal_rules') or []
-        refuse = [r for r in rules if r in REFUSE_INPUT_RULES]
-        if refuse and not (port_error or '').startswith(REJECT_PREFIX):
-            # Declared-fixes ledger: for these rules the approved port behaviour is to REFUSE the
-            # record. A port that bills it differs from COBOL for a declared reason, but does not do
-            # what was declared - so the difference is not approved.
-            return 'PORT_DEFECT', ('The difference comes from ' + ', '.join(refuse) + ', but the declared-fixes '
-                                   'ledger requires the port to refuse that input (RecordFormatError). This port '
-                                   'processed it instead.')
-        if rules and all(r in APPROVED for r in rules):
-            return 'APPROVED_DIVERGENCE', ('Proven by counterfactual replay: re-creating only '
-                                           + ', '.join(rules) + ' inside the port reproduces the COBOL report byte for byte.')
-        return 'PORT_DEFECT', 'Reproduced only by a behaviour that is not approved.'
-    if p == 'REFUSAL_ONLY' and any(r in ('D7', 'D8') for r in detected):
-        return 'APPROVED_DIVERGENCE', ('The port refused input outside the unsigned PIC 9 contract (D7/D8). '
-                                       'Not verified that the refusal is the only difference.')
-    return 'PORT_DEFECT', ('The outputs differ and no approved COBOL behaviour reproduces the COBOL report. '
-                           'Rules present in the input do not explain it.')
+    """Return (verdict, reason). The rules are the shared engine (engine/verdict.py), bound to the
+    COBOL ledger: approved = every declared correction, refuse = D7/D8, no oracle = D3."""
+    return _forensic_verdict(cmp_verdict, port_error, proof, detected, **_COBOL_RULESETS, legacy='COBOL')
 
 
 def build_case_file(records: list[str], port: str = 'canonical', label: str | None = None,
@@ -254,7 +220,7 @@ def build_case_file(records: list[str], port: str = 'canonical', label: str | No
                        'port_under_test': proof.get('port_sha256')},
             'shadow_sha256': shadow_sha,
             'python': platform.python_version(), 'cobc': cobc_version(),
-            'runner': 'fuzz/shadow_worker.py (python -I, separate process, timeout)',
+            'runner': 'engine/shadow_worker.py (python -I, separate process, timeout)',
             'oracle': INVOICE_BIN_REL + ' in a temporary folder',
         },
     }
