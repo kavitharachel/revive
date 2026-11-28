@@ -56,6 +56,15 @@ APPROVED = {
 }
 
 
+def _refuse_input_rules() -> frozenset:
+    """Rules whose declared correction is 'refuse the record' (evidence/declared-fixes-ledger.json)."""
+    from fuzz.ledger import load
+    return frozenset(r for r, e in load()['by_rule'].items() if e['decision'] == 'REFUSE_INPUT')
+
+
+REFUSE_INPUT_RULES = _refuse_input_rules()
+
+
 def _sha_text(lines) -> str | None:
     if lines is None:
         return None
@@ -156,6 +165,14 @@ def forensic_verdict(cmp_verdict: str, port_error: str | None, proof: dict, dete
         return 'APPROVED_DIVERGENCE', head + extra
     if p == 'PROVEN':
         rules = proof.get('causal_rules') or []
+        refuse = [r for r in rules if r in REFUSE_INPUT_RULES]
+        if refuse and not (port_error or '').startswith(REJECT_PREFIX):
+            # Declared-fixes ledger: for these rules the approved port behaviour is to REFUSE the
+            # record. A port that bills it differs from COBOL for a declared reason, but does not do
+            # what was declared - so the difference is not approved.
+            return 'PORT_DEFECT', ('The difference comes from ' + ', '.join(refuse) + ', but the declared-fixes '
+                                   'ledger requires the port to refuse that input (RecordFormatError). This port '
+                                   'processed it instead.')
         if rules and all(r in APPROVED for r in rules):
             return 'APPROVED_DIVERGENCE', ('Proven by counterfactual replay: re-creating only '
                                            + ', '.join(rules) + ' inside the port reproduces the COBOL report byte for byte.')

@@ -304,6 +304,65 @@
   .stat { border:1px solid var(--border); border-radius:4px; padding:.7rem; }
   .stat .v { font-size:1.3rem; color:var(--gold); } .stat .l { font-size:.6rem; color:var(--muted); letter-spacing:.12em; text-transform:uppercase; }
   details summary { cursor:pointer; color:var(--muted); font-size:.7rem; margin:.4rem 0; }
+
+  /* ── Blind Challenge (spec: .kiro/specs/blind-defect-challenge) ── */
+  .bc-intro { font-size:.78rem; line-height:1.55; margin-bottom:.9rem; }
+  .bc-intro b { color:var(--gold); }
+  .bc-deck { display:grid; grid-template-columns:repeat(auto-fill,minmax(74px,1fr)); gap:.55rem; margin:.4rem 0 1rem; }
+  .bc-card { position:relative; aspect-ratio:3/4.2; border:1px solid var(--border); border-radius:7px; cursor:pointer;
+    background:radial-gradient(circle at 50% 38%, rgba(196,120,59,.22), transparent 60%), linear-gradient(160deg,#1d1116,#0d0709);
+    color:var(--text); font-family:var(--font-mono); display:flex; flex-direction:column; align-items:center;
+    justify-content:center; gap:.35rem; transition:transform .15s, border-color .15s, box-shadow .15s; padding:0; }
+  .bc-card:hover:not(:disabled), .bc-card:focus-visible { transform:translateY(-3px); border-color:var(--accent);
+    box-shadow:0 6px 18px rgba(196,120,59,.25); outline:none; }
+  .bc-card:disabled { cursor:not-allowed; opacity:.45; }
+  .bc-card .seal { width:30px; height:30px; border-radius:50%; background:radial-gradient(circle at 35% 35%,#b5462f,#5e1a12);
+    display:flex; align-items:center; justify-content:center; color:#f3d3a8; font-family:var(--font-serif); font-size:.95rem;
+    box-shadow:inset 0 0 0 2px rgba(0,0,0,.25); }
+  .bc-card .num { font-size:.62rem; letter-spacing:.12em; color:var(--muted); }
+  .bc-card.played .seal { background:radial-gradient(circle at 35% 35%,#5a5450,#2a2522); color:var(--muted); }
+  .bc-card.active { border-color:var(--candle); box-shadow:0 0 0 1px var(--candle), 0 0 22px rgba(245,200,66,.25); }
+  .bc-stage { display:grid; grid-template-columns:repeat(7,1fr); gap:.35rem; margin:.6rem 0 .8rem; }
+  .bc-step { border:1px solid var(--border); border-radius:5px; padding:.45rem .4rem; font-size:.64rem; text-align:center;
+    color:var(--muted); background:rgba(0,0,0,.18); min-height:3.1rem; display:flex; flex-direction:column; gap:.2rem;
+    justify-content:center; }
+  .bc-step .n { font-size:.58rem; letter-spacing:.1em; }
+  .bc-step.run { color:var(--candle); border-color:var(--candle); }
+  .bc-step.ok { color:#74c99e; border-color:rgba(116,201,158,.5); }
+  .bc-step.bad { color:var(--warn); border-color:rgba(212,107,79,.6); }
+  .bc-step.skip { opacity:.45; }
+  .bc-meters { display:flex; flex-wrap:wrap; gap:.5rem 1.4rem; font-size:.72rem; margin-bottom:.5rem; }
+  .bc-meters b { color:var(--gold); font-size:.95rem; }
+  .bc-log { font-family:var(--font-mono); font-size:.66rem; max-height:11rem; overflow:auto; border:1px solid var(--border);
+    border-radius:4px; padding:.45rem .55rem; background:rgba(0,0,0,.25); line-height:1.5; }
+  .bc-log .t { color:var(--muted); display:inline-block; min-width:3.6rem; }
+  .bc-log .hit { color:var(--warn); }
+  .bc-res { margin-top:1rem; display:grid; gap:.8rem; }
+  .bc-box { border:1px solid var(--border); border-radius:5px; padding:.7rem .8rem; background:rgba(0,0,0,.15); }
+  .bc-box h4 { font-family:var(--font-mono); font-size:.66rem; letter-spacing:.12em; text-transform:uppercase;
+    color:var(--accent); margin:0 0 .45rem; font-weight:normal; }
+  .bc-verdict { font-size:1.05rem; }
+  .bc-verdict .verdict { font-size:1rem; padding:.25rem .8rem; }
+  .bc-gold { display:flex; gap:.4rem; flex-wrap:wrap; }
+  .bc-chip { font-size:.66rem; padding:.15rem .5rem; border-radius:3px; border:1px solid var(--border); }
+  .bc-chip.pass { color:#74c99e; } .bc-chip.fail { color:var(--warn); }
+  .bc-money { width:100%; border-collapse:collapse; font-size:.72rem; font-family:var(--font-mono); }
+  .bc-money th, .bc-money td { padding:.25rem .4rem; border-bottom:1px solid var(--border); text-align:right; }
+  .bc-money th:first-child, .bc-money td:first-child { text-align:left; }
+  .bc-money .neg { color:var(--warn); } .bc-money .pos { color:var(--python); }
+  .bc-recs { font-family:var(--font-mono); font-size:.64rem; white-space:pre; overflow:auto; background:rgba(0,0,0,.3);
+    padding:.45rem; border-radius:4px; }
+  .bc-reveal { border:1px solid var(--candle); border-radius:6px; padding:.9rem 1rem;
+    background:linear-gradient(160deg,rgba(245,200,66,.07),transparent); }
+  .bc-reveal .who { font-family:var(--font-serif); font-size:1.15rem; color:var(--gold); margin-bottom:.3rem; }
+  .bc-outcome { display:inline-block; font-weight:bold; font-size:.78rem; padding:.2rem .6rem; border-radius:3px; margin:.2rem 0 .5rem; }
+  .bc-outcome.good { color:#74c99e; background:rgba(116,201,158,.12); }
+  .bc-outcome.warn { color:var(--gold); background:rgba(232,201,109,.1); }
+  .bc-outcome.bad { color:var(--warn); background:rgba(212,107,79,.14); }
+  .bc-patch { font-family:var(--font-mono); font-size:.68rem; white-space:pre-wrap; }
+  .bc-patch .old { color:var(--warn); } .bc-patch .new { color:#74c99e; }
+  @media (max-width: 700px) { .bc-stage { grid-template-columns:repeat(4,1fr); } }
+  @media (prefers-reduced-motion: reduce) { .bc-card { transition:none; } }
 </style>
 </head>
 <body>
@@ -327,6 +386,34 @@
   <div class="badge-strip" id="badge-strip" role="status" aria-label="Verification status">
     <div class="badge info">Evidence not loaded — start <code>python server.py</code> and open http://127.0.0.1:7878/</div>
   </div>
+
+
+  <!-- ── Blind Challenge (spec: .kiro/specs/blind-defect-challenge) ──── -->
+  <section class="panel" aria-labelledby="bc-title" id="blind-challenge">
+    <div class="panel-title" id="bc-title">☽ The Blind Challenge — hide a defect from the séance</div>
+    <p class="bc-intro muted">
+      Each sealed card hides one version of the Python port. Some carry an <b>unintended regression</b>; others are
+      releases whose only differences from COBOL are <b>corrections declared in the ledger</b> before testing.
+      REVIVE is told nothing about the card. It runs the golden tests, searches for a failing transaction against the
+      <b>real GnuCOBOL binary</b>, minimises it, gives a forensic verdict — and only then is the card revealed.
+      Everything below is produced by the running engine (LIVE LOCAL EXECUTION); a run takes about 15–90 s.
+    </p>
+    <div class="bc-deck" id="bc-deck" role="list" aria-label="Sealed cards">
+      <div class="muted" style="font-size:.72rem">Start <code>python server.py</code> to deal the cards.</div>
+    </div>
+    <div id="bc-run" hidden>
+      <div class="bc-stage" id="bc-stage" aria-label="Pipeline"></div>
+      <div class="bc-meters" role="status" aria-live="polite">
+        <span>Card <b id="bc-m-card">–</b></span>
+        <span>Cases run <b id="bc-m-cases">0</b></span>
+        <span>COBOL runs <b id="bc-m-cobol">0</b></span>
+        <span>Discrepancies <b id="bc-m-disc">0</b></span>
+        <span>Elapsed <b id="bc-m-time">0 s</b></span>
+      </div>
+      <div class="bc-log" id="bc-log" aria-label="Engine events"></div>
+      <div class="bc-res" id="bc-res"></div>
+    </div>
+  </section>
 
   <!-- ── Invoice input ───────────────────────────────────────────── -->
   <section class="panel" aria-labelledby="input-title">
@@ -1355,6 +1442,200 @@ document.getElementById('trace-input').value = [
   'IBIG ORDER           100010000001'.padEnd(80),
 ].join('\n');
 probeBackend().then(() => { if (backendMode) { loadEvidence(); loadCxList(); loadCasePickers(); } });
+
+// ── Blind Challenge (spec: .kiro/specs/blind-defect-challenge) ──────────────
+// Every stage, counter and log line below is driven by events the server-side
+// engine records while it works (GET /api/challenge/status). Nothing is timed or faked.
+const BC_STEPS = [
+  ['golden', 'Golden tests'], ['search', 'Search vs COBOL'], ['shrink', 'Minimise'],
+  ['execute', 'Run both'], ['money', 'Money'], ['verdict', 'Verdict'], ['reveal', 'Reveal']];
+const BC_SEARCH_LABEL = {random: 'seeded random', boundary: 'boundary mining', tie: 'rounding ties',
+                         structure: 'structural', golden: 'golden scenarios'};
+let bc = {run: null, next: 0, timer: null, cases: 0, cobol: 0, disc: 0, card: null, result: null};
+
+async function bcLoadDeck() {
+  const deck = document.getElementById('bc-deck');
+  try {
+    const r = await fetch(API + '/api/challenge/cards', {signal: AbortSignal.timeout(4000)});
+    const d = await r.json();
+    deck.innerHTML = d.cards.map(c => {
+      const n = c.card.slice(5);
+      return `<button class="bc-card${c.played ? ' played' : ''}" role="listitem" data-card="${esc(c.card)}"
+        onclick="bcStart('${esc(c.card)}')" aria-label="Sealed card ${esc(n)}${c.played ? ' (played)' : ''}">
+        <span class="seal" aria-hidden="true">${c.played ? '✓' : '?'}</span><span class="num">CARD ${esc(n)}</span></button>`;
+    }).join('');
+  } catch (e) { /* server offline: keep the hint */ }
+}
+
+function bcStepState(id, cls, sub) {
+  const el = document.getElementById('bc-step-' + id);
+  if (!el) return;
+  el.className = 'bc-step ' + (cls || '');
+  if (sub !== undefined) el.querySelector('.s').textContent = sub;
+}
+
+function bcLog(t, html, hit) {
+  const log = document.getElementById('bc-log');
+  log.insertAdjacentHTML('beforeend', `<div${hit ? ' class="hit"' : ''}><span class="t">${t.toFixed(1)} s</span>${html}</div>`);
+  log.scrollTop = log.scrollHeight;
+}
+
+async function bcStart(card) {
+  if (bc.timer) return;
+  document.querySelectorAll('.bc-card').forEach(b => { b.disabled = true; b.classList.toggle('active', b.dataset.card === card); });
+  document.getElementById('bc-run').hidden = false;
+  document.getElementById('bc-stage').innerHTML = BC_STEPS.map(([id, label], i) =>
+    `<div class="bc-step" id="bc-step-${id}"><span class="n">${i + 1}</span><span>${label}</span><span class="s"></span></div>`).join('');
+  document.getElementById('bc-log').innerHTML = '';
+  document.getElementById('bc-res').innerHTML = '';
+  Object.assign(bc, {run: null, next: 0, cases: 0, cobol: 0, disc: 0, card, result: null});
+  document.getElementById('bc-m-card').textContent = card.slice(5);
+  ['cases', 'cobol', 'disc'].forEach(k => document.getElementById('bc-m-' + k).textContent = '0');
+  try {
+    const r = await fetch(API + '/api/challenge/start', {method: 'POST', headers: {'Content-Type': 'application/json'},
+      body: JSON.stringify({card})});
+    const d = await r.json();
+    if (!r.ok) throw new Error(d.error || r.status);
+    bc.run = d.run;
+    bcStepState('golden', 'run', 'running');
+    bc.timer = setInterval(bcPoll, 700);
+  } catch (e) {
+    bcLog(0, `<span class="hit">Could not start: ${esc(String(e.message || e))}</span>`, true);
+    document.querySelectorAll('.bc-card').forEach(b => b.disabled = false);
+  }
+}
+
+async function bcPoll() {
+  let d;
+  try {
+    const r = await fetch(`${API}/api/challenge/status?run=${bc.run}&since=${bc.next}`, {signal: AbortSignal.timeout(5000)});
+    d = await r.json();
+  } catch (e) { return; }
+  for (const e of d.events) bcEvent(e);
+  bc.next = d.next;
+  if (d.events.length) document.getElementById('bc-m-time').textContent = d.events[d.events.length - 1].t.toFixed(0) + ' s';
+  if (d.state === 'done' || d.state === 'error') {
+    clearInterval(bc.timer); bc.timer = null;
+    if (d.state === 'error') { bcLog(0, `<span class="hit">Engine error: ${esc(d.error)}</span>`, true); }
+    else { document.getElementById('bc-m-time').textContent = d.seconds + ' s'; bcShowResult(d.result); }
+    bcLoadDeck();
+  }
+}
+
+function bcEvent(e) {
+  const meter = (k, v) => document.getElementById('bc-m-' + k).textContent = v;
+  if (e.cobol_runs !== undefined) { bc.cobol = e.cobol_runs; meter('cobol', bc.cobol); }
+  if (e.cases !== undefined) { bc.cases = e.cases; meter('cases', bc.cases); }
+  if (e.type === 'golden') {
+    bcLog(e.t, `golden <b>${esc(e.scenario)}</b>: port output ${e.pass ? '<span style="color:#74c99e">matches</span> the golden file' : '<span class="hit">DIFFERS from</span> the golden file'}`, !e.pass);
+  } else if (e.type === 'step') {
+    if (e.step !== 'golden') { bcStepState('golden', 'ok', 'done'); bcStepState('search', 'run', BC_SEARCH_LABEL[e.step] || e.step); }
+    bcLog(e.t, `search step: <b>${esc(BC_SEARCH_LABEL[e.step] || e.step)}</b>`);
+  } else if (e.type === 'progress') {
+    bcLog(e.t, `${e.cases} cases · ${e.cobol_runs} COBOL runs · ${e.discrepancies} discrepancies`);
+  } else if (e.type === 'discrepancy') {
+    bc.disc += 1; meter('disc', bc.disc); bc.cases = e.case_number; meter('cases', bc.cases);
+    const rules = e.covered_by_declared_correction ? `input triggers declared correction(s): ${esc(e.ledger_rules.join(', '))}` : `<b>no declared correction covers this input</b>${e.ledger_rules.length ? ' (rules ' + esc(e.ledger_rules.join(', ')) + ' must be preserved)' : ''}`;
+    bcLog(e.t, `<b>discrepancy</b> at case ${e.case_number} (${esc(BC_SEARCH_LABEL[e.strategy] || e.strategy)}, ${esc(e.compare_verdict)}): ${esc(e.why)} — ${rules}`, true);
+  } else if (e.type === 'shrink_start') {
+    bcStepState('golden', 'ok'); bcStepState('search', 'ok', 'found'); bcStepState('shrink', 'run', `${e.records} records`);
+    bcLog(e.t, `minimising a ${e.records}-record input (every step re-checked against COBOL)`);
+  } else if (e.type === 'shrink_done') {
+    bcStepState('shrink', 'ok', `${e.from_records} → ${e.to_records} records`);
+    bcLog(e.t, `minimised ${e.from_records} → ${e.to_records} records in ${e.oracle_runs} COBOL runs`);
+  } else if (e.type === 'casefile_start') {
+    bcStepState('execute', 'run', `case ${e.n}/${e.of}`);
+    bcLog(e.t, `forensic case file ${e.n}/${e.of}: real COBOL + port, then counterfactual replay`);
+  } else if (e.type === 'casefile_done') {
+    bcStepState('execute', 'ok');
+    bcLog(e.t, `case file ${e.n}: <span class="verdict ${esc(e.verdict)}">${esc(e.verdict.replace('_', ' '))}</span>`);
+  }
+}
+
+function bcMoneyTable(rows) {
+  if (!rows || !rows.length) return '<div class="muted" style="font-size:.72rem">No printed amount differs in this case (the difference is in the report structure).</div>';
+  return `<table class="bc-money"><thead><tr><th>Field</th><th>COBOL printed</th><th>Port printed</th><th>Port − COBOL</th></tr></thead><tbody>` +
+    rows.map(m => {
+      const d = String(m.delta_port_minus_cobol ?? '');
+      return `<tr><td>${esc(m.field)}</td><td>${esc(String(m.cobol).trim())}</td><td>${esc(String(m.port).trim())}</td>
+        <td class="${d.startsWith('-') ? 'neg' : 'pos'}">${esc(d)}</td></tr>`;
+    }).join('') + '</tbody></table>';
+}
+
+function bcShowResult(s) {
+  bc.result = s;
+  const out = document.getElementById('bc-res');
+  const golden = Object.entries(s.golden || {}).map(([k, v]) => `<span class="bc-chip ${v ? 'pass' : 'fail'}">${esc(k)} ${v ? 'PASS' : 'FAIL'}</span>`).join('');
+  const c = (s.cases || [])[0];
+  bcStepState('search', s.discrepancies_found ? 'ok' : 'skip', s.discrepancies_found ? 'found' : 'none found');
+  if (!c) { ['shrink', 'execute', 'money'].forEach(k => bcStepState(k, 'skip', '—')); }
+  bcStepState('money', c ? 'ok' : 'skip');
+  bcStepState('verdict', s.verdict === 'PORT_DEFECT' ? 'bad' : 'ok', s.verdict.replace('_', ' '));
+  bcStepState('reveal', 'run', 'ready');
+  let h = `<div class="bc-box"><h4>1 · Baseline golden tests</h4><div class="bc-gold">${golden}</div>
+    <div class="muted" style="font-size:.7rem;margin-top:.4rem">${s.golden_all_pass
+      ? 'All four golden tests pass: <b>a golden-test-only pipeline would have shipped this port.</b>'
+      : 'At least one golden test fails: the existing tests already notice a change.'}</div></div>`;
+  h += `<div class="bc-box"><h4>2 · Search against the real COBOL binary</h4><div style="font-size:.74rem">
+    ${s.cases_run} cases · ${s.cobol_runs} COBOL runs · ${s.discrepancies_found} discrepancies ·
+    by step: ${Object.entries(s.by_strategy || {}).map(([k, v]) => `${esc(BC_SEARCH_LABEL[k] || k)} ${v}`).join(', ')}<br>
+    <span class="muted">Stopped: ${esc(s.stop_reason)}</span></div></div>`;
+  if (!c) {
+    h += `<div class="bc-box bc-verdict"><h4>Verdict</h4><span class="verdict UNRESOLVED">NOT DISTINGUISHED</span>
+      <div style="font-size:.74rem;margin-top:.4rem">${esc(s.summary || '')}</div></div>`;
+  } else {
+    (s.cases || []).forEach((k, i) => {
+      const cf = k.case_file || {};
+      h += `<div class="bc-box"><h4>3 · Failing transaction ${i + 1} — found by ${esc(BC_SEARCH_LABEL[k.strategy] || k.strategy)} at case ${k.found_at_case}</h4>
+        <div class="muted" style="font-size:.7rem;margin-bottom:.35rem">${esc(k.why)}</div>
+        <div style="font-size:.72rem;margin-bottom:.3rem">Minimised ${k.shrink.from_records} → <b>${k.shrink.to_records} records</b>
+          (${k.shrink.oracle_runs} COBOL runs). Declared rules triggered by this input: ${k.ledger_rules_input.length ? esc(k.ledger_rules_input.join(', ')) : '<b>none</b>'}.</div>
+        <div class="bc-recs">${esc((k.minimal_records || []).map(r => r.replace(/\s+$/, '')).join('\n'))}</div>
+        <h4 style="margin-top:.7rem">Money — as printed by both programs in this run</h4>${bcMoneyTable(k.money)}
+        <details style="margin-top:.5rem"><summary class="muted" style="font-size:.7rem;cursor:pointer">COBOL report vs port report</summary>
+          <div class="output-grid" style="margin-top:.4rem">
+            <div><div class="muted" style="font-size:.64rem">REAL GnuCOBOL</div><div class="bc-recs">${esc(((cf.cobol || {}).lines || (cf.cobol || {}).partial_lines || [String((cf.cobol || {}).error || '')]).join('\n'))}</div></div>
+            <div><div class="muted" style="font-size:.64rem">PORT UNDER TEST (sealed)</div><div class="bc-recs">${esc(((cf.python || {}).lines || [String((cf.python || {}).error || '')]).join('\n'))}</div></div>
+          </div></details>
+        <div class="bc-verdict" style="margin-top:.6rem"><span class="verdict ${esc(k.verdict)}">${esc(k.verdict.replace('_', ' '))}</span>
+          <span style="font-size:.74rem"> ${esc(k.verdict_reason || '')}</span></div></div>`;
+    });
+    h += `<div class="bc-box bc-verdict"><h4>Forensic verdict for the card</h4><span class="verdict ${esc(s.verdict)}">${esc(s.verdict.replace('_', ' '))}</span>
+      <div class="muted" style="font-size:.7rem;margin-top:.35rem">Most severe of the case verdicts. Decided by the case-file engine from the two real outputs and counterfactual replay — before the card is opened.</div></div>`;
+  }
+  h += `<div class="btn-row"><button class="btn btn-primary" id="bc-reveal-btn" onclick="bcReveal()">🕯 Reveal the card</button>
+    <button class="btn btn-muted" onclick="bcDownload()">Download sealed result JSON</button></div><div id="bc-reveal"></div>`;
+  out.innerHTML = h;
+}
+
+async function bcReveal() {
+  const r = await fetch(`${API}/api/challenge/reveal?run=${bc.run}`);
+  const v = await r.json();
+  if (!r.ok) { document.getElementById('bc-reveal').innerHTML = `<div class="hit">${esc(v.error || 'reveal failed')}</div>`; return; }
+  const good = v.outcome.startsWith('CORRECT'), warn = /HELD|NOT TRIGGERED/.test(v.outcome);
+  let h = `<div class="bc-reveal"><div class="who">${esc(v.title)}</div>
+    <div style="font-size:.72rem">${v.kind === 'regression' ? '<b>Unintended regression</b>' : '<b>Release with declared corrections only</b>'}
+      · expected verdict <span class="verdict ${esc(v.expected)}">${esc(v.expected.replace('_', ' '))}</span></div>
+    <div class="bc-outcome ${good ? 'good' : warn ? 'warn' : 'bad'}">${esc(v.outcome)}</div>
+    <div class="muted" style="font-size:.72rem;margin-bottom:.4rem">${esc(v.note)}</div>`;
+  if (v.patch) h += `<div class="bc-patch">${v.patch.map(p => `<div class="old">− ${esc(p.old)}</div><div class="new">+ ${esc(p.new)}</div>`).join('')}</div>`;
+  if (v.ledger) h += v.ledger.map(e => `<div style="font-size:.7rem;margin-top:.35rem"><b>${esc(e.rule)}</b> (${esc(e.decision)}): ${esc(e.cobol_behaviour)}
+      <span class="muted">Approved: ${esc(e.approved_port_behaviour)} — ${esc(e.approval)}</span></div>`).join('');
+  h += `</div>`;
+  document.getElementById('bc-reveal').innerHTML = h;
+  document.getElementById('bc-reveal-btn').disabled = true;
+  bcStepState('reveal', good ? 'ok' : warn ? '' : 'bad', 'opened');
+}
+
+function bcDownload() {
+  if (!bc.result) return;
+  const blob = new Blob([JSON.stringify(bc.result, null, 2)], {type: 'application/json'});
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob); a.download = `revive-challenge-${bc.result.card}.json`; a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+}
+
+bcLoadDeck();
 </script>
 </body>
 </html>

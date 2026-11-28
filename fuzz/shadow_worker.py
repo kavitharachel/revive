@@ -25,12 +25,34 @@ INVOICE_PY = os.path.join(ROOT, 'python', 'invoice.py')
 WORKER_TIMEOUT_SEC = 60
 
 
+FIX_PREFIX = 'FIX-'
+
+
+def fix_base_switches(port: str) -> tuple[str, ...]:
+    """A `FIX-<SWITCH>` release copies every COBOL behaviour in legacy_switches EXCEPT the one
+    declared correction <SWITCH> (blind-defect-challenge design, "Ports behind cards").
+    Returns the switches built into it; () for any other port."""
+    if not (isinstance(port, str) and port.startswith(FIX_PREFIX)):
+        return ()
+    from fuzz.legacy_switches import ORDER, canonical
+    left_out = port[len(FIX_PREFIX):]
+    if left_out not in ORDER:
+        raise ValueError(f'unknown port {port!r}')
+    return canonical([s for s in ORDER if s != left_out])
+
+
 def port_source(port: str) -> str:
-    """Canonical invoice.py source, or a catalogue mutant of it (ids only)."""
+    """Canonical invoice.py source, a catalogue mutant of it, or a FIX- release (ids only)."""
     with open(INVOICE_PY, encoding='utf-8') as f:
         src = f.read()
     if port == 'canonical':
         return src
+    if isinstance(port, str) and port.startswith(FIX_PREFIX):
+        from fuzz.legacy_switches import build_shadow
+        out, err = build_shadow(src, fix_base_switches(port))
+        if out is None:
+            raise ValueError(f'release {port} invalid: {err}')
+        return out
     from mutations.catalog import MUTANTS, apply
     m = next((m for m in MUTANTS if m['id'] == port), None)
     if m is None:
@@ -44,6 +66,9 @@ def port_source(port: str) -> str:
 def valid_port(port) -> bool:
     if port == 'canonical':
         return True
+    if isinstance(port, str) and port.startswith(FIX_PREFIX):
+        from fuzz.legacy_switches import ORDER
+        return port[len(FIX_PREFIX):] in ORDER
     from mutations.catalog import MUTANTS
     return isinstance(port, str) and any(m['id'] == port for m in MUTANTS)
 
@@ -54,6 +79,12 @@ def _work(req: dict) -> dict:
     if not valid_port(port):
         raise ValueError(f'unknown port {port!r}')
     base = port_source(port)
+    built_in = fix_base_switches(port)
+    if built_in:
+        # A FIX- release is canonical + built_in; its shadow for switches S is canonical +
+        # (built_in | S), so no patch is ever applied twice.
+        with open(INVOICE_PY, encoding='utf-8') as f:
+            origin = f.read()
     mods: dict[str, tuple] = {}
     shadows: dict[str, dict] = {}
     results = []
@@ -61,7 +92,10 @@ def _work(req: dict) -> dict:
         sw = canonical(job.get('switches') or [])
         k = key(sw)
         if k not in mods:
-            src, err = build_shadow(base, sw)
+            if built_in:
+                src, err = build_shadow(origin, canonical(set(built_in) | set(sw)))
+            else:
+                src, err = build_shadow(base, sw)
             mod = None
             if src is not None:
                 mod = types.ModuleType('shadow_' + k.replace('+', '_'))

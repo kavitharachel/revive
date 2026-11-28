@@ -72,6 +72,81 @@ _CASE_LOCK = threading.Lock()
 if ROOT not in sys.path:
     sys.path.insert(0, ROOT)
 
+
+# ── Blind Challenge (spec: .kiro/specs/blind-defect-challenge/) ───────────────
+# The deck (card id -> port) lives only here. Nothing that identifies a port is sent
+# before a run has finished; the reveal has its own endpoint.
+class ChallengeHost:
+    MAX_EVENTS = 2000
+
+    def __init__(self, seed: int | None = None):
+        self.lock = threading.Lock()
+        self.seed = seed
+        self.deck: dict | None = None
+        self.runs: dict[str, dict] = {}
+        self.active: str | None = None
+
+    def cards(self) -> dict:
+        if self.deck is None:
+            from fuzz.challenge import deal
+            self.deck = deal(self.seed)
+        return self.deck
+
+    def start(self, card_id: str) -> tuple[int, dict]:
+        import time
+        import uuid
+        deck = self.cards()
+        if card_id not in deck:
+            return 400, {'error': 'unknown card'}
+        with self.lock:
+            if self.active and self.runs[self.active]['state'] == 'running':
+                return 409, {'error': 'a challenge is already running', 'run': self.active}
+            run_id = uuid.uuid4().hex[:12]
+            run = {'id': run_id, 'card': card_id, 'state': 'running', 'events': [], 'started': time.time(),
+                   'result': None, 'reveal': None, 'error': None}
+            self.runs[run_id], self.active = run, run_id
+
+        def on_event(e: dict) -> None:
+            if len(run['events']) < self.MAX_EVENTS:
+                run['events'].append({'t': round(time.time() - run['started'], 2), **e})
+
+        def work() -> None:
+            from fuzz.challenge import run_card
+            try:
+                out = run_card(card_id, deck[card_id], on_event=on_event)
+                run['result'], run['reveal'] = out['sealed'], out['reveal']
+                run['case_files'] = out['case_files']
+                run['state'] = 'done'
+            except Exception as e:  # noqa: BLE001
+                run['error'] = f'{type(e).__name__}: {e}'
+                run['state'] = 'error'
+            run['seconds'] = round(time.time() - run['started'], 1)
+
+        threading.Thread(target=work, name=f'challenge-{run_id}', daemon=True).start()
+        return 200, {'run': run_id, 'card': card_id}
+
+    def status(self, run_id: str, since: int) -> tuple[int, dict]:
+        run = self.runs.get(run_id)
+        if run is None:
+            return 404, {'error': 'unknown run'}
+        ev = run['events']
+        body = {'run': run_id, 'card': run['card'], 'state': run['state'], 'events': ev[since:],
+                'next': len(ev), 'error': run['error']}
+        if run['state'] == 'done':
+            body['result'], body['seconds'] = run['result'], run.get('seconds')
+        return 200, body
+
+    def reveal(self, run_id: str) -> tuple[int, dict]:
+        run = self.runs.get(run_id)
+        if run is None:
+            return 404, {'error': 'unknown run'}
+        if run['state'] != 'done':
+            return 409, {'error': 'the card is revealed only after the run has finished'}
+        return 200, run['reveal']
+
+
+CHALLENGE = ChallengeHost()
+
 # ── COBOL environment ─────────────────────────────────────────────────────────
 
 def _cobol_env() -> dict:
@@ -547,8 +622,8 @@ class SeanceHandler(BaseHTTPRequestHandler):
                 'status':  'ok',
                 'cobol':   cobol_available(),
                 'python':  python_available(),
-                'version': 'REVIVE 1.2 · Kiroween 2026',
-                'features': ['compare', 'trace', 'demo', 'evidence', 'counterexamples', 'casefile'],
+                'version': 'REVIVE 1.3 · Kiroween 2026',
+                'features': ['compare', 'trace', 'demo', 'evidence', 'counterexamples', 'casefile', 'challenge'],
             })
         elif url.path == '/api/evidence':
             self._send_json(200, evidence_summary())
@@ -558,6 +633,25 @@ class SeanceHandler(BaseHTTPRequestHandler):
             from mutations.catalog import MUTANTS
             self._send_json(200, {'ports': [{'id': 'canonical', 'name': 'python/invoice.py (canonical port)'}]
                                   + [{'id': m['id'], 'name': f"{m['id']}: {m['name']} (seeded flaw)"} for m in MUTANTS]})
+        elif url.path == '/api/challenge/cards':
+            deck = CHALLENGE.cards()
+            done = {r['card'] for r in CHALLENGE.runs.values() if r['state'] == 'done'}
+            self._send_json(200, {'cards': [{'card': k, 'played': k in done} for k in deck],
+                                  'note': 'Each card hides a version of the port. Nothing about it is sent '
+                                          'until a run has finished.'})
+        elif url.path in ('/api/challenge/status', '/api/challenge/reveal'):
+            q = parse_qs(url.query)
+            run_id = (q.get('run') or [''])[0]
+            if not re.fullmatch(r'[0-9a-f]{12}', run_id):
+                self._send_json(400, {'error': 'bad run id'})
+            elif url.path.endswith('status'):
+                try:
+                    since = max(0, int((q.get('since') or ['0'])[0]))
+                except ValueError:
+                    since = 0
+                self._send_json(*CHALLENGE.status(run_id, since))
+            else:
+                self._send_json(*CHALLENGE.reveal(run_id))
         elif url.path == '/api/counterexample':
             name = (parse_qs(url.query).get('file') or [''])[0]
             body, err = load_counterexample(name)
@@ -648,6 +742,16 @@ class SeanceHandler(BaseHTTPRequestHandler):
                 self._send_json(500, {'error': f'demo failed: {type(e).__name__}: {e}'})
             finally:
                 _DEMO_LOCK.release()
+            return
+        if path == '/api/challenge/start':
+            data, sent = self._read_json()
+            if sent:
+                return
+            card = data.get('card') if isinstance(data, dict) else None
+            if not (isinstance(card, str) and re.fullmatch(r'card-\d{2}', card)):
+                self._send_json(400, {'error': 'card must look like "card-07"'})
+                return
+            self._send_json(*CHALLENGE.start(card))
             return
         if path != '/api/compare':
             self._send_json(404, {'error': 'not found'})
