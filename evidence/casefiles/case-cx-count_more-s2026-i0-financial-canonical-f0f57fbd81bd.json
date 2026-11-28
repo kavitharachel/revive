@@ -1,7 +1,7 @@
 {
   "schema": "revive.casefile/1",
   "mode": "LIVE",
-  "generated_utc": "2026-11-22T02:40:33Z",
+  "generated_utc": "2026-11-28T04:30:04Z",
   "label": "cx-count_more-s2026-i0-financial.dat",
   "port": "canonical",
   "input": {
@@ -503,7 +503,7 @@
   "provenance": {
     "sha256": {
       "cobol/invoice.cob": "c8287b7e539f71c620ae9fb63372621e889b9087ce5e7b7be41ddb9eb6250183",
-      "cobol/invoice.exe": "b3575ef5cf3d7f94fe21d89ae3c01d554ef6e0780b2fa6f0390e2c1e8b7cda12",
+      "cobol/invoice.exe": "dee24e53af80e0e719058f42e2701ef784e67c918372ff79e3eb3b4c5fa88aac",
       "python/invoice.py": "8d8dc3322861697b025ca68b5f1b8b913f8084b6b781a43f490a82bc4abf39a3",
       "fuzz/legacy_switches.py": "10b081f0b2bca3b4d6e633cf9e0342f595027c091676f30f8391ce5803cf83b8",
       "port_under_test": "8d8dc3322861697b025ca68b5f1b8b913f8084b6b781a43f490a82bc4abf39a3"

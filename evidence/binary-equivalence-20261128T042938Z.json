@@ -1,0 +1,24 @@
+{
+  "tool": "scripts/compare_binaries.py",
+  "observed": true,
+  "utc": "2026-11-28T04:29:38Z",
+  "cobc": "cobc (GnuCOBOL) 3.2.0",
+  "old_sha256": "b3575ef5cf3d7f94fe21d89ae3c01d554ef6e0780b2fa6f0390e2c1e8b7cda12",
+  "new_sha256": "dee24e53af80e0e719058f42e2701ef784e67c918372ff79e3eb3b4c5fa88aac",
+  "compared": [
+    "exit code",
+    "output.txt bytes",
+    "stdout",
+    "stderr"
+  ],
+  "inputs": 372,
+  "identical": 372,
+  "different": [],
+  "golden_exact_bytes": {
+    "basic": true,
+    "edge": true,
+    "invalid": true,
+    "rounding": true
+  },
+  "equivalent": true
+}

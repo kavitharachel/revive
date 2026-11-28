@@ -6,7 +6,8 @@ Fast verification run by the Kiro hook (.kiro/hooks/revive-verify.kiro.hook).
 
 Checks, in about 10-20 s, using the real COBOL binary:
   1. protected files (COBOL source/binary, test inputs, golden reports) still
-     match the verified baseline commit 2fbb263;
+     match the verified baseline (commit c000633, formerly 2fbb263; binary
+     rebuilt 2026-11-28, see evidence/binary-equivalence-20261128T042938Z.json);
   2. the port reproduces all 4 golden reports;
   3. Forensic Case File verdicts for 4 pinned cases are unchanged
      (FAITHFUL, D4 PROVEN, D5 PROVEN, M8 PORT_DEFECT).
@@ -46,11 +47,15 @@ def _lines(p):
         return [ln.rstrip('\r\n') for ln in f]
 
 
-# SHA-256 of the protected files at the verified baseline commit 2fbb263
-# (identical to the 2026-11-13 baseline manifest kept outside git in backups/).
+# SHA-256 of the protected files at the verified baseline (commit c000633, the same tree
+# as the former 2fbb263; identical to the 2026-11-13 baseline manifest kept outside git).
+# One deliberate change: cobol/invoice.exe was rebuilt on 2026-11-28 from the UNCHANGED
+# invoice.cob with a relative source path (the old build embedded a user-specific path).
+# Previous build: b3575ef5cf3d7f94fe21d89ae3c01d554ef6e0780b2fa6f0390e2c1e8b7cda12.
+# Identical behaviour on 372 inputs + 4 golden files: evidence/binary-equivalence-20261128T042938Z.json
 PROTECTED_SHA256 = {
     'cobol/invoice.cob': 'c8287b7e539f71c620ae9fb63372621e889b9087ce5e7b7be41ddb9eb6250183',
-    'cobol/invoice.exe': 'b3575ef5cf3d7f94fe21d89ae3c01d554ef6e0780b2fa6f0390e2c1e8b7cda12',
+    'cobol/invoice.exe': 'dee24e53af80e0e719058f42e2701ef784e67c918372ff79e3eb3b4c5fa88aac',
     'cobol/testdata/input_basic.dat': '5d067b7b67c4354a3d867c3f035bad73c144d47b68133ac4ab93cadb94ca1ddc',
     'cobol/testdata/input_edge.dat': 'cd3a0fa2acb815e88f9e0415e342aa2f44812ec8335d8a582313bbcd23a9a404',
     'cobol/testdata/input_invalid.dat': '620f4a85243d01eff5838bc4f9092f8979d6ee7782ccc2bd8e8976496b6792f7',
@@ -80,7 +85,7 @@ def main(argv=None) -> int:
     checks = []
 
     man = manifest_check()
-    checks.append({'check': 'protected COBOL + golden files match baseline 2fbb263',
+    checks.append({'check': 'protected COBOL + golden files match baseline c000633 (rebuilt binary pinned)',
                    'pass': bool(man) and all(m['ok'] for m in man),
                    'detail': f"{sum(m['ok'] for m in man)}/{len(man)}"})
 

@@ -1,0 +1,238 @@
+{
+  "schema": "revive.casefile/1",
+  "mode": "LIVE",
+  "generated_utc": "2026-11-22T02:40:45Z",
+  "label": "cx-junk_numeric-s2026-i8-cobol_fail.dat",
+  "port": "canonical",
+  "input": {
+    "records": [
+      "H----  CUSTOMER                      0176707265                                 "
+    ],
+    "sha256": "ab02bcf309200dabd1a2d96ef9ae20385c3caf392eb051b40a3df4a1286d15d9"
+  },
+  "cobol": {
+    "mode": "LIVE",
+    "source": "cobol/invoice.exe",
+    "rc": 1,
+    "error": "exit 1: libcob: error: READ after unsuccessful READ/START (status = 46) for file INPUT-FILE ('input_dat' => input.dat)\nlibcob: warning: implicit CLOSE of REPORT-FILE ('output.txt')\nlibcob: warning: implicit CLOSE of INPUT-FILE ('input.dat')",
+    "lines": null,
+    "sha256": null,
+    "partial_lines": [
+      "--------------------------------------------------------------------------------",
+      "  REVIVE INVOICE PROCESSING SYSTEM",
+      "  Kiroween 2026 -- Resurrection Category",
+      "--------------------------------------------------------------------------------",
+      "--------------------------------------------------------------------------------",
+      "  Invoice: 000000  Customer: CUSTOMER",
+      "  Discount: 76.70%",
+      "  Tax rate: 72.65%",
+      "  Items:",
+      "  Subtotal:              0.00",
+      "  Discount amount:       0.00",
+      "  After discount:        0.00",
+      "  Tax amount:            0.00",
+      "  TOTAL:                 0.00"
+    ]
+  },
+  "python": {
+    "mode": "LIVE",
+    "source": "python/invoice.py",
+    "error": "RecordFormatError: record 1: field inv_num='----  ' is not an unsigned number",
+    "lines": null,
+    "sha256": null
+  },
+  "comparison": {
+    "verdict": "COBOL_FAIL",
+    "categories": [
+      "COBOL_FAIL"
+    ],
+    "diffs": [],
+    "detail": "exit 1: libcob: error: READ after unsuccessful READ/START (status = 46) for file INPUT-FILE ('input_dat' => input.dat)\nlibcob: warning: implicit CLOSE of REPORT-FILE ('output.txt')\nlibcob: warning: implicit CLOSE of INPUT-FILE ('input.dat')"
+  },
+  "detected_rules": [
+    {
+      "rule": "D8",
+      "records": [
+        1
+      ],
+      "detail": "header field inv_num='----  '"
+    },
+    {
+      "rule": "D3",
+      "records": [
+        1
+      ],
+      "detail": "header declares 1 items; file ends first"
+    }
+  ],
+  "counterfactual": {
+    "proof": "PARTIAL_PROVEN",
+    "causal_switches": [
+      "NUMVAL_LENIENT"
+    ],
+    "causal_rules": [
+      "D8"
+    ],
+    "reproduced_by": "detected",
+    "detected_switches": [
+      "NUMVAL_LENIENT"
+    ],
+    "partial_lines": 14,
+    "partial_prefix_agrees": null,
+    "variants": [
+      {
+        "key": "PORT",
+        "switches": [],
+        "matches_cobol": false,
+        "matches_cobol_partial": false,
+        "error": "RecordFormatError: record 1: field inv_num='----  ' is not an unsigned number",
+        "shadow_sha256": "8d8dc3322861697b025ca68b5f1b8b913f8084b6b781a43f490a82bc4abf39a3"
+      },
+      {
+        "key": "NUMVAL_LENIENT",
+        "switches": [
+          "NUMVAL_LENIENT"
+        ],
+        "matches_cobol": false,
+        "matches_cobol_partial": true,
+        "error": null,
+        "shadow_sha256": "e44a547c5d20ef3e65176632f3543fa64e8b7a24971bc97c8bf46d5d1c647c83"
+      },
+      {
+        "key": "MERGE_ON_HEADER+PIC9_8V99_WRAP+EDIT_7_DIGITS+STALE_FOOTER+NUMVAL_LENIENT",
+        "switches": [
+          "MERGE_ON_HEADER",
+          "PIC9_8V99_WRAP",
+          "EDIT_7_DIGITS",
+          "STALE_FOOTER",
+          "NUMVAL_LENIENT"
+        ],
+        "matches_cobol": false,
+        "matches_cobol_partial": true,
+        "error": null,
+        "shadow_sha256": "f72e81d0c6672d6ccdf786cc17c78b50a34f673634c4d138ab7eb07c49bda3bf"
+      },
+      {
+        "key": "PIC9_8V99_WRAP+EDIT_7_DIGITS+STALE_FOOTER+NUMVAL_LENIENT",
+        "switches": [
+          "PIC9_8V99_WRAP",
+          "EDIT_7_DIGITS",
+          "STALE_FOOTER",
+          "NUMVAL_LENIENT"
+        ],
+        "matches_cobol": false,
+        "matches_cobol_partial": true,
+        "error": null,
+        "shadow_sha256": "eb9fc0065f3e5011dd3751313ab04da45a33951474160ad01130edcc9159a303"
+      },
+      {
+        "key": "MERGE_ON_HEADER+EDIT_7_DIGITS+STALE_FOOTER+NUMVAL_LENIENT",
+        "switches": [
+          "MERGE_ON_HEADER",
+          "EDIT_7_DIGITS",
+          "STALE_FOOTER",
+          "NUMVAL_LENIENT"
+        ],
+        "matches_cobol": false,
+        "matches_cobol_partial": true,
+        "error": null,
+        "shadow_sha256": "8b2b5e440ca4e9f507b38110f115d3ba1ea8378e89314584ff7c6f06296a245f"
+      },
+      {
+        "key": "MERGE_ON_HEADER+PIC9_8V99_WRAP+STALE_FOOTER+NUMVAL_LENIENT",
+        "switches": [
+          "MERGE_ON_HEADER",
+          "PIC9_8V99_WRAP",
+          "STALE_FOOTER",
+          "NUMVAL_LENIENT"
+        ],
+        "matches_cobol": false,
+        "matches_cobol_partial": true,
+        "error": null,
+        "shadow_sha256": "62b5fafab66a0ee423377b38693e8aad7aedd83a502aabc2e28ec836d78b3b3a"
+      },
+      {
+        "key": "MERGE_ON_HEADER+PIC9_8V99_WRAP+EDIT_7_DIGITS+NUMVAL_LENIENT",
+        "switches": [
+          "MERGE_ON_HEADER",
+          "PIC9_8V99_WRAP",
+          "EDIT_7_DIGITS",
+          "NUMVAL_LENIENT"
+        ],
+        "matches_cobol": false,
+        "matches_cobol_partial": true,
+        "error": null,
+        "shadow_sha256": "729634b69e9576af8b006924249d29d23a3dbeab22d1dcbd487611fb4aff8804"
+      },
+      {
+        "key": "MERGE_ON_HEADER+PIC9_8V99_WRAP+EDIT_7_DIGITS+STALE_FOOTER",
+        "switches": [
+          "MERGE_ON_HEADER",
+          "PIC9_8V99_WRAP",
+          "EDIT_7_DIGITS",
+          "STALE_FOOTER"
+        ],
+        "matches_cobol": false,
+        "matches_cobol_partial": false,
+        "error": "RecordFormatError: record 1: field inv_num='----  ' is not an unsigned number",
+        "shadow_sha256": "79508d71bcb7dc11349378e10e3a459192c47db5b6845bd629897456d5e0c503"
+      }
+    ],
+    "worker_error": null,
+    "switches": {
+      "NUMVAL_LENIENT": {
+        "rules": [
+          "D7",
+          "D8"
+        ],
+        "title": "Numeric fields parsed leniently like FUNCTION NUMVAL, then moved to unsigned PIC 9(n)",
+        "cobol": "invoice.cob:158-161, 221-222"
+      }
+    }
+  },
+  "verdict": "APPROVED_DIVERGENCE",
+  "verdict_reason": "COBOL stopped before finishing (D3, no full oracle). Approved: keep Python. Every line COBOL wrote before stopping is reproduced byte for byte by re-creating only D8 inside the port.",
+  "approvals": [
+    {
+      "rule": "D8",
+      "title": "Sign in a numeric field",
+      "decision": "Refuse input: no signs in unsigned PIC 9 fields.",
+      "record": "docs/CHANGES-phaseA.md"
+    },
+    {
+      "rule": "D3",
+      "title": "End of file before the declared items",
+      "decision": "Keep Python: finish the report (COBOL stops with status 46).",
+      "record": "docs/CHANGES-phaseA.md"
+    }
+  ],
+  "financial_impact": {
+    "observed": false,
+    "reason": "COBOL produced no complete report; no amount can be compared.",
+    "fields": [],
+    "grand_total": null
+  },
+  "provenance": {
+    "sha256": {
+      "cobol/invoice.cob": "c8287b7e539f71c620ae9fb63372621e889b9087ce5e7b7be41ddb9eb6250183",
+      "cobol/invoice.exe": "b3575ef5cf3d7f94fe21d89ae3c01d554ef6e0780b2fa6f0390e2c1e8b7cda12",
+      "python/invoice.py": "8d8dc3322861697b025ca68b5f1b8b913f8084b6b781a43f490a82bc4abf39a3",
+      "fuzz/legacy_switches.py": "10b081f0b2bca3b4d6e633cf9e0342f595027c091676f30f8391ce5803cf83b8",
+      "port_under_test": "8d8dc3322861697b025ca68b5f1b8b913f8084b6b781a43f490a82bc4abf39a3"
+    },
+    "shadow_sha256": {
+      "PORT": "8d8dc3322861697b025ca68b5f1b8b913f8084b6b781a43f490a82bc4abf39a3",
+      "NUMVAL_LENIENT": "e44a547c5d20ef3e65176632f3543fa64e8b7a24971bc97c8bf46d5d1c647c83",
+      "MERGE_ON_HEADER+PIC9_8V99_WRAP+EDIT_7_DIGITS+STALE_FOOTER+NUMVAL_LENIENT": "f72e81d0c6672d6ccdf786cc17c78b50a34f673634c4d138ab7eb07c49bda3bf",
+      "PIC9_8V99_WRAP+EDIT_7_DIGITS+STALE_FOOTER+NUMVAL_LENIENT": "eb9fc0065f3e5011dd3751313ab04da45a33951474160ad01130edcc9159a303",
+      "MERGE_ON_HEADER+EDIT_7_DIGITS+STALE_FOOTER+NUMVAL_LENIENT": "8b2b5e440ca4e9f507b38110f115d3ba1ea8378e89314584ff7c6f06296a245f",
+      "MERGE_ON_HEADER+PIC9_8V99_WRAP+STALE_FOOTER+NUMVAL_LENIENT": "62b5fafab66a0ee423377b38693e8aad7aedd83a502aabc2e28ec836d78b3b3a",
+      "MERGE_ON_HEADER+PIC9_8V99_WRAP+EDIT_7_DIGITS+NUMVAL_LENIENT": "729634b69e9576af8b006924249d29d23a3dbeab22d1dcbd487611fb4aff8804",
+      "MERGE_ON_HEADER+PIC9_8V99_WRAP+EDIT_7_DIGITS+STALE_FOOTER": "79508d71bcb7dc11349378e10e3a459192c47db5b6845bd629897456d5e0c503"
+    },
+    "python": "3.11.9",
+    "cobc": "cobc (GnuCOBOL) 3.2.0",
+    "runner": "fuzz/shadow_worker.py (python -I, separate process, timeout)",
+    "oracle": "cobol/invoice.exe in a temporary folder"
+  }
+}
