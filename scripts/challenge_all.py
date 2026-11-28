@@ -36,19 +36,30 @@ ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..'))
 if ROOT not in sys.path:
     sys.path.insert(0, ROOT)
 
-from fuzz.challenge import DEFAULT_PLAN, EQUIVALENT, card_table, run_card  # noqa: E402
-from fuzz.oracle import INVOICE_EXE, INVOICE_PY, cobc_version, free_mb, sha256_file  # noqa: E402
+from engine import challenge as eng  # noqa: E402
+from engine.pairs import get_pair  # noqa: E402
+from fuzz.oracle import INVOICE_EXE, cobc_version, free_mb, sha256_file  # noqa: E402
 
-FINGERPRINT_FILES = (['python/invoice.py', 'mutations/catalog.py', 'evidence/declared-fixes-ledger.json',
-                      'cobol/invoice.cob', os.path.relpath(INVOICE_EXE, ROOT)]
-                     + sorted(os.path.relpath(p, ROOT) for p in glob.glob(os.path.join(ROOT, 'fuzz', '*.py'))))
+COBOL_FILES = (['python/invoice.py', 'mutations/catalog.py', 'evidence/declared-fixes-ledger.json',
+                'cobol/invoice.cob', os.path.relpath(INVOICE_EXE, ROOT)]
+               + sorted(os.path.relpath(p, ROOT) for p in glob.glob(os.path.join(ROOT, 'fuzz', '*.py'))))
 
 
-def fingerprint(seed: int, time_limit: float) -> dict:
+def fingerprint_files(pair_id: str) -> list[str]:
+    eng_files = sorted(os.path.relpath(p, ROOT) for p in glob.glob(os.path.join(ROOT, 'engine', '*.*')))
+    if pair_id == 'cobol-python':
+        return COBOL_FILES + eng_files + ['pairs/cobol_invoice.py']
+    pdir = os.path.join(ROOT, 'pairs', get_pair(pair_id).source_file.split('/')[1])
+    return eng_files + sorted(os.path.relpath(p, ROOT) for p in glob.glob(os.path.join(pdir, '**', '*.*'), recursive=True)
+                              if '__pycache__' not in p)
+
+
+def fingerprint(seed: int, time_limit: float, pair_id: str = 'cobol-python') -> dict:
     files = {}
-    for rel in FINGERPRINT_FILES:
+    for rel in fingerprint_files(pair_id):
         files[rel.replace('\\', '/')] = sha256_file(os.path.join(ROOT, rel))
-    cfg = {'seed': seed, 'plan': DEFAULT_PLAN, 'time_limit_seconds_per_card': time_limit}
+    cfg = {'pair': pair_id, 'seed': seed, 'plan': get_pair(pair_id).default_plan,
+           'time_limit_seconds_per_card': time_limit}
     blob = json.dumps({'files': files, 'config': cfg}, sort_keys=True).encode()
     return {'sha256': hashlib.sha256(blob).hexdigest(), 'files': files, 'config': cfg}
 
@@ -60,11 +71,12 @@ def _atomic_json(path: str, obj) -> None:
     os.replace(tmp, path)
 
 
-def one_card(port: str, seed: int, time_limit: float, out: str) -> int:
+def one_card(port: str, seed: int, time_limit: float, out: str, pair_id: str = 'cobol-python') -> int:
     """Child process: run one card and persist its row."""
-    card = next(c for c in card_table() if c['port'] == port)
+    pair = get_pair(pair_id)
+    card = next(c for c in eng.card_table(pair) if c['port'] == port)
     t1 = time.perf_counter()
-    r = run_card(port, card, seed=seed, time_limit=time_limit)
+    r = eng.run_card(pair, port, card, seed=seed, time_limit=time_limit)
     s, rv = r['sealed'], r['reveal']
     first = s['cases'][0] if s['cases'] else {}
     row = {'port': port, 'kind': card['kind'], 'equivalent': bool(card.get('equivalent')),
@@ -91,6 +103,7 @@ def category(row: dict) -> str:
 
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser()
+    ap.add_argument('--pair', default='cobol-python', help='migration pair (engine/pairs.py)')
     ap.add_argument('--only', nargs='*')
     ap.add_argument('--seed', type=int, default=2026)
     ap.add_argument('--time-limit', type=float, default=120.0)
@@ -100,9 +113,11 @@ def main(argv=None) -> int:
     ap.add_argument('--out', help=argparse.SUPPRESS)
     a = ap.parse_args(argv)
     if a.card:
-        return one_card(a.card, a.seed, a.time_limit, a.out)
+        return one_card(a.card, a.seed, a.time_limit, a.out, a.pair)
 
-    fp = fingerprint(a.seed, a.time_limit)
+    pair = get_pair(a.pair)
+    card_table = lambda: eng.card_table(pair)  # noqa: E731
+    fp = fingerprint(a.seed, a.time_limit, a.pair)
     if a.resume:
         run_dir = os.path.abspath(a.resume)
         with open(os.path.join(run_dir, 'fingerprint.json'), encoding='utf-8') as f:
@@ -113,7 +128,7 @@ def main(argv=None) -> int:
             return 2
     else:
         stamp = dt.datetime.now(dt.timezone.utc).strftime('%Y%m%dT%H%M%SZ')
-        run_dir = os.path.join(ROOT, 'evidence', 'challenge-runs', stamp)
+        run_dir = os.path.join(ROOT, 'evidence', 'challenge-runs', stamp if a.pair == 'cobol-python' else f'{a.pair}-{stamp}')
         os.makedirs(run_dir)
         _atomic_json(os.path.join(run_dir, 'fingerprint.json'), fp)
     cards = [c for c in card_table() if not a.only or c['port'] in a.only]
@@ -128,7 +143,7 @@ def main(argv=None) -> int:
             print(f'STOPPED: only {fm} MB free (< {a.min_free_mb}). Resume with --resume {run_dir}')
             return 3
         p = subprocess.run([sys.executable, os.path.abspath(__file__), '--card', c['port'], '--out', out,
-                            '--seed', str(a.seed), '--time-limit', str(a.time_limit)], cwd=ROOT)
+                            '--seed', str(a.seed), '--time-limit', str(a.time_limit), '--pair', a.pair], cwd=ROOT)
         if p.returncode != 0 or not os.path.exists(out):
             print(f"{c['port']:22} CHILD FAILED (exit {p.returncode}); resume with --resume {run_dir}")
             return 4
@@ -158,17 +173,21 @@ def main(argv=None) -> int:
         'golden_tests_would_ship': [r['port'] for r in rows if r['golden_all_pass'] and r['kind'] == 'regression' and not r['equivalent']],
     }
     rep = {'tool': 'scripts/challenge_all.py', 'observed': True, 'mode': 'LIVE LOCAL EXECUTION',
+           'pair': a.pair, 'source_language': pair.source_lang, 'target_language': pair.target_lang,
            'utc': dt.datetime.now(dt.timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ'), 'seed': a.seed,
-           'plan': DEFAULT_PLAN, 'time_limit_seconds_per_card': a.time_limit,
+           'plan': pair.default_plan, 'time_limit_seconds_per_card': a.time_limit,
            'run_dir': os.path.relpath(run_dir, ROOT).replace('\\', '/'), 'fingerprint_sha256': fp['sha256'],
            'complete': len(rows) == len(cards), 'cards_expected': len(cards), 'cards_recorded': len(rows),
-           'environment': {'cobc': cobc_version(), 'python': sys.version.split()[0]},
-           'hashes': {'invoice.exe': sha256_file(INVOICE_EXE), 'invoice.py': sha256_file(INVOICE_PY)},
-           'equivalent_mutants_declared': sorted(EQUIVALENT),
+           'environment': {'legacy_runtime': (cobc_version() if a.pair == 'cobol-python' else pair.runtime_version()),
+                           'python': sys.version.split()[0]},
+           'hashes': {pair.source_file: sha256_file(os.path.join(ROOT, pair.source_file)),
+                      pair.port_file: sha256_file(os.path.join(ROOT, pair.port_file))},
+           'equivalent_mutants_declared': sorted(m['id'] for m in pair.mutants if m['equivalent']),
            'cards': rows, 'tally': tally, 'groups': groups,
            'aggregation_seconds_this_invocation': round(time.perf_counter() - t0, 1),
            'reproduce': 'python scripts\\challenge_all.py'}
-    out = os.path.join(ROOT, 'evidence', f'challenge-results-{rep["utc"].replace(":", "").replace("-", "")}.json')
+    tag = '' if a.pair == 'cobol-python' else a.pair + '-'
+    out = os.path.join(ROOT, 'evidence', f'challenge-results-{tag}{rep["utc"].replace(":", "").replace("-", "")}.json')
     _atomic_json(out, rep)
     print(json.dumps(tally))
     print(json.dumps(groups, indent=1))

@@ -1,0 +1,62 @@
+{
+  "port": "JM9",
+  "kind": "regression",
+  "equivalent": false,
+  "title": "JM9: Orders without lines counted in SUMMARY ORDERS",
+  "expected": "PORT_DEFECT",
+  "verdict": "PORT_DEFECT",
+  "outcome": "CORRECT (regression caught)",
+  "golden": {
+    "basic": true,
+    "edge": false
+  },
+  "golden_all_pass": false,
+  "cases_run": 2,
+  "by_strategy": {
+    "golden": 2
+  },
+  "cobol_runs": 11,
+  "discrepancies_found": 1,
+  "stop_reason": "found a discrepancy that no declared correction covers",
+  "first_found_by": "golden",
+  "first_found_at_case": 2,
+  "shrink": {
+    "from_records": 7,
+    "to_records": 1,
+    "oracle_runs": 9
+  },
+  "cases": [
+    {
+      "strategy": "golden",
+      "found_at_case": 2,
+      "verdict": "PORT_DEFECT",
+      "verdict_reason": "The outputs differ and no approved JavaScript behaviour reproduces the JavaScript report. Rules present in the input do not explain it.",
+      "ledger_rules_input": [
+        "J5",
+        "J6"
+      ],
+      "shrink": {
+        "from_records": 7,
+        "to_records": 1,
+        "oracle_runs": 9
+      },
+      "money": [
+        {
+          "legacy_line": 3,
+          "port_line": 3,
+          "field": "order_count",
+          "cobol": "0",
+          "legacy": "0",
+          "port": "1",
+          "delta_port_minus_cobol": "1"
+        }
+      ],
+      "minimal_records": [
+        "O,0,C,1,1"
+      ]
+    }
+  ],
+  "seconds": 12.6,
+  "free_mb_after": 961,
+  "finished_utc": "2026-11-28T13:34:55Z"
+}

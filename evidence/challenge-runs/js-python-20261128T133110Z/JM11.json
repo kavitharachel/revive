@@ -1,0 +1,68 @@
+{
+  "port": "JM11",
+  "kind": "regression",
+  "equivalent": false,
+  "title": "JM11: Discount subtracted a second time from the total",
+  "expected": "PORT_DEFECT",
+  "verdict": "PORT_DEFECT",
+  "outcome": "CORRECT (regression caught)",
+  "golden": {
+    "basic": false
+  },
+  "golden_all_pass": false,
+  "cases_run": 1,
+  "by_strategy": {
+    "golden": 1
+  },
+  "cobol_runs": 21,
+  "discrepancies_found": 1,
+  "stop_reason": "found a discrepancy that no declared correction covers",
+  "first_found_by": "golden",
+  "first_found_at_case": 1,
+  "shrink": {
+    "from_records": 8,
+    "to_records": 2,
+    "oracle_runs": 20
+  },
+  "cases": [
+    {
+      "strategy": "golden",
+      "found_at_case": 1,
+      "verdict": "PORT_DEFECT",
+      "verdict_reason": "The outputs differ and no approved JavaScript behaviour reproduces the JavaScript report. Rules present in the input do not explain it.",
+      "ledger_rules_input": [],
+      "shrink": {
+        "from_records": 8,
+        "to_records": 2,
+        "oracle_runs": 20
+      },
+      "money": [
+        {
+          "legacy_line": 7,
+          "port_line": 7,
+          "field": "total",
+          "cobol": "5.98",
+          "legacy": "5.98",
+          "port": "5.97",
+          "delta_port_minus_cobol": "-0.01"
+        },
+        {
+          "legacy_line": 9,
+          "port_line": 9,
+          "field": "grand_total",
+          "cobol": "5.98",
+          "legacy": "5.98",
+          "port": "5.97",
+          "delta_port_minus_cobol": "-0.01"
+        }
+      ],
+      "minimal_records": [
+        "O,0,C,1,0",
+        "L,S,1,1"
+      ]
+    }
+  ],
+  "seconds": 11.2,
+  "free_mb_after": 1043,
+  "finished_utc": "2026-11-28T13:36:00Z"
+}

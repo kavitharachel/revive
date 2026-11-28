@@ -1,0 +1,131 @@
+{
+  "port": "canonical",
+  "kind": "approved",
+  "equivalent": false,
+  "title": "Release with every declared correction",
+  "expected": "APPROVED_DIVERGENCE",
+  "verdict": "APPROVED_DIVERGENCE",
+  "outcome": "CORRECT (approved correction recognised)",
+  "golden": {
+    "basic": true,
+    "edge": true,
+    "mixed": true
+  },
+  "golden_all_pass": true,
+  "cases_run": 191,
+  "by_strategy": {
+    "golden": 3,
+    "random": 40,
+    "boundary": 12,
+    "tie": 24,
+    "field": 72,
+    "structure": 40
+  },
+  "cobol_runs": 318,
+  "discrepancies_found": 129,
+  "stop_reason": "schedule complete",
+  "first_found_by": "random",
+  "first_found_at_case": 6,
+  "shrink": {
+    "from_records": 11,
+    "to_records": 3,
+    "oracle_runs": 50
+  },
+  "cases": [
+    {
+      "strategy": "random",
+      "found_at_case": 6,
+      "verdict": "APPROVED_DIVERGENCE",
+      "verdict_reason": "Proven by counterfactual replay: re-creating only J2 inside the port reproduces the JavaScript report byte for byte.",
+      "ledger_rules_input": [
+        "J2"
+      ],
+      "shrink": {
+        "from_records": 11,
+        "to_records": 3,
+        "oracle_runs": 50
+      },
+      "money": [
+        {
+          "legacy_line": 9,
+          "port_line": 9,
+          "field": "top_line",
+          "cobol": "2682.00",
+          "legacy": "2682.00",
+          "port": "175700.00",
+          "delta_port_minus_cobol": "173018.00"
+        }
+      ],
+      "minimal_records": [
+        "O,0,C,0,0",
+        "L,S,149,18",
+        "L,S,100,1757"
+      ]
+    },
+    {
+      "strategy": "random",
+      "found_at_case": 36,
+      "verdict": "APPROVED_DIVERGENCE",
+      "verdict_reason": "Proven by counterfactual replay: re-creating only J2 inside the port reproduces the JavaScript report byte for byte.",
+      "ledger_rules_input": [
+        "J2",
+        "J5"
+      ],
+      "shrink": {
+        "from_records": 13,
+        "to_records": 3,
+        "oracle_runs": 47
+      },
+      "money": [
+        {
+          "legacy_line": 9,
+          "port_line": 9,
+          "field": "top_line",
+          "cobol": "9.00",
+          "legacy": "9.00",
+          "port": "40.00",
+          "delta_port_minus_cobol": "31.00"
+        }
+      ],
+      "minimal_records": [
+        "O,0,C,0,0",
+        "L,S,1,9.00",
+        "L,S,1,40"
+      ]
+    },
+    {
+      "strategy": "random",
+      "found_at_case": 37,
+      "verdict": "APPROVED_DIVERGENCE",
+      "verdict_reason": "Proven by counterfactual replay: re-creating only J2 inside the port reproduces the JavaScript report byte for byte.",
+      "ledger_rules_input": [
+        "J1",
+        "J2"
+      ],
+      "shrink": {
+        "from_records": 11,
+        "to_records": 3,
+        "oracle_runs": 30
+      },
+      "money": [
+        {
+          "legacy_line": 9,
+          "port_line": 9,
+          "field": "top_line",
+          "cobol": "2063.00",
+          "legacy": "2063.00",
+          "port": "14270.00",
+          "delta_port_minus_cobol": "12207.00"
+        }
+      ],
+      "minimal_records": [
+        "O,0,C,1,1",
+        "L,S,10,1427",
+        "L,S,1,2063"
+      ]
+    }
+  ],
+  "seconds": 37.3,
+  "free_mb_after": 1043,
+  "finished_utc": "2026-11-28T13:37:25Z"
+}
