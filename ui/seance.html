@@ -316,6 +316,9 @@
   .bc-card:hover:not(:disabled), .bc-card:focus-visible { transform:translateY(-3px); border-color:var(--accent);
     box-shadow:0 6px 18px rgba(196,120,59,.25); outline:none; }
   .bc-card:disabled { cursor:not-allowed; opacity:.45; }
+  .bc-legend { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:.35rem .9rem; margin:0 0 .8rem; font-size:.7rem; }
+  .bc-legend div { display:flex; flex-direction:column; gap:.2rem; align-items:flex-start; }
+  .bc-legend dt { flex:none; } .bc-legend dd { margin:0; color:var(--muted); }
   .bc-card .seal { width:30px; height:30px; border-radius:50%; background:radial-gradient(circle at 35% 35%,#b5462f,#5e1a12);
     display:flex; align-items:center; justify-content:center; color:#f3d3a8; font-family:var(--font-serif); font-size:.95rem;
     box-shadow:inset 0 0 0 2px rgba(0,0,0,.25); }
@@ -396,8 +399,14 @@
       releases whose only differences from COBOL are <b>corrections declared in the ledger</b> before testing.
       REVIVE is told nothing about the card. It runs the golden tests, searches for a failing transaction against the
       <b>real GnuCOBOL binary</b>, minimises it, gives a forensic verdict — and only then is the card revealed.
-      Everything below is produced by the running engine (LIVE LOCAL EXECUTION); a run takes about 15–90 s.
+      Everything below is produced by the running engine (LIVE LOCAL EXECUTION); a run takes about 2–30 s.
     </p>
+    <dl class="bc-legend" aria-label="What the verdicts mean">
+      <div><dt><span class="verdict FAITHFUL">FAITHFUL</span></dt><dd>same report as COBOL, byte for byte</dd></div>
+      <div><dt><span class="verdict APPROVED_DIVERGENCE">APPROVED DIVERGENCE</span></dt><dd>approved legacy correction: differs only where the ledger declares a fix, proven by re-creating that COBOL behaviour</dd></div>
+      <div><dt><span class="verdict PORT_DEFECT">PORT DEFECT</span></dt><dd>unintended regression: no declared correction reproduces the COBOL report</dd></div>
+      <div><dt><span class="verdict UNRESOLVED">UNRESOLVED</span></dt><dd>not proven either way: held for human review, never counted as caught</dd></div>
+    </dl>
     <div class="bc-deck" id="bc-deck" role="list" aria-label="Sealed cards">
       <div class="muted" style="font-size:.72rem">Start <code>python server.py</code> to deal the cards.</div>
     </div>
@@ -1538,7 +1547,7 @@ function bcEvent(e) {
     const rules = e.covered_by_declared_correction ? `input triggers declared correction(s): ${esc(e.ledger_rules.join(', '))}` : `<b>no declared correction covers this input</b>${e.ledger_rules.length ? ' (rules ' + esc(e.ledger_rules.join(', ')) + ' must be preserved)' : ''}`;
     bcLog(e.t, `<b>discrepancy</b> at case ${e.case_number} (${esc(BC_SEARCH_LABEL[e.strategy] || e.strategy)}, ${esc(e.compare_verdict)}): ${esc(e.why)} — ${rules}`, true);
   } else if (e.type === 'shrink_start') {
-    bcStepState('golden', 'ok'); bcStepState('search', 'ok', 'found'); bcStepState('shrink', 'run', `${e.records} records`);
+    bcStepState('golden', 'ok', 'done'); bcStepState('search', 'ok', 'found'); bcStepState('shrink', 'run', `${e.records} records`);
     bcLog(e.t, `minimising a ${e.records}-record input (every step re-checked against COBOL)`);
   } else if (e.type === 'shrink_done') {
     bcStepState('shrink', 'ok', `${e.from_records} → ${e.to_records} records`);
@@ -1569,6 +1578,12 @@ function bcShowResult(s) {
   const c = (s.cases || [])[0];
   bcStepState('search', s.discrepancies_found ? 'ok' : 'skip', s.discrepancies_found ? 'found' : 'none found');
   if (!c) { ['shrink', 'execute', 'money'].forEach(k => bcStepState(k, 'skip', '—')); }
+  const gv = Object.values(s.golden || {});
+  bcStepState('golden', 'ok', gv.length ? `${gv.filter(Boolean).length}/${gv.length} pass` : 'done');
+  // final totals from the engine's own result (progress events are only every 10 cases)
+  document.getElementById('bc-m-cases').textContent = s.cases_run;
+  document.getElementById('bc-m-cobol').textContent = s.cobol_runs;
+  document.getElementById('bc-m-disc').textContent = s.discrepancies_found;
   bcStepState('money', c ? 'ok' : 'skip');
   bcStepState('verdict', s.verdict === 'PORT_DEFECT' ? 'bad' : 'ok', s.verdict.replace('_', ' '));
   bcStepState('reveal', 'run', 'ready');
