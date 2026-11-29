@@ -85,7 +85,8 @@ HOSTED = {'on': False, 'origins': frozenset(), 'trust_proxy': False}
 HOSTED_ROUTES = {('GET', '/'), ('GET', '/index.html'), ('GET', '/health'), ('GET', '/api/evidence'),
                  ('GET', '/api/counterexamples'), ('GET', '/api/counterexample'), ('GET', '/api/ports'),
                  ('GET', '/api/challenge/cards'), ('GET', '/api/challenge/status'),
-                 ('GET', '/api/challenge/reveal'), ('POST', '/api/casefile'), ('POST', '/api/trace'),
+                 ('GET', '/api/challenge/reveal'), ('GET', '/api/pairs'), ('GET', '/api/pair/source'),
+                 ('POST', '/api/casefile'), ('POST', '/api/trace'),
                  ('POST', '/api/challenge/start')}
 RATE_WINDOW_SEC, RATE_MAX_POSTS, RATE_MAX_CHALLENGES = 600, 40, 6
 _HEAVY_LOCK = threading.Lock()
@@ -127,27 +128,39 @@ class ChallengeHost:
     def __init__(self, seed: int | None = None):
         self.lock = threading.Lock()
         self.seed = seed
-        self.deck: dict | None = None
+        self.decks: dict[str, dict] = {}       # one sealed deck per migration pair
         self.runs: dict[str, dict] = {}
-        self.active: str | None = None
+        self.active: str | None = None         # ONE run at a time across all pairs
 
-    def cards(self) -> dict:
-        if self.deck is None:
-            from fuzz.challenge import deal
-            self.deck = deal(self.seed)
-        return self.deck
+    @property
+    def deck(self):
+        return self.decks.get('cobol-python')
 
-    def start(self, card_id: str) -> tuple[int, dict]:
+    def cards(self, pair_id: str = 'cobol-python') -> dict:
+        if pair_id not in self.decks:
+            if pair_id == 'cobol-python':
+                from fuzz.challenge import deal
+                self.decks[pair_id] = deal(self.seed)
+            else:
+                from engine.challenge import deal
+                from engine.pairs import get_pair
+                self.decks[pair_id] = deal(get_pair(pair_id), self.seed)
+        return self.decks[pair_id]
+
+    def start(self, card_id: str, pair_id: str = 'cobol-python') -> tuple[int, dict]:
         import time
         import uuid
-        deck = self.cards()
+        from engine.pairs import pair_ids
+        if pair_id not in pair_ids():
+            return 400, {'error': 'unknown migration pair'}
+        deck = self.cards(pair_id)
         if card_id not in deck:
             return 400, {'error': 'unknown card'}
         with self.lock:
             if self.active and self.runs[self.active]['state'] == 'running':
                 return 409, {'error': 'a challenge is already running', 'run': self.active}
             run_id = uuid.uuid4().hex[:12]
-            run = {'id': run_id, 'card': card_id, 'state': 'running', 'events': [], 'started': time.time(),
+            run = {'id': run_id, 'card': card_id, 'pair': pair_id, 'state': 'running', 'events': [], 'started': time.time(),
                    'result': None, 'reveal': None, 'error': None}
             self.runs[run_id], self.active = run, run_id
 
@@ -156,9 +169,14 @@ class ChallengeHost:
                 run['events'].append({'t': round(time.time() - run['started'], 2), **e})
 
         def work() -> None:
-            from fuzz.challenge import run_card
             try:
-                out = run_card(card_id, deck[card_id], on_event=on_event)
+                if pair_id == 'cobol-python':
+                    from fuzz.challenge import run_card
+                    out = run_card(card_id, deck[card_id], on_event=on_event)
+                else:
+                    from engine.challenge import run_card as eng_run
+                    from engine.pairs import get_pair
+                    out = eng_run(get_pair(pair_id), card_id, deck[card_id], on_event=on_event)
                 run['result'], run['reveal'] = out['sealed'], out['reveal']
                 run['case_files'] = out['case_files']
                 run['state'] = 'done'
@@ -168,7 +186,7 @@ class ChallengeHost:
             run['seconds'] = round(time.time() - run['started'], 1)
 
         threading.Thread(target=work, name=f'challenge-{run_id}', daemon=True).start()
-        return 200, {'run': run_id, 'card': card_id}
+        return 200, {'run': run_id, 'card': card_id, 'pair': pair_id}
 
     def status(self, run_id: str, since: int) -> tuple[int, dict]:
         run = self.runs.get(run_id)
@@ -191,6 +209,100 @@ class ChallengeHost:
 
 
 CHALLENGE = ChallengeHost()
+
+
+def pairs_summary() -> list[dict]:
+    """Registered migration pairs only (engine/pairs.py); 'available' = legacy runtime present."""
+    from engine.pairs import get_pair, pair_ids
+    out = []
+    for pid in pair_ids():
+        p = get_pair(pid)
+        if pid == 'cobol-python':
+            avail = os.path.isfile(INVOICE_EXE)
+        else:
+            import shutil as _sh
+            avail = _sh.which('node') is not None
+        cards = len(p.mutants) + 1 + len(p.ledger()['by_switch'])
+        out.append({'id': pid, 'title': p.title, 'source_lang': p.source_lang, 'target_lang': p.target_lang,
+                    'source_file': p.source_file, 'port_file': p.port_file, 'cards': cards, 'available': avail,
+                    'declared': [{'rule': r, 'title': e.get('title') or _rule_title(pid, r), 'decision': e['decision']}
+                                 for r, e in p.ledger()['by_rule'].items()],
+                    'recorded': recorded_results(pid)})
+    return out
+
+
+_RECORDED: dict[str, Any] = {}
+
+
+def recorded_results(pair_id: str, evidence_dir: str | None = None) -> dict | None:
+    """Measured results of the newest COMPLETE full-deck run whose fingerprint equals the code as it
+    is now (same files, seed, plan, time limit). Older runs of different code are never shown."""
+    evidence_dir = evidence_dir or os.path.join(ROOT, 'evidence')
+    files = sorted(glob.glob(os.path.join(evidence_dir, 'challenge-results-*.json')))
+    key = (pair_id, evidence_dir, tuple((f, os.path.getsize(f)) for f in files))  # cache key only; selection is by fingerprint
+    if _RECORDED.get(pair_id, (None,))[0] == key:
+        return _RECORDED[pair_id][1]
+    found = None
+    try:
+        import importlib.util
+        spec = importlib.util.spec_from_file_location('_challenge_all', os.path.join(ROOT, 'scripts', 'challenge_all.py'))
+        ca = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(ca)
+        for f in reversed(files):
+            with open(f, encoding='utf-8') as fh:
+                d = json.load(fh)
+            if d.get('pair', 'cobol-python') != pair_id or not d.get('complete') or d.get('only'):
+                continue
+            if d.get('cards_recorded') != d.get('cards_expected'):
+                continue
+            fp = ca.fingerprint(d['seed'], d['time_limit_seconds_per_card'], pair_id)['sha256']
+            if fp != d.get('fingerprint_sha256'):
+                continue
+            g = d['groups']
+            n = lambda v: len(v) if isinstance(v, (list, dict)) else int(v or 0)  # noqa: E731
+            eq = set(g.get('equivalent_mutants') or {})  # equivalent changes are not regressions
+            held_all = list(g['unresolved_held_for_review'])
+            held_eq = [x for x in held_all if x in eq]
+            caught, missed = n(g['regressions_caught']), n(g['regressions_missed'])
+            held = len(held_all) - len(held_eq)
+            found = {'file': 'evidence/' + os.path.basename(f), 'utc': d.get('utc'), 'seed': d['seed'],
+                     'cards': d['cards_recorded'], 'regressions': caught + missed + held, 'caught': caught,
+                     'missed': missed, 'held': held, 'approved_recognised': n(g['approved_recognised']),
+                     'approved_total': len(get_pair_ledger_switches(pair_id)),
+                     'false_alarms': n(g['false_alarms']), 'equivalent_held': held_eq,
+                     'golden_tests_would_ship': n(g['golden_tests_would_ship'])}
+            break
+    except Exception as e:  # never break /api/pairs over evidence bookkeeping
+        found = {'error': f'{type(e).__name__}: {e}'}
+    _RECORDED[pair_id] = (key, found)
+    return found
+
+
+def get_pair_ledger_switches(pair_id: str) -> list:
+    """Cards that are approved releases (canonical port + FIX-<switch> releases)."""
+    from engine.challenge import card_table
+    from engine.pairs import get_pair
+    return [c['port'] for c in card_table(get_pair(pair_id)) if c['kind'] == 'approved']
+
+
+def _rule_title(pair_id: str, rule: str) -> str:
+    if pair_id == 'cobol-python':
+        from fuzz.explain import RULES
+        return RULES.get(rule, {}).get('title', rule)
+    return rule
+
+
+def pair_source(pair_id: str, which: str):
+    """Read-only view of a registered pair's legacy program or shipped port (no other file)."""
+    from engine.pairs import get_pair, pair_ids
+    if pair_id not in pair_ids() or which not in ('legacy', 'port'):
+        return None, 'unknown pair or file'
+    p = get_pair(pair_id)
+    rel = p.source_file if which == 'legacy' else p.port_file
+    with open(os.path.join(ROOT, *rel.split('/')), encoding='utf-8', errors='replace') as f:
+        text = f.read()
+    return {'pair': pair_id, 'which': which, 'path': rel, 'language': p.source_lang if which == 'legacy' else p.target_lang,
+            'text': text[:200_000]}, None
 
 # ── COBOL environment ─────────────────────────────────────────────────────────
 
@@ -675,7 +787,7 @@ class SeanceHandler(BaseHTTPRequestHandler):
                 'status':  'ok',
                 'cobol':   cobol_available(),
                 'python':  python_available(),
-                'version': 'REVIVE 1.3 · Kiroween 2026',
+                'version': 'REVIVE 2.0 · Kiroween 2026',
                 'features': (['trace', 'evidence', 'counterexamples', 'casefile', 'challenge'] if HOSTED['on'] else
                              ['compare', 'trace', 'demo', 'evidence', 'counterexamples', 'casefile', 'challenge']),
                 'hosted': HOSTED['on'],
@@ -689,10 +801,21 @@ class SeanceHandler(BaseHTTPRequestHandler):
             from mutations.catalog import MUTANTS
             self._send_json(200, {'ports': [{'id': 'canonical', 'name': 'python/invoice.py (canonical port)'}]
                                   + [{'id': m['id'], 'name': f"{m['id']}: {m['name']} (seeded flaw)"} for m in MUTANTS]})
+        elif url.path == '/api/pairs':
+            self._send_json(200, {'pairs': pairs_summary()})
+        elif url.path == '/api/pair/source':
+            q = parse_qs(url.query)
+            body, err = pair_source((q.get('pair') or [''])[0], (q.get('which') or [''])[0])
+            self._send_json(200 if body else 404, body or {'error': err})
         elif url.path == '/api/challenge/cards':
-            deck = CHALLENGE.cards()
-            done = {r['card'] for r in CHALLENGE.runs.values() if r['state'] == 'done'}
-            self._send_json(200, {'cards': [{'card': k, 'played': k in done} for k in deck],
+            pair_id = (parse_qs(url.query).get('pair') or ['cobol-python'])[0]
+            from engine.pairs import pair_ids
+            if pair_id not in pair_ids():
+                self._send_json(400, {'error': 'unknown migration pair'})
+                return
+            deck = CHALLENGE.cards(pair_id)
+            done = {r['card'] for r in CHALLENGE.runs.values() if r['state'] == 'done' and r.get('pair', 'cobol-python') == pair_id}
+            self._send_json(200, {'pair': pair_id, 'cards': [{'card': k, 'played': k in done} for k in deck],
                                   'note': 'Each card hides a version of the port. Nothing about it is sent '
                                           'until a run has finished.'})
         elif url.path in ('/api/challenge/status', '/api/challenge/reveal'):
@@ -823,10 +946,14 @@ class SeanceHandler(BaseHTTPRequestHandler):
             if sent:
                 return
             card = data.get('card') if isinstance(data, dict) else None
+            pair_id = data.get('pair', 'cobol-python') if isinstance(data, dict) else 'cobol-python'
             if not (isinstance(card, str) and re.fullmatch(r'card-\d{2}', card)):
                 self._send_json(400, {'error': 'card must look like "card-07"'})
                 return
-            self._send_json(*CHALLENGE.start(card))
+            if not isinstance(pair_id, str):
+                self._send_json(400, {'error': 'pair must be a string'})
+                return
+            self._send_json(*CHALLENGE.start(card, pair_id))
             return
         if path != '/api/compare':
             self._send_json(404, {'error': 'not found'})

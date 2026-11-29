@@ -1,8 +1,15 @@
 # Live deployment with real COBOL execution
 
-Status 2026-11-28: **code implemented and tested on Windows; Linux image prepared but NOT built,
-NOT run, NOT deployed.** This machine has no Docker and no WSL distribution, so nothing below has
-run on Linux. Deploying needs the owner's approval, a hosting account and a cost decision. A static
+Status 2026-11-29: **code implemented and tested on Windows; Linux image prepared but NOT built,
+NOT run, NOT deployed.** This machine has no Docker and WSL is not installed (`wsl --status`:
+"not installed"), so nothing below has run on Linux. Since 2026-11-29 the image also installs
+Debian's `nodejs` and the gate also checks the js-python pair (3 goldens re-captured live by the
+image's Node and compared, plus JM1 → PORT_DEFECT and FIX-FLOAT_MONEY → APPROVED_DIVERGENCE).
+Ways to get a real Linux build, each needing the owner: (a) `fly deploy --build-only` on Fly's
+remote builder (needs the Fly account; builds are currently free, no machine is started);
+(b) enable WSL 2 (`wsl --install`, admin + reboot) and install Docker or build natively in Debian;
+(c) a GitHub Actions run after the repository is pushed. The official rules also require "a URL to
+your functional application", so a hosted instance is effectively part of the submission. Deploying needs the owner's approval, a hosting account and a cost decision. A static
 replay page is not enough: the Blind Challenge must run the real GnuCOBOL binary for every judge.
 
 ## What is implemented (and how it was checked)
@@ -37,11 +44,30 @@ replay page is not enough: the Blind Challenge must run the real GnuCOBOL binary
   above ~670 MB during the 27-card run on this laptop. 1 GB for the container is the planned size;
   **the Linux footprint has not been measured.**
 
-## Hosting options (prices are public list prices found 2026-11-28; check before approving)
+## Hosting options (prices are public list prices; re-checked 2026-11-29; confirm before approving)
 
 | Option | Fit | Estimated cost |
 |---|---|---|
-| **Fly.io, one `shared-cpu-1x` machine, 1 GB, always on** (recommended) | Runs a Dockerfile as is; one machine; `auto_stop_machines="off"` keeps in-memory runs alive; per-machine request concurrency limit | about **US$6.70 / month** if running all month (derived from the 2026 price list: $2.19 for 256 MB + $6/GB/month extra RAM; not confirmed on an official 2026 page) |
+| **Fly.io, one 1 GB shared-CPU machine, always on** (recommended) | Runs a Dockerfile as is; one machine; `auto_stop_machines="off"` keeps in-memory runs alive; per-machine request concurrency limit | **US$6.70 or US$8.78 / month** — Fly's two official pages disagree (below). Either is under a US$10 cap |
+
+### Fly.io cost breakdown (official pages read 2026-11-29)
+
+| Item | REVIVE needs | Price | Monthly |
+|---|---|---|---|
+| Machine, 1 GB RAM, shared CPU, running 30 days, iad/ewr | 1 | docs.fly.io/about/pricing: "shared-cpu-1x with 1GB RAM — $6.70/month"; fly.io/pricing-update ("effective October 1, 2026"): 1 GB preset $8.78 | $6.70–$8.78 |
+| Volumes | none (no persistent data) | $0.15/GB-month | $0 |
+| Stopped-machine rootfs | none (never stopped during judging) | $0.15/GB-month | $0 |
+| IPv4 | shared IPv4 (free) is enough for HTTPS | dedicated $2/month, not needed | $0 |
+| Egress, North America/Europe | UI ~0.1 MB per page load + polling; even 5 GB | $0.02/GB | ≈ $0.10 |
+| Remote builder / registry | image builds | "currently no charge" (docs) | $0 |
+| **Total** | | | **≈ $6.80–$8.90** |
+
+* Fly requires a credit card on file. The docs mention a Free plan with $5 of usage a month for a
+  personal organisation, which could lower the bill; not relied on here.
+* **Not measured:** whether 512 MB would suffice (it would halve the cost). Measure the container's
+  peak memory during a 27-card run before choosing it.
+* The figures do not include tax. The live dashboard/calculator (fly.io/calculator) is the price
+  that will actually be charged.
 | Google Cloud Run, 1 vCPU / 1 GiB, max instances 1, min instances 1, CPU always allocated | Works, but needs both settings or background challenge threads are throttled | roughly US$45–55 / month always on (us-central1 list: $0.000018 per vCPU-s, $0.000002 per GiB-s, minus free tier) |
 | Small VM (any provider) | Most control, most setup | similar to Fly.io, plus maintenance |
 

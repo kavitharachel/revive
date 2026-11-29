@@ -1,0 +1,144 @@
+{
+  "port": "JM1",
+  "kind": "regression",
+  "equivalent": false,
+  "title": "JM1: Free shipping from 50.00 became strictly above 50.00",
+  "expected": "PORT_DEFECT",
+  "verdict": "PORT_DEFECT",
+  "outcome": "CORRECT (regression caught)",
+  "golden": {
+    "basic": true,
+    "edge": true,
+    "mixed": true
+  },
+  "golden_all_pass": true,
+  "cases_run": 50,
+  "by_strategy": {
+    "golden": 3,
+    "random": 40,
+    "boundary": 7
+  },
+  "cobol_runs": 124,
+  "discrepancies_found": 27,
+  "stop_reason": "found a discrepancy that no declared correction covers",
+  "first_found_by": "boundary",
+  "first_found_at_case": 50,
+  "shrink": {
+    "from_records": 2,
+    "to_records": 2,
+    "oracle_runs": 14
+  },
+  "cases": [
+    {
+      "strategy": "boundary",
+      "found_at_case": 50,
+      "verdict": "PORT_DEFECT",
+      "verdict_reason": "The outputs differ and no approved JavaScript behaviour reproduces the JavaScript report. Rules present in the input do not explain it.",
+      "ledger_rules_input": [
+        "J4"
+      ],
+      "shrink": {
+        "from_records": 2,
+        "to_records": 2,
+        "oracle_runs": 14
+      },
+      "money": [
+        {
+          "legacy_line": 5,
+          "port_line": 5,
+          "field": "shipping",
+          "cobol": "0.00",
+          "legacy": "0.00",
+          "port": "4.99",
+          "delta_port_minus_cobol": "4.99"
+        },
+        {
+          "legacy_line": 6,
+          "port_line": 6,
+          "field": "tax",
+          "cobol": "0.50",
+          "legacy": "0.50",
+          "port": "0.54",
+          "delta_port_minus_cobol": "0.04"
+        },
+        {
+          "legacy_line": 7,
+          "port_line": 7,
+          "field": "total",
+          "cobol": "50.00",
+          "legacy": "50.00",
+          "port": "55.03",
+          "delta_port_minus_cobol": "5.03"
+        }
+      ],
+      "minimal_records": [
+        "O,0,C,1,1",
+        "L,S,1,50"
+      ]
+    },
+    {
+      "strategy": "random",
+      "found_at_case": 6,
+      "verdict": "APPROVED_DIVERGENCE",
+      "verdict_reason": "Proven by counterfactual replay: re-creating only J2 inside the port reproduces the JavaScript report byte for byte.",
+      "ledger_rules_input": [
+        "J2"
+      ],
+      "shrink": {
+        "from_records": 7,
+        "to_records": 3,
+        "oracle_runs": 33
+      },
+      "money": [
+        {
+          "legacy_line": 9,
+          "port_line": 9,
+          "field": "top_line",
+          "cobol": "5.00",
+          "legacy": "5.00",
+          "port": "28.00",
+          "delta_port_minus_cobol": "23.00"
+        }
+      ],
+      "minimal_records": [
+        "O,0,C,0,1",
+        "L,S,4,7.00",
+        "L,S,1,5"
+      ]
+    },
+    {
+      "strategy": "random",
+      "found_at_case": 25,
+      "verdict": "APPROVED_DIVERGENCE",
+      "verdict_reason": "Proven by counterfactual replay: re-creating only J2 inside the port reproduces the JavaScript report byte for byte.",
+      "ledger_rules_input": [
+        "J2",
+        "J5"
+      ],
+      "shrink": {
+        "from_records": 5,
+        "to_records": 3,
+        "oracle_runs": 27
+      },
+      "money": [
+        {
+          "legacy_line": 9,
+          "port_line": 9,
+          "field": "top_line",
+          "cobol": "37.00",
+          "legacy": "37.00",
+          "port": "2291.00",
+          "delta_port_minus_cobol": "2254.00"
+        }
+      ],
+      "minimal_records": [
+        "O,0,C,0,0",
+        "L,S,1,2291",
+        "L,S,1,37"
+      ]
+    }
+  ],
+  "seconds": 29.2,
+  "free_mb_after": 924,
+  "finished_utc": "2026-11-28T13:19:52Z"
+}

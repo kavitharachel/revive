@@ -1,0 +1,41 @@
+{
+  "sha256": "657de27d85e2cb4582bb0f5796b7c151d54bc2d7bcd7d5fe7673015c438a1a93",
+  "files": {
+    "python/invoice.py": "8d8dc3322861697b025ca68b5f1b8b913f8084b6b781a43f490a82bc4abf39a3",
+    "mutations/catalog.py": "a324d58b973043afebed46a2b0be74ac468827bb62e8a5ed20d3cb42c8064f15",
+    "evidence/declared-fixes-ledger.json": "d829503bcda3113acd839c68213776b0ab248d405395f777674ca8ea7e7b5758",
+    "cobol/invoice.cob": "c8287b7e539f71c620ae9fb63372621e889b9087ce5e7b7be41ddb9eb6250183",
+    "cobol/invoice.exe": "dee24e53af80e0e719058f42e2701ef784e67c918372ff79e3eb3b4c5fa88aac",
+    "fuzz/__init__.py": "4e35c806f4f893fe5748a8fd20f5f72b14c87c5690f04e420b095c0e313813ca",
+    "fuzz/boundary.py": "d062ddbcea2e1712448c98f3609166b5760118badc9604d235c58e6cf9dcd0d2",
+    "fuzz/casefile.py": "35a8b72137a09c23a97ace1964f735d452da4f2cdd5d776ebdf910bbc1601b06",
+    "fuzz/challenge.py": "8219df40b36dc3ddcb82f2109081bbde3a67c33ed1507642dc3e4d31f8907f87",
+    "fuzz/cobol_platform.py": "d44fdb0746cee896b710e9e19b2eaa54b69fa66437cb76fef4f01d017449d92b",
+    "fuzz/compare.py": "02925c6a1c289b96c00e92af4846f759cce9c9b478539e67025c32162e62d648",
+    "fuzz/console.py": "dc0d4251f2f2189ac862883d6cb8419e516631478a670de0ea8664b3df12e4ed",
+    "fuzz/counterfactual.py": "1b80f1273fd44d759aeb2fd72a78d3a6899768fbdc12420c2d5d1a20bae334b6",
+    "fuzz/demo.py": "b0f979caa3d90ec494f5f8eb3ebe22fa222837c2a86b9954ee557a4def4175e4",
+    "fuzz/discover.py": "ff35f71f5dd489fd86663c1e66e739fbd5dcdc0bf9e3c0df32550b082791b56b",
+    "fuzz/evidence_select.py": "64933b8518560d63bfb1b79dcbdbf42eef2e0928405760260aa2e4e261e4abae",
+    "fuzz/explain.py": "7e17889e42eee5646dd0b356698bacfeec45d53b9931caee24c16881ae9c56af",
+    "fuzz/generator.py": "e1e3ed04aecb576ad1bdcb383ac1e9cf1a91e62b37d53e01e465f3f35aab8a46",
+    "fuzz/ledger.py": "53e2531aba035c7c828334f7c9415b5c231d62a7762e52f19341da8cbbe6ef7f",
+    "fuzz/legacy_switches.py": "10b081f0b2bca3b4d6e633cf9e0342f595027c091676f30f8391ce5803cf83b8",
+    "fuzz/oracle.py": "300fffaf50c57a66be79ed5c70a4d72f517d2160ba82888f3b5edcac44c19c36",
+    "fuzz/replay.py": "623da3a576dc2b5d06d2e14eff12564124f68d3ae19d010deec2cf1b0b873fff",
+    "fuzz/run_fuzz.py": "ba160d587fbeb0189569aec6b227b373e1c131b445b1630af9722ba47ba82889",
+    "fuzz/shadow_worker.py": "78b5ea0c6158b4d2297de0e34469afa301efe13da553bb3d6defaf9ca27b783c",
+    "fuzz/shrink.py": "a0840d55c2922a12e2950011f7383b9bf471e0cdb3f24646ac30be634bc69b83"
+  },
+  "config": {
+    "seed": 2026,
+    "plan": {
+      "n_random": 30,
+      "n_boundary": 26,
+      "n_ties": 24,
+      "n_sweep": 72,
+      "n_struct": 40
+    },
+    "time_limit_seconds_per_card": 120.0
+  }
+}

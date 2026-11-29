@@ -2,23 +2,19 @@
 
 Category: **Resurrection**.
 
-## Rules status
+## Rules status — VERIFIED 2026-11-29
 
-The official rules page (kiroween.devpost.com/rules) returned **HTTP 403** on 2026-11-13 and again on
-2026-11-15. Nothing below is verified against it. Facts gathered from secondary sources:
+Read in a browser at kiroween.devpost.com/rules ("Updated November 16, 2026"). Full table, eligibility
+warning and judging criteria: `docs/WINNER-READINESS-2026-11-29.md` section 1. Key points:
 
-| Item | Value | Source | Status |
-|---|---|---|---|
-| Submission window | 30 Oct – 4 Dec 2026 | third-party listing (Internshala) and earlier search snippets | NOT VERIFIED |
-| Deadline time | 2:00 pm PT, 4 Dec 2026 | earlier search snippet | NOT VERIFIED |
-| Public repo with `/.kiro` at root, not ignored | required | earlier search snippet / 2025 rules | NOT VERIFIED |
-| Demo video < 3 min, public (YouTube) | required | earlier search snippet / 2025 rules | NOT VERIFIED |
-| Open-source licence visible in repo | expected | 2025 rules | NOT VERIFIED |
-| App URL + Kiro usage write-up | required in 2025 | 2025 rules | NOT VERIFIED |
-| Judging criteria | 2025 page mentions creativity, originality, polish ("Potential Value") | 2025 Devpost page | NOT VERIFIED |
-| New project started in the window | required | 2025 rules | Files date from 2026-11-09; **no git history** yet |
-
-**Action:** open the rules page in a signed-in browser and tick each line.
+| Item | Official rule |
+|---|---|
+| Deadline | 4 Dec 2026, 2:00 pm Pacific; no extensions. Kiro credit requests by 1 Dec, 12:00 pm PT |
+| Eligibility | residents of the **United Arab Emirates** (and other listed countries) may not enter — owner must check |
+| Must use Kiro | IDE, CLI, Web and/or Kiro Crew; insufficient use = disqualification |
+| Required | working app URL; description; video < 3 min public on YouTube; public GitHub repo with visible OSS licence; `/.kiro` at root; Kiro write-up; category |
+| New project | built after 30 Oct 2026; disclose pre-existing code |
+| Judging | Stage 1 pass/fail; Stage 2 Potential Impact, Technological Implementation (Kiro), Design, Innovation, Presentation — 20 % each |
 
 ## Short description (≤ 200 characters)
 
@@ -83,7 +79,7 @@ were used, and must not claim MCP or multi-agent use unless it happened.
 
 | # | Step | Owner action | Status |
 |---|---|---|---|
-| 1 | Read official rules signed in; confirm deadline and requirements | yes | TODO |
+| 1 | Read official rules; confirm deadline and requirements | yes | DONE 2026-11-29 (read by the agent); **owner must confirm eligibility (UAE excluded)** |
 | 2 | Review `docs/CHANGES-phaseA.md` decisions, especially D2 (resync) | yes | TODO |
 | 3 | Choose the licence holder name in `LICENSE` (now "REVIVE contributors") | yes | TODO |
 | 4 | `git init`, first commit (check `.kiro/` is included, `backups/` excluded) | approve | DONE (rewritten as `c000633`, local) |
@@ -96,7 +92,7 @@ were used, and must not claim MCP or multi-agent use unless it happened.
 | 6 | Restart the local server so new endpoints load; record the demo per `docs/DEMO-SCRIPT.md` | yes | TODO |
 | 7 | Take the 5 screenshots listed in the demo script | yes | TODO |
 | 8 | Upload the video to YouTube (public), under 3 minutes | yes | TODO |
-| 9 | Decide app URL: Fly.io single machine (~US$6.70/month list price, `docs/DEPLOYMENT-LIVE.md`) or local-run instructions | approve | TODO (image not built; no Docker here) |
+| 9 | App URL (required by the rules): Fly.io single 1 GB machine, US$6.70–8.78/month list (`docs/DEPLOYMENT-LIVE.md`) | approve | TODO (image not built; no Docker/WSL here) |
 | 10 | Fill the Devpost form: description above, repo URL, video URL, Kiro write-up | yes | TODO |
 | 11 | Submit before the deadline | yes | TODO |
 

@@ -1,0 +1,139 @@
+{
+  "tool": "scripts/e2e_check.py",
+  "observed": true,
+  "utc": "20261128T140715Z",
+  "port": 7979,
+  "checks": [
+    {
+      "check": "GET / serves S\u00e9ance Trace 2.0 UI",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "UI has no \"parity confirmed\" claim",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "health: cobol and python available",
+      "pass": true,
+      "detail": "{'status': 'ok', 'cobol': True, 'python': True, 'version': 'REVIVE 2.0 \u00b7 Kiroween 2026', 'features': ['compare', 'trace', 'demo', 'evidence', 'counterexamples', 'casefile', 'challenge'], 'hosted': False, 'platform': 'windows'}"
+    },
+    {
+      "check": "local origin echoed in CORS",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "form \u2192 /api/compare LIVE identical",
+      "pass": true,
+      "detail": "21 lines"
+    },
+    {
+      "check": "form records \u2192 /api/trace MATCH",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "default trace input (D4) \u2192 FINANCIAL + rule D4",
+      "pass": true,
+      "detail": "3 financial field diffs"
+    },
+    {
+      "check": "counterexample list (REPLAY)",
+      "pass": true,
+      "detail": "87 files"
+    },
+    {
+      "check": "every labelled counterexample loads and re-runs live",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "evidence ledger (REPLAY)",
+      "pass": true,
+      "detail": "mutation score 100.0%"
+    },
+    {
+      "check": "signature demo LIVE: flaw passes golden, caught, fix re-verified",
+      "pass": true,
+      "detail": "18.6s"
+    },
+    {
+      "check": "UI has Forensic Case File panel",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "ports list: canonical + 21 mutant ids",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "case file LIVE: D4 -> APPROVED_DIVERGENCE, PROVEN by counterfactual replay",
+      "pass": true,
+      "detail": "Proven by counterfactual replay: re-creating only D4 inside the port reproduces "
+    },
+    {
+      "check": "case file LIVE: seeded flaw M8 -> PORT_DEFECT",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "evidence ledger includes counterfactual audits",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "cross-origin POST refused",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "bad record rejected with 400",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "path traversal refused",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "challenge deck: 27 sealed cards",
+      "pass": true,
+      "detail": "27 cards"
+    },
+    {
+      "check": "challenge start accepted",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "second concurrent challenge refused (409)",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "reveal refused while running (409)",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "challenge finished with a verdict",
+      "pass": true,
+      "detail": "done PORT_DEFECT after 53.2 s, 7 events"
+    },
+    {
+      "check": "nothing identifying the port sent before the end",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "reveal after the run names the port and an outcome",
+      "pass": true,
+      "detail": "M5: CORRECT (regression caught)"
+    }
+  ],
+  "all_passed": true
+}

@@ -1,0 +1,123 @@
+{
+  "port": "FIX-FLOAT_MONEY",
+  "kind": "approved",
+  "equivalent": false,
+  "title": "Legacy-compatible release that corrects only J1",
+  "expected": "APPROVED_DIVERGENCE",
+  "verdict": "APPROVED_DIVERGENCE",
+  "outcome": "CORRECT (approved correction recognised)",
+  "golden": {
+    "basic": true,
+    "edge": true,
+    "mixed": true
+  },
+  "golden_all_pass": true,
+  "cases_run": 191,
+  "by_strategy": {
+    "golden": 3,
+    "random": 40,
+    "boundary": 12,
+    "tie": 24,
+    "field": 72,
+    "structure": 40
+  },
+  "cobol_runs": 220,
+  "discrepancies_found": 90,
+  "stop_reason": "schedule complete",
+  "first_found_by": "tie",
+  "first_found_at_case": 77,
+  "shrink": {
+    "from_records": 2,
+    "to_records": 2,
+    "oracle_runs": 17
+  },
+  "cases": [
+    {
+      "strategy": "tie",
+      "found_at_case": 77,
+      "verdict": "APPROVED_DIVERGENCE",
+      "verdict_reason": "Proven by counterfactual replay: re-creating only J1 inside the port reproduces the JavaScript report byte for byte.",
+      "ledger_rules_input": [
+        "J1"
+      ],
+      "shrink": {
+        "from_records": 2,
+        "to_records": 2,
+        "oracle_runs": 17
+      },
+      "money": [
+        {
+          "legacy_line": 6,
+          "port_line": 6,
+          "field": "tax",
+          "cobol": "543.67",
+          "legacy": "543.67",
+          "port": "543.68",
+          "delta_port_minus_cobol": "0.01"
+        },
+        {
+          "legacy_line": 7,
+          "port_line": 7,
+          "field": "total",
+          "cobol": "3014.92",
+          "legacy": "3014.92",
+          "port": "3014.93",
+          "delta_port_minus_cobol": "0.01"
+        },
+        {
+          "legacy_line": 9,
+          "port_line": 9,
+          "field": "grand_total",
+          "cobol": "3014.92",
+          "legacy": "3014.92",
+          "port": "3014.93",
+          "delta_port_minus_cobol": "0.01"
+        }
+      ],
+      "minimal_records": [
+        "O,0,C,0,22",
+        "L,S,1,2471.25"
+      ]
+    },
+    {
+      "strategy": "field",
+      "found_at_case": 80,
+      "verdict": "APPROVED_DIVERGENCE",
+      "verdict_reason": "Proven by counterfactual replay: re-creating only J3 inside the port reproduces the JavaScript report byte for byte.",
+      "ledger_rules_input": [
+        "J3"
+      ],
+      "shrink": {
+        "from_records": 2,
+        "to_records": 1,
+        "oracle_runs": 5
+      },
+      "money": [],
+      "minimal_records": [
+        "O,0,C,12A4,0"
+      ]
+    },
+    {
+      "strategy": "structure",
+      "found_at_case": 155,
+      "verdict": "APPROVED_DIVERGENCE",
+      "verdict_reason": "JavaScript stopped before finishing (J7, no full oracle). Approved: keep the port.",
+      "ledger_rules_input": [
+        "J2",
+        "J7"
+      ],
+      "shrink": {
+        "from_records": 6,
+        "to_records": 1,
+        "oracle_runs": 7
+      },
+      "money": [],
+      "minimal_records": [
+        "L,S,0,0"
+      ]
+    }
+  ],
+  "seconds": 42.2,
+  "free_mb_after": 715,
+  "finished_utc": "2026-11-28T13:29:42Z"
+}

@@ -1,0 +1,2638 @@
+{
+  "tool": "scripts/challenge_all.py",
+  "observed": true,
+  "mode": "LIVE LOCAL EXECUTION",
+  "utc": "2026-11-28T13:09:24Z",
+  "seed": 2026,
+  "plan": {
+    "n_random": 30,
+    "n_boundary": 26,
+    "n_ties": 24,
+    "n_sweep": 72,
+    "n_struct": 40
+  },
+  "time_limit_seconds_per_card": 120.0,
+  "run_dir": "evidence/challenge-runs/20261128T130600Z",
+  "fingerprint_sha256": "657de27d85e2cb4582bb0f5796b7c151d54bc2d7bcd7d5fe7673015c438a1a93",
+  "complete": true,
+  "cards_expected": 27,
+  "cards_recorded": 27,
+  "environment": {
+    "cobc": "cobc (GnuCOBOL) 3.2.0",
+    "python": "3.11.9"
+  },
+  "hashes": {
+    "invoice.exe": "dee24e53af80e0e719058f42e2701ef784e67c918372ff79e3eb3b4c5fa88aac",
+    "invoice.py": "8d8dc3322861697b025ca68b5f1b8b913f8084b6b781a43f490a82bc4abf39a3"
+  },
+  "equivalent_mutants_declared": [
+    "M16",
+    "M18"
+  ],
+  "cards": [
+    {
+      "port": "M1",
+      "kind": "regression",
+      "equivalent": false,
+      "title": "M1: HALF_UP -> HALF_EVEN",
+      "expected": "PORT_DEFECT",
+      "verdict": "PORT_DEFECT",
+      "outcome": "CORRECT (regression caught)",
+      "golden": {
+        "basic": true,
+        "edge": true,
+        "invalid": true,
+        "rounding": false
+      },
+      "golden_all_pass": false,
+      "cases_run": 4,
+      "by_strategy": {
+        "golden": 4
+      },
+      "cobol_runs": 28,
+      "discrepancies_found": 1,
+      "stop_reason": "found a discrepancy that no declared correction covers",
+      "first_found_by": "golden",
+      "first_found_at_case": 4,
+      "shrink": {
+        "from_records": 6,
+        "to_records": 2,
+        "oracle_runs": 24
+      },
+      "cases": [
+        {
+          "strategy": "golden",
+          "found_at_case": 4,
+          "verdict": "PORT_DEFECT",
+          "verdict_reason": "The outputs differ and no approved COBOL behaviour reproduces the COBOL report. Rules present in the input do not explain it.",
+          "ledger_rules_input": [],
+          "shrink": {
+            "from_records": 6,
+            "to_records": 2,
+            "oracle_runs": 24
+          },
+          "money": [
+            {
+              "cobol_line": 12,
+              "port_line": 12,
+              "field": "discount_amount",
+              "cobol": "      0.03",
+              "port": "      0.02",
+              "delta_port_minus_cobol": "-0.01"
+            },
+            {
+              "cobol_line": 13,
+              "port_line": 13,
+              "field": "after_discount",
+              "cobol": "      0.17",
+              "port": "      0.18",
+              "delta_port_minus_cobol": "0.01"
+            },
+            {
+              "cobol_line": 15,
+              "port_line": 15,
+              "field": "total",
+              "cobol": "      0.17",
+              "port": "      0.18",
+              "delta_port_minus_cobol": "0.01"
+            }
+          ],
+          "minimal_records": [
+            "H000013CUSTOMER                      0112500001                                 ",
+            "IITEM                000200000010                                               "
+          ]
+        }
+      ],
+      "seconds": 1.6,
+      "free_mb_after": 1029,
+      "finished_utc": "2026-11-28T13:06:01Z"
+    },
+    {
+      "port": "M2",
+      "kind": "regression",
+      "equivalent": false,
+      "title": "M2: Discount subtracted twice",
+      "expected": "PORT_DEFECT",
+      "verdict": "PORT_DEFECT",
+      "outcome": "CORRECT (regression caught)",
+      "golden": {
+        "basic": false
+      },
+      "golden_all_pass": false,
+      "cases_run": 1,
+      "by_strategy": {
+        "golden": 1
+      },
+      "cobol_runs": 41,
+      "discrepancies_found": 1,
+      "stop_reason": "found a discrepancy that no declared correction covers",
+      "first_found_by": "golden",
+      "first_found_at_case": 1,
+      "shrink": {
+        "from_records": 9,
+        "to_records": 3,
+        "oracle_runs": 40
+      },
+      "cases": [
+        {
+          "strategy": "golden",
+          "found_at_case": 1,
+          "verdict": "PORT_DEFECT",
+          "verdict_reason": "The outputs differ and no approved COBOL behaviour reproduces the COBOL report. Rules present in the input do not explain it.",
+          "ledger_rules_input": [],
+          "shrink": {
+            "from_records": 9,
+            "to_records": 3,
+            "oracle_runs": 40
+          },
+          "money": [
+            {
+              "cobol_line": 14,
+              "port_line": 14,
+              "field": "after_discount",
+              "cobol": "    100.00",
+              "port": "     99.99",
+              "delta_port_minus_cobol": "-0.01"
+            },
+            {
+              "cobol_line": 16,
+              "port_line": 16,
+              "field": "total",
+              "cobol": "    100.00",
+              "port": "     99.99",
+              "delta_port_minus_cobol": "-0.01"
+            },
+            {
+              "cobol_line": 18,
+              "port_line": 18,
+              "field": "grand_total",
+              "cobol": "    100.00",
+              "port": "     99.99",
+              "delta_port_minus_cobol": "-0.01"
+            }
+          ],
+          "minimal_records": [
+            "H000002CUSTOMER                      0200010000                                 ",
+            "IITEM                000100000001                                               ",
+            "IITEM                000100010000                                               "
+          ]
+        }
+      ],
+      "seconds": 2.0,
+      "free_mb_after": 1044,
+      "finished_utc": "2026-11-28T13:06:04Z"
+    },
+    {
+      "port": "M3",
+      "kind": "regression",
+      "equivalent": false,
+      "title": "M3: Tax on gross subtotal (before discount)",
+      "expected": "PORT_DEFECT",
+      "verdict": "PORT_DEFECT",
+      "outcome": "CORRECT (regression caught)",
+      "golden": {
+        "basic": false
+      },
+      "golden_all_pass": false,
+      "cases_run": 1,
+      "by_strategy": {
+        "golden": 1
+      },
+      "cobol_runs": 41,
+      "discrepancies_found": 1,
+      "stop_reason": "found a discrepancy that no declared correction covers",
+      "first_found_by": "golden",
+      "first_found_at_case": 1,
+      "shrink": {
+        "from_records": 9,
+        "to_records": 3,
+        "oracle_runs": 40
+      },
+      "cases": [
+        {
+          "strategy": "golden",
+          "found_at_case": 1,
+          "verdict": "PORT_DEFECT",
+          "verdict_reason": "The outputs differ and no approved COBOL behaviour reproduces the COBOL report. Rules present in the input do not explain it.",
+          "ledger_rules_input": [],
+          "shrink": {
+            "from_records": 9,
+            "to_records": 3,
+            "oracle_runs": 40
+          },
+          "money": [
+            {
+              "cobol_line": 15,
+              "port_line": 15,
+              "field": "tax_amount",
+              "cobol": "    499.95",
+              "port": "    500.00",
+              "delta_port_minus_cobol": "0.05"
+            },
+            {
+              "cobol_line": 16,
+              "port_line": 16,
+              "field": "total",
+              "cobol": "   5499.46",
+              "port": "   5499.51",
+              "delta_port_minus_cobol": "0.05"
+            },
+            {
+              "cobol_line": 18,
+              "port_line": 18,
+              "field": "grand_total",
+              "cobol": "   5499.46",
+              "port": "   5499.51",
+              "delta_port_minus_cobol": "0.05"
+            }
+          ],
+          "minimal_records": [
+            "H000002CUSTOMER                      0200011000                                 ",
+            "IITEM                000100500000                                               ",
+            "IITEM                000100000001                                               "
+          ]
+        }
+      ],
+      "seconds": 2.1,
+      "free_mb_after": 1016,
+      "finished_utc": "2026-11-28T13:06:06Z"
+    },
+    {
+      "port": "M4",
+      "kind": "regression",
+      "equivalent": false,
+      "title": "M4: Invoice total omits tax",
+      "expected": "PORT_DEFECT",
+      "verdict": "PORT_DEFECT",
+      "outcome": "CORRECT (regression caught)",
+      "golden": {
+        "basic": false
+      },
+      "golden_all_pass": false,
+      "cases_run": 1,
+      "by_strategy": {
+        "golden": 1
+      },
+      "cobol_runs": 41,
+      "discrepancies_found": 1,
+      "stop_reason": "found a discrepancy that no declared correction covers",
+      "first_found_by": "golden",
+      "first_found_at_case": 1,
+      "shrink": {
+        "from_records": 9,
+        "to_records": 3,
+        "oracle_runs": 40
+      },
+      "cases": [
+        {
+          "strategy": "golden",
+          "found_at_case": 1,
+          "verdict": "PORT_DEFECT",
+          "verdict_reason": "The outputs differ and no approved COBOL behaviour reproduces the COBOL report. Rules present in the input do not explain it.",
+          "ledger_rules_input": [],
+          "shrink": {
+            "from_records": 9,
+            "to_records": 3,
+            "oracle_runs": 40
+          },
+          "money": [
+            {
+              "cobol_line": 16,
+              "port_line": 16,
+              "field": "total",
+              "cobol": "    100.02",
+              "port": "    100.01",
+              "delta_port_minus_cobol": "-0.01"
+            },
+            {
+              "cobol_line": 18,
+              "port_line": 18,
+              "field": "grand_total",
+              "cobol": "    100.02",
+              "port": "    100.01",
+              "delta_port_minus_cobol": "-0.01"
+            }
+          ],
+          "minimal_records": [
+            "H000002CUSTOMER                      0200000001                                 ",
+            "IITEM                000100000001                                               ",
+            "IITEM                000100010000                                               "
+          ]
+        }
+      ],
+      "seconds": 3.1,
+      "free_mb_after": 969,
+      "finished_utc": "2026-11-28T13:06:09Z"
+    },
+    {
+      "port": "M5",
+      "kind": "regression",
+      "equivalent": false,
+      "title": "M5: Discount rate not divided by 100",
+      "expected": "PORT_DEFECT",
+      "verdict": "PORT_DEFECT",
+      "outcome": "CORRECT (regression caught)",
+      "golden": {
+        "basic": false
+      },
+      "golden_all_pass": false,
+      "cases_run": 1,
+      "by_strategy": {
+        "golden": 1
+      },
+      "cobol_runs": 41,
+      "discrepancies_found": 1,
+      "stop_reason": "found a discrepancy that no declared correction covers",
+      "first_found_by": "golden",
+      "first_found_at_case": 1,
+      "shrink": {
+        "from_records": 9,
+        "to_records": 3,
+        "oracle_runs": 40
+      },
+      "cases": [
+        {
+          "strategy": "golden",
+          "found_at_case": 1,
+          "verdict": "PORT_DEFECT",
+          "verdict_reason": "The outputs differ and no approved COBOL behaviour reproduces the COBOL report. Rules present in the input do not explain it.",
+          "ledger_rules_input": [],
+          "shrink": {
+            "from_records": 9,
+            "to_records": 3,
+            "oracle_runs": 40
+          },
+          "money": [
+            {
+              "cobol_line": 13,
+              "port_line": 13,
+              "field": "discount_amount",
+              "cobol": "      0.01",
+              "port": "      1.00",
+              "delta_port_minus_cobol": "0.99"
+            },
+            {
+              "cobol_line": 14,
+              "port_line": 14,
+              "field": "after_discount",
+              "cobol": "    100.00",
+              "port": "     99.01",
+              "delta_port_minus_cobol": "-0.99"
+            },
+            {
+              "cobol_line": 16,
+              "port_line": 16,
+              "field": "total",
+              "cobol": "    100.00",
+              "port": "     99.01",
+              "delta_port_minus_cobol": "-0.99"
+            }
+          ],
+          "minimal_records": [
+            "H000002CUSTOMER                      0200010000                                 ",
+            "IITEM                000100000001                                               ",
+            "IITEM                000100010000                                               "
+          ]
+        }
+      ],
+      "seconds": 2.4,
+      "free_mb_after": 956,
+      "finished_utc": "2026-11-28T13:06:12Z"
+    },
+    {
+      "port": "M6",
+      "kind": "regression",
+      "equivalent": false,
+      "title": "M6: HALF_UP -> ROUND_DOWN (truncate)",
+      "expected": "PORT_DEFECT",
+      "verdict": "PORT_DEFECT",
+      "outcome": "CORRECT (regression caught)",
+      "golden": {
+        "basic": false
+      },
+      "golden_all_pass": false,
+      "cases_run": 1,
+      "by_strategy": {
+        "golden": 1
+      },
+      "cobol_runs": 69,
+      "discrepancies_found": 1,
+      "stop_reason": "found a discrepancy that no declared correction covers",
+      "first_found_by": "golden",
+      "first_found_at_case": 1,
+      "shrink": {
+        "from_records": 9,
+        "to_records": 4,
+        "oracle_runs": 68
+      },
+      "cases": [
+        {
+          "strategy": "golden",
+          "found_at_case": 1,
+          "verdict": "PORT_DEFECT",
+          "verdict_reason": "The outputs differ and no approved COBOL behaviour reproduces the COBOL report. Rules present in the input do not explain it.",
+          "ledger_rules_input": [],
+          "shrink": {
+            "from_records": 9,
+            "to_records": 4,
+            "oracle_runs": 68
+          },
+          "money": [
+            {
+              "cobol_line": 14,
+              "port_line": 14,
+              "field": "discount_amount",
+              "cobol": "      0.01",
+              "port": "      0.00",
+              "delta_port_minus_cobol": "-0.01"
+            },
+            {
+              "cobol_line": 15,
+              "port_line": 15,
+              "field": "after_discount",
+              "cobol": "     50.01",
+              "port": "     50.02",
+              "delta_port_minus_cobol": "0.01"
+            },
+            {
+              "cobol_line": 17,
+              "port_line": 17,
+              "field": "total",
+              "cobol": "     50.01",
+              "port": "     50.02",
+              "delta_port_minus_cobol": "0.01"
+            }
+          ],
+          "minimal_records": [
+            "H000001CUSTOMER                      0300010000                                 ",
+            "IITEM                000200002500                                               ",
+            "IITEM                000100000001                                               ",
+            "IITEM                000100000001                                               "
+          ]
+        }
+      ],
+      "seconds": 3.8,
+      "free_mb_after": 940,
+      "finished_utc": "2026-11-28T13:06:16Z"
+    },
+    {
+      "port": "M7",
+      "kind": "regression",
+      "equivalent": false,
+      "title": "M7: PIC overflow guard removed",
+      "expected": "PORT_DEFECT",
+      "verdict": "PORT_DEFECT",
+      "outcome": "CORRECT (regression caught)",
+      "golden": {
+        "basic": true,
+        "edge": true,
+        "invalid": true,
+        "rounding": true
+      },
+      "golden_all_pass": true,
+      "cases_run": 188,
+      "by_strategy": {
+        "golden": 4,
+        "random": 30,
+        "boundary": 26,
+        "tie": 23,
+        "field": 65,
+        "structure": 40
+      },
+      "cobol_runs": 295,
+      "discrepancies_found": 98,
+      "stop_reason": "schedule complete",
+      "first_found_by": "random",
+      "first_found_at_case": 7,
+      "shrink": {
+        "from_records": 8,
+        "to_records": 2,
+        "oracle_runs": 13
+      },
+      "cases": [
+        {
+          "strategy": "random",
+          "found_at_case": 7,
+          "verdict": "PORT_DEFECT",
+          "verdict_reason": "The outputs differ and no approved COBOL behaviour reproduces the COBOL report. Rules present in the input do not explain it.",
+          "ledger_rules_input": [
+            "D5"
+          ],
+          "shrink": {
+            "from_records": 8,
+            "to_records": 2,
+            "oracle_runs": 13
+          },
+          "money": [
+            {
+              "cobol_line": 14,
+              "port_line": 13,
+              "field": "after_discount",
+              "cobol": "      0.00",
+              "port": "1000000.00",
+              "delta_port_minus_cobol": "1000000.00"
+            },
+            {
+              "cobol_line": 16,
+              "port_line": 15,
+              "field": "total",
+              "cobol": "      0.00",
+              "port": "1000000.00",
+              "delta_port_minus_cobol": "1000000.00"
+            },
+            {
+              "cobol_line": 18,
+              "port_line": 17,
+              "field": "grand_total",
+              "cobol": "      0.00",
+              "port": "1000000.00",
+              "delta_port_minus_cobol": "1000000.00"
+            }
+          ],
+          "minimal_records": [
+            "H295125CUSTOMER                      0100000000                                 ",
+            "IITEM                000250000000                                               "
+          ]
+        },
+        {
+          "strategy": "boundary",
+          "found_at_case": 49,
+          "verdict": "PORT_DEFECT",
+          "verdict_reason": "The outputs differ and no approved COBOL behaviour reproduces the COBOL report. Rules present in the input do not explain it.",
+          "ledger_rules_input": [
+            "D4b",
+            "D5",
+            "D6"
+          ],
+          "shrink": {
+            "from_records": 2,
+            "to_records": 2,
+            "oracle_runs": 13
+          },
+          "money": [
+            {
+              "cobol_line": 13,
+              "port_line": 12,
+              "field": "discount_amount",
+              "cobol": "      0.00",
+              "port": "    600.00",
+              "delta_port_minus_cobol": "600.00"
+            },
+            {
+              "cobol_line": 14,
+              "port_line": 13,
+              "field": "after_discount",
+              "cobol": "      0.00",
+              "port": "5999400.00",
+              "delta_port_minus_cobol": "5999400.00"
+            },
+            {
+              "cobol_line": 15,
+              "port_line": 14,
+              "field": "tax_amount",
+              "cobol": "      0.00",
+              "port": "    599.94",
+              "delta_port_minus_cobol": "599.94"
+            }
+          ],
+          "minimal_records": [
+            "H000001CUSTOMER                      0100010001                                 ",
+            "IITEM                001060000000                                               "
+          ]
+        },
+        {
+          "strategy": "boundary",
+          "found_at_case": 50,
+          "verdict": "APPROVED_DIVERGENCE",
+          "verdict_reason": "Proven by counterfactual replay: re-creating only D6 inside the port reproduces the COBOL report byte for byte.",
+          "ledger_rules_input": [
+            "D6"
+          ],
+          "shrink": {
+            "from_records": 22,
+            "to_records": 22,
+            "oracle_runs": 81
+          },
+          "money": [
+            {
+              "cobol_line": 127,
+              "port_line": 127,
+              "field": "grand_total",
+              "cobol": "      0.00",
+              "port": "10000000.00",
+              "delta_port_minus_cobol": "10000000.00"
+            }
+          ],
+          "minimal_records": [
+            "H000001BOUNDARY GRAND                0100000000                                 ",
+            "IITEM 1              000199999999                                               ",
+            "H000002BOUNDARY GRAND                0100000000                                 ",
+            "IITEM 1              000199999999                                               ",
+            "H000003BOUNDARY GRAND                0100000000                                 ",
+            "IITEM 1              000199999999                                               ",
+            "H000004BOUNDARY GRAND                0100000000                                 ",
+            "IITEM 1              000199999999                                               ",
+            "H000005BOUNDARY GRAND                0100000000                                 ",
+            "IITEM 1              000199999999                                               ",
+            "H000006BOUNDARY GRAND                0100000000                                 ",
+            "IITEM 1              000199999999                                               ",
+            "H000007BOUNDARY GRAND                0100000000                                 ",
+            "IITEM 1              000199999999                                               ",
+            "H000008BOUNDARY GRAND                0100000000                                 ",
+            "IITEM 1              000199999999                                               ",
+            "H000009BOUNDARY GRAND                0100000000                                 ",
+            "IITEM 1              000199999999                                               ",
+            "H000010BOUNDARY GRAND                0100000000                                 ",
+            "IITEM 1              000199999999                                               ",
+            "H000011BOUNDARY GRAND                0100000000                                 ",
+            "IITEM 1              000100000010                                               "
+          ]
+        }
+      ],
+      "seconds": 15.9,
+      "free_mb_after": 847,
+      "finished_utc": "2026-11-28T13:06:32Z"
+    },
+    {
+      "port": "M8",
+      "kind": "regression",
+      "equivalent": false,
+      "title": "M8: Overflow guard > changed to >=",
+      "expected": "PORT_DEFECT",
+      "verdict": "PORT_DEFECT",
+      "outcome": "CORRECT (regression caught)",
+      "golden": {
+        "basic": true,
+        "edge": true,
+        "invalid": true,
+        "rounding": true
+      },
+      "golden_all_pass": true,
+      "cases_run": 5,
+      "by_strategy": {
+        "golden": 4,
+        "random": 1
+      },
+      "cobol_runs": 24,
+      "discrepancies_found": 1,
+      "stop_reason": "found a discrepancy that no declared correction covers",
+      "first_found_by": "random",
+      "first_found_at_case": 5,
+      "shrink": {
+        "from_records": 6,
+        "to_records": 2,
+        "oracle_runs": 19
+      },
+      "cases": [
+        {
+          "strategy": "random",
+          "found_at_case": 5,
+          "verdict": "PORT_DEFECT",
+          "verdict_reason": "The outputs differ and no approved COBOL behaviour reproduces the COBOL report. Rules present in the input do not explain it.",
+          "ledger_rules_input": [],
+          "shrink": {
+            "from_records": 6,
+            "to_records": 2,
+            "oracle_runs": 19
+          },
+          "money": [
+            {
+              "cobol_line": 17,
+              "port_line": 13,
+              "field": "grand_total",
+              "cobol": " 999999.99",
+              "port": "      0.00",
+              "delta_port_minus_cobol": "-999999.99"
+            },
+            {
+              "cobol_line": 17,
+              "port_line": 13,
+              "field": "invoice_count",
+              "cobol": "   1",
+              "port": "   0",
+              "delta_port_minus_cobol": "-1"
+            }
+          ],
+          "minimal_records": [
+            "H204072CUSTOMER                      0100000000                                 ",
+            "IITEM                000333333333                                               "
+          ]
+        }
+      ],
+      "seconds": 1.7,
+      "free_mb_after": 849,
+      "finished_utc": "2026-11-28T13:06:34Z"
+    },
+    {
+      "port": "M9",
+      "kind": "regression",
+      "equivalent": false,
+      "title": "M9: Empty-customer validation removed",
+      "expected": "PORT_DEFECT",
+      "verdict": "PORT_DEFECT",
+      "outcome": "CORRECT (regression caught)",
+      "golden": {
+        "basic": true,
+        "edge": true,
+        "invalid": false
+      },
+      "golden_all_pass": false,
+      "cases_run": 3,
+      "by_strategy": {
+        "golden": 3
+      },
+      "cobol_runs": 18,
+      "discrepancies_found": 1,
+      "stop_reason": "found a discrepancy that no declared correction covers",
+      "first_found_by": "golden",
+      "first_found_at_case": 3,
+      "shrink": {
+        "from_records": 7,
+        "to_records": 2,
+        "oracle_runs": 15
+      },
+      "cases": [
+        {
+          "strategy": "golden",
+          "found_at_case": 3,
+          "verdict": "PORT_DEFECT",
+          "verdict_reason": "The outputs differ and no approved COBOL behaviour reproduces the COBOL report. Rules present in the input do not explain it.",
+          "ledger_rules_input": [],
+          "shrink": {
+            "from_records": 7,
+            "to_records": 2,
+            "oracle_runs": 15
+          },
+          "money": [],
+          "minimal_records": [
+            "H000008                              0100010000                                 ",
+            "IITEM                000100000001                                               "
+          ]
+        }
+      ],
+      "seconds": 1.5,
+      "free_mb_after": 893,
+      "finished_utc": "2026-11-28T13:06:36Z"
+    },
+    {
+      "port": "M10",
+      "kind": "regression",
+      "equivalent": false,
+      "title": "M10: Zero-quantity validation removed",
+      "expected": "PORT_DEFECT",
+      "verdict": "PORT_DEFECT",
+      "outcome": "CORRECT (regression caught)",
+      "golden": {
+        "basic": true,
+        "edge": true,
+        "invalid": false
+      },
+      "golden_all_pass": false,
+      "cases_run": 3,
+      "by_strategy": {
+        "golden": 3
+      },
+      "cobol_runs": 37,
+      "discrepancies_found": 1,
+      "stop_reason": "found a discrepancy that no declared correction covers",
+      "first_found_by": "golden",
+      "first_found_at_case": 3,
+      "shrink": {
+        "from_records": 7,
+        "to_records": 3,
+        "oracle_runs": 34
+      },
+      "cases": [
+        {
+          "strategy": "golden",
+          "found_at_case": 3,
+          "verdict": "PORT_DEFECT",
+          "verdict_reason": "The outputs differ and no approved COBOL behaviour reproduces the COBOL report. Rules present in the input do not explain it.",
+          "ledger_rules_input": [],
+          "shrink": {
+            "from_records": 7,
+            "to_records": 3,
+            "oracle_runs": 34
+          },
+          "money": [],
+          "minimal_records": [
+            "H000009CUSTOMER                      0200010000                                 ",
+            "IITEM                000000000001                                               ",
+            "IITEM                000100000001                                               "
+          ]
+        }
+      ],
+      "seconds": 2.4,
+      "free_mb_after": 928,
+      "finished_utc": "2026-11-28T13:06:38Z"
+    },
+    {
+      "port": "M11",
+      "kind": "regression",
+      "equivalent": false,
+      "title": "M11: Item count off by one (reads one fewer item)",
+      "expected": "PORT_DEFECT",
+      "verdict": "PORT_DEFECT",
+      "outcome": "CORRECT (regression caught)",
+      "golden": {
+        "basic": false
+      },
+      "golden_all_pass": false,
+      "cases_run": 1,
+      "by_strategy": {
+        "golden": 1
+      },
+      "cobol_runs": 16,
+      "discrepancies_found": 1,
+      "stop_reason": "found a discrepancy that no declared correction covers",
+      "first_found_by": "golden",
+      "first_found_at_case": 1,
+      "shrink": {
+        "from_records": 9,
+        "to_records": 2,
+        "oracle_runs": 15
+      },
+      "cases": [
+        {
+          "strategy": "golden",
+          "found_at_case": 1,
+          "verdict": "PORT_DEFECT",
+          "verdict_reason": "The outputs differ and no approved COBOL behaviour reproduces the COBOL report. Rules present in the input do not explain it.",
+          "ledger_rules_input": [],
+          "shrink": {
+            "from_records": 9,
+            "to_records": 2,
+            "oracle_runs": 15
+          },
+          "money": [
+            {
+              "cobol_line": 13,
+              "port_line": 12,
+              "field": "after_discount",
+              "cobol": "      0.01",
+              "port": "      0.00",
+              "delta_port_minus_cobol": "-0.01"
+            },
+            {
+              "cobol_line": 15,
+              "port_line": 14,
+              "field": "total",
+              "cobol": "      0.01",
+              "port": "      0.00",
+              "delta_port_minus_cobol": "-0.01"
+            },
+            {
+              "cobol_line": 17,
+              "port_line": 16,
+              "field": "grand_total",
+              "cobol": "      0.01",
+              "port": "      0.00",
+              "delta_port_minus_cobol": "-0.01"
+            }
+          ],
+          "minimal_records": [
+            "H000003CUSTOMER                      0100010001                                 ",
+            "IITEM                000100000001                                               "
+          ]
+        }
+      ],
+      "seconds": 1.3,
+      "free_mb_after": 918,
+      "finished_utc": "2026-11-28T13:06:40Z"
+    },
+    {
+      "port": "M12",
+      "kind": "regression",
+      "equivalent": false,
+      "title": "M12: Non-item record accepted as an item",
+      "expected": "PORT_DEFECT",
+      "verdict": "PORT_DEFECT",
+      "outcome": "CORRECT (regression caught)",
+      "golden": {
+        "basic": true,
+        "edge": true,
+        "invalid": true,
+        "rounding": true
+      },
+      "golden_all_pass": true,
+      "cases_run": 162,
+      "by_strategy": {
+        "golden": 4,
+        "random": 30,
+        "boundary": 26,
+        "tie": 23,
+        "field": 65,
+        "structure": 14
+      },
+      "cobol_runs": 209,
+      "discrepancies_found": 84,
+      "stop_reason": "found a discrepancy that no declared correction covers",
+      "first_found_by": "structure",
+      "first_found_at_case": 162,
+      "shrink": {
+        "from_records": 4,
+        "to_records": 4,
+        "oracle_runs": 21
+      },
+      "cases": [
+        {
+          "strategy": "structure",
+          "found_at_case": 162,
+          "verdict": "PORT_DEFECT",
+          "verdict_reason": "The outputs differ and no approved COBOL behaviour reproduces the COBOL report. Rules present in the input do not explain it.",
+          "ledger_rules_input": [
+            "D1"
+          ],
+          "shrink": {
+            "from_records": 4,
+            "to_records": 4,
+            "oracle_runs": 21
+          },
+          "money": [],
+          "minimal_records": [
+            "H079479CUSTOMER                      0300000000                                 ",
+            "IITEM                000100000001                                               ",
+            "                                                                                ",
+            "IITEM                000100000001                                               "
+          ]
+        },
+        {
+          "strategy": "random",
+          "found_at_case": 7,
+          "verdict": "APPROVED_DIVERGENCE",
+          "verdict_reason": "Proven by counterfactual replay: re-creating only D5 inside the port reproduces the COBOL report byte for byte.",
+          "ledger_rules_input": [
+            "D5"
+          ],
+          "shrink": {
+            "from_records": 8,
+            "to_records": 2,
+            "oracle_runs": 13
+          },
+          "money": [],
+          "minimal_records": [
+            "H295125CUSTOMER                      0100000000                                 ",
+            "IITEM                000250000000                                               "
+          ]
+        },
+        {
+          "strategy": "boundary",
+          "found_at_case": 49,
+          "verdict": "APPROVED_DIVERGENCE",
+          "verdict_reason": "Proven by counterfactual replay: re-creating only D5 inside the port reproduces the COBOL report byte for byte.",
+          "ledger_rules_input": [
+            "D4b",
+            "D5"
+          ],
+          "shrink": {
+            "from_records": 2,
+            "to_records": 2,
+            "oracle_runs": 13
+          },
+          "money": [],
+          "minimal_records": [
+            "H000001CUSTOMER                      0100010001                                 ",
+            "IITEM                001060000000                                               "
+          ]
+        }
+      ],
+      "seconds": 10.9,
+      "free_mb_after": 905,
+      "finished_utc": "2026-11-28T13:06:51Z"
+    },
+    {
+      "port": "M13",
+      "kind": "regression",
+      "equivalent": false,
+      "title": "M13: Processing stops after an invalid invoice",
+      "expected": "PORT_DEFECT",
+      "verdict": "PORT_DEFECT",
+      "outcome": "CORRECT (regression caught)",
+      "golden": {
+        "basic": true,
+        "edge": true,
+        "invalid": false
+      },
+      "golden_all_pass": false,
+      "cases_run": 3,
+      "by_strategy": {
+        "golden": 3
+      },
+      "cobol_runs": 46,
+      "discrepancies_found": 1,
+      "stop_reason": "found a discrepancy that no declared correction covers",
+      "first_found_by": "golden",
+      "first_found_at_case": 3,
+      "shrink": {
+        "from_records": 7,
+        "to_records": 4,
+        "oracle_runs": 43
+      },
+      "cases": [
+        {
+          "strategy": "golden",
+          "found_at_case": 3,
+          "verdict": "PORT_DEFECT",
+          "verdict_reason": "The outputs differ and no approved COBOL behaviour reproduces the COBOL report. Rules present in the input do not explain it.",
+          "ledger_rules_input": [],
+          "shrink": {
+            "from_records": 7,
+            "to_records": 4,
+            "oracle_runs": 43
+          },
+          "money": [],
+          "minimal_records": [
+            "H000008                              0100010000                                 ",
+            "IITEM                000100000001                                               ",
+            "H000010CUSTOMER                      0100000000                                 ",
+            "IITEM                000100000001                                               "
+          ]
+        }
+      ],
+      "seconds": 2.6,
+      "free_mb_after": 894,
+      "finished_utc": "2026-11-28T13:06:54Z"
+    },
+    {
+      "port": "M14",
+      "kind": "regression",
+      "equivalent": false,
+      "title": "M14: Grand total overwritten instead of accumulated",
+      "expected": "PORT_DEFECT",
+      "verdict": "PORT_DEFECT",
+      "outcome": "CORRECT (regression caught)",
+      "golden": {
+        "basic": false
+      },
+      "golden_all_pass": false,
+      "cases_run": 1,
+      "by_strategy": {
+        "golden": 1
+      },
+      "cobol_runs": 47,
+      "discrepancies_found": 1,
+      "stop_reason": "found a discrepancy that no declared correction covers",
+      "first_found_by": "golden",
+      "first_found_at_case": 1,
+      "shrink": {
+        "from_records": 9,
+        "to_records": 5,
+        "oracle_runs": 46
+      },
+      "cases": [
+        {
+          "strategy": "golden",
+          "found_at_case": 1,
+          "verdict": "PORT_DEFECT",
+          "verdict_reason": "The outputs differ and no approved COBOL behaviour reproduces the COBOL report. Rules present in the input do not explain it.",
+          "ledger_rules_input": [],
+          "shrink": {
+            "from_records": 9,
+            "to_records": 5,
+            "oracle_runs": 46
+          },
+          "money": [
+            {
+              "cobol_line": 29,
+              "port_line": 29,
+              "field": "grand_total",
+              "cobol": "      0.03",
+              "port": "      0.01",
+              "delta_port_minus_cobol": "-0.02"
+            }
+          ],
+          "minimal_records": [
+            "H000002CUSTOMER                      0200000000                                 ",
+            "IITEM                000100000001                                               ",
+            "IITEM                000100000001                                               ",
+            "H000003CUSTOMER                      0100010001                                 ",
+            "IITEM                000100000001                                               "
+          ]
+        }
+      ],
+      "seconds": 2.8,
+      "free_mb_after": 880,
+      "finished_utc": "2026-11-28T13:06:57Z"
+    },
+    {
+      "port": "M15",
+      "kind": "regression",
+      "equivalent": false,
+      "title": "M15: Discount amount not rounded (intermediate precision)",
+      "expected": "PORT_DEFECT",
+      "verdict": "PORT_DEFECT",
+      "outcome": "CORRECT (regression caught)",
+      "golden": {
+        "basic": true,
+        "edge": true,
+        "invalid": true,
+        "rounding": false
+      },
+      "golden_all_pass": false,
+      "cases_run": 4,
+      "by_strategy": {
+        "golden": 4
+      },
+      "cobol_runs": 28,
+      "discrepancies_found": 1,
+      "stop_reason": "found a discrepancy that no declared correction covers",
+      "first_found_by": "golden",
+      "first_found_at_case": 4,
+      "shrink": {
+        "from_records": 6,
+        "to_records": 2,
+        "oracle_runs": 24
+      },
+      "cases": [
+        {
+          "strategy": "golden",
+          "found_at_case": 4,
+          "verdict": "PORT_DEFECT",
+          "verdict_reason": "The outputs differ and no approved COBOL behaviour reproduces the COBOL report. Rules present in the input do not explain it.",
+          "ledger_rules_input": [],
+          "shrink": {
+            "from_records": 6,
+            "to_records": 2,
+            "oracle_runs": 24
+          },
+          "money": [
+            {
+              "cobol_line": 12,
+              "port_line": 12,
+              "field": "discount_amount",
+              "cobol": "      0.03",
+              "port": "      0.02",
+              "delta_port_minus_cobol": "-0.01"
+            },
+            {
+              "cobol_line": 13,
+              "port_line": 13,
+              "field": "after_discount",
+              "cobol": "      0.17",
+              "port": "      0.18",
+              "delta_port_minus_cobol": "0.01"
+            },
+            {
+              "cobol_line": 15,
+              "port_line": 15,
+              "field": "total",
+              "cobol": "      0.17",
+              "port": "      0.18",
+              "delta_port_minus_cobol": "0.01"
+            }
+          ],
+          "minimal_records": [
+            "H000013CUSTOMER                      0112500001                                 ",
+            "IITEM                000200000010                                               "
+          ]
+        }
+      ],
+      "seconds": 1.9,
+      "free_mb_after": 873,
+      "finished_utc": "2026-11-28T13:06:59Z"
+    },
+    {
+      "port": "M16",
+      "kind": "regression",
+      "equivalent": true,
+      "title": "M16: Line total truncated instead of rounded",
+      "expected": "APPROVED_DIVERGENCE",
+      "verdict": "UNRESOLVED",
+      "outcome": "HELD FOR HUMAN REVIEW (not proven either way)",
+      "golden": {
+        "basic": true,
+        "edge": true,
+        "invalid": true,
+        "rounding": true
+      },
+      "golden_all_pass": true,
+      "cases_run": 188,
+      "by_strategy": {
+        "golden": 4,
+        "random": 30,
+        "boundary": 26,
+        "tie": 23,
+        "field": 65,
+        "structure": 40
+      },
+      "cobol_runs": 295,
+      "discrepancies_found": 98,
+      "stop_reason": "schedule complete",
+      "first_found_by": "random",
+      "first_found_at_case": 7,
+      "shrink": {
+        "from_records": 8,
+        "to_records": 2,
+        "oracle_runs": 13
+      },
+      "cases": [
+        {
+          "strategy": "random",
+          "found_at_case": 7,
+          "verdict": "APPROVED_DIVERGENCE",
+          "verdict_reason": "Proven by counterfactual replay: re-creating only D5 inside the port reproduces the COBOL report byte for byte.",
+          "ledger_rules_input": [
+            "D5"
+          ],
+          "shrink": {
+            "from_records": 8,
+            "to_records": 2,
+            "oracle_runs": 13
+          },
+          "money": [],
+          "minimal_records": [
+            "H295125CUSTOMER                      0100000000                                 ",
+            "IITEM                000250000000                                               "
+          ]
+        },
+        {
+          "strategy": "boundary",
+          "found_at_case": 49,
+          "verdict": "APPROVED_DIVERGENCE",
+          "verdict_reason": "Proven by counterfactual replay: re-creating only D5 inside the port reproduces the COBOL report byte for byte.",
+          "ledger_rules_input": [
+            "D4b",
+            "D5"
+          ],
+          "shrink": {
+            "from_records": 2,
+            "to_records": 2,
+            "oracle_runs": 13
+          },
+          "money": [],
+          "minimal_records": [
+            "H000001CUSTOMER                      0100010001                                 ",
+            "IITEM                001060000000                                               "
+          ]
+        },
+        {
+          "strategy": "boundary",
+          "found_at_case": 50,
+          "verdict": "UNRESOLVED",
+          "verdict_reason": "A legacy switch could not be applied to this port (its source differs at the patch point), so it cannot be shown that no approved behaviour explains the difference.",
+          "ledger_rules_input": [
+            "D6"
+          ],
+          "shrink": {
+            "from_records": 22,
+            "to_records": 22,
+            "oracle_runs": 81
+          },
+          "money": [
+            {
+              "cobol_line": 127,
+              "port_line": 127,
+              "field": "grand_total",
+              "cobol": "      0.00",
+              "port": "10000000.00",
+              "delta_port_minus_cobol": "10000000.00"
+            }
+          ],
+          "minimal_records": [
+            "H000001BOUNDARY GRAND                0100000000                                 ",
+            "IITEM 1              000199999999                                               ",
+            "H000002BOUNDARY GRAND                0100000000                                 ",
+            "IITEM 1              000199999999                                               ",
+            "H000003BOUNDARY GRAND                0100000000                                 ",
+            "IITEM 1              000199999999                                               ",
+            "H000004BOUNDARY GRAND                0100000000                                 ",
+            "IITEM 1              000199999999                                               ",
+            "H000005BOUNDARY GRAND                0100000000                                 ",
+            "IITEM 1              000199999999                                               ",
+            "H000006BOUNDARY GRAND                0100000000                                 ",
+            "IITEM 1              000199999999                                               ",
+            "H000007BOUNDARY GRAND                0100000000                                 ",
+            "IITEM 1              000199999999                                               ",
+            "H000008BOUNDARY GRAND                0100000000                                 ",
+            "IITEM 1              000199999999                                               ",
+            "H000009BOUNDARY GRAND                0100000000                                 ",
+            "IITEM 1              000199999999                                               ",
+            "H000010BOUNDARY GRAND                0100000000                                 ",
+            "IITEM 1              000199999999                                               ",
+            "H000011BOUNDARY GRAND                0100000000                                 ",
+            "IITEM 1              000100000010                                               "
+          ]
+        }
+      ],
+      "seconds": 15.5,
+      "free_mb_after": 780,
+      "finished_utc": "2026-11-28T13:07:14Z"
+    },
+    {
+      "port": "M17",
+      "kind": "regression",
+      "equivalent": false,
+      "title": "M17: Implied decimal shifted (price / 10)",
+      "expected": "PORT_DEFECT",
+      "verdict": "PORT_DEFECT",
+      "outcome": "CORRECT (regression caught)",
+      "golden": {
+        "basic": false
+      },
+      "golden_all_pass": false,
+      "cases_run": 1,
+      "by_strategy": {
+        "golden": 1
+      },
+      "cobol_runs": 16,
+      "discrepancies_found": 1,
+      "stop_reason": "found a discrepancy that no declared correction covers",
+      "first_found_by": "golden",
+      "first_found_at_case": 1,
+      "shrink": {
+        "from_records": 9,
+        "to_records": 2,
+        "oracle_runs": 15
+      },
+      "cases": [
+        {
+          "strategy": "golden",
+          "found_at_case": 1,
+          "verdict": "PORT_DEFECT",
+          "verdict_reason": "The outputs differ and no approved COBOL behaviour reproduces the COBOL report. Rules present in the input do not explain it.",
+          "ledger_rules_input": [],
+          "shrink": {
+            "from_records": 9,
+            "to_records": 2,
+            "oracle_runs": 15
+          },
+          "money": [
+            {
+              "cobol_line": 10,
+              "port_line": 10,
+              "field": "line_total",
+              "cobol": "      0.01",
+              "port": "      0.10",
+              "delta_port_minus_cobol": "0.09"
+            },
+            {
+              "cobol_line": 11,
+              "port_line": 11,
+              "field": "subtotal",
+              "cobol": "      0.01",
+              "port": "      0.10",
+              "delta_port_minus_cobol": "0.09"
+            },
+            {
+              "cobol_line": 13,
+              "port_line": 13,
+              "field": "after_discount",
+              "cobol": "      0.01",
+              "port": "      0.10",
+              "delta_port_minus_cobol": "0.09"
+            }
+          ],
+          "minimal_records": [
+            "H000003CUSTOMER                      0100010001                                 ",
+            "IITEM                000100000001                                               "
+          ]
+        }
+      ],
+      "seconds": 1.3,
+      "free_mb_after": 777,
+      "finished_utc": "2026-11-28T13:07:16Z"
+    },
+    {
+      "port": "M18",
+      "kind": "regression",
+      "equivalent": true,
+      "title": "M18: Discount > 100% validation removed",
+      "expected": "APPROVED_DIVERGENCE",
+      "verdict": "APPROVED_DIVERGENCE",
+      "outcome": "CORRECT (equivalent change: behaves like the shipped release; no regression)",
+      "golden": {
+        "basic": true,
+        "edge": true,
+        "invalid": true,
+        "rounding": true
+      },
+      "golden_all_pass": true,
+      "cases_run": 188,
+      "by_strategy": {
+        "golden": 4,
+        "random": 30,
+        "boundary": 26,
+        "tie": 23,
+        "field": 65,
+        "structure": 40
+      },
+      "cobol_runs": 295,
+      "discrepancies_found": 98,
+      "stop_reason": "schedule complete",
+      "first_found_by": "random",
+      "first_found_at_case": 7,
+      "shrink": {
+        "from_records": 8,
+        "to_records": 2,
+        "oracle_runs": 13
+      },
+      "cases": [
+        {
+          "strategy": "random",
+          "found_at_case": 7,
+          "verdict": "APPROVED_DIVERGENCE",
+          "verdict_reason": "Proven by counterfactual replay: re-creating only D5 inside the port reproduces the COBOL report byte for byte.",
+          "ledger_rules_input": [
+            "D5"
+          ],
+          "shrink": {
+            "from_records": 8,
+            "to_records": 2,
+            "oracle_runs": 13
+          },
+          "money": [],
+          "minimal_records": [
+            "H295125CUSTOMER                      0100000000                                 ",
+            "IITEM                000250000000                                               "
+          ]
+        },
+        {
+          "strategy": "boundary",
+          "found_at_case": 49,
+          "verdict": "APPROVED_DIVERGENCE",
+          "verdict_reason": "Proven by counterfactual replay: re-creating only D5 inside the port reproduces the COBOL report byte for byte.",
+          "ledger_rules_input": [
+            "D4b",
+            "D5"
+          ],
+          "shrink": {
+            "from_records": 2,
+            "to_records": 2,
+            "oracle_runs": 13
+          },
+          "money": [],
+          "minimal_records": [
+            "H000001CUSTOMER                      0100010001                                 ",
+            "IITEM                001060000000                                               "
+          ]
+        },
+        {
+          "strategy": "boundary",
+          "found_at_case": 50,
+          "verdict": "APPROVED_DIVERGENCE",
+          "verdict_reason": "Proven by counterfactual replay: re-creating only D6 inside the port reproduces the COBOL report byte for byte.",
+          "ledger_rules_input": [
+            "D6"
+          ],
+          "shrink": {
+            "from_records": 22,
+            "to_records": 22,
+            "oracle_runs": 81
+          },
+          "money": [
+            {
+              "cobol_line": 127,
+              "port_line": 127,
+              "field": "grand_total",
+              "cobol": "      0.00",
+              "port": "10000000.00",
+              "delta_port_minus_cobol": "10000000.00"
+            }
+          ],
+          "minimal_records": [
+            "H000001BOUNDARY GRAND                0100000000                                 ",
+            "IITEM 1              000199999999                                               ",
+            "H000002BOUNDARY GRAND                0100000000                                 ",
+            "IITEM 1              000199999999                                               ",
+            "H000003BOUNDARY GRAND                0100000000                                 ",
+            "IITEM 1              000199999999                                               ",
+            "H000004BOUNDARY GRAND                0100000000                                 ",
+            "IITEM 1              000199999999                                               ",
+            "H000005BOUNDARY GRAND                0100000000                                 ",
+            "IITEM 1              000199999999                                               ",
+            "H000006BOUNDARY GRAND                0100000000                                 ",
+            "IITEM 1              000199999999                                               ",
+            "H000007BOUNDARY GRAND                0100000000                                 ",
+            "IITEM 1              000199999999                                               ",
+            "H000008BOUNDARY GRAND                0100000000                                 ",
+            "IITEM 1              000199999999                                               ",
+            "H000009BOUNDARY GRAND                0100000000                                 ",
+            "IITEM 1              000199999999                                               ",
+            "H000010BOUNDARY GRAND                0100000000                                 ",
+            "IITEM 1              000199999999                                               ",
+            "H000011BOUNDARY GRAND                0100000000                                 ",
+            "IITEM 1              000100000010                                               "
+          ]
+        }
+      ],
+      "seconds": 15.0,
+      "free_mb_after": 721,
+      "finished_utc": "2026-11-28T13:07:31Z"
+    },
+    {
+      "port": "M19",
+      "kind": "regression",
+      "equivalent": false,
+      "title": "M19: Invoice count not reduced on overflow",
+      "expected": "PORT_DEFECT",
+      "verdict": "UNRESOLVED",
+      "outcome": "HELD FOR HUMAN REVIEW (not proven either way)",
+      "golden": {
+        "basic": true,
+        "edge": true,
+        "invalid": true,
+        "rounding": true
+      },
+      "golden_all_pass": true,
+      "cases_run": 188,
+      "by_strategy": {
+        "golden": 4,
+        "random": 30,
+        "boundary": 26,
+        "tie": 23,
+        "field": 65,
+        "structure": 40
+      },
+      "cobol_runs": 295,
+      "discrepancies_found": 98,
+      "stop_reason": "schedule complete",
+      "first_found_by": "random",
+      "first_found_at_case": 7,
+      "shrink": {
+        "from_records": 8,
+        "to_records": 2,
+        "oracle_runs": 13
+      },
+      "cases": [
+        {
+          "strategy": "random",
+          "found_at_case": 7,
+          "verdict": "UNRESOLVED",
+          "verdict_reason": "A legacy switch could not be applied to this port (its source differs at the patch point), so it cannot be shown that no approved behaviour explains the difference.",
+          "ledger_rules_input": [
+            "D5"
+          ],
+          "shrink": {
+            "from_records": 8,
+            "to_records": 2,
+            "oracle_runs": 13
+          },
+          "money": [
+            {
+              "cobol_line": 18,
+              "port_line": 13,
+              "field": "invoice_count",
+              "cobol": "   0",
+              "port": "   1",
+              "delta_port_minus_cobol": "1"
+            }
+          ],
+          "minimal_records": [
+            "H295125CUSTOMER                      0100000000                                 ",
+            "IITEM                000250000000                                               "
+          ]
+        },
+        {
+          "strategy": "boundary",
+          "found_at_case": 49,
+          "verdict": "UNRESOLVED",
+          "verdict_reason": "A legacy switch could not be applied to this port (its source differs at the patch point), so it cannot be shown that no approved behaviour explains the difference.",
+          "ledger_rules_input": [
+            "D4b",
+            "D5"
+          ],
+          "shrink": {
+            "from_records": 2,
+            "to_records": 2,
+            "oracle_runs": 13
+          },
+          "money": [
+            {
+              "cobol_line": 18,
+              "port_line": 13,
+              "field": "invoice_count",
+              "cobol": "   0",
+              "port": "   1",
+              "delta_port_minus_cobol": "1"
+            }
+          ],
+          "minimal_records": [
+            "H000001CUSTOMER                      0100010001                                 ",
+            "IITEM                001060000000                                               "
+          ]
+        },
+        {
+          "strategy": "boundary",
+          "found_at_case": 50,
+          "verdict": "UNRESOLVED",
+          "verdict_reason": "A legacy switch could not be applied to this port (its source differs at the patch point), so it cannot be shown that no approved behaviour explains the difference.",
+          "ledger_rules_input": [
+            "D6"
+          ],
+          "shrink": {
+            "from_records": 22,
+            "to_records": 22,
+            "oracle_runs": 81
+          },
+          "money": [
+            {
+              "cobol_line": 127,
+              "port_line": 127,
+              "field": "grand_total",
+              "cobol": "      0.00",
+              "port": "10000000.00",
+              "delta_port_minus_cobol": "10000000.00"
+            }
+          ],
+          "minimal_records": [
+            "H000001BOUNDARY GRAND                0100000000                                 ",
+            "IITEM 1              000199999999                                               ",
+            "H000002BOUNDARY GRAND                0100000000                                 ",
+            "IITEM 1              000199999999                                               ",
+            "H000003BOUNDARY GRAND                0100000000                                 ",
+            "IITEM 1              000199999999                                               ",
+            "H000004BOUNDARY GRAND                0100000000                                 ",
+            "IITEM 1              000199999999                                               ",
+            "H000005BOUNDARY GRAND                0100000000                                 ",
+            "IITEM 1              000199999999                                               ",
+            "H000006BOUNDARY GRAND                0100000000                                 ",
+            "IITEM 1              000199999999                                               ",
+            "H000007BOUNDARY GRAND                0100000000                                 ",
+            "IITEM 1              000199999999                                               ",
+            "H000008BOUNDARY GRAND                0100000000                                 ",
+            "IITEM 1              000199999999                                               ",
+            "H000009BOUNDARY GRAND                0100000000                                 ",
+            "IITEM 1              000199999999                                               ",
+            "H000010BOUNDARY GRAND                0100000000                                 ",
+            "IITEM 1              000199999999                                               ",
+            "H000011BOUNDARY GRAND                0100000000                                 ",
+            "IITEM 1              000100000010                                               "
+          ]
+        }
+      ],
+      "seconds": 15.7,
+      "free_mb_after": 719,
+      "finished_utc": "2026-11-28T13:07:47Z"
+    },
+    {
+      "port": "M20",
+      "kind": "regression",
+      "equivalent": false,
+      "title": "M20: Signed numeric field accepted (sign check removed)",
+      "expected": "PORT_DEFECT",
+      "verdict": "PORT_DEFECT",
+      "outcome": "CORRECT (regression caught)",
+      "golden": {
+        "basic": true,
+        "edge": true,
+        "invalid": true,
+        "rounding": true
+      },
+      "golden_all_pass": true,
+      "cases_run": 85,
+      "by_strategy": {
+        "golden": 4,
+        "random": 30,
+        "boundary": 26,
+        "tie": 23,
+        "field": 2
+      },
+      "cobol_runs": 121,
+      "discrepancies_found": 20,
+      "stop_reason": "found a discrepancy that no declared correction covers",
+      "first_found_by": "field",
+      "first_found_at_case": 85,
+      "shrink": {
+        "from_records": 2,
+        "to_records": 2,
+        "oracle_runs": 10
+      },
+      "cases": [
+        {
+          "strategy": "field",
+          "found_at_case": 85,
+          "verdict": "PORT_DEFECT",
+          "verdict_reason": "The outputs differ and no approved COBOL behaviour reproduces the COBOL report. Rules present in the input do not explain it.",
+          "ledger_rules_input": [
+            "D8"
+          ],
+          "shrink": {
+            "from_records": 2,
+            "to_records": 2,
+            "oracle_runs": 10
+          },
+          "money": [],
+          "minimal_records": [
+            "H    -5CUSTOMER                      0100000000                                 ",
+            "IITEM                000100000001                                               "
+          ]
+        },
+        {
+          "strategy": "random",
+          "found_at_case": 7,
+          "verdict": "APPROVED_DIVERGENCE",
+          "verdict_reason": "Proven by counterfactual replay: re-creating only D5 inside the port reproduces the COBOL report byte for byte.",
+          "ledger_rules_input": [
+            "D5"
+          ],
+          "shrink": {
+            "from_records": 8,
+            "to_records": 2,
+            "oracle_runs": 13
+          },
+          "money": [],
+          "minimal_records": [
+            "H295125CUSTOMER                      0100000000                                 ",
+            "IITEM                000250000000                                               "
+          ]
+        },
+        {
+          "strategy": "boundary",
+          "found_at_case": 49,
+          "verdict": "APPROVED_DIVERGENCE",
+          "verdict_reason": "Proven by counterfactual replay: re-creating only D5 inside the port reproduces the COBOL report byte for byte.",
+          "ledger_rules_input": [
+            "D4b",
+            "D5"
+          ],
+          "shrink": {
+            "from_records": 2,
+            "to_records": 2,
+            "oracle_runs": 13
+          },
+          "money": [],
+          "minimal_records": [
+            "H000001CUSTOMER                      0100010001                                 ",
+            "IITEM                001060000000                                               "
+          ]
+        }
+      ],
+      "seconds": 6.8,
+      "free_mb_after": 703,
+      "finished_utc": "2026-11-28T13:07:54Z"
+    },
+    {
+      "port": "M21",
+      "kind": "regression",
+      "equivalent": false,
+      "title": "M21: Header inside item block consumed (pre-Phase-A D2 behaviour)",
+      "expected": "PORT_DEFECT",
+      "verdict": "APPROVED_DIVERGENCE",
+      "outcome": "MISSED (regression mistaken for an approved correction)",
+      "golden": {
+        "basic": true,
+        "edge": true,
+        "invalid": true,
+        "rounding": true
+      },
+      "golden_all_pass": true,
+      "cases_run": 157,
+      "by_strategy": {
+        "golden": 4,
+        "random": 30,
+        "boundary": 26,
+        "tie": 23,
+        "field": 65,
+        "structure": 9
+      },
+      "cobol_runs": 211,
+      "discrepancies_found": 82,
+      "stop_reason": "found a discrepancy that no declared correction covers",
+      "first_found_by": "structure",
+      "first_found_at_case": 157,
+      "shrink": {
+        "from_records": 7,
+        "to_records": 2,
+        "oracle_runs": 28
+      },
+      "cases": [
+        {
+          "strategy": "structure",
+          "found_at_case": 157,
+          "verdict": "APPROVED_DIVERGENCE",
+          "verdict_reason": "COBOL stopped before finishing (D3, no full oracle). Approved: keep Python. The port output starts with every line COBOL wrote before stopping.",
+          "ledger_rules_input": [
+            "D2",
+            "D4",
+            "D4b",
+            "D5",
+            "D8"
+          ],
+          "shrink": {
+            "from_records": 7,
+            "to_records": 2,
+            "oracle_runs": 28
+          },
+          "money": [],
+          "minimal_records": [
+            "H999999CUSTOMER                      9900000000                                 ",
+            "H737391CUSTOMER                       +00000000                                 "
+          ]
+        },
+        {
+          "strategy": "random",
+          "found_at_case": 7,
+          "verdict": "APPROVED_DIVERGENCE",
+          "verdict_reason": "Proven by counterfactual replay: re-creating only D5 inside the port reproduces the COBOL report byte for byte.",
+          "ledger_rules_input": [
+            "D5"
+          ],
+          "shrink": {
+            "from_records": 8,
+            "to_records": 2,
+            "oracle_runs": 13
+          },
+          "money": [],
+          "minimal_records": [
+            "H295125CUSTOMER                      0100000000                                 ",
+            "IITEM                000250000000                                               "
+          ]
+        },
+        {
+          "strategy": "boundary",
+          "found_at_case": 49,
+          "verdict": "APPROVED_DIVERGENCE",
+          "verdict_reason": "Proven by counterfactual replay: re-creating only D5 inside the port reproduces the COBOL report byte for byte.",
+          "ledger_rules_input": [
+            "D4b",
+            "D5"
+          ],
+          "shrink": {
+            "from_records": 2,
+            "to_records": 2,
+            "oracle_runs": 13
+          },
+          "money": [],
+          "minimal_records": [
+            "H000001CUSTOMER                      0100010001                                 ",
+            "IITEM                001060000000                                               "
+          ]
+        }
+      ],
+      "seconds": 11.7,
+      "free_mb_after": 728,
+      "finished_utc": "2026-11-28T13:08:06Z"
+    },
+    {
+      "port": "canonical",
+      "kind": "approved",
+      "equivalent": false,
+      "title": "Release with every declared correction",
+      "expected": "APPROVED_DIVERGENCE",
+      "verdict": "APPROVED_DIVERGENCE",
+      "outcome": "CORRECT (approved correction recognised)",
+      "golden": {
+        "basic": true,
+        "edge": true,
+        "invalid": true,
+        "rounding": true
+      },
+      "golden_all_pass": true,
+      "cases_run": 188,
+      "by_strategy": {
+        "golden": 4,
+        "random": 30,
+        "boundary": 26,
+        "tie": 23,
+        "field": 65,
+        "structure": 40
+      },
+      "cobol_runs": 295,
+      "discrepancies_found": 98,
+      "stop_reason": "schedule complete",
+      "first_found_by": "random",
+      "first_found_at_case": 7,
+      "shrink": {
+        "from_records": 8,
+        "to_records": 2,
+        "oracle_runs": 13
+      },
+      "cases": [
+        {
+          "strategy": "random",
+          "found_at_case": 7,
+          "verdict": "APPROVED_DIVERGENCE",
+          "verdict_reason": "Proven by counterfactual replay: re-creating only D5 inside the port reproduces the COBOL report byte for byte.",
+          "ledger_rules_input": [
+            "D5"
+          ],
+          "shrink": {
+            "from_records": 8,
+            "to_records": 2,
+            "oracle_runs": 13
+          },
+          "money": [],
+          "minimal_records": [
+            "H295125CUSTOMER                      0100000000                                 ",
+            "IITEM                000250000000                                               "
+          ]
+        },
+        {
+          "strategy": "boundary",
+          "found_at_case": 49,
+          "verdict": "APPROVED_DIVERGENCE",
+          "verdict_reason": "Proven by counterfactual replay: re-creating only D5 inside the port reproduces the COBOL report byte for byte.",
+          "ledger_rules_input": [
+            "D4b",
+            "D5"
+          ],
+          "shrink": {
+            "from_records": 2,
+            "to_records": 2,
+            "oracle_runs": 13
+          },
+          "money": [],
+          "minimal_records": [
+            "H000001CUSTOMER                      0100010001                                 ",
+            "IITEM                001060000000                                               "
+          ]
+        },
+        {
+          "strategy": "boundary",
+          "found_at_case": 50,
+          "verdict": "APPROVED_DIVERGENCE",
+          "verdict_reason": "Proven by counterfactual replay: re-creating only D6 inside the port reproduces the COBOL report byte for byte.",
+          "ledger_rules_input": [
+            "D6"
+          ],
+          "shrink": {
+            "from_records": 22,
+            "to_records": 22,
+            "oracle_runs": 81
+          },
+          "money": [
+            {
+              "cobol_line": 127,
+              "port_line": 127,
+              "field": "grand_total",
+              "cobol": "      0.00",
+              "port": "10000000.00",
+              "delta_port_minus_cobol": "10000000.00"
+            }
+          ],
+          "minimal_records": [
+            "H000001BOUNDARY GRAND                0100000000                                 ",
+            "IITEM 1              000199999999                                               ",
+            "H000002BOUNDARY GRAND                0100000000                                 ",
+            "IITEM 1              000199999999                                               ",
+            "H000003BOUNDARY GRAND                0100000000                                 ",
+            "IITEM 1              000199999999                                               ",
+            "H000004BOUNDARY GRAND                0100000000                                 ",
+            "IITEM 1              000199999999                                               ",
+            "H000005BOUNDARY GRAND                0100000000                                 ",
+            "IITEM 1              000199999999                                               ",
+            "H000006BOUNDARY GRAND                0100000000                                 ",
+            "IITEM 1              000199999999                                               ",
+            "H000007BOUNDARY GRAND                0100000000                                 ",
+            "IITEM 1              000199999999                                               ",
+            "H000008BOUNDARY GRAND                0100000000                                 ",
+            "IITEM 1              000199999999                                               ",
+            "H000009BOUNDARY GRAND                0100000000                                 ",
+            "IITEM 1              000199999999                                               ",
+            "H000010BOUNDARY GRAND                0100000000                                 ",
+            "IITEM 1              000199999999                                               ",
+            "H000011BOUNDARY GRAND                0100000000                                 ",
+            "IITEM 1              000100000010                                               "
+          ]
+        }
+      ],
+      "seconds": 15.2,
+      "free_mb_after": 804,
+      "finished_utc": "2026-11-28T13:08:21Z"
+    },
+    {
+      "port": "FIX-EDIT_7_DIGITS",
+      "kind": "approved",
+      "equivalent": false,
+      "title": "Legacy-compatible release that corrects only D4b, D6",
+      "expected": "APPROVED_DIVERGENCE",
+      "verdict": "APPROVED_DIVERGENCE",
+      "outcome": "CORRECT (approved correction recognised)",
+      "golden": {
+        "basic": true,
+        "edge": true,
+        "invalid": true,
+        "rounding": true
+      },
+      "golden_all_pass": true,
+      "cases_run": 157,
+      "by_strategy": {
+        "golden": 4,
+        "random": 30,
+        "boundary": 26,
+        "tie": 23,
+        "field": 65,
+        "structure": 9
+      },
+      "cobol_runs": 280,
+      "discrepancies_found": 74,
+      "stop_reason": "found a discrepancy that no declared correction covers",
+      "first_found_by": "structure",
+      "first_found_at_case": 157,
+      "shrink": {
+        "from_records": 7,
+        "to_records": 2,
+        "oracle_runs": 28
+      },
+      "cases": [
+        {
+          "strategy": "structure",
+          "found_at_case": 157,
+          "verdict": "APPROVED_DIVERGENCE",
+          "verdict_reason": "COBOL stopped before finishing (D3, no full oracle). Approved: keep Python. The port output starts with every line COBOL wrote before stopping.",
+          "ledger_rules_input": [
+            "D2",
+            "D4",
+            "D4b",
+            "D5",
+            "D8"
+          ],
+          "shrink": {
+            "from_records": 7,
+            "to_records": 2,
+            "oracle_runs": 28
+          },
+          "money": [],
+          "minimal_records": [
+            "H999999CUSTOMER                      9900000000                                 ",
+            "H737391CUSTOMER                       +00000000                                 "
+          ]
+        },
+        {
+          "strategy": "boundary",
+          "found_at_case": 49,
+          "verdict": "APPROVED_DIVERGENCE",
+          "verdict_reason": "Proven by counterfactual replay: re-creating only D4b inside the port reproduces the COBOL report byte for byte.",
+          "ledger_rules_input": [
+            "D4b",
+            "D5"
+          ],
+          "shrink": {
+            "from_records": 2,
+            "to_records": 2,
+            "oracle_runs": 14
+          },
+          "money": [
+            {
+              "cobol_line": 10,
+              "port_line": 10,
+              "field": "line_total",
+              "cobol": "      0.00",
+              "port": "10000000.00",
+              "delta_port_minus_cobol": "10000000.00"
+            },
+            {
+              "cobol_line": 12,
+              "port_line": 12,
+              "field": "subtotal",
+              "cobol": "      0.00",
+              "port": "10000000.00",
+              "delta_port_minus_cobol": "10000000.00"
+            }
+          ],
+          "minimal_records": [
+            "H000001CUSTOMER                      0100010001                                 ",
+            "IITEM                001662500000                                               "
+          ]
+        },
+        {
+          "strategy": "boundary",
+          "found_at_case": 50,
+          "verdict": "APPROVED_DIVERGENCE",
+          "verdict_reason": "Proven by counterfactual replay: re-creating only D6 inside the port reproduces the COBOL report byte for byte.",
+          "ledger_rules_input": [
+            "D6"
+          ],
+          "shrink": {
+            "from_records": 22,
+            "to_records": 22,
+            "oracle_runs": 81
+          },
+          "money": [
+            {
+              "cobol_line": 127,
+              "port_line": 127,
+              "field": "grand_total",
+              "cobol": "      0.00",
+              "port": "10000000.00",
+              "delta_port_minus_cobol": "10000000.00"
+            }
+          ],
+          "minimal_records": [
+            "H000001BOUNDARY GRAND                0100000000                                 ",
+            "IITEM 1              000199999999                                               ",
+            "H000002BOUNDARY GRAND                0100000000                                 ",
+            "IITEM 1              000199999999                                               ",
+            "H000003BOUNDARY GRAND                0100000000                                 ",
+            "IITEM 1              000199999999                                               ",
+            "H000004BOUNDARY GRAND                0100000000                                 ",
+            "IITEM 1              000199999999                                               ",
+            "H000005BOUNDARY GRAND                0100000000                                 ",
+            "IITEM 1              000199999999                                               ",
+            "H000006BOUNDARY GRAND                0100000000                                 ",
+            "IITEM 1              000199999999                                               ",
+            "H000007BOUNDARY GRAND                0100000000                                 ",
+            "IITEM 1              000199999999                                               ",
+            "H000008BOUNDARY GRAND                0100000000                                 ",
+            "IITEM 1              000199999999                                               ",
+            "H000009BOUNDARY GRAND                0100000000                                 ",
+            "IITEM 1              000199999999                                               ",
+            "H000010BOUNDARY GRAND                0100000000                                 ",
+            "IITEM 1              000199999999                                               ",
+            "H000011BOUNDARY GRAND                0100000000                                 ",
+            "IITEM 1              000100000010                                               "
+          ]
+        }
+      ],
+      "seconds": 14.7,
+      "free_mb_after": 722,
+      "finished_utc": "2026-11-28T13:08:36Z"
+    },
+    {
+      "port": "FIX-MERGE_ON_HEADER",
+      "kind": "approved",
+      "equivalent": false,
+      "title": "Legacy-compatible release that corrects only D2",
+      "expected": "APPROVED_DIVERGENCE",
+      "verdict": "APPROVED_DIVERGENCE",
+      "outcome": "CORRECT (approved correction recognised)",
+      "golden": {
+        "basic": true,
+        "edge": true,
+        "invalid": true,
+        "rounding": true
+      },
+      "golden_all_pass": true,
+      "cases_run": 188,
+      "by_strategy": {
+        "golden": 4,
+        "random": 30,
+        "boundary": 26,
+        "tie": 23,
+        "field": 65,
+        "structure": 40
+      },
+      "cobol_runs": 213,
+      "discrepancies_found": 76,
+      "stop_reason": "schedule complete",
+      "first_found_by": "field",
+      "first_found_at_case": 84,
+      "shrink": {
+        "from_records": 2,
+        "to_records": 2,
+        "oracle_runs": 10
+      },
+      "cases": [
+        {
+          "strategy": "field",
+          "found_at_case": 84,
+          "verdict": "APPROVED_DIVERGENCE",
+          "verdict_reason": "The port refused input outside the unsigned PIC 9 contract (D7/D8). Not verified that the refusal is the only difference.",
+          "ledger_rules_input": [
+            "D7"
+          ],
+          "shrink": {
+            "from_records": 2,
+            "to_records": 2,
+            "oracle_runs": 10
+          },
+          "money": [],
+          "minimal_records": [
+            "H  12A4CUSTOMER                      0100000000                                 ",
+            "IITEM                000100000001                                               "
+          ]
+        },
+        {
+          "strategy": "field",
+          "found_at_case": 85,
+          "verdict": "APPROVED_DIVERGENCE",
+          "verdict_reason": "Proven by counterfactual replay: re-creating only D8 inside the port reproduces the COBOL report byte for byte.",
+          "ledger_rules_input": [
+            "D8"
+          ],
+          "shrink": {
+            "from_records": 2,
+            "to_records": 2,
+            "oracle_runs": 10
+          },
+          "money": [],
+          "minimal_records": [
+            "H    -5CUSTOMER                      0100000000                                 ",
+            "IITEM                000100000001                                               "
+          ]
+        },
+        {
+          "strategy": "field",
+          "found_at_case": 97,
+          "verdict": "APPROVED_DIVERGENCE",
+          "verdict_reason": "COBOL stopped before finishing (D3, no full oracle). Approved: keep Python. The port output starts with every line COBOL wrote before stopping.",
+          "ledger_rules_input": [
+            "D3"
+          ],
+          "shrink": {
+            "from_records": 2,
+            "to_records": 1,
+            "oracle_runs": 5
+          },
+          "money": [],
+          "minimal_records": [
+            "H100001CUSTOMER                       700000000                                 "
+          ]
+        }
+      ],
+      "seconds": 12.6,
+      "free_mb_after": 593,
+      "finished_utc": "2026-11-28T13:08:49Z"
+    },
+    {
+      "port": "FIX-NUMVAL_LENIENT",
+      "kind": "approved",
+      "equivalent": false,
+      "title": "Legacy-compatible release that corrects only D7, D8",
+      "expected": "APPROVED_DIVERGENCE",
+      "verdict": "APPROVED_DIVERGENCE",
+      "outcome": "CORRECT (approved correction recognised)",
+      "golden": {
+        "basic": true,
+        "edge": true,
+        "invalid": true,
+        "rounding": true
+      },
+      "golden_all_pass": true,
+      "cases_run": 157,
+      "by_strategy": {
+        "golden": 4,
+        "random": 30,
+        "boundary": 26,
+        "tie": 23,
+        "field": 65,
+        "structure": 9
+      },
+      "cobol_runs": 205,
+      "discrepancies_found": 62,
+      "stop_reason": "found a discrepancy that no declared correction covers",
+      "first_found_by": "structure",
+      "first_found_at_case": 157,
+      "shrink": {
+        "from_records": 7,
+        "to_records": 2,
+        "oracle_runs": 28
+      },
+      "cases": [
+        {
+          "strategy": "structure",
+          "found_at_case": 157,
+          "verdict": "APPROVED_DIVERGENCE",
+          "verdict_reason": "COBOL stopped before finishing (D3, no full oracle). Approved: keep Python. The port output starts with every line COBOL wrote before stopping.",
+          "ledger_rules_input": [
+            "D2",
+            "D4",
+            "D4b",
+            "D5",
+            "D8"
+          ],
+          "shrink": {
+            "from_records": 7,
+            "to_records": 2,
+            "oracle_runs": 28
+          },
+          "money": [],
+          "minimal_records": [
+            "H999999CUSTOMER                      9900000000                                 ",
+            "H737391CUSTOMER                       +00000000                                 "
+          ]
+        },
+        {
+          "strategy": "field",
+          "found_at_case": 84,
+          "verdict": "APPROVED_DIVERGENCE",
+          "verdict_reason": "The port refused input outside the unsigned PIC 9 contract (D7/D8). Not verified that the refusal is the only difference.",
+          "ledger_rules_input": [
+            "D7"
+          ],
+          "shrink": {
+            "from_records": 2,
+            "to_records": 2,
+            "oracle_runs": 10
+          },
+          "money": [],
+          "minimal_records": [
+            "H  12A4CUSTOMER                      0100000000                                 ",
+            "IITEM                000100000001                                               "
+          ]
+        },
+        {
+          "strategy": "field",
+          "found_at_case": 85,
+          "verdict": "APPROVED_DIVERGENCE",
+          "verdict_reason": "Proven by counterfactual replay: re-creating only D8 inside the port reproduces the COBOL report byte for byte.",
+          "ledger_rules_input": [
+            "D8"
+          ],
+          "shrink": {
+            "from_records": 2,
+            "to_records": 2,
+            "oracle_runs": 10
+          },
+          "money": [],
+          "minimal_records": [
+            "H    -5CUSTOMER                      0100000000                                 ",
+            "IITEM                000100000001                                               "
+          ]
+        }
+      ],
+      "seconds": 12.0,
+      "free_mb_after": 744,
+      "finished_utc": "2026-11-28T13:09:01Z"
+    },
+    {
+      "port": "FIX-PIC9_8V99_WRAP",
+      "kind": "approved",
+      "equivalent": false,
+      "title": "Legacy-compatible release that corrects only D4",
+      "expected": "APPROVED_DIVERGENCE",
+      "verdict": "APPROVED_DIVERGENCE",
+      "outcome": "CORRECT (approved correction recognised)",
+      "golden": {
+        "basic": true,
+        "edge": true,
+        "invalid": true,
+        "rounding": true
+      },
+      "golden_all_pass": true,
+      "cases_run": 157,
+      "by_strategy": {
+        "golden": 4,
+        "random": 30,
+        "boundary": 26,
+        "tie": 23,
+        "field": 65,
+        "structure": 9
+      },
+      "cobol_runs": 225,
+      "discrepancies_found": 66,
+      "stop_reason": "found a discrepancy that no declared correction covers",
+      "first_found_by": "structure",
+      "first_found_at_case": 157,
+      "shrink": {
+        "from_records": 7,
+        "to_records": 2,
+        "oracle_runs": 28
+      },
+      "cases": [
+        {
+          "strategy": "structure",
+          "found_at_case": 157,
+          "verdict": "APPROVED_DIVERGENCE",
+          "verdict_reason": "COBOL stopped before finishing (D3, no full oracle). Approved: keep Python. The port output starts with every line COBOL wrote before stopping.",
+          "ledger_rules_input": [
+            "D2",
+            "D4",
+            "D4b",
+            "D5",
+            "D8"
+          ],
+          "shrink": {
+            "from_records": 7,
+            "to_records": 2,
+            "oracle_runs": 28
+          },
+          "money": [],
+          "minimal_records": [
+            "H999999CUSTOMER                      9900000000                                 ",
+            "H737391CUSTOMER                       +00000000                                 "
+          ]
+        },
+        {
+          "strategy": "boundary",
+          "found_at_case": 55,
+          "verdict": "APPROVED_DIVERGENCE",
+          "verdict_reason": "Proven by counterfactual replay: re-creating only D4 inside the port reproduces the COBOL report byte for byte.",
+          "ledger_rules_input": [
+            "D4",
+            "D5"
+          ],
+          "shrink": {
+            "from_records": 2,
+            "to_records": 2,
+            "oracle_runs": 13
+          },
+          "money": [
+            {
+              "cobol_line": 17,
+              "port_line": 18,
+              "field": "invoice_count",
+              "cobol": "   1",
+              "port": "   0",
+              "delta_port_minus_cobol": "-1"
+            }
+          ],
+          "minimal_records": [
+            "H000001CUSTOMER                      0100010001                                 ",
+            "IITEM                012580000000                                               "
+          ]
+        },
+        {
+          "strategy": "boundary",
+          "found_at_case": 59,
+          "verdict": "APPROVED_DIVERGENCE",
+          "verdict_reason": "Proven by counterfactual replay: re-creating only D4 inside the port reproduces the COBOL report byte for byte.",
+          "ledger_rules_input": [
+            "D4",
+            "D4b",
+            "D5"
+          ],
+          "shrink": {
+            "from_records": 4,
+            "to_records": 4,
+            "oracle_runs": 27
+          },
+          "money": [
+            {
+              "cobol_line": 14,
+              "port_line": 15,
+              "field": "discount_amount",
+              "cobol": "     10.00",
+              "port": "      0.00",
+              "delta_port_minus_cobol": "-10.00"
+            },
+            {
+              "cobol_line": 15,
+              "port_line": 16,
+              "field": "after_discount",
+              "cobol": "  99990.01",
+              "port": "      0.00",
+              "delta_port_minus_cobol": "-99990.01"
+            },
+            {
+              "cobol_line": 16,
+              "port_line": 17,
+              "field": "tax_amount",
+              "cobol": "     10.00",
+              "port": "      0.00",
+              "delta_port_minus_cobol": "-10.00"
+            }
+          ],
+          "minimal_records": [
+            "H000001CUSTOMER                      0300010001                                 ",
+            "IITEM                999990000000                                               ",
+            "IITEM                000250000000                                               ",
+            "IITEM                000100000001                                               "
+          ]
+        }
+      ],
+      "seconds": 11.8,
+      "free_mb_after": 752,
+      "finished_utc": "2026-11-28T13:09:13Z"
+    },
+    {
+      "port": "FIX-STALE_FOOTER",
+      "kind": "approved",
+      "equivalent": false,
+      "title": "Legacy-compatible release that corrects only D5",
+      "expected": "APPROVED_DIVERGENCE",
+      "verdict": "APPROVED_DIVERGENCE",
+      "outcome": "CORRECT (approved correction recognised)",
+      "golden": {
+        "basic": true,
+        "edge": true,
+        "invalid": true,
+        "rounding": true
+      },
+      "golden_all_pass": true,
+      "cases_run": 157,
+      "by_strategy": {
+        "golden": 4,
+        "random": 30,
+        "boundary": 26,
+        "tie": 23,
+        "field": 65,
+        "structure": 9
+      },
+      "cobol_runs": 211,
+      "discrepancies_found": 76,
+      "stop_reason": "found a discrepancy that no declared correction covers",
+      "first_found_by": "structure",
+      "first_found_at_case": 157,
+      "shrink": {
+        "from_records": 7,
+        "to_records": 2,
+        "oracle_runs": 28
+      },
+      "cases": [
+        {
+          "strategy": "structure",
+          "found_at_case": 157,
+          "verdict": "APPROVED_DIVERGENCE",
+          "verdict_reason": "COBOL stopped before finishing (D3, no full oracle). Approved: keep Python. The port output starts with every line COBOL wrote before stopping.",
+          "ledger_rules_input": [
+            "D2",
+            "D4",
+            "D4b",
+            "D5",
+            "D8"
+          ],
+          "shrink": {
+            "from_records": 7,
+            "to_records": 2,
+            "oracle_runs": 28
+          },
+          "money": [],
+          "minimal_records": [
+            "H999999CUSTOMER                      9900000000                                 ",
+            "H737391CUSTOMER                       +00000000                                 "
+          ]
+        },
+        {
+          "strategy": "random",
+          "found_at_case": 7,
+          "verdict": "APPROVED_DIVERGENCE",
+          "verdict_reason": "Proven by counterfactual replay: re-creating only D5 inside the port reproduces the COBOL report byte for byte.",
+          "ledger_rules_input": [
+            "D5"
+          ],
+          "shrink": {
+            "from_records": 8,
+            "to_records": 2,
+            "oracle_runs": 13
+          },
+          "money": [],
+          "minimal_records": [
+            "H295125CUSTOMER                      0100000000                                 ",
+            "IITEM                000250000000                                               "
+          ]
+        },
+        {
+          "strategy": "boundary",
+          "found_at_case": 49,
+          "verdict": "APPROVED_DIVERGENCE",
+          "verdict_reason": "Proven by counterfactual replay: re-creating only D5 inside the port reproduces the COBOL report byte for byte.",
+          "ledger_rules_input": [
+            "D4b",
+            "D5"
+          ],
+          "shrink": {
+            "from_records": 2,
+            "to_records": 2,
+            "oracle_runs": 13
+          },
+          "money": [],
+          "minimal_records": [
+            "H000001CUSTOMER                      0100010001                                 ",
+            "IITEM                001060000000                                               "
+          ]
+        }
+      ],
+      "seconds": 10.7,
+      "free_mb_after": 770,
+      "finished_utc": "2026-11-28T13:09:24Z"
+    }
+  ],
+  "tally": {
+    "CORRECT": 24,
+    "HELD FOR HUMAN REVIEW": 2,
+    "MISSED": 1
+  },
+  "groups": {
+    "regressions_caught": [
+      "M1",
+      "M2",
+      "M3",
+      "M4",
+      "M5",
+      "M6",
+      "M7",
+      "M8",
+      "M9",
+      "M10",
+      "M11",
+      "M12",
+      "M13",
+      "M14",
+      "M15",
+      "M17",
+      "M20"
+    ],
+    "regressions_missed": [
+      "M21"
+    ],
+    "equivalent_mutants": {
+      "M16": "UNRESOLVED",
+      "M18": "APPROVED_DIVERGENCE"
+    },
+    "unresolved_held_for_review": [
+      "M16",
+      "M19"
+    ],
+    "approved_recognised": [
+      "canonical",
+      "FIX-EDIT_7_DIGITS",
+      "FIX-MERGE_ON_HEADER",
+      "FIX-NUMVAL_LENIENT",
+      "FIX-PIC9_8V99_WRAP",
+      "FIX-STALE_FOOTER"
+    ],
+    "false_alarms": [],
+    "not_triggered": [],
+    "golden_tests_would_ship": [
+      "M7",
+      "M8",
+      "M12",
+      "M19",
+      "M20",
+      "M21"
+    ]
+  },
+  "aggregation_seconds_this_invocation": 204.6,
+  "reproduce": "python scripts\\challenge_all.py"
+}

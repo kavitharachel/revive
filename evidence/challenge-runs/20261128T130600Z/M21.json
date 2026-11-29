@@ -1,0 +1,102 @@
+{
+  "port": "M21",
+  "kind": "regression",
+  "equivalent": false,
+  "title": "M21: Header inside item block consumed (pre-Phase-A D2 behaviour)",
+  "expected": "PORT_DEFECT",
+  "verdict": "APPROVED_DIVERGENCE",
+  "outcome": "MISSED (regression mistaken for an approved correction)",
+  "golden": {
+    "basic": true,
+    "edge": true,
+    "invalid": true,
+    "rounding": true
+  },
+  "golden_all_pass": true,
+  "cases_run": 157,
+  "by_strategy": {
+    "golden": 4,
+    "random": 30,
+    "boundary": 26,
+    "tie": 23,
+    "field": 65,
+    "structure": 9
+  },
+  "cobol_runs": 211,
+  "discrepancies_found": 82,
+  "stop_reason": "found a discrepancy that no declared correction covers",
+  "first_found_by": "structure",
+  "first_found_at_case": 157,
+  "shrink": {
+    "from_records": 7,
+    "to_records": 2,
+    "oracle_runs": 28
+  },
+  "cases": [
+    {
+      "strategy": "structure",
+      "found_at_case": 157,
+      "verdict": "APPROVED_DIVERGENCE",
+      "verdict_reason": "COBOL stopped before finishing (D3, no full oracle). Approved: keep Python. The port output starts with every line COBOL wrote before stopping.",
+      "ledger_rules_input": [
+        "D2",
+        "D4",
+        "D4b",
+        "D5",
+        "D8"
+      ],
+      "shrink": {
+        "from_records": 7,
+        "to_records": 2,
+        "oracle_runs": 28
+      },
+      "money": [],
+      "minimal_records": [
+        "H999999CUSTOMER                      9900000000                                 ",
+        "H737391CUSTOMER                       +00000000                                 "
+      ]
+    },
+    {
+      "strategy": "random",
+      "found_at_case": 7,
+      "verdict": "APPROVED_DIVERGENCE",
+      "verdict_reason": "Proven by counterfactual replay: re-creating only D5 inside the port reproduces the COBOL report byte for byte.",
+      "ledger_rules_input": [
+        "D5"
+      ],
+      "shrink": {
+        "from_records": 8,
+        "to_records": 2,
+        "oracle_runs": 13
+      },
+      "money": [],
+      "minimal_records": [
+        "H295125CUSTOMER                      0100000000                                 ",
+        "IITEM                000250000000                                               "
+      ]
+    },
+    {
+      "strategy": "boundary",
+      "found_at_case": 49,
+      "verdict": "APPROVED_DIVERGENCE",
+      "verdict_reason": "Proven by counterfactual replay: re-creating only D5 inside the port reproduces the COBOL report byte for byte.",
+      "ledger_rules_input": [
+        "D4b",
+        "D5"
+      ],
+      "shrink": {
+        "from_records": 2,
+        "to_records": 2,
+        "oracle_runs": 13
+      },
+      "money": [],
+      "minimal_records": [
+        "H000001CUSTOMER                      0100010001                                 ",
+        "IITEM                001060000000                                               "
+      ]
+    }
+  ],
+  "seconds": 11.7,
+  "free_mb_after": 728,
+  "finished_utc": "2026-11-28T13:08:06Z"
+}

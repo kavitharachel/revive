@@ -3,9 +3,10 @@
 #   docker build -f deploy/Dockerfile -t revive .
 #   docker run --rm -p 8080:8080 --memory=1g --cpus=1 revive
 FROM debian:trixie-slim
-# Debian trixie ships gnucobol3 3.2-3 (same GnuCOBOL release, 3.2, as the Windows build).
+# Debian trixie ships gnucobol3 3.2-3 (same GnuCOBOL release, 3.2, as the Windows build) and
+# nodejs (the js-python pair's legacy runtime; the gate re-checks its goldens with that Node).
 RUN apt-get update \
- && apt-get install -y --no-install-recommends gnucobol3 python3 ca-certificates \
+ && apt-get install -y --no-install-recommends gnucobol3 python3 nodejs ca-certificates \
  && rm -rf /var/lib/apt/lists/* \
  && useradd --create-home --uid 10001 revive
 WORKDIR /app
@@ -16,7 +17,7 @@ USER revive
 RUN cobc --version | head -1 | grep -q ' 3\.2' \
  && cd cobol && cobc -x -o invoice invoice.cob
 # The image is only valid if the Linux build reproduces the golden outputs, the 12 case-file
-# verdicts and the challenge smoke test (scripts/linux_gate.py exits non-zero otherwise).
+# verdicts, the challenge smoke test and the js-python goldens + smoke test (scripts/linux_gate.py exits non-zero otherwise).
 RUN python3 scripts/linux_gate.py
 EXPOSE 8080
 # The allowed origin must be set to the real public URL at deploy time (see deploy/fly.toml).

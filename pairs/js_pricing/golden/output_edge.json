@@ -1,0 +1,29 @@
+{
+ "scenario": "edge",
+ "captured_utc": "2026-11-28T13:15:24Z",
+ "runtime": "Node.js v24.18.0",
+ "legacy_sha256": "fa97a03f434853f30b64e850d50b38c9429ec4780f4be20ed5274424bdaeb109",
+ "input_sha256": "95692eec0ed53471b58cef9995b74ad6def2ec3b3cdbbfeb1a266379715c3226",
+ "lines": [
+  "ORDER 2001 Hooli",
+  "  TONER x4 @ 30.00 = 120.00",
+  "  SUBTOTAL 120.00",
+  "  DISCOUNT 36.00",
+  "  SHIPPING 0.00",
+  "  TAX 8.40",
+  "  TOTAL 92.40",
+  "  TOP LINE 120.00",
+  "ORDER 2002 Empty",
+  "  NO ITEMS",
+  "ORDER 2003 Stark",
+  "  BOLTS x20 @ 0.40 = 8.00",
+  "  GADGET x1 @ 1.20 = 1.20",
+  "  SUBTOTAL 9.20",
+  "  DISCOUNT 0.00",
+  "  SHIPPING 4.99",
+  "  TAX 1.06",
+  "  TOTAL 15.25",
+  "  TOP LINE 8.00",
+  "SUMMARY ORDERS 2 GRAND 107.65"
+ ]
+}

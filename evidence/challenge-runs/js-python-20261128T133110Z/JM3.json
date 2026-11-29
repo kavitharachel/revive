@@ -1,0 +1,129 @@
+{
+  "port": "JM3",
+  "kind": "regression",
+  "equivalent": false,
+  "title": "JM3: Banker's rounding instead of half-up",
+  "expected": "PORT_DEFECT",
+  "verdict": "UNRESOLVED",
+  "outcome": "HELD FOR HUMAN REVIEW (not proven either way)",
+  "golden": {
+    "basic": true,
+    "edge": true,
+    "mixed": true
+  },
+  "golden_all_pass": true,
+  "cases_run": 8,
+  "by_strategy": {
+    "golden": 3,
+    "random": 5
+  },
+  "cobol_runs": 87,
+  "discrepancies_found": 3,
+  "stop_reason": "found a discrepancy that no declared correction covers",
+  "first_found_by": "random",
+  "first_found_at_case": 8,
+  "shrink": {
+    "from_records": 7,
+    "to_records": 4,
+    "oracle_runs": 57
+  },
+  "cases": [
+    {
+      "strategy": "random",
+      "found_at_case": 8,
+      "verdict": "UNRESOLVED",
+      "verdict_reason": "A legacy switch could not be applied to this port (its source differs at the patch point), so it cannot be shown that no approved behaviour explains the difference.",
+      "ledger_rules_input": [],
+      "shrink": {
+        "from_records": 7,
+        "to_records": 4,
+        "oracle_runs": 57
+      },
+      "money": [
+        {
+          "legacy_line": 8,
+          "port_line": 8,
+          "field": "tax",
+          "cobol": "330.27",
+          "legacy": "330.27",
+          "port": "330.26",
+          "delta_port_minus_cobol": "-0.01"
+        },
+        {
+          "legacy_line": 9,
+          "port_line": 9,
+          "field": "total",
+          "cobol": "3632.92",
+          "legacy": "3632.92",
+          "port": "3632.91",
+          "delta_port_minus_cobol": "-0.01"
+        },
+        {
+          "legacy_line": 11,
+          "port_line": 11,
+          "field": "grand_total",
+          "cobol": "3632.92",
+          "legacy": "3632.92",
+          "port": "3632.91",
+          "delta_port_minus_cobol": "-0.01"
+        }
+      ],
+      "minimal_records": [
+        "O,0,C,0,10",
+        "L,S,3,958.31",
+        "L,S,3,80.82",
+        "L,S,2,92.63"
+      ]
+    },
+    {
+      "strategy": "random",
+      "found_at_case": 6,
+      "verdict": "UNRESOLVED",
+      "verdict_reason": "A legacy switch could not be applied to this port (its source differs at the patch point), so it cannot be shown that no approved behaviour explains the difference.",
+      "ledger_rules_input": [
+        "J2"
+      ],
+      "shrink": {
+        "from_records": 11,
+        "to_records": 2,
+        "oracle_runs": 22
+      },
+      "money": [
+        {
+          "legacy_line": 4,
+          "port_line": 4,
+          "field": "discount",
+          "cobol": "468.65",
+          "legacy": "468.65",
+          "port": "468.64",
+          "delta_port_minus_cobol": "-0.01"
+        },
+        {
+          "legacy_line": 7,
+          "port_line": 7,
+          "field": "total",
+          "cobol": "1405.93",
+          "legacy": "1405.93",
+          "port": "1405.94",
+          "delta_port_minus_cobol": "0.01"
+        },
+        {
+          "legacy_line": 9,
+          "port_line": 9,
+          "field": "grand_total",
+          "cobol": "1405.93",
+          "legacy": "1405.93",
+          "port": "1405.94",
+          "delta_port_minus_cobol": "0.01"
+        }
+      ],
+      "minimal_records": [
+        "O,0,C,25,0",
+        "L,S,2,937.29"
+      ]
+    }
+  ],
+  "seconds": 21.8,
+  "free_mb_after": 859,
+  "finished_utc": "2026-11-28T13:32:37Z"
+}

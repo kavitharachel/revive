@@ -1,8 +1,13 @@
-# REVIVE: The Séance Engine
+# REVIVE: The Séance Engine — Universal Migration Truth Engine
 ### Kiroween 2026 — Resurrection category
 
-REVIVE moves a real GnuCOBOL invoice program to Python **and proves, with the original binary as the
-judge, where the money still matches and where it does not.**
+*Migrate anything. Trust nothing. Prove everything.*
+
+REVIVE checks a migrated program against the **real** legacy program — the original binary or
+runtime is the judge — and proves where the output still matches, where it differs by a
+**declared correction**, and where it **regressed**. One forensic engine; each language pair is an
+adapter. Supported and verified today: **COBOL → Python** (GnuCOBOL 3.2) and **JavaScript → Python**
+(Node.js). Nothing else is claimed; see `docs/UNIVERSAL-ENGINE.md`.
 
 > *We do not rewrite the dead — we summon them.* The compiled COBOL program (“the Ghost”) is run on
 > every test input next to the Python port (“the Resurrection”). No expected value is ever written by
@@ -17,6 +22,7 @@ judge, where the money still matches and where it does not.**
 | 🧪 Evidence | Seeded differential fuzzing against the real binary, 21 mutants, minimised counterexamples, SHA-256 hashes. See `evidence/report.html`. |
 | 🕯️ Séance Trace 2.0 | Side-by-side outputs, exact field deltas, rule + COBOL line, every result labelled **LIVE**, **REPLAY** or **SIMULATION**. |
 | ⚖️ Counterfactual replay | **The oracle is allowed to be wrong — but only with proof.** For each COBOL defect the port deliberately does not copy, REVIVE re-creates *just that defect* inside an isolated copy of the port. The defect is called the cause only if the outputs then match the real COBOL report **byte for byte**. A real port bug hiding in the same input is not excused. |
+| 🌐 Universal engine | Discovery, minimisation, counterfactual replay, verdict, ledger and the blind challenge are one shared engine (`engine/`). The COBOL pair re-run through it gave **identical results on all 27 cards**. The JavaScript pair (real Node.js, float money, lexicographic sort, lenient parseInt) on the same engine: **9 of 11 regressions caught, 4 of 4 approved releases, 0 false alarms**, on a tuned and a held-out seed. Targeted search found 13/15 golden-passing JS regressions vs 6/15 for random testing at the same budget. |
 | 🃏 Blind Defect Challenge | 27 sealed cards: 21 seeded changes and 6 releases that differ from COBOL only by declared corrections. Given only a function that runs the hidden port, REVIVE searches against the real binary (boundaries mined from `invoice.cob`, exact rounding ties, a field sweep), minimises the failing invoice, and decides **approved legacy correction vs unintended regression** before the card is revealed. Measured: 17 of 19 regressions caught, 6 of 6 approved releases recognised, **0 false alarms**; 1 missed and 1 held (seed 2026), 0 missed and 2 held (held-out seed 7). See `docs/BLIND-CHALLENGE.md`. |
 | 🗂️ Forensic Case File | One click per case: three-way verdict **FAITHFUL / PORT DEFECT / APPROVED DIVERGENCE**, the proof, money differences read from both reports (never estimated), SHA-256 provenance, and a JSON bundle a judge can re-check with `scripts/verify_verdict.py`. |
 
@@ -41,7 +47,9 @@ python fuzz\casefile.py evidence\counterexamples\manual-d4-line-total-wraps.dat 
 python fuzz\casefile.py evidence\counterexamples\mut-M8-s2026.dat --port M8          # a seeded bug
 python scripts\verify_verdict.py evidence\casefiles\case-manual-d4-line-total-wraps-canonical-14517f67a19f.json
 python scripts\hook_verify.py         # the fast check the Kiro hook runs (logs to evidence/hook-runs/)
-python scripts\challenge_all.py       # Blind Challenge: all 27 cards, one subprocess each (~4.5 min)
+python scripts\challenge_all.py       # Blind Challenge: all 27 COBOL cards, one subprocess each (~4.5 min)
+python scripts\challenge_all.py --pair js-python   # 16 JavaScript cards (needs Node.js)
+python scriptsenchmark_discovery.py --pair js-python   # targeted vs random, held-out seeds
 python scripts\e2e_check.py           # real server process, including one sealed challenge card
 python scripts\build_report.py        # evidence/report.json + report.html
 ```
@@ -83,6 +91,9 @@ docs/           architecture, decisions, test report, demo script, submission pa
 - `docs/DEMO-SCRIPT.md` — 3-minute storyboard and capture instructions
 - `docs/SUBMISSION.md` — description, Kiro write-up, publishing checklist
 - `docs/KIRO_USAGE.md` — what Kiro / Kiro Crew did, and what was not observed
+- `docs/UNIVERSAL-ENGINE.md` — the shared engine, supported pairs, JS results, benchmark, limits
+- `.kiro/specs/universal-engine/` — Phase 1 assessment, adapter contract, tasks
+- `docs/WINNER-READINESS-2026-11-29.md` — verified 2026 rules, final audit of both pairs, benchmarks (JS 13/15 vs 6/15; COBOL 8/18 vs 3/18), open risks
 - `docs/BLIND-CHALLENGE.md` — the blind challenge, every measured run (misses included)
 - `docs/COMPETITIVE-COMPARISON.md` — REVIVE vs COBOL Coroner, including where Coroner is ahead
 - `docs/DEPLOYMENT-LIVE.md` — Linux container with real GnuCOBOL (prepared, not built or deployed)

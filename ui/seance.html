@@ -74,6 +74,28 @@
   .header .subtitle {
     font-size: 0.8rem; color: var(--muted); letter-spacing: 0.15em;
   }
+  .header .h1-sub { display:block; font-size:.42em; letter-spacing:.32em; text-transform:uppercase;
+                    color:var(--text, #e8dccb); text-shadow:none; margin-top:.35rem; font-family:inherit; }
+  .header-lede { max-width:46rem; margin:.9rem auto 0; font-size:.8rem; line-height:1.6; color:var(--text, #e8dccb); }
+  .header-lede b { color:var(--gold); }
+  .app-nav { position:sticky; top:0; z-index:5; display:flex; flex-wrap:wrap; justify-content:center; gap:.25rem .9rem;
+             margin:-1.2rem 0 1.6rem; padding:.55rem .8rem; font-size:.72rem; letter-spacing:.06em;
+             background:rgba(10,8,14,.86); backdrop-filter:blur(6px); border-bottom:1px solid var(--border); }
+  .app-nav a { color:var(--muted); text-decoration:none; padding:.15rem 0; }
+  .app-nav a:hover, .app-nav a:focus-visible { color:var(--gold); }
+  .bc-pair .rec { display:block; margin-top:.3rem; font-size:.66rem; color:var(--muted); }
+  .bc-pair .rec i { font-style:normal; color:var(--gold); }
+  .bc-release { border:1px solid var(--border); border-left-width:4px; border-radius:8px; padding:.8rem 1rem; margin:.2rem 0 .9rem;
+                display:grid; grid-template-columns:auto 1fr; gap:.2rem 1rem; align-items:center; }
+  .bc-release .dec { font-size:1.05rem; font-weight:700; letter-spacing:.08em; }
+  .bc-release .why { font-size:.74rem; line-height:1.5; }
+  .bc-release .vs { grid-column:1 / -1; font-size:.7rem; color:var(--muted); margin-top:.3rem; }
+  .bc-release .vs b { color:var(--text, #e8dccb); }
+  .bc-release.block { border-color:var(--warn); background:rgba(212,107,79,.10); } .bc-release.block .dec { color:var(--warn); }
+  .bc-release.approve { border-color:#74c99e; background:rgba(116,201,158,.08); } .bc-release.approve .dec { color:#74c99e; }
+  .bc-release.hold { border-color:var(--gold); background:rgba(232,201,109,.08); } .bc-release.hold .dec { color:var(--gold); }
+  .bc-release.clear { border-color:var(--accent); background:rgba(255,255,255,.03); } .bc-release.clear .dec { color:var(--accent); }
+  @media (max-width: 700px) { .bc-release { grid-template-columns:1fr; } }
   .candle-row {
     display: flex; justify-content: center; gap: 2rem;
     margin: 1.2rem 0 0;
@@ -308,6 +330,23 @@
   /* ── Blind Challenge (spec: .kiro/specs/blind-defect-challenge) ── */
   .bc-intro { font-size:.78rem; line-height:1.55; margin-bottom:.9rem; }
   .bc-intro b { color:var(--gold); }
+  .bc-pairs { display:flex; flex-wrap:wrap; gap:.5rem; margin:.2rem 0 .8rem; }
+  .bc-pair { background:transparent; border:1px solid var(--border); border-radius:8px; padding:.55rem .8rem; color:var(--muted);
+             font:inherit; font-size:.74rem; cursor:pointer; text-align:left; min-width:190px; }
+  .bc-pair b { display:block; font-size:.86rem; color:var(--text, #e8dccb); letter-spacing:.02em; }
+  .bc-pair[aria-selected="true"] { border-color:var(--accent); box-shadow:0 0 0 1px var(--accent) inset; color:var(--gold); }
+  .bc-pair:disabled { opacity:.45; cursor:not-allowed; }
+  .bc-declared { display:flex; flex-wrap:wrap; gap:.35rem; margin:-.3rem 0 .7rem; font-size:.66rem; }
+  .bc-declared span { border:1px solid var(--border); border-radius:4px; padding:.12rem .4rem; color:var(--muted); }
+  .bc-declared span b { color:var(--gold); font-weight:600; }
+  .bc-code { margin:0 0 .8rem; font-size:.72rem; }
+  .bc-code summary { cursor:pointer; color:var(--accent); }
+  .bc-code-grid { display:grid; grid-template-columns:1fr 1fr; gap:.6rem; margin-top:.5rem; }
+  .bc-code-grid > div { min-width:0; }
+  .bc-code-h { font-size:.64rem; letter-spacing:.1em; text-transform:uppercase; color:var(--muted); margin-bottom:.2rem; }
+  .bc-code-pre { max-height:320px; overflow:auto; margin:0; padding:.6rem; background:rgba(0,0,0,.35);
+                 border:1px solid var(--border); border-radius:6px; font-size:.64rem; line-height:1.45; white-space:pre; }
+  @media (max-width: 700px) { .bc-code-grid { grid-template-columns:1fr; } .bc-pair { min-width:0; flex:1; } }
   .bc-deck { display:grid; grid-template-columns:repeat(auto-fill,minmax(74px,1fr)); gap:.55rem; margin:.4rem 0 1rem; }
   .bc-card { position:relative; aspect-ratio:3/4.2; border:1px solid var(--border); border-radius:7px; cursor:pointer;
     background:radial-gradient(circle at 50% 38%, rgba(196,120,59,.22), transparent 60%), linear-gradient(160deg,#1d1116,#0d0709);
@@ -376,14 +415,25 @@
   <!-- ── Header ──────────────────────────────────────────────────── -->
   <header class="header">
     <div class="eyebrow">Kiroween 2026 · Resurrection Category</div>
-    <h1>REVIVE: The Séance Engine</h1>
-    <div class="subtitle">We do not rewrite the dead &mdash; we summon them</div>
+    <h1>REVIVE <span class="h1-sub">Migration Truth Engine</span></h1>
+    <div class="subtitle">Migrate anything. Trust nothing. Prove everything.</div>
+    <p class="header-lede">Checks a migrated program against the <b>real</b> legacy program, finds where they differ,
+      proves which differences are declared corrections and which are regressions, and says so when it cannot tell.
+      <span class="muted">The séance: we do not rewrite the dead, we summon them and make them testify.</span></p>
     <div class="candle-row" aria-hidden="true">
       <span class="candle">🕯️</span>
       <span class="candle">🕯️</span>
       <span class="candle">🕯️</span>
     </div>
   </header>
+  <nav class="app-nav" aria-label="Sections">
+    <a href="#blind-challenge">Release check</a>
+    <a href="#sec-input">Run one input</a>
+    <a href="#sec-trace">Trace</a>
+    <a href="#sec-case">Case file</a>
+    <a href="#sec-demo">Golden-test gap</a>
+    <a href="#sec-evidence">Evidence</a>
+  </nav>
 
   <!-- ── Verification badge strip ────────────────────────────────── -->
   <div class="badge-strip" id="badge-strip" role="status" aria-label="Verification status">
@@ -393,18 +443,28 @@
 
   <!-- ── Blind Challenge (spec: .kiro/specs/blind-defect-challenge) ──── -->
   <section class="panel" aria-labelledby="bc-title" id="blind-challenge">
-    <div class="panel-title" id="bc-title">☽ The Blind Challenge — hide a defect from the séance</div>
+    <div class="panel-title" id="bc-title">☽ Release check — the Blind Challenge</div>
+    <div class="bc-pairs" id="bc-pairs" role="tablist" aria-label="Migration pair"></div>
     <p class="bc-intro muted">
-      Each sealed card hides one version of the Python port. Some carry an <b>unintended regression</b>; others are
-      releases whose only differences from COBOL are <b>corrections declared in the ledger</b> before testing.
+      Each sealed card hides one version of the migrated program. Some carry an <b>unintended regression</b>; others are
+      releases whose only differences from the legacy program are <b>corrections declared in the ledger</b> before testing.
       REVIVE is told nothing about the card. It runs the golden tests, searches for a failing transaction against the
-      <b>real GnuCOBOL binary</b>, minimises it, gives a forensic verdict — and only then is the card revealed.
-      Everything below is produced by the running engine (LIVE LOCAL EXECUTION); a run takes about 2–30 s.
+      <b id="bc-legacy-rt">real legacy program</b>, minimises it, gives a forensic verdict — and only then is the card revealed.
+      The forensic engine is the same for every pair; only the adapter changes. Everything below is produced by the running
+      engine (LIVE LOCAL EXECUTION).
     </p>
+    <div class="bc-declared" id="bc-declared"></div>
+    <details class="bc-code" id="bc-code" ontoggle="if (this.open) bcLoadCode()">
+      <summary>Legacy program and migrated port (read-only)</summary>
+      <div class="bc-code-grid">
+        <div><div class="bc-code-h" id="bc-code-h-legacy">legacy</div><pre class="bc-code-pre" id="bc-code-legacy">…</pre></div>
+        <div><div class="bc-code-h" id="bc-code-h-port">port</div><pre class="bc-code-pre" id="bc-code-port">…</pre></div>
+      </div>
+    </details>
     <dl class="bc-legend" aria-label="What the verdicts mean">
-      <div><dt><span class="verdict FAITHFUL">FAITHFUL</span></dt><dd>same report as COBOL, byte for byte</dd></div>
-      <div><dt><span class="verdict APPROVED_DIVERGENCE">APPROVED DIVERGENCE</span></dt><dd>approved legacy correction: differs only where the ledger declares a fix, proven by re-creating that COBOL behaviour</dd></div>
-      <div><dt><span class="verdict PORT_DEFECT">PORT DEFECT</span></dt><dd>unintended regression: no declared correction reproduces the COBOL report</dd></div>
+      <div><dt><span class="verdict FAITHFUL">FAITHFUL</span></dt><dd>same output as the legacy program, byte for byte</dd></div>
+      <div><dt><span class="verdict APPROVED_DIVERGENCE">APPROVED DIVERGENCE</span></dt><dd>approved legacy correction: differs only where the ledger declares a fix, proven by re-creating that legacy behaviour</dd></div>
+      <div><dt><span class="verdict PORT_DEFECT">PORT DEFECT</span></dt><dd>unintended regression: no declared correction reproduces the legacy output</dd></div>
       <div><dt><span class="verdict UNRESOLVED">UNRESOLVED</span></dt><dd>not proven either way: held for human review, never counted as caught</dd></div>
     </dl>
     <div class="bc-deck" id="bc-deck" role="list" aria-label="Sealed cards">
@@ -415,7 +475,7 @@
       <div class="bc-meters" role="status" aria-live="polite">
         <span>Card <b id="bc-m-card">–</b></span>
         <span>Cases run <b id="bc-m-cases">0</b></span>
-        <span>COBOL runs <b id="bc-m-cobol">0</b></span>
+        <span><span class="bc-lname">Legacy</span> runs <b id="bc-m-cobol">0</b></span>
         <span>Discrepancies <b id="bc-m-disc">0</b></span>
         <span>Elapsed <b id="bc-m-time">0 s</b></span>
       </div>
@@ -425,7 +485,7 @@
   </section>
 
   <!-- ── Invoice input ───────────────────────────────────────────── -->
-  <section class="panel" aria-labelledby="input-title">
+  <section class="panel" aria-labelledby="input-title" id="sec-input">
     <div class="panel-title" id="input-title">☽ Summon an Invoice</div>
 
     <div class="form-grid">
@@ -504,7 +564,7 @@
   </div><!-- /output-section -->
 
   <!-- ── Séance Trace 2.0: record inspector + live trace + replay ─────── -->
-  <section class="panel" aria-labelledby="trace-title">
+  <section class="panel" aria-labelledby="trace-title" id="sec-trace">
     <div class="panel-title" id="trace-title">☽ Séance Trace — inspect any input</div>
     <p class="muted" style="font-size:.72rem;margin-bottom:.7rem">
       Paste raw 80-column records (H = invoice header, I = item), or load a saved counterexample.
@@ -529,7 +589,7 @@
   </section>
 
   <!-- ── Forensic Case File (spec: .kiro/specs/forensic-case-file) ────── -->
-  <section class="panel" aria-labelledby="case-title">
+  <section class="panel" aria-labelledby="case-title" id="sec-case">
     <div class="panel-title" id="case-title">☽ Forensic Case File — who is wrong, and can we prove it?</div>
     <p class="muted" style="font-size:.72rem;margin-bottom:.7rem">
       Runs the real GnuCOBOL binary and the port <b>now</b>, then <b>counterfactual replay</b>: each COBOL behaviour
@@ -556,7 +616,7 @@
   </section>
 
   <!-- ── Signature demonstration ─────────────────────────────────────── -->
-  <section class="panel" aria-labelledby="demo-title">
+  <section class="panel" aria-labelledby="demo-title" id="sec-demo">
     <div class="panel-title" id="demo-title">☽ Signature demonstration — the flaw golden tests miss</div>
     <p class="muted" style="font-size:.72rem;margin-bottom:.7rem">
       A deliberately flawed translation (one character: <code>&gt;</code> written as <code>&gt;=</code> in the
@@ -571,7 +631,7 @@
   </section>
 
   <!-- ── Evidence ────────────────────────────────────────────────────── -->
-  <section class="panel" aria-labelledby="ev-title">
+  <section class="panel" aria-labelledby="ev-title" id="sec-evidence">
     <div class="panel-title" id="ev-title">☽ Evidence ledger <span class="mode-tag replay">REPLAY</span></div>
     <div id="evidence-out" class="muted" style="font-size:.74rem">Start the server to read saved evidence.</div>
     <div class="btn-row"><button class="btn btn-muted" onclick="exportEvidence('evidence')">Export evidence JSON</button></div>
@@ -900,15 +960,17 @@ function toggleRaw() {
 const API = location.protocol.startsWith('http') ? location.origin : 'http://127.0.0.1:7878';
 let backendMode = false;   // updated by probe
 
-async function probeBackend() {
+async function probeBackend(retry = true) {
   try {
-    const r = await fetch(API + '/health', {signal: AbortSignal.timeout(800)});
+    // 5 s: the local server is single-threaded, so /health can queue behind a first slow request.
+    const r = await fetch(API + '/health', {signal: AbortSignal.timeout(5000)});
     if (r.ok) {
       const h = await r.json();
       backendMode = h.cobol && h.python;
       updateModeIndicator(backendMode, h);
     }
   } catch (_) {
+    if (retry) { setTimeout(() => probeBackend(false), 1500); return; }   // one re-probe before SIMULATION
     backendMode = false;
     updateModeIndicator(false, null);
   }
@@ -1456,24 +1518,85 @@ probeBackend().then(() => { if (backendMode) { loadEvidence(); loadCxList(); loa
 // Every stage, counter and log line below is driven by events the server-side
 // engine records while it works (GET /api/challenge/status). Nothing is timed or faked.
 const BC_STEPS = [
-  ['golden', 'Golden tests'], ['search', 'Search vs COBOL'], ['shrink', 'Minimise'],
+  ['golden', 'Golden tests'], ['search', 'Search vs legacy'], ['shrink', 'Minimise'],
   ['execute', 'Run both'], ['money', 'Money'], ['verdict', 'Verdict'], ['reveal', 'Reveal']];
 const BC_SEARCH_LABEL = {random: 'seeded random', boundary: 'boundary mining', tie: 'rounding ties', field: 'field-validation sweep',
                          structure: 'structural', golden: 'golden scenarios'};
-let bc = {run: null, next: 0, timer: null, cases: 0, cobol: 0, disc: 0, card: null, result: null};
+let bc = {run: null, next: 0, timer: null, cases: 0, cobol: 0, disc: 0, card: null, result: null, pair: 'cobol-python', pairs: []};
+const bcPairInfo = () => bc.pairs.find(p => p.id === bc.pair) || {source_lang: 'COBOL', target_lang: 'Python'};
+const bcLegacy = () => bcPairInfo().source_lang;
+
+async function bcLoadPairs() {
+  try {
+    document.getElementById('bc-pairs').innerHTML = '<span class="muted" style="font-size:.72rem">Loading migration pairs…</span>';
+    const r = await fetch(API + '/api/pairs', {signal: AbortSignal.timeout(20000)});
+    bc.pairs = (await r.json()).pairs;
+  } catch (e) {
+    document.getElementById('bc-pairs').innerHTML = '<button class="bc-pair" onclick="bcLoadPairs()"><b>Retry</b>Could not load the migration pairs (is <code>python server.py</code> running?)</button>';
+    return;
+  }
+  document.getElementById('bc-pairs').innerHTML = bc.pairs.map(p =>
+    `<button class="bc-pair" role="tab" aria-selected="${p.id === bc.pair}" data-pair="${esc(p.id)}"
+       ${p.available ? '' : 'disabled title="legacy runtime not installed"'} onclick="bcSelectPair('${esc(p.id)}')">
+       <b>${esc(p.source_lang)} → ${esc(p.target_lang)}</b>${esc(p.title)} · ${p.cards} sealed cards${p.available ? '' : ' · runtime missing'}${bcRecorded(p)}</button>`).join('');
+  bcSelectPair(bc.pair);
+}
+
+function bcRecorded(p) {
+  const r = p.recorded;
+  if (!r || r.error) return `<span class="rec">No recorded full-deck run for this exact code yet</span>`;
+  return `<span class="rec" title="${esc(r.file)}">Recorded run (seed ${r.seed}): caught <i>${r.caught}/${r.regressions}</i> ·
+    approved <i>${r.approved_recognised}/${r.approved_total}</i> · false alarms <i>${r.false_alarms}</i> ·
+    missed <i>${r.missed}</i> · held <i>${r.held}</i>${(r.equivalent_held || []).length
+      ? ` · equivalent change held <i>${esc(r.equivalent_held.join(', '))}</i>` : ''}</span>`;
+}
+
+function bcSelectPair(id) {
+  if (bc.timer) return;
+  bc.pair = id;
+  const p = bcPairInfo();
+  document.querySelectorAll('.bc-pair').forEach(b => b.setAttribute('aria-selected', String(b.dataset.pair === id)));
+  document.getElementById('bc-legacy-rt').textContent = id === 'cobol-python' ? 'real GnuCOBOL binary' : `real ${p.source_lang} program (${p.source_lang === 'JavaScript' ? 'Node.js' : 'native runtime'})`;
+  document.querySelectorAll('.bc-lname').forEach(e => e.textContent = p.source_lang);
+  document.getElementById('bc-declared').innerHTML = '<span class="muted" style="border:0;padding-left:0">Declared in the ledger before testing:</span>' +
+    (p.declared || []).map(d => `<span title="${esc(d.decision)}"><b>${esc(d.rule)}</b> ${esc(d.title)} · ${esc(d.decision.replace(/_/g, ' ').toLowerCase())}</span>`).join('');
+  document.getElementById('bc-code-h-legacy').textContent = `${p.source_lang} (legacy oracle) · ${p.source_file || ''}`;
+  document.getElementById('bc-code-h-port').textContent = `${p.target_lang} (migrated port, as shipped) · ${p.port_file || ''}`;
+  ['legacy', 'port'].forEach(w => document.getElementById('bc-code-' + w).textContent = '…');
+  if (document.getElementById('bc-code').open) bcLoadCode();
+  document.getElementById('bc-run').hidden = true;
+  bcLoadDeck();
+}
+
+async function bcLoadCode() {
+  for (const w of ['legacy', 'port']) {
+    try {
+      const r = await fetch(`${API}/api/pair/source?pair=${encodeURIComponent(bc.pair)}&which=${w}`, {signal: AbortSignal.timeout(4000)});
+      const d = await r.json();
+      document.getElementById('bc-code-' + w).textContent = d.text || d.error;
+    } catch (e) { /* offline */ }
+  }
+}
 
 async function bcLoadDeck() {
   const deck = document.getElementById('bc-deck');
+  const want = bc.pair;
+  if (deck.dataset.pair !== want) deck.innerHTML = '<div class="muted" style="font-size:.72rem">Dealing sealed cards…</div>';
   try {
-    const r = await fetch(API + '/api/challenge/cards', {signal: AbortSignal.timeout(4000)});
+    const r = await fetch(`${API}/api/challenge/cards?pair=${encodeURIComponent(want)}`, {signal: AbortSignal.timeout(15000)});
     const d = await r.json();
+    if (want !== bc.pair) return;            // the judge switched pairs meanwhile
+    deck.dataset.pair = want;
     deck.innerHTML = d.cards.map(c => {
       const n = c.card.slice(5);
       return `<button class="bc-card${c.played ? ' played' : ''}" role="listitem" data-card="${esc(c.card)}"
         onclick="bcStart('${esc(c.card)}')" aria-label="Sealed card ${esc(n)}${c.played ? ' (played)' : ''}">
         <span class="seal" aria-hidden="true">${c.played ? '✓' : '?'}</span><span class="num">CARD ${esc(n)}</span></button>`;
     }).join('');
-  } catch (e) { /* server offline: keep the hint */ }
+  } catch (e) {
+    if (want === bc.pair && deck.dataset.pair !== want)
+      deck.innerHTML = '<div class="muted" style="font-size:.72rem">Could not deal the cards (is <code>python server.py</code> running?). Select the pair again to retry.</div>';
+  }
 }
 
 function bcStepState(id, cls, sub) {
@@ -1502,7 +1625,7 @@ async function bcStart(card) {
   ['cases', 'cobol', 'disc'].forEach(k => document.getElementById('bc-m-' + k).textContent = '0');
   try {
     const r = await fetch(API + '/api/challenge/start', {method: 'POST', headers: {'Content-Type': 'application/json'},
-      body: JSON.stringify({card})});
+      body: JSON.stringify({card, pair: bc.pair})});
     const d = await r.json();
     if (!r.ok) throw new Error(d.error || r.status);
     bc.run = d.run;
@@ -1515,13 +1638,16 @@ async function bcStart(card) {
 }
 
 async function bcPoll() {
+  if (bc.polling) return;                       // never overlap polls (a slow poll must not repeat events)
+  bc.polling = true;
   let d;
   try {
     const r = await fetch(`${API}/api/challenge/status?run=${bc.run}&since=${bc.next}`, {signal: AbortSignal.timeout(5000)});
     d = await r.json();
-  } catch (e) { return; }
-  for (const e of d.events) bcEvent(e);
-  bc.next = d.next;
+  } catch (e) { return; } finally { bc.polling = false; }
+  const first = d.next - d.events.length;        // index of d.events[0] on the server
+  d.events.forEach((e, i) => { if (first + i >= bc.next) bcEvent(e); });
+  bc.next = Math.max(bc.next, d.next);
   if (d.events.length) document.getElementById('bc-m-time').textContent = d.events[d.events.length - 1].t.toFixed(0) + ' s';
   if (d.state === 'done' || d.state === 'error') {
     clearInterval(bc.timer); bc.timer = null;
@@ -1541,20 +1667,20 @@ function bcEvent(e) {
     if (e.step !== 'golden') { bcStepState('golden', 'ok', 'done'); bcStepState('search', 'run', BC_SEARCH_LABEL[e.step] || e.step); }
     bcLog(e.t, `search step: <b>${esc(BC_SEARCH_LABEL[e.step] || e.step)}</b>`);
   } else if (e.type === 'progress') {
-    bcLog(e.t, `${e.cases} cases · ${e.cobol_runs} COBOL runs · ${e.discrepancies} discrepancies`);
+    bcLog(e.t, `${e.cases} cases · ${e.cobol_runs} ${esc(bcLegacy())} runs · ${e.discrepancies} discrepancies`);
   } else if (e.type === 'discrepancy') {
     bc.disc += 1; meter('disc', bc.disc); bc.cases = e.case_number; meter('cases', bc.cases);
     const rules = e.covered_by_declared_correction ? `input triggers declared correction(s): ${esc(e.ledger_rules.join(', '))}` : `<b>no declared correction covers this input</b>${e.ledger_rules.length ? ' (rules ' + esc(e.ledger_rules.join(', ')) + ' must be preserved)' : ''}`;
     bcLog(e.t, `<b>discrepancy</b> at case ${e.case_number} (${esc(BC_SEARCH_LABEL[e.strategy] || e.strategy)}, ${esc(e.compare_verdict)}): ${esc(e.why)} — ${rules}`, true);
   } else if (e.type === 'shrink_start') {
     bcStepState('golden', 'ok', 'done'); bcStepState('search', 'ok', 'found'); bcStepState('shrink', 'run', `${e.records} records`);
-    bcLog(e.t, `minimising a ${e.records}-record input (every step re-checked against COBOL)`);
+    bcLog(e.t, `minimising a ${e.records}-record input (every step re-checked against ${esc(bcLegacy())})`);
   } else if (e.type === 'shrink_done') {
     bcStepState('shrink', 'ok', `${e.from_records} → ${e.to_records} records`);
-    bcLog(e.t, `minimised ${e.from_records} → ${e.to_records} records in ${e.oracle_runs} COBOL runs`);
+    bcLog(e.t, `minimised ${e.from_records} → ${e.to_records} records in ${e.oracle_runs} ${esc(bcLegacy())} runs`);
   } else if (e.type === 'casefile_start') {
     bcStepState('execute', 'run', `case ${e.n}/${e.of}`);
-    bcLog(e.t, `forensic case file ${e.n}/${e.of}: real COBOL + port, then counterfactual replay`);
+    bcLog(e.t, `forensic case file ${e.n}/${e.of}: real ${esc(bcLegacy())} + port, then counterfactual replay`);
   } else if (e.type === 'casefile_done') {
     bcStepState('execute', 'ok');
     bcLog(e.t, `case file ${e.n}: <span class="verdict ${esc(e.verdict)}">${esc(e.verdict.replace('_', ' '))}</span>`);
@@ -1563,7 +1689,7 @@ function bcEvent(e) {
 
 function bcMoneyTable(rows) {
   if (!rows || !rows.length) return '<div class="muted" style="font-size:.72rem">No printed amount differs in this case (the difference is in the report structure).</div>';
-  return `<table class="bc-money"><thead><tr><th>Field</th><th>COBOL printed</th><th>Port printed</th><th>Port − COBOL</th></tr></thead><tbody>` +
+  return `<table class="bc-money"><thead><tr><th>Field</th><th>${esc(bcLegacy())} printed</th><th>Port printed</th><th>Port − ${esc(bcLegacy())}</th></tr></thead><tbody>` +
     rows.map(m => {
       const d = String(m.delta_port_minus_cobol ?? '');
       return `<tr><td>${esc(m.field)}</td><td>${esc(String(m.cobol).trim())}</td><td>${esc(String(m.port).trim())}</td>
@@ -1587,12 +1713,13 @@ function bcShowResult(s) {
   bcStepState('money', c ? 'ok' : 'skip');
   bcStepState('verdict', s.verdict === 'PORT_DEFECT' ? 'bad' : 'ok', s.verdict.replace('_', ' '));
   bcStepState('reveal', 'run', 'ready');
-  let h = `<div class="bc-box"><h4>1 · Baseline golden tests</h4><div class="bc-gold">${golden}</div>
+  let h = bcRelease(s, c);
+  h += `<div class="bc-box"><h4>1 · Baseline golden tests</h4><div class="bc-gold">${golden}</div>
     <div class="muted" style="font-size:.7rem;margin-top:.4rem">${s.golden_all_pass
-      ? 'All four golden tests pass: <b>a golden-test-only pipeline would have shipped this port.</b>'
+      ? `All ${Object.keys(s.golden || {}).length} golden tests pass: <b>a golden-test-only pipeline would have shipped this port.</b>`
       : 'At least one golden test fails: the existing tests already notice a change.'}</div></div>`;
-  h += `<div class="bc-box"><h4>2 · Search against the real COBOL binary</h4><div style="font-size:.74rem">
-    ${s.cases_run} cases · ${s.cobol_runs} COBOL runs · ${s.discrepancies_found} discrepancies ·
+  h += `<div class="bc-box"><h4>2 · Search against the real ${esc(bcLegacy())} program</h4><div style="font-size:.74rem">
+    ${s.cases_run} cases · ${s.cobol_runs} ${esc(bcLegacy())} runs · ${s.discrepancies_found} discrepancies ·
     by step: ${Object.entries(s.by_strategy || {}).map(([k, v]) => `${esc(BC_SEARCH_LABEL[k] || k)} ${v}`).join(', ')}<br>
     <span class="muted">Stopped: ${esc(s.stop_reason)}</span></div></div>`;
   if (!c) {
@@ -1604,12 +1731,12 @@ function bcShowResult(s) {
       h += `<div class="bc-box"><h4>3 · Failing transaction ${i + 1} — found by ${esc(BC_SEARCH_LABEL[k.strategy] || k.strategy)} at case ${k.found_at_case}</h4>
         <div class="muted" style="font-size:.7rem;margin-bottom:.35rem">${esc(k.why)}</div>
         <div style="font-size:.72rem;margin-bottom:.3rem">Minimised ${k.shrink.from_records} → <b>${k.shrink.to_records} records</b>
-          (${k.shrink.oracle_runs} COBOL runs). Declared rules triggered by this input: ${k.ledger_rules_input.length ? esc(k.ledger_rules_input.join(', ')) : '<b>none</b>'}.</div>
+          (${k.shrink.oracle_runs} ${esc(bcLegacy())} runs). Declared rules triggered by this input: ${k.ledger_rules_input.length ? esc(k.ledger_rules_input.join(', ')) : '<b>none</b>'}.</div>
         <div class="bc-recs">${esc((k.minimal_records || []).map(r => r.replace(/\s+$/, '')).join('\n'))}</div>
         <h4 style="margin-top:.7rem">Money — as printed by both programs in this run</h4>${bcMoneyTable(k.money)}
-        <details style="margin-top:.5rem"><summary class="muted" style="font-size:.7rem;cursor:pointer">COBOL report vs port report</summary>
+        <details style="margin-top:.5rem"><summary class="muted" style="font-size:.7rem;cursor:pointer">${esc(bcLegacy())} output vs port output</summary>
           <div class="output-grid" style="margin-top:.4rem">
-            <div><div class="muted" style="font-size:.64rem">REAL GnuCOBOL</div><div class="bc-recs">${esc(((cf.cobol || {}).lines || (cf.cobol || {}).partial_lines || [String((cf.cobol || {}).error || '')]).join('\n'))}</div></div>
+            <div><div class="muted" style="font-size:.64rem">REAL ${esc(bc.pair === 'cobol-python' ? 'GnuCOBOL' : bcLegacy())}</div><div class="bc-recs">${esc(((cf.cobol || {}).lines || (cf.cobol || {}).partial_lines || [String((cf.cobol || {}).error || '')]).join('\n'))}</div></div>
             <div><div class="muted" style="font-size:.64rem">PORT UNDER TEST (sealed)</div><div class="bc-recs">${esc(((cf.python || {}).lines || [String((cf.python || {}).error || '')]).join('\n'))}</div></div>
           </div></details>
         <div class="bc-verdict" style="margin-top:.6rem"><span class="verdict ${esc(k.verdict)}">${esc(k.verdict.replace('_', ' '))}</span>
@@ -1621,6 +1748,30 @@ function bcShowResult(s) {
   h += `<div class="btn-row"><button class="btn btn-primary" id="bc-reveal-btn" onclick="bcReveal()">🕯 Reveal the card</button>
     <button class="btn btn-muted" onclick="bcDownload()">Download sealed result JSON</button></div><div id="bc-reveal"></div>`;
   out.innerHTML = h;
+}
+
+function bcRelease(s, c) {
+  const L = esc(bcLegacy());
+  let cls, dec, why;
+  if (!c) {
+    cls = 'clear'; dec = 'NO DIFFERENCE FOUND';
+    why = `${s.cases_run} cases matched the real ${L} program. This is not proof of correctness, only that this search budget found nothing.`;
+  } else if (s.verdict === 'PORT_DEFECT') {
+    cls = 'block'; dec = 'RELEASE BLOCKED';
+    why = `Unintended regression: a ${c.shrink.to_records}-record input makes the port differ from the real ${L} program, and no declared correction reproduces the ${L} output.`;
+  } else if (s.verdict === 'UNRESOLVED') {
+    cls = 'hold'; dec = 'HOLD FOR REVIEW';
+    why = 'A difference was found but could not be proven to be either a declared correction or a regression. A person must decide.';
+  } else if (s.verdict === 'APPROVED_DIVERGENCE') {
+    cls = 'approve'; dec = 'RELEASE APPROVED';
+    why = `Every difference found is a correction declared in the ledger before testing, proven by re-creating the ${L} behaviour and matching it byte for byte.`;
+  } else {
+    cls = 'clear'; dec = 'FAITHFUL';
+    why = `Same output as the real ${L} program on every case run.`;
+  }
+  const gold = s.golden_all_pass ? '<b>ship</b> (all pass)' : '<b>stop</b> (a golden test fails)';
+  return `<div class="bc-release ${cls}" role="status"><div class="dec">${dec}</div><div class="why">${why}</div>
+    <div class="vs">Golden tests alone: ${gold} · REVIVE: <b>${dec.toLowerCase()}</b> · decided before the card is revealed</div></div>`;
 }
 
 async function bcReveal() {
@@ -1650,7 +1801,7 @@ function bcDownload() {
   setTimeout(() => URL.revokeObjectURL(a.href), 1000);
 }
 
-bcLoadDeck();
+bcLoadPairs();
 </script>
 </body>
 </html>

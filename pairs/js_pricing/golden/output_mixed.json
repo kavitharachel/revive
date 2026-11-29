@@ -1,0 +1,27 @@
+{
+ "scenario": "mixed",
+ "captured_utc": "2026-11-28T13:15:25Z",
+ "runtime": "Node.js v24.18.0",
+ "legacy_sha256": "fa97a03f434853f30b64e850d50b38c9429ec4780f4be20ed5274424bdaeb109",
+ "input_sha256": "76191eff82414ba8ef2d522d22cce887d55ccbd7bfc5d182200ac7113d9ad0a9",
+ "lines": [
+  "ORDER 4001 Tyrell",
+  "  LICENCE x2 @ 24.99 = 49.98",
+  "  SUPPORT x1 @ 30.00 = 30.00",
+  "  SUBTOTAL 79.98",
+  "  DISCOUNT 12.00",
+  "  SHIPPING 0.00",
+  "  TAX 13.32",
+  "  TOTAL 81.30",
+  "  TOP LINE 49.98",
+  "ORDER 4002 Umbrella",
+  "  TONER x3 @ 21.40 = 64.20",
+  "  SUBTOTAL 64.20",
+  "  DISCOUNT 16.05",
+  "  SHIPPING 0.00",
+  "  TAX 6.26",
+  "  TOTAL 54.41",
+  "  TOP LINE 64.20",
+  "SUMMARY ORDERS 2 GRAND 135.71"
+ ]
+}
