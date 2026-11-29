@@ -88,3 +88,20 @@ and refined four times after measured runs (each refinement is dated in the requ
 
 `WINNER-READINESS.md` (2026-11-22) reports a Kiro agent session log from 2026-11-09 that planned the project
 and built Phase 1, and no Kiro session log for 2026-11-13 to 11-15. Those findings were not re-checked here.
+
+## 2026-11-29 — switch to Kiro's native agent (setup only; no Kiro work yet)
+
+Done by Claude Code with the owner's approval; this is configuration, not development by Kiro.
+
+* Backups: `~/.kiro/crew/backups/pre-kas-switch-*` (config.json, config.json.bak, agents/kirocrew.json);
+  REVIVE tag `pre-kiro-agent-switch`.
+* `kirocrew kas install`: KAS 0.66.33 + Node 22.23.3 from kas.crew.kiro.dev into
+  `~/.kiro/crew/engines/kas/0.66.33`. Config: `agent.kas_bundle = true`, `agent.acp_backend = kas`
+  (was `claude`). `kirocrew doctor`: "kas (in use)", route "bundle", Kiro sign-in "SocialGoogle …
+  usable".
+* Test task via `kirocrew chat -m` (read-only): **refused by the Kiro service** — "You've reached
+  your monthly usage limit" (request 35d58d03-84c2-4584-ab7f-faaeaa56f9ba). No usage recorded, no
+  files changed. **No Kiro agent work has happened since 2026-11-09.**
+* Hooks: the KAS engine supports `fileEdited` (PostFileSave) hooks with `askAgent`/`runCommand`
+  actions read from the workspace root's `.kiro/hooks`; whether REVIVE's
+  `revive-verify.kiro.hook` fires in a Kiro Crew session is **not verified** (needs a working agent).
