@@ -8,7 +8,7 @@ Supersedes `WINNER-READINESS-2026-11-28.md`. Every result names its evidence fil
 |---|---|---|
 | Deadline | Submissions close **4 Dec 2026, 2:00 pm Pacific** ("No extensions") | open |
 | Kiro credits | request by 1 Dec 2026 12:00 pm PT | owner |
-| **Eligibility** | not open to residents of a list of countries that **includes the United Arab Emirates** (also Quebec, Argentina, Brazil, Italy, Philippines, Russia, sanctioned countries); age of majority; teams ≤ 3 | **owner must confirm their country of residence** |
+| **Eligibility** | not open to residents of a list of countries that **includes the United Arab Emirates** (also Quebec, Argentina, Brazil, Italy, Philippines, Russia, sanctioned countries); age of majority; teams ≤ 3 | owner confirmed residence in **Bangalore, India** (2026-11-29); India is not on the excluded list |
 | New projects only | built after 30 Oct 2026; disclose pre-existing code | first Kiro Crew chat 2026-11-09, first commit 2026-11-15 |
 | Must use Kiro | "using Kiro (IDE, CLI, Web, and/or Kiro Crew)"; "Insufficient use of Kiro will result in disqualification" | **weakest point** (section 5) |
 | Working app URL | "Provide a URL to your functional application(s)" | not hosted yet (section 6) |
@@ -66,16 +66,38 @@ M19 held) and the benchmark does not count.
 
 ## 5. Kiro usage (genuine only)
 
-* Kiro Crew (installed) ran the agent that planned and built the first phases: chat "REVIVE: The
-  Séance Engine." created 2026-11-09, 30 owner prompts (`docs/KIRO_USAGE.md`).
-* `.kiro/specs` (6 specs), `.kiro/steering` (3), `.kiro/hooks` (1 active) exist, written in Kiro's
-  format by agents; **none produced by Kiro IDE spec mode; the hook has never fired in Kiro.**
-* The 2026-11-28/29 work (universal engine, JS pair, Blind Challenge, this audit) was Claude Code
-  run directly, not Kiro.
-* Kiro IDE and Kiro CLI are not installed. Using them genuinely needs the owner's sign-in.
+Installation check, 2026-11-29 (read-only; nothing installed, reinstalled or signed in):
 
-Under the 2026 rules this is a **disqualification risk** (Stage 1 "reasonably applies the required
-tools") and costs points in Technological Implementation (20 %).
+| Item | Finding |
+|---|---|
+| Kiro Crew | **installed and running**, version 0.12.2; gateway on `127.0.0.1:5476`; bundles the Kiro Agent Service (KAS 0.66.33, `@kiro/agent`) |
+| Kiro IDE / Kiro CLI | no separate install found (no install folder, not on PATH, not in Windows' installed-programs list) |
+| Default agent provider | `acp` with `acp_backend = claude`; model `auto`; workspaces `default` and `member-mate` |
+| Dashboard sign-in | **expired**: the dashboard shows "Session expired. Run kirocrew token in a terminal, then paste the sign-in URL" |
+| Kiro account sign-in / credits balance | **not visible locally**; the balance lives in the Kiro account. Kiro Crew's own usage log is below |
+
+Kiro Crew usage log (`~/.kiro/crew/usage/tokens`, credits as recorded by Kiro Crew):
+
+| Chat | Provider / model | Turns | Credits | Dates |
+|---|---|---|---|---|
+| "REVIVE: The Séance Engine." | `acp` / `auto` (Kiro agent) | 16 | **50.19** | 2026-11-09 |
+| same chat | `claude_code` | 12 | 0 | 2026-11-13 – 11-24 |
+| second chat (created 2026-11-17) | `claude_code` | 23 | 0 | 2026-11-17 – 11-21 |
+| memory agent | `acp` | 1 | 0.27 | 2026-11-09 |
+
+So: **genuine Kiro-model use is recorded on 2026-11-09** (16 turns, 50.19 credits, the chat that
+planned and built Phase 1). From 11-13 on, the Kiro Crew chats ran Claude Code (0 Kiro credits).
+The 2026-11-28/29 work (universal engine, JS pair, Blind Challenge, this audit) was Claude Code run
+directly, outside Kiro Crew, and is not claimed as Kiro usage.
+
+* `.kiro/specs` (6), `.kiro/steering` (3), `.kiro/hooks` (1 active) exist in Kiro's format, written
+  by agents; none came from Kiro IDE spec mode; the hook has never fired inside Kiro.
+
+Under the 2026 rules this remains the **main disqualification risk** (Stage 1 "reasonably applies
+the required tools") and costs points in Technological Implementation (20 %). Owner steps: renew
+the Kiro Crew sign-in (`kirocrew token`, then paste the URL into the dashboard banner), check the
+credit balance in the Kiro account, request hackathon credits before 1 Dec 12:00 pm PT, and run the
+remaining work through Kiro Crew with the Kiro agent provider so it is recorded.
 
 ## 6. Linux, hosting, fresh clone, browser
 
@@ -94,7 +116,8 @@ tools") and costs points in Technological Implementation (20 %).
 Advantages REVIVE can show with evidence: the legacy program can be wrong and REVIVE proves which
 differences are declared corrections (counterfactual replay); a blind regression-vs-correction
 challenge on two language pairs with 0 false alarms; defects golden tests miss are caught
-(COBOL M7, M8, M12, M20; JS JM1, JM7, JM8); targeted search beats random on JS at equal budget.
+(COBOL M7, M8, M12, M20; JS JM1, JM7, JM8); targeted search beats random at equal budget on both
+pairs (JS 13/15 vs 6/15; COBOL 8/18 vs 3/18).
 
 Weaknesses: Kiro evidence; no live URL yet; both legacy programs were written for this project;
 no mainframe data formats (EBCDIC, COMP-3); two pairs only, both with Python targets.
@@ -106,3 +129,16 @@ no mainframe data formats (EBCDIC, COMP-3); two pairs only, both with Python tar
 PASS; both pairs' recorded results resolve to the same files (fingerprints match in the clone:
 COBOL 17/19, JS 9/11). The clone was deleted afterwards. Rollback point: tag
 `baseline-pre-universal-engine` (`cdd21fc`).
+
+## 9. Open items before submission (owner decisions marked)
+
+| # | Item | Who |
+|---|---|---|
+| 1 | Renew Kiro Crew sign-in; check credit balance; request hackathon credits (by 1 Dec, 12:00 pm PT) | owner |
+| 2 | Do remaining work through Kiro Crew's Kiro agent provider; make the hook fire inside Kiro | owner + agent |
+| 3 | Approve Fly.io (account, card) for the required app URL; then Linux build + deploy | owner approval |
+| 4 | Make the GitHub repo public (licence visible in About) | owner approval |
+| 5 | Record the < 3 min video and upload publicly to YouTube | owner |
+| 6 | Fill the Devpost form (Resurrection), Kiro write-up, submit before 4 Dec, 2:00 pm PT | owner |
+
+Nothing has been deployed, published, pushed or paid for.
