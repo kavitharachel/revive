@@ -87,7 +87,7 @@ tools") and costs points in Technological Implementation (20 %).
 | **Linux execution** | **not verified.** No Docker, WSL not installed. The image (Debian trixie, gnucobol3 3.2, nodejs) is prepared; its build runs the same gate |
 | Hosting | not deployed. Fly.io, one 1 GB machine: US$6.70 or 8.78/month list (Fly pages disagree), ≈ $6.80–8.90 with egress; volumes and IPv4 not needed. Needs owner account, card and approval |
 | Browser (Chrome, local server) | both pairs load with recorded results (COBOL 17/19, JS 9/11); live cards played: JS card 03 RELEASE APPROVED, COBOL card 05 RELEASE APPROVED, card 01 HOLD FOR REVIEW, card 02 RELEASE BLOCKED; no console errors |
-| Fresh clone | see the merge commit message / section 8 |
+| Fresh clone | passed (section 8) |
 
 ## 7. Competitive position (against COBOL Coroner as inspected 2026-11-22; not re-checked)
 
@@ -101,4 +101,8 @@ no mainframe data formats (EBCDIC, COMP-3); two pairs only, both with Python tar
 
 ## 8. Fresh clone of merged `main`
 
-FRESHCLONE_PLACEHOLDER
+`git clone` of local `main` at merge commit `2c41bb1` into an empty folder (2026-11-29):
+292 tests passed; `scripts/linux_gate.py` GATE PASSED (both pairs, run on Windows); hook check 6/6
+PASS; both pairs' recorded results resolve to the same files (fingerprints match in the clone:
+COBOL 17/19, JS 9/11). The clone was deleted afterwards. Rollback point: tag
+`baseline-pre-universal-engine` (`cdd21fc`).
