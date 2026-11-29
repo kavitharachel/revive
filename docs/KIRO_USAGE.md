@@ -26,6 +26,10 @@ Crew counts as a Kiro tool; **how much Kiro use is enough is the judges' call.**
   Blind Challenge were **Claude Code run directly**, not through Kiro Crew (no Kiro Crew session map
   entry). They are not claimed as Kiro usage.
 * Kiro IDE and Kiro CLI: still not installed.
+* **Correction 2026-11-29:** the hackathon credit FAQ says work done through another harness, such
+  as Claude Code inside Kiro Crew, "doesn't count as using Kiro for this hackathon". Only the
+  2026-11-09 turns on Kiro's own agent (16 turns, 50.19 credits in Kiro Crew's usage log) count.
+  The `claude_code` turns in the Kiro Crew chats are not claimed as Kiro usage.
 
 ## Spec-driven development (`.kiro/specs/`)
 

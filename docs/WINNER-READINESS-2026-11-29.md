@@ -85,6 +85,17 @@ Kiro Crew usage log (`~/.kiro/crew/usage/tokens`, credits as recorded by Kiro Cr
 | second chat (created 2026-11-17) | `claude_code` | 23 | 0 | 2026-11-17 – 11-21 |
 | memory agent | `acp` | 1 | 0.27 | 2026-11-09 |
 
+**Hackathon FAQ (kiroween.devpost.com/details/credit-info, read 2026-11-29):** "Can I use another
+agent (such as Claude Code) inside Kiro Crew? Please build with Kiro's own agent. Work done through
+another harness doesn't count as using Kiro for this hackathon." So the `claude_code` rows above
+do **not** count.
+
+Kiro Crew agent check, 2026-11-29 (`kirocrew doctor`, `kirocrew kas whoami/status/route`):
+Kiro identity signed in through Kiro Crew's vault (Google, refresh token present); but the
+configured backend is `acp_backend = claude`, kiro-cli is not installed (the sign-in route points
+to it), and Kiro Crew's own engine (KAS 0.66.33) is not installed (`agent.kas_bundle = false`).
+**Kiro's own agent cannot run here until one of those is set up** (owner approval needed).
+
 So: **genuine Kiro-model use is recorded on 2026-11-09** (16 turns, 50.19 credits, the chat that
 planned and built Phase 1). From 11-13 on, the Kiro Crew chats ran Claude Code (0 Kiro credits).
 The 2026-11-28/29 work (universal engine, JS pair, Blind Challenge, this audit) was Claude Code run
