@@ -109,3 +109,25 @@ def test_server_pairs_and_source_view_are_restricted():
     assert err is None and 'function priceOrders' in body['text']
     for bad in (('js-python', '../server.py'), ('nope', 'legacy'), ('js-python', 'ledger')):
         assert srv.pair_source(*bad) == (None, 'unknown pair or file')
+
+
+
+def test_recorded_results_only_for_runs_of_the_current_code(tmp_path):
+    """The pair selector shows measured results only from a complete run whose fingerprint equals
+    the code as it is now; a run of other code, or an incomplete one, is never shown."""
+    import json
+    import server
+    real = server.recorded_results('js-python')
+    if real is None:
+        pytest.skip('no recorded js-python run for this exact code in this checkout')
+    assert real['regressions'] == real['caught'] + real['missed'] + real['held']
+    assert real['approved_total'] == 4
+    d = json.load(open(os.path.join(server.ROOT, real['file']), encoding='utf-8'))
+    (tmp_path / 'challenge-results-js-python-29990101T000000Z.json').write_text(
+        json.dumps(dict(d, fingerprint_sha256='0' * 64)), encoding='utf-8')
+    (tmp_path / 'challenge-results-js-python-29990101T000001Z.json').write_text(
+        json.dumps(dict(d, complete=False)), encoding='utf-8')
+    assert server.recorded_results('js-python', str(tmp_path)) is None
+    (tmp_path / 'challenge-results-js-python-20000101T000000Z.json').write_text(json.dumps(d), encoding='utf-8')
+    got = server.recorded_results('js-python', str(tmp_path))
+    assert got and got['caught'] == real['caught'] and got['false_alarms'] == real['false_alarms']

@@ -93,6 +93,7 @@ docs/           architecture, decisions, test report, demo script, submission pa
 - `docs/KIRO_USAGE.md` — what Kiro / Kiro Crew did, and what was not observed
 - `docs/UNIVERSAL-ENGINE.md` — the shared engine, supported pairs, JS results, benchmark, limits
 - `.kiro/specs/universal-engine/` — Phase 1 assessment, adapter contract, tasks
+- `docs/WINNER-READINESS-2026-11-29.md` — verified 2026 rules, final audit of both pairs, benchmarks (JS 13/15 vs 6/15; COBOL 8/18 vs 3/18), open risks
 - `docs/BLIND-CHALLENGE.md` — the blind challenge, every measured run (misses included)
 - `docs/COMPETITIVE-COMPARISON.md` — REVIVE vs COBOL Coroner, including where Coroner is ahead
 - `docs/DEPLOYMENT-LIVE.md` — Linux container with real GnuCOBOL (prepared, not built or deployed)

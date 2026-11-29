@@ -226,8 +226,63 @@ def pairs_summary() -> list[dict]:
         out.append({'id': pid, 'title': p.title, 'source_lang': p.source_lang, 'target_lang': p.target_lang,
                     'source_file': p.source_file, 'port_file': p.port_file, 'cards': cards, 'available': avail,
                     'declared': [{'rule': r, 'title': e.get('title') or _rule_title(pid, r), 'decision': e['decision']}
-                                 for r, e in p.ledger()['by_rule'].items()]})
+                                 for r, e in p.ledger()['by_rule'].items()],
+                    'recorded': recorded_results(pid)})
     return out
+
+
+_RECORDED: dict[str, Any] = {}
+
+
+def recorded_results(pair_id: str, evidence_dir: str | None = None) -> dict | None:
+    """Measured results of the newest COMPLETE full-deck run whose fingerprint equals the code as it
+    is now (same files, seed, plan, time limit). Older runs of different code are never shown."""
+    evidence_dir = evidence_dir or os.path.join(ROOT, 'evidence')
+    files = sorted(glob.glob(os.path.join(evidence_dir, 'challenge-results-*.json')))
+    key = (pair_id, evidence_dir, tuple((f, os.path.getsize(f)) for f in files))  # cache key only; selection is by fingerprint
+    if _RECORDED.get(pair_id, (None,))[0] == key:
+        return _RECORDED[pair_id][1]
+    found = None
+    try:
+        import importlib.util
+        spec = importlib.util.spec_from_file_location('_challenge_all', os.path.join(ROOT, 'scripts', 'challenge_all.py'))
+        ca = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(ca)
+        for f in reversed(files):
+            with open(f, encoding='utf-8') as fh:
+                d = json.load(fh)
+            if d.get('pair', 'cobol-python') != pair_id or not d.get('complete') or d.get('only'):
+                continue
+            if d.get('cards_recorded') != d.get('cards_expected'):
+                continue
+            fp = ca.fingerprint(d['seed'], d['time_limit_seconds_per_card'], pair_id)['sha256']
+            if fp != d.get('fingerprint_sha256'):
+                continue
+            g = d['groups']
+            n = lambda v: len(v) if isinstance(v, (list, dict)) else int(v or 0)  # noqa: E731
+            eq = set(g.get('equivalent_mutants') or {})  # equivalent changes are not regressions
+            held_all = list(g['unresolved_held_for_review'])
+            held_eq = [x for x in held_all if x in eq]
+            caught, missed = n(g['regressions_caught']), n(g['regressions_missed'])
+            held = len(held_all) - len(held_eq)
+            found = {'file': 'evidence/' + os.path.basename(f), 'utc': d.get('utc'), 'seed': d['seed'],
+                     'cards': d['cards_recorded'], 'regressions': caught + missed + held, 'caught': caught,
+                     'missed': missed, 'held': held, 'approved_recognised': n(g['approved_recognised']),
+                     'approved_total': len(get_pair_ledger_switches(pair_id)),
+                     'false_alarms': n(g['false_alarms']), 'equivalent_held': held_eq,
+                     'golden_tests_would_ship': n(g['golden_tests_would_ship'])}
+            break
+    except Exception as e:  # never break /api/pairs over evidence bookkeeping
+        found = {'error': f'{type(e).__name__}: {e}'}
+    _RECORDED[pair_id] = (key, found)
+    return found
+
+
+def get_pair_ledger_switches(pair_id: str) -> list:
+    """Cards that are approved releases (canonical port + FIX-<switch> releases)."""
+    from engine.challenge import card_table
+    from engine.pairs import get_pair
+    return [c['port'] for c in card_table(get_pair(pair_id)) if c['kind'] == 'approved']
 
 
 def _rule_title(pair_id: str, rule: str) -> str:

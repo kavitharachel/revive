@@ -10,8 +10,22 @@ This file says what was built with which tool. It claims nothing that was not ob
 | AI agent inside Kiro Crew | Claude (Anthropic) | Wrote the specs, code, tests and docs below |
 | **Kiro IDE** | The Kiro editor with spec mode and IDE hooks | **Not installed on this machine** (checked 2026-11-22) |
 
-Whether work done through Kiro Crew counts as "built with Kiro" for the hackathon rules is **not verified**.
-The owner must check the official rules.
+The official Kiroween 2026 rules (read 2026-11-29 at kiroween.devpost.com/rules) say entrants "must
+build a working software application using Kiro (IDE, CLI, Web, and/or Kiro Crew)", and that
+"insufficient use of Kiro will result in disqualification at the Judges' sole discretion". So Kiro
+Crew counts as a Kiro tool; **how much Kiro use is enough is the judges' call.**
+
+### Checked 2026-11-29 (local, read-only)
+
+* Kiro Crew is installed (`%LOCALAPPDATA%\Programs\KiroCrew`). Its dashboard chat titled
+  "REVIVE: The Séance Engine." was created **2026-11-09** (after the 30 Oct 2026 start of the
+  submission period) and holds 30 owner prompts and 299 agent entries; the provider recorded for it
+  is `claude_code` (Claude Code run by Kiro Crew). A second Kiro Crew chat (created 2026-11-17) also
+  exists. Chat contents are private and are not copied here.
+* The sessions of 2026-11-28/29 that built the universal engine, the JavaScript pair and the
+  Blind Challenge were **Claude Code run directly**, not through Kiro Crew (no Kiro Crew session map
+  entry). They are not claimed as Kiro usage.
+* Kiro IDE and Kiro CLI: still not installed.
 
 ## Spec-driven development (`.kiro/specs/`)
 

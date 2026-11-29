@@ -114,8 +114,21 @@ rule, not the final verdict).
 | JM12 3-decimal prices | 1 / 3 | 0 / 3 |
 
 Where random also finds the defect it can be earlier (median 32.5 vs 56 cases): the targeted
-schedule spends cases on boundaries, ties and the field sweep. The COBOL benchmark run was stopped
-by the tool for low system memory before it finished; no COBOL benchmark result is claimed.
+schedule spends cases on boundaries, ties and the field sweep.
+
+| cobol-python (`evidence/benchmark-discovery-cobol-python-20261129T015440Z.json`) | Targeted | Random, same budget (189) |
+|---|---|---|
+| Found | **8 / 18** | 3 / 18 |
+| M20 signed quantity (field sweep) | 3 / 3 (case 85–86) | 0 / 3 |
+| M12 (structural cases) | 2 / 3 (case 162, 176) | 0 / 3 |
+| M8 `>=` for `>` at 999,999.99 | 3 / 3 | 3 / 3 (same early random cases) |
+| M7, M19, M21 | 0 / 3 each | 0 / 3 each |
+
+"Found" here is discovery's stop rule only (a difference no declared correction covers). M7 and
+M19 differ from COBOL only on inputs that also trigger a declared correction; in the Blind
+Challenge the case file's counterfactual replay then proves M7 a regression (caught) and holds M19,
+so the benchmark understates what the full pipeline does for them. M21 is the documented miss.
+Where both find the defect (M8) random is as fast.
 
 ## Limits
 

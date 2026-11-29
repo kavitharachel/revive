@@ -63,3 +63,20 @@ the Node runner. Not built, because:
 
 VBA is therefore not simulated and not claimed. The adapter contract above needs no change for
 it: a `VbaOracle` (COM) plus a pair adapter like `pairs/js_pricing`.
+
+### Re-assessment 2026-11-29 (owner: do not enable VBA project access or weaken Office security)
+
+Read-only checks: Excel 16.0.20625 (x86, Click-to-Run) installed; `HKCU\...\Office\16.0\Excel\Security`
+has no `AccessVBOM` or `VBAWarnings` value, i.e. the defaults (project access off). Nothing was changed.
+
+* **Only safe route to genuine execution:** the owner opens Excel once, pastes the legacy module
+  in the VBA editor and saves `legacy/pricing.xlsm` (no setting changes). REVIVE would then open
+  that one hash-pinned workbook through COM and call `Application.Run`. Note: Office enables macros
+  in workbooks opened by automation by default (`Application.AutomationSecurity`), so the oracle
+  must refuse any workbook whose SHA-256 differs from the committed one. Not measured here.
+* **Routes rejected:** writing `vbaProject.bin` by hand (MS-OVBA) — unverifiable and risky;
+  VBScript/cscript or LibreOffice Basic — different languages/engines, would be simulated VBA.
+* **Why not built now:** Windows + Excel only, so it cannot run in the Linux container or the
+  hosted demo and judges without Excel could not reproduce it; Excel costs hundreds of MB on this
+  8 GB machine; the deadline (4 Dec 2026) makes Kiro evidence the higher priority. Decision: VBA
+  stays **assessed, not built**.
