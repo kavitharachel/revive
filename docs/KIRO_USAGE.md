@@ -56,7 +56,7 @@ assumptions with results from the real binary. The agent followed them (for exam
 | File | Status |
 |---|---|
 | `revive-verify.kiro.hook` (v2) | `fileEdited` on `python/*.py`, `fuzz/*.py`, `mutations/*.py`, `server.py` → `askAgent` runs `python scripts\hook_verify.py --trigger kiro-hook --file <file>` |
-| `auto-verify.json` | Disabled. Superseded. |
+| `auto-verify.json` | Disabled. Superseded. Moved 2026-11-29 to `.kiro/hooks-archive/auto-verify.json.disabled` because Kiro Crew's KAS engine loads every `.kiro/hooks/*.json` and its command would rewrite `cobol/input.dat` |
 
 **Firing evidence: none from Kiro.** The Kiro IDE is not installed, so the hook could not fire here.
 `scripts/hook_verify.py` itself was run by the agent (records in `evidence/hook-runs/`, trigger labels
