@@ -105,3 +105,10 @@ Done by Claude Code with the owner's approval; this is configuration, not develo
 * Hooks: the KAS engine supports `fileEdited` (PostFileSave) hooks with `askAgent`/`runCommand`
   actions read from the workspace root's `.kiro/hooks`; whether REVIVE's
   `revive-verify.kiro.hook` fires in a Kiro Crew session is **not verified** (needs a working agent).
+
+## 2026-12-01 — public-release preparation (Claude Code, not Kiro)
+
+`scripts/build_site.py`, `site/` (static replay page), `tests/test_site.py`, `.github/workflows/*`,
+README rewrite and the readiness/competitor documents were written by **Claude Code** at the
+owner's request while Kiro credits were pending. They are not Kiro usage. The next Kiro task is K1
+(`docs/KIRO-EXECUTION-PROMPT.md`).

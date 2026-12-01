@@ -72,7 +72,7 @@ Installation check, 2026-11-29 (read-only; nothing installed, reinstalled or sig
 |---|---|
 | Kiro Crew | **installed and running**, version 0.12.2; gateway on `127.0.0.1:5476`; bundles the Kiro Agent Service (KAS 0.66.33, `@kiro/agent`) |
 | Kiro IDE / Kiro CLI | no separate install found (no install folder, not on PATH, not in Windows' installed-programs list) |
-| Default agent provider | `acp` with `acp_backend = claude`; model `auto`; workspaces `default` and `member-mate` |
+| Default agent provider | `acp` with `acp_backend = claude`; model `auto`; workspaces `default` and one unrelated workspace |
 | Dashboard sign-in | **expired**: the dashboard shows "Session expired. Run kirocrew token in a terminal, then paste the sign-in URL" |
 | Kiro account sign-in / credits balance | **not visible locally**; the balance lives in the Kiro account. Kiro Crew's own usage log is below |
 

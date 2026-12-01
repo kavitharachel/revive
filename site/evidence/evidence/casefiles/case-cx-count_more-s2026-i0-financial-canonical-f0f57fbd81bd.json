@@ -1,0 +1,526 @@
+{
+  "schema": "revive.casefile/1",
+  "mode": "LIVE",
+  "generated_utc": "2026-11-28T04:30:04Z",
+  "label": "cx-count_more-s2026-i0-financial.dat",
+  "port": "canonical",
+  "input": {
+    "records": [
+      "H204075CUSTOMER                      0324904280                                 ",
+      "IITEM                000100001000                                               ",
+      "H204076CUSTOMER                      0200000000                                 ",
+      "IITEM                000200002500                                               "
+    ],
+    "sha256": "f0f57fbd81bd8b25a43d5faf63f921bf04088b1e8cf94463fca47cae51733171"
+  },
+  "cobol": {
+    "mode": "LIVE",
+    "source": "cobol/invoice.exe",
+    "rc": 0,
+    "error": null,
+    "lines": [
+      "--------------------------------------------------------------------------------",
+      "  REVIVE INVOICE PROCESSING SYSTEM",
+      "  Kiroween 2026 -- Resurrection Category",
+      "--------------------------------------------------------------------------------",
+      "--------------------------------------------------------------------------------",
+      "  Invoice: 204075  Customer: CUSTOMER",
+      "  Discount: 24.90%",
+      "  Tax rate: 42.80%",
+      "  Items:",
+      "    ITEM  qty=0001  total=     10.00",
+      "    ITEM  qty=0002  total=     50.00",
+      "  Subtotal:             60.00",
+      "  Discount amount:      14.94",
+      "  After discount:       45.06",
+      "  Tax amount:           19.29",
+      "  TOTAL:                64.35",
+      "--------------------------------------------------------------------------------",
+      "  GRAND TOTAL (   1 invoices):      64.35",
+      "  Errors/warnings:    0",
+      "--------------------------------------------------------------------------------"
+    ],
+    "sha256": "b06bc62aee2a8a49f43c850728f43b68bbd4b4586bed64607a28590ec18d4605",
+    "partial_lines": null
+  },
+  "python": {
+    "mode": "LIVE",
+    "source": "python/invoice.py",
+    "error": null,
+    "lines": [
+      "--------------------------------------------------------------------------------",
+      "  REVIVE INVOICE PROCESSING SYSTEM",
+      "  Kiroween 2026 -- Resurrection Category",
+      "--------------------------------------------------------------------------------",
+      "--------------------------------------------------------------------------------",
+      "  Invoice: 204075  Customer: CUSTOMER",
+      "  Discount: 24.90%",
+      "  Tax rate: 42.80%",
+      "  Items:",
+      "    ITEM  qty=0001  total=     10.00",
+      "  Subtotal:             10.00",
+      "  Discount amount:       2.49",
+      "  After discount:        7.51",
+      "  Tax amount:            3.21",
+      "  TOTAL:                10.72",
+      "--------------------------------------------------------------------------------",
+      "  Invoice: 204076  Customer: CUSTOMER",
+      "  Discount:  0.00%",
+      "  Tax rate:  0.00%",
+      "  Items:",
+      "    ITEM  qty=0002  total=     50.00",
+      "  Subtotal:             50.00",
+      "  Discount amount:       0.00",
+      "  After discount:       50.00",
+      "  Tax amount:            0.00",
+      "  TOTAL:                50.00",
+      "--------------------------------------------------------------------------------",
+      "  GRAND TOTAL (   2 invoices):      60.72",
+      "  Errors/warnings:    0",
+      "--------------------------------------------------------------------------------"
+    ],
+    "sha256": "312d92d7720af7b21ea84e10459e5b32ae4dd7c982ac59b6d9371133175892b9"
+  },
+  "comparison": {
+    "verdict": "FINANCIAL",
+    "categories": [
+      "STRUCTURE",
+      "FINANCIAL"
+    ],
+    "diffs": [
+      {
+        "cobol_line_no": null,
+        "python_line_no": 11,
+        "cobol": null,
+        "python": "  Subtotal:             10.00",
+        "kind": "subtotal",
+        "fields": {},
+        "category": "STRUCTURE"
+      },
+      {
+        "cobol_line_no": null,
+        "python_line_no": 12,
+        "cobol": null,
+        "python": "  Discount amount:       2.49",
+        "kind": "discount_amount",
+        "fields": {},
+        "category": "STRUCTURE"
+      },
+      {
+        "cobol_line_no": null,
+        "python_line_no": 13,
+        "cobol": null,
+        "python": "  After discount:        7.51",
+        "kind": "after_discount",
+        "fields": {},
+        "category": "STRUCTURE"
+      },
+      {
+        "cobol_line_no": null,
+        "python_line_no": 14,
+        "cobol": null,
+        "python": "  Tax amount:            3.21",
+        "kind": "tax_amount",
+        "fields": {},
+        "category": "STRUCTURE"
+      },
+      {
+        "cobol_line_no": null,
+        "python_line_no": 15,
+        "cobol": null,
+        "python": "  TOTAL:                10.72",
+        "kind": "total",
+        "fields": {},
+        "category": "STRUCTURE"
+      },
+      {
+        "cobol_line_no": null,
+        "python_line_no": 16,
+        "cobol": null,
+        "python": "--------------------------------------------------------------------------------",
+        "kind": "sep",
+        "fields": {},
+        "category": "STRUCTURE"
+      },
+      {
+        "cobol_line_no": null,
+        "python_line_no": 17,
+        "cobol": null,
+        "python": "  Invoice: 204076  Customer: CUSTOMER",
+        "kind": "invoice",
+        "fields": {},
+        "category": "STRUCTURE"
+      },
+      {
+        "cobol_line_no": null,
+        "python_line_no": 18,
+        "cobol": null,
+        "python": "  Discount:  0.00%",
+        "kind": "disc_rate",
+        "fields": {},
+        "category": "STRUCTURE"
+      },
+      {
+        "cobol_line_no": null,
+        "python_line_no": 19,
+        "cobol": null,
+        "python": "  Tax rate:  0.00%",
+        "kind": "tax_rate",
+        "fields": {},
+        "category": "STRUCTURE"
+      },
+      {
+        "cobol_line_no": null,
+        "python_line_no": 20,
+        "cobol": null,
+        "python": "  Items:",
+        "kind": "items_hdr",
+        "fields": {},
+        "category": "STRUCTURE"
+      },
+      {
+        "cobol_line_no": 12,
+        "python_line_no": 22,
+        "cobol": "  Subtotal:             60.00",
+        "python": "  Subtotal:             50.00",
+        "kind": "subtotal",
+        "fields": {
+          "subtotal": {
+            "cobol": "     60.00",
+            "python": "     50.00",
+            "category": "FINANCIAL",
+            "delta_python_minus_cobol": "-10.00"
+          }
+        },
+        "category": "FINANCIAL"
+      },
+      {
+        "cobol_line_no": 13,
+        "python_line_no": 23,
+        "cobol": "  Discount amount:      14.94",
+        "python": "  Discount amount:       0.00",
+        "kind": "discount_amount",
+        "fields": {
+          "discount_amount": {
+            "cobol": "     14.94",
+            "python": "      0.00",
+            "category": "FINANCIAL",
+            "delta_python_minus_cobol": "-14.94"
+          }
+        },
+        "category": "FINANCIAL"
+      },
+      {
+        "cobol_line_no": 14,
+        "python_line_no": 24,
+        "cobol": "  After discount:       45.06",
+        "python": "  After discount:       50.00",
+        "kind": "after_discount",
+        "fields": {
+          "after_discount": {
+            "cobol": "     45.06",
+            "python": "     50.00",
+            "category": "FINANCIAL",
+            "delta_python_minus_cobol": "4.94"
+          }
+        },
+        "category": "FINANCIAL"
+      },
+      {
+        "cobol_line_no": 15,
+        "python_line_no": 25,
+        "cobol": "  Tax amount:           19.29",
+        "python": "  Tax amount:            0.00",
+        "kind": "tax_amount",
+        "fields": {
+          "tax_amount": {
+            "cobol": "     19.29",
+            "python": "      0.00",
+            "category": "FINANCIAL",
+            "delta_python_minus_cobol": "-19.29"
+          }
+        },
+        "category": "FINANCIAL"
+      },
+      {
+        "cobol_line_no": 16,
+        "python_line_no": 26,
+        "cobol": "  TOTAL:                64.35",
+        "python": "  TOTAL:                50.00",
+        "kind": "total",
+        "fields": {
+          "total": {
+            "cobol": "     64.35",
+            "python": "     50.00",
+            "category": "FINANCIAL",
+            "delta_python_minus_cobol": "-14.35"
+          }
+        },
+        "category": "FINANCIAL"
+      },
+      {
+        "cobol_line_no": 18,
+        "python_line_no": 28,
+        "cobol": "  GRAND TOTAL (   1 invoices):      64.35",
+        "python": "  GRAND TOTAL (   2 invoices):      60.72",
+        "kind": "grand",
+        "fields": {
+          "grand_total": {
+            "cobol": "     64.35",
+            "python": "     60.72",
+            "category": "FINANCIAL",
+            "delta_python_minus_cobol": "-3.63"
+          },
+          "invoice_count": {
+            "cobol": "   1",
+            "python": "   2",
+            "category": "FINANCIAL",
+            "delta_python_minus_cobol": "1"
+          }
+        },
+        "category": "FINANCIAL"
+      }
+    ],
+    "detail": null
+  },
+  "detected_rules": [
+    {
+      "rule": "D2",
+      "records": [
+        3
+      ],
+      "detail": "header at record 3 falls inside the item block of record 1"
+    },
+    {
+      "rule": "D3",
+      "records": [
+        3
+      ],
+      "detail": "header declares 2 items; file ends first"
+    }
+  ],
+  "counterfactual": {
+    "proof": "PROVEN",
+    "causal_switches": [
+      "MERGE_ON_HEADER"
+    ],
+    "causal_rules": [
+      "D2"
+    ],
+    "reproduced_by": "detected",
+    "detected_switches": [
+      "MERGE_ON_HEADER"
+    ],
+    "partial_lines": null,
+    "partial_prefix_agrees": null,
+    "variants": [
+      {
+        "key": "PORT",
+        "switches": [],
+        "matches_cobol": false,
+        "matches_cobol_partial": null,
+        "error": null,
+        "shadow_sha256": "8d8dc3322861697b025ca68b5f1b8b913f8084b6b781a43f490a82bc4abf39a3"
+      },
+      {
+        "key": "MERGE_ON_HEADER",
+        "switches": [
+          "MERGE_ON_HEADER"
+        ],
+        "matches_cobol": true,
+        "matches_cobol_partial": null,
+        "error": null,
+        "shadow_sha256": "2d58fe0c2e8299b50f63b3e80e3ef0f765308496eaa7a572388d949dc0b860c3"
+      },
+      {
+        "key": "MERGE_ON_HEADER+PIC9_8V99_WRAP+EDIT_7_DIGITS+STALE_FOOTER+NUMVAL_LENIENT",
+        "switches": [
+          "MERGE_ON_HEADER",
+          "PIC9_8V99_WRAP",
+          "EDIT_7_DIGITS",
+          "STALE_FOOTER",
+          "NUMVAL_LENIENT"
+        ],
+        "matches_cobol": true,
+        "matches_cobol_partial": null,
+        "error": null,
+        "shadow_sha256": "f72e81d0c6672d6ccdf786cc17c78b50a34f673634c4d138ab7eb07c49bda3bf"
+      },
+      {
+        "key": "PIC9_8V99_WRAP+EDIT_7_DIGITS+STALE_FOOTER+NUMVAL_LENIENT",
+        "switches": [
+          "PIC9_8V99_WRAP",
+          "EDIT_7_DIGITS",
+          "STALE_FOOTER",
+          "NUMVAL_LENIENT"
+        ],
+        "matches_cobol": false,
+        "matches_cobol_partial": null,
+        "error": null,
+        "shadow_sha256": "eb9fc0065f3e5011dd3751313ab04da45a33951474160ad01130edcc9159a303"
+      },
+      {
+        "key": "MERGE_ON_HEADER+EDIT_7_DIGITS+STALE_FOOTER+NUMVAL_LENIENT",
+        "switches": [
+          "MERGE_ON_HEADER",
+          "EDIT_7_DIGITS",
+          "STALE_FOOTER",
+          "NUMVAL_LENIENT"
+        ],
+        "matches_cobol": true,
+        "matches_cobol_partial": null,
+        "error": null,
+        "shadow_sha256": "8b2b5e440ca4e9f507b38110f115d3ba1ea8378e89314584ff7c6f06296a245f"
+      },
+      {
+        "key": "MERGE_ON_HEADER+PIC9_8V99_WRAP+STALE_FOOTER+NUMVAL_LENIENT",
+        "switches": [
+          "MERGE_ON_HEADER",
+          "PIC9_8V99_WRAP",
+          "STALE_FOOTER",
+          "NUMVAL_LENIENT"
+        ],
+        "matches_cobol": true,
+        "matches_cobol_partial": null,
+        "error": null,
+        "shadow_sha256": "62b5fafab66a0ee423377b38693e8aad7aedd83a502aabc2e28ec836d78b3b3a"
+      },
+      {
+        "key": "MERGE_ON_HEADER+PIC9_8V99_WRAP+EDIT_7_DIGITS+NUMVAL_LENIENT",
+        "switches": [
+          "MERGE_ON_HEADER",
+          "PIC9_8V99_WRAP",
+          "EDIT_7_DIGITS",
+          "NUMVAL_LENIENT"
+        ],
+        "matches_cobol": true,
+        "matches_cobol_partial": null,
+        "error": null,
+        "shadow_sha256": "729634b69e9576af8b006924249d29d23a3dbeab22d1dcbd487611fb4aff8804"
+      },
+      {
+        "key": "MERGE_ON_HEADER+PIC9_8V99_WRAP+EDIT_7_DIGITS+STALE_FOOTER",
+        "switches": [
+          "MERGE_ON_HEADER",
+          "PIC9_8V99_WRAP",
+          "EDIT_7_DIGITS",
+          "STALE_FOOTER"
+        ],
+        "matches_cobol": true,
+        "matches_cobol_partial": null,
+        "error": null,
+        "shadow_sha256": "79508d71bcb7dc11349378e10e3a459192c47db5b6845bd629897456d5e0c503"
+      }
+    ],
+    "worker_error": null,
+    "switches": {
+      "MERGE_ON_HEADER": {
+        "rules": [
+          "D2"
+        ],
+        "title": "Header inside an item block is read as an item slot and ignored",
+        "cobol": "invoice.cob:137-146 (PERFORM VARYING ... 9000-READ; IF WS-RTYPE = \"I\")"
+      }
+    }
+  },
+  "verdict": "APPROVED_DIVERGENCE",
+  "verdict_reason": "Proven by counterfactual replay: re-creating only D2 inside the port reproduces the COBOL report byte for byte.",
+  "approvals": [
+    {
+      "rule": "D2",
+      "title": "Next invoice header inside a declared item block",
+      "decision": "Do not copy: Python ends the block at the next header (COBOL merges invoices).",
+      "record": "docs/D2-DECISION.md"
+    }
+  ],
+  "financial_impact": {
+    "observed": true,
+    "basis": "Read from the two reports produced by this run. Printed values, as shown (a printed COBOL value may itself be truncated, e.g. D6).",
+    "fields": [
+      {
+        "cobol_line": 12,
+        "port_line": 22,
+        "field": "subtotal",
+        "cobol": "     60.00",
+        "port": "     50.00",
+        "delta_port_minus_cobol": "-10.00"
+      },
+      {
+        "cobol_line": 13,
+        "port_line": 23,
+        "field": "discount_amount",
+        "cobol": "     14.94",
+        "port": "      0.00",
+        "delta_port_minus_cobol": "-14.94"
+      },
+      {
+        "cobol_line": 14,
+        "port_line": 24,
+        "field": "after_discount",
+        "cobol": "     45.06",
+        "port": "     50.00",
+        "delta_port_minus_cobol": "4.94"
+      },
+      {
+        "cobol_line": 15,
+        "port_line": 25,
+        "field": "tax_amount",
+        "cobol": "     19.29",
+        "port": "      0.00",
+        "delta_port_minus_cobol": "-19.29"
+      },
+      {
+        "cobol_line": 16,
+        "port_line": 26,
+        "field": "total",
+        "cobol": "     64.35",
+        "port": "     50.00",
+        "delta_port_minus_cobol": "-14.35"
+      },
+      {
+        "cobol_line": 18,
+        "port_line": 28,
+        "field": "grand_total",
+        "cobol": "     64.35",
+        "port": "     60.72",
+        "delta_port_minus_cobol": "-3.63"
+      },
+      {
+        "cobol_line": 18,
+        "port_line": 28,
+        "field": "invoice_count",
+        "cobol": "   1",
+        "port": "   2",
+        "delta_port_minus_cobol": "1"
+      }
+    ],
+    "grand_total": {
+      "cobol": "64.35",
+      "port": "60.72",
+      "delta_port_minus_cobol": "-3.63"
+    }
+  },
+  "provenance": {
+    "sha256": {
+      "cobol/invoice.cob": "c8287b7e539f71c620ae9fb63372621e889b9087ce5e7b7be41ddb9eb6250183",
+      "cobol/invoice.exe": "dee24e53af80e0e719058f42e2701ef784e67c918372ff79e3eb3b4c5fa88aac",
+      "python/invoice.py": "8d8dc3322861697b025ca68b5f1b8b913f8084b6b781a43f490a82bc4abf39a3",
+      "fuzz/legacy_switches.py": "10b081f0b2bca3b4d6e633cf9e0342f595027c091676f30f8391ce5803cf83b8",
+      "port_under_test": "8d8dc3322861697b025ca68b5f1b8b913f8084b6b781a43f490a82bc4abf39a3"
+    },
+    "shadow_sha256": {
+      "PORT": "8d8dc3322861697b025ca68b5f1b8b913f8084b6b781a43f490a82bc4abf39a3",
+      "MERGE_ON_HEADER": "2d58fe0c2e8299b50f63b3e80e3ef0f765308496eaa7a572388d949dc0b860c3",
+      "MERGE_ON_HEADER+PIC9_8V99_WRAP+EDIT_7_DIGITS+STALE_FOOTER+NUMVAL_LENIENT": "f72e81d0c6672d6ccdf786cc17c78b50a34f673634c4d138ab7eb07c49bda3bf",
+      "PIC9_8V99_WRAP+EDIT_7_DIGITS+STALE_FOOTER+NUMVAL_LENIENT": "eb9fc0065f3e5011dd3751313ab04da45a33951474160ad01130edcc9159a303",
+      "MERGE_ON_HEADER+EDIT_7_DIGITS+STALE_FOOTER+NUMVAL_LENIENT": "8b2b5e440ca4e9f507b38110f115d3ba1ea8378e89314584ff7c6f06296a245f",
+      "MERGE_ON_HEADER+PIC9_8V99_WRAP+STALE_FOOTER+NUMVAL_LENIENT": "62b5fafab66a0ee423377b38693e8aad7aedd83a502aabc2e28ec836d78b3b3a",
+      "MERGE_ON_HEADER+PIC9_8V99_WRAP+EDIT_7_DIGITS+NUMVAL_LENIENT": "729634b69e9576af8b006924249d29d23a3dbeab22d1dcbd487611fb4aff8804",
+      "MERGE_ON_HEADER+PIC9_8V99_WRAP+EDIT_7_DIGITS+STALE_FOOTER": "79508d71bcb7dc11349378e10e3a459192c47db5b6845bd629897456d5e0c503"
+    },
+    "python": "3.11.9",
+    "cobc": "cobc (GnuCOBOL) 3.2.0",
+    "runner": "fuzz/shadow_worker.py (python -I, separate process, timeout)",
+    "oracle": "cobol/invoice.exe in a temporary folder"
+  }
+}

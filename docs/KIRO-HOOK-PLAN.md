@@ -14,7 +14,7 @@ installed code and must be confirmed live.
 | KAS hook file format: `{"version":"v1","hooks":[{"name","trigger","description?","matcher?","action":{"type":"command","command","timeout?"} \| {"type":"agent","prompt"}}]}` | KAS `createHook` tool writer |
 | Triggers include `PostFileSave` (alias `fileEdited`), `PostFileCreate`, `PreToolUse`, `PostToolUse`, `SessionStart`, `Stop`, `PostTaskExec`; for file triggers `matcher` is a **regular expression on the file path** | KAS trigger map and matcher builder |
 | REVIVE's existing hook `.kiro/hooks/revive-verify.kiro.hook` is the **Kiro IDE** format (`when`/`then`, `.kiro.hook` extension) — KAS does **not** load it | file extension filter `.json` |
-| Kiro Crew's default workspace root is `C:\Users\kavit\.kiro\crew\workspace` (the parent of `revive`), so a default session would read hooks/steering from the parent, not from REVIVE | `session_map.json` cwd; config `default_workspace` |
+| Kiro Crew's default workspace root is `%USERPROFILE%\.kiro\crew\workspace` (the parent of `revive`), so a default session would read hooks/steering from the parent, not from REVIVE | `session_map.json` cwd; config `default_workspace` |
 | Kiro Crew workspace entries may point at an absolute directory | `kiro_crew/config/loader_locations.py: workspace_dir_from_entry` |
 | The old disabled `.kiro/hooks/auto-verify.json` would have been in KAS's load path, and its command rewrites `cobol/input.dat`; moved to `.kiro/hooks-archive/auto-verify.json.disabled` | this change |
 
@@ -23,7 +23,7 @@ installed code and must be confirmed live.
 1. **Kiro Crew app → Settings → About → Restart gateway** (so the app's gateway uses KAS).
 2. Root a Kiro session at REVIVE. Preferred (*verify*): in the Kiro Crew dashboard start a new chat
    and pick the folder `revive`. Fallback, with owner approval, a workspace entry:
-   `kirocrew config set workspaces.revive.dir "C:\Users\kavit\.kiro\crew\workspace\revive"` and an
+   `kirocrew config set workspaces.revive.dir "%USERPROFILE%\.kiro\crew\workspace\revive"` and an
    agent that uses workspace `revive` (exact agent-entry command to be confirmed with
    `kirocrew config get agents` before use).
 3. Read-only check prompt to Kiro: print the working directory, list `.kiro/specs`,

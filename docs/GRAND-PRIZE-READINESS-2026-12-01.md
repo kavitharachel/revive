@@ -41,7 +41,7 @@ estimated. Companion files:
 
 | Item | Value |
 |---|---|
-| Path | `C:\Users\kavit\.kiro\crew\workspace\revive` |
+| Path | `%USERPROFILE%\.kiro\crew\workspace\revive` |
 | Branch / HEAD | `main` / `71040ab` (spec + hook plan); working tree clean before this planning commit |
 | Rollback tags | `baseline-pre-universal-engine` (`cdd21fc`), `pre-kiro-agent-switch` |
 | Backups | `~/.kiro/crew/backups/revive-20261128T080446`, `pre-kas-switch-20261129T075221` (+ daily memory DB copies to 2026-11-30) |

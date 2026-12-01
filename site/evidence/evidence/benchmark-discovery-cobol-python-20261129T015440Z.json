@@ -1,0 +1,486 @@
+{
+ "tool": "scripts/benchmark_discovery.py",
+ "observed": true,
+ "pair": "cobol-python",
+ "seeds": [
+  11,
+  12,
+  13
+ ],
+ "utc": "2026-11-29T01:54:40Z",
+ "budget_cases_each": 189,
+ "golden_passing_regressions": [
+  "M7",
+  "M8",
+  "M12",
+  "M19",
+  "M20",
+  "M21"
+ ],
+ "targeted": {
+  "detected": 8,
+  "runs": 18,
+  "median_cases_when_detected": 85.5
+ },
+ "random": {
+  "detected": 3,
+  "runs": 18,
+  "median_cases_when_detected": 7
+ },
+ "rows": [
+  {
+   "port": "M7",
+   "seed": 11,
+   "targeted": {
+    "detected": false,
+    "cases": 189,
+    "by_strategy": {
+     "golden": 4,
+     "random": 30,
+     "boundary": 26,
+     "tie": 24,
+     "field": 65,
+     "structure": 40
+    },
+    "golden_all_pass": true
+   },
+   "random": {
+    "detected": false,
+    "cases": 189,
+    "by_strategy": {
+     "golden": 4,
+     "random": 185
+    },
+    "golden_all_pass": true
+   }
+  },
+  {
+   "port": "M7",
+   "seed": 12,
+   "targeted": {
+    "detected": false,
+    "cases": 189,
+    "by_strategy": {
+     "golden": 4,
+     "random": 30,
+     "boundary": 26,
+     "tie": 24,
+     "field": 65,
+     "structure": 40
+    },
+    "golden_all_pass": true
+   },
+   "random": {
+    "detected": false,
+    "cases": 189,
+    "by_strategy": {
+     "golden": 4,
+     "random": 185
+    },
+    "golden_all_pass": true
+   }
+  },
+  {
+   "port": "M7",
+   "seed": 13,
+   "targeted": {
+    "detected": false,
+    "cases": 188,
+    "by_strategy": {
+     "golden": 4,
+     "random": 30,
+     "boundary": 26,
+     "tie": 23,
+     "field": 65,
+     "structure": 40
+    },
+    "golden_all_pass": true
+   },
+   "random": {
+    "detected": false,
+    "cases": 189,
+    "by_strategy": {
+     "golden": 4,
+     "random": 185
+    },
+    "golden_all_pass": true
+   }
+  },
+  {
+   "port": "M8",
+   "seed": 11,
+   "targeted": {
+    "detected": true,
+    "cases": 7,
+    "by_strategy": {
+     "golden": 4,
+     "random": 3
+    },
+    "golden_all_pass": true
+   },
+   "random": {
+    "detected": true,
+    "cases": 7,
+    "by_strategy": {
+     "golden": 4,
+     "random": 3
+    },
+    "golden_all_pass": true
+   }
+  },
+  {
+   "port": "M8",
+   "seed": 12,
+   "targeted": {
+    "detected": true,
+    "cases": 9,
+    "by_strategy": {
+     "golden": 4,
+     "random": 5
+    },
+    "golden_all_pass": true
+   },
+   "random": {
+    "detected": true,
+    "cases": 9,
+    "by_strategy": {
+     "golden": 4,
+     "random": 5
+    },
+    "golden_all_pass": true
+   }
+  },
+  {
+   "port": "M8",
+   "seed": 13,
+   "targeted": {
+    "detected": true,
+    "cases": 6,
+    "by_strategy": {
+     "golden": 4,
+     "random": 2
+    },
+    "golden_all_pass": true
+   },
+   "random": {
+    "detected": true,
+    "cases": 6,
+    "by_strategy": {
+     "golden": 4,
+     "random": 2
+    },
+    "golden_all_pass": true
+   }
+  },
+  {
+   "port": "M12",
+   "seed": 11,
+   "targeted": {
+    "detected": true,
+    "cases": 162,
+    "by_strategy": {
+     "golden": 4,
+     "random": 30,
+     "boundary": 26,
+     "tie": 24,
+     "field": 65,
+     "structure": 13
+    },
+    "golden_all_pass": true
+   },
+   "random": {
+    "detected": false,
+    "cases": 189,
+    "by_strategy": {
+     "golden": 4,
+     "random": 185
+    },
+    "golden_all_pass": true
+   }
+  },
+  {
+   "port": "M12",
+   "seed": 12,
+   "targeted": {
+    "detected": false,
+    "cases": 189,
+    "by_strategy": {
+     "golden": 4,
+     "random": 30,
+     "boundary": 26,
+     "tie": 24,
+     "field": 65,
+     "structure": 40
+    },
+    "golden_all_pass": true
+   },
+   "random": {
+    "detected": false,
+    "cases": 189,
+    "by_strategy": {
+     "golden": 4,
+     "random": 185
+    },
+    "golden_all_pass": true
+   }
+  },
+  {
+   "port": "M12",
+   "seed": 13,
+   "targeted": {
+    "detected": true,
+    "cases": 176,
+    "by_strategy": {
+     "golden": 4,
+     "random": 30,
+     "boundary": 26,
+     "tie": 23,
+     "field": 65,
+     "structure": 28
+    },
+    "golden_all_pass": true
+   },
+   "random": {
+    "detected": false,
+    "cases": 189,
+    "by_strategy": {
+     "golden": 4,
+     "random": 185
+    },
+    "golden_all_pass": true
+   }
+  },
+  {
+   "port": "M19",
+   "seed": 11,
+   "targeted": {
+    "detected": false,
+    "cases": 189,
+    "by_strategy": {
+     "golden": 4,
+     "random": 30,
+     "boundary": 26,
+     "tie": 24,
+     "field": 65,
+     "structure": 40
+    },
+    "golden_all_pass": true
+   },
+   "random": {
+    "detected": false,
+    "cases": 189,
+    "by_strategy": {
+     "golden": 4,
+     "random": 185
+    },
+    "golden_all_pass": true
+   }
+  },
+  {
+   "port": "M19",
+   "seed": 12,
+   "targeted": {
+    "detected": false,
+    "cases": 189,
+    "by_strategy": {
+     "golden": 4,
+     "random": 30,
+     "boundary": 26,
+     "tie": 24,
+     "field": 65,
+     "structure": 40
+    },
+    "golden_all_pass": true
+   },
+   "random": {
+    "detected": false,
+    "cases": 189,
+    "by_strategy": {
+     "golden": 4,
+     "random": 185
+    },
+    "golden_all_pass": true
+   }
+  },
+  {
+   "port": "M19",
+   "seed": 13,
+   "targeted": {
+    "detected": false,
+    "cases": 188,
+    "by_strategy": {
+     "golden": 4,
+     "random": 30,
+     "boundary": 26,
+     "tie": 23,
+     "field": 65,
+     "structure": 40
+    },
+    "golden_all_pass": true
+   },
+   "random": {
+    "detected": false,
+    "cases": 189,
+    "by_strategy": {
+     "golden": 4,
+     "random": 185
+    },
+    "golden_all_pass": true
+   }
+  },
+  {
+   "port": "M20",
+   "seed": 11,
+   "targeted": {
+    "detected": true,
+    "cases": 86,
+    "by_strategy": {
+     "golden": 4,
+     "random": 30,
+     "boundary": 26,
+     "tie": 24,
+     "field": 2
+    },
+    "golden_all_pass": true
+   },
+   "random": {
+    "detected": false,
+    "cases": 189,
+    "by_strategy": {
+     "golden": 4,
+     "random": 185
+    },
+    "golden_all_pass": true
+   }
+  },
+  {
+   "port": "M20",
+   "seed": 12,
+   "targeted": {
+    "detected": true,
+    "cases": 86,
+    "by_strategy": {
+     "golden": 4,
+     "random": 30,
+     "boundary": 26,
+     "tie": 24,
+     "field": 2
+    },
+    "golden_all_pass": true
+   },
+   "random": {
+    "detected": false,
+    "cases": 189,
+    "by_strategy": {
+     "golden": 4,
+     "random": 185
+    },
+    "golden_all_pass": true
+   }
+  },
+  {
+   "port": "M20",
+   "seed": 13,
+   "targeted": {
+    "detected": true,
+    "cases": 85,
+    "by_strategy": {
+     "golden": 4,
+     "random": 30,
+     "boundary": 26,
+     "tie": 23,
+     "field": 2
+    },
+    "golden_all_pass": true
+   },
+   "random": {
+    "detected": false,
+    "cases": 189,
+    "by_strategy": {
+     "golden": 4,
+     "random": 185
+    },
+    "golden_all_pass": true
+   }
+  },
+  {
+   "port": "M21",
+   "seed": 11,
+   "targeted": {
+    "detected": false,
+    "cases": 189,
+    "by_strategy": {
+     "golden": 4,
+     "random": 30,
+     "boundary": 26,
+     "tie": 24,
+     "field": 65,
+     "structure": 40
+    },
+    "golden_all_pass": true
+   },
+   "random": {
+    "detected": false,
+    "cases": 189,
+    "by_strategy": {
+     "golden": 4,
+     "random": 185
+    },
+    "golden_all_pass": true
+   }
+  },
+  {
+   "port": "M21",
+   "seed": 12,
+   "targeted": {
+    "detected": false,
+    "cases": 189,
+    "by_strategy": {
+     "golden": 4,
+     "random": 30,
+     "boundary": 26,
+     "tie": 24,
+     "field": 65,
+     "structure": 40
+    },
+    "golden_all_pass": true
+   },
+   "random": {
+    "detected": false,
+    "cases": 189,
+    "by_strategy": {
+     "golden": 4,
+     "random": 185
+    },
+    "golden_all_pass": true
+   }
+  },
+  {
+   "port": "M21",
+   "seed": 13,
+   "targeted": {
+    "detected": false,
+    "cases": 188,
+    "by_strategy": {
+     "golden": 4,
+     "random": 30,
+     "boundary": 26,
+     "tie": 23,
+     "field": 65,
+     "structure": 40
+    },
+    "golden_all_pass": true
+   },
+   "random": {
+    "detected": false,
+    "cases": 189,
+    "by_strategy": {
+     "golden": 4,
+     "random": 185
+    },
+    "golden_all_pass": true
+   }
+  }
+ ],
+ "note": "Same case budget for both; held-out seeds; detection = an uncovered discrepancy was found."
+}

@@ -1,0 +1,397 @@
+{
+  "schema": "revive.casefile/1",
+  "mode": "LIVE",
+  "generated_utc": "2026-11-28T04:30:06Z",
+  "label": "cx-wide_grand_total-s2026-i0-financial.dat",
+  "port": "canonical",
+  "input": {
+    "records": [
+      "H204092CUSTOMER                      0100009999                                 ",
+      "IITEM                000199999999                                               ",
+      "H204093CUSTOMER                      0100009999                                 ",
+      "IITEM                000199999999                                               ",
+      "H204094CUSTOMER                      0100009999                                 ",
+      "IITEM                000199999999                                               ",
+      "H204095CUSTOMER                      0100009999                                 ",
+      "IITEM                000199999999                                               ",
+      "H204096CUSTOMER                      0100009999                                 ",
+      "IITEM                000199999999                                               ",
+      "H204097CUSTOMER                      0100009999                                 ",
+      "IITEM                000199999999                                               "
+    ],
+    "sha256": "75e304182aab9e636ed0fe09ef53e72471da21566f83eafdaed6d0b675cd1d6d"
+  },
+  "cobol": {
+    "mode": "LIVE",
+    "source": "cobol/invoice.exe",
+    "rc": 0,
+    "error": null,
+    "lines": [
+      "--------------------------------------------------------------------------------",
+      "  REVIVE INVOICE PROCESSING SYSTEM",
+      "  Kiroween 2026 -- Resurrection Category",
+      "--------------------------------------------------------------------------------",
+      "--------------------------------------------------------------------------------",
+      "  Invoice: 204092  Customer: CUSTOMER",
+      "  Discount:  0.00%",
+      "  Tax rate: 99.99%",
+      "  Items:",
+      "    ITEM  qty=0001  total= 999999.99",
+      "  Subtotal:         999999.99",
+      "  Discount amount:       0.00",
+      "  After discount:   999999.99",
+      "  Tax amount:       999899.99",
+      "  TOTAL:           1999899.98",
+      "--------------------------------------------------------------------------------",
+      "  Invoice: 204093  Customer: CUSTOMER",
+      "  Discount:  0.00%",
+      "  Tax rate: 99.99%",
+      "  Items:",
+      "    ITEM  qty=0001  total= 999999.99",
+      "  Subtotal:         999999.99",
+      "  Discount amount:       0.00",
+      "  After discount:   999999.99",
+      "  Tax amount:       999899.99",
+      "  TOTAL:           1999899.98",
+      "--------------------------------------------------------------------------------",
+      "  Invoice: 204094  Customer: CUSTOMER",
+      "  Discount:  0.00%",
+      "  Tax rate: 99.99%",
+      "  Items:",
+      "    ITEM  qty=0001  total= 999999.99",
+      "  Subtotal:         999999.99",
+      "  Discount amount:       0.00",
+      "  After discount:   999999.99",
+      "  Tax amount:       999899.99",
+      "  TOTAL:           1999899.98",
+      "--------------------------------------------------------------------------------",
+      "  Invoice: 204095  Customer: CUSTOMER",
+      "  Discount:  0.00%",
+      "  Tax rate: 99.99%",
+      "  Items:",
+      "    ITEM  qty=0001  total= 999999.99",
+      "  Subtotal:         999999.99",
+      "  Discount amount:       0.00",
+      "  After discount:   999999.99",
+      "  Tax amount:       999899.99",
+      "  TOTAL:           1999899.98",
+      "--------------------------------------------------------------------------------",
+      "  Invoice: 204096  Customer: CUSTOMER",
+      "  Discount:  0.00%",
+      "  Tax rate: 99.99%",
+      "  Items:",
+      "    ITEM  qty=0001  total= 999999.99",
+      "  Subtotal:         999999.99",
+      "  Discount amount:       0.00",
+      "  After discount:   999999.99",
+      "  Tax amount:       999899.99",
+      "  TOTAL:           1999899.98",
+      "--------------------------------------------------------------------------------",
+      "  Invoice: 204097  Customer: CUSTOMER",
+      "  Discount:  0.00%",
+      "  Tax rate: 99.99%",
+      "  Items:",
+      "    ITEM  qty=0001  total= 999999.99",
+      "  Subtotal:         999999.99",
+      "  Discount amount:       0.00",
+      "  After discount:   999999.99",
+      "  Tax amount:       999899.99",
+      "  TOTAL:           1999899.98",
+      "--------------------------------------------------------------------------------",
+      "  GRAND TOTAL (   6 invoices): 1999399.88",
+      "  Errors/warnings:    0",
+      "--------------------------------------------------------------------------------"
+    ],
+    "sha256": "fb169a95843c71c20b0eaa37db1bbcc07c12fef9fc260886976c6f7b3dc973f8",
+    "partial_lines": null
+  },
+  "python": {
+    "mode": "LIVE",
+    "source": "python/invoice.py",
+    "error": null,
+    "lines": [
+      "--------------------------------------------------------------------------------",
+      "  REVIVE INVOICE PROCESSING SYSTEM",
+      "  Kiroween 2026 -- Resurrection Category",
+      "--------------------------------------------------------------------------------",
+      "--------------------------------------------------------------------------------",
+      "  Invoice: 204092  Customer: CUSTOMER",
+      "  Discount:  0.00%",
+      "  Tax rate: 99.99%",
+      "  Items:",
+      "    ITEM  qty=0001  total= 999999.99",
+      "  Subtotal:         999999.99",
+      "  Discount amount:       0.00",
+      "  After discount:   999999.99",
+      "  Tax amount:       999899.99",
+      "  TOTAL:           1999899.98",
+      "--------------------------------------------------------------------------------",
+      "  Invoice: 204093  Customer: CUSTOMER",
+      "  Discount:  0.00%",
+      "  Tax rate: 99.99%",
+      "  Items:",
+      "    ITEM  qty=0001  total= 999999.99",
+      "  Subtotal:         999999.99",
+      "  Discount amount:       0.00",
+      "  After discount:   999999.99",
+      "  Tax amount:       999899.99",
+      "  TOTAL:           1999899.98",
+      "--------------------------------------------------------------------------------",
+      "  Invoice: 204094  Customer: CUSTOMER",
+      "  Discount:  0.00%",
+      "  Tax rate: 99.99%",
+      "  Items:",
+      "    ITEM  qty=0001  total= 999999.99",
+      "  Subtotal:         999999.99",
+      "  Discount amount:       0.00",
+      "  After discount:   999999.99",
+      "  Tax amount:       999899.99",
+      "  TOTAL:           1999899.98",
+      "--------------------------------------------------------------------------------",
+      "  Invoice: 204095  Customer: CUSTOMER",
+      "  Discount:  0.00%",
+      "  Tax rate: 99.99%",
+      "  Items:",
+      "    ITEM  qty=0001  total= 999999.99",
+      "  Subtotal:         999999.99",
+      "  Discount amount:       0.00",
+      "  After discount:   999999.99",
+      "  Tax amount:       999899.99",
+      "  TOTAL:           1999899.98",
+      "--------------------------------------------------------------------------------",
+      "  Invoice: 204096  Customer: CUSTOMER",
+      "  Discount:  0.00%",
+      "  Tax rate: 99.99%",
+      "  Items:",
+      "    ITEM  qty=0001  total= 999999.99",
+      "  Subtotal:         999999.99",
+      "  Discount amount:       0.00",
+      "  After discount:   999999.99",
+      "  Tax amount:       999899.99",
+      "  TOTAL:           1999899.98",
+      "--------------------------------------------------------------------------------",
+      "  Invoice: 204097  Customer: CUSTOMER",
+      "  Discount:  0.00%",
+      "  Tax rate: 99.99%",
+      "  Items:",
+      "    ITEM  qty=0001  total= 999999.99",
+      "  Subtotal:         999999.99",
+      "  Discount amount:       0.00",
+      "  After discount:   999999.99",
+      "  Tax amount:       999899.99",
+      "  TOTAL:           1999899.98",
+      "--------------------------------------------------------------------------------",
+      "  GRAND TOTAL (   6 invoices): 11999399.88",
+      "  Errors/warnings:    0",
+      "--------------------------------------------------------------------------------"
+    ],
+    "sha256": "a00aa5e410afb2a3af3f1811692201fa85d1bac2b89ec236fcf6f4cb86d5420c"
+  },
+  "comparison": {
+    "verdict": "FINANCIAL",
+    "categories": [
+      "FINANCIAL"
+    ],
+    "diffs": [
+      {
+        "cobol_line_no": 72,
+        "python_line_no": 72,
+        "cobol": "  GRAND TOTAL (   6 invoices): 1999399.88",
+        "python": "  GRAND TOTAL (   6 invoices): 11999399.88",
+        "kind": "grand",
+        "fields": {
+          "grand_total": {
+            "cobol": "1999399.88",
+            "python": "11999399.88",
+            "category": "FINANCIAL",
+            "delta_python_minus_cobol": "10000000.00"
+          }
+        },
+        "category": "FINANCIAL"
+      }
+    ],
+    "detail": null
+  },
+  "detected_rules": [
+    {
+      "rule": "D6",
+      "records": [],
+      "detail": "Python grand total 11,999,399.88"
+    }
+  ],
+  "counterfactual": {
+    "proof": "PROVEN",
+    "causal_switches": [
+      "EDIT_7_DIGITS"
+    ],
+    "causal_rules": [
+      "D6"
+    ],
+    "reproduced_by": "all",
+    "detected_switches": [],
+    "partial_lines": null,
+    "partial_prefix_agrees": null,
+    "variants": [
+      {
+        "key": "PORT",
+        "switches": [],
+        "matches_cobol": false,
+        "matches_cobol_partial": null,
+        "error": null,
+        "shadow_sha256": "8d8dc3322861697b025ca68b5f1b8b913f8084b6b781a43f490a82bc4abf39a3"
+      },
+      {
+        "key": "MERGE_ON_HEADER+PIC9_8V99_WRAP+EDIT_7_DIGITS+STALE_FOOTER+NUMVAL_LENIENT",
+        "switches": [
+          "MERGE_ON_HEADER",
+          "PIC9_8V99_WRAP",
+          "EDIT_7_DIGITS",
+          "STALE_FOOTER",
+          "NUMVAL_LENIENT"
+        ],
+        "matches_cobol": true,
+        "matches_cobol_partial": null,
+        "error": null,
+        "shadow_sha256": "f72e81d0c6672d6ccdf786cc17c78b50a34f673634c4d138ab7eb07c49bda3bf"
+      },
+      {
+        "key": "PIC9_8V99_WRAP+EDIT_7_DIGITS+STALE_FOOTER+NUMVAL_LENIENT",
+        "switches": [
+          "PIC9_8V99_WRAP",
+          "EDIT_7_DIGITS",
+          "STALE_FOOTER",
+          "NUMVAL_LENIENT"
+        ],
+        "matches_cobol": true,
+        "matches_cobol_partial": null,
+        "error": null,
+        "shadow_sha256": "eb9fc0065f3e5011dd3751313ab04da45a33951474160ad01130edcc9159a303"
+      },
+      {
+        "key": "MERGE_ON_HEADER+EDIT_7_DIGITS+STALE_FOOTER+NUMVAL_LENIENT",
+        "switches": [
+          "MERGE_ON_HEADER",
+          "EDIT_7_DIGITS",
+          "STALE_FOOTER",
+          "NUMVAL_LENIENT"
+        ],
+        "matches_cobol": true,
+        "matches_cobol_partial": null,
+        "error": null,
+        "shadow_sha256": "8b2b5e440ca4e9f507b38110f115d3ba1ea8378e89314584ff7c6f06296a245f"
+      },
+      {
+        "key": "MERGE_ON_HEADER+PIC9_8V99_WRAP+STALE_FOOTER+NUMVAL_LENIENT",
+        "switches": [
+          "MERGE_ON_HEADER",
+          "PIC9_8V99_WRAP",
+          "STALE_FOOTER",
+          "NUMVAL_LENIENT"
+        ],
+        "matches_cobol": false,
+        "matches_cobol_partial": null,
+        "error": null,
+        "shadow_sha256": "62b5fafab66a0ee423377b38693e8aad7aedd83a502aabc2e28ec836d78b3b3a"
+      },
+      {
+        "key": "MERGE_ON_HEADER+PIC9_8V99_WRAP+EDIT_7_DIGITS+NUMVAL_LENIENT",
+        "switches": [
+          "MERGE_ON_HEADER",
+          "PIC9_8V99_WRAP",
+          "EDIT_7_DIGITS",
+          "NUMVAL_LENIENT"
+        ],
+        "matches_cobol": true,
+        "matches_cobol_partial": null,
+        "error": null,
+        "shadow_sha256": "729634b69e9576af8b006924249d29d23a3dbeab22d1dcbd487611fb4aff8804"
+      },
+      {
+        "key": "MERGE_ON_HEADER+PIC9_8V99_WRAP+EDIT_7_DIGITS+STALE_FOOTER",
+        "switches": [
+          "MERGE_ON_HEADER",
+          "PIC9_8V99_WRAP",
+          "EDIT_7_DIGITS",
+          "STALE_FOOTER"
+        ],
+        "matches_cobol": true,
+        "matches_cobol_partial": null,
+        "error": null,
+        "shadow_sha256": "79508d71bcb7dc11349378e10e3a459192c47db5b6845bd629897456d5e0c503"
+      },
+      {
+        "key": "EDIT_7_DIGITS",
+        "switches": [
+          "EDIT_7_DIGITS"
+        ],
+        "matches_cobol": true,
+        "matches_cobol_partial": null,
+        "error": null,
+        "shadow_sha256": "834705d9bd6414872944c93bb9fe2089e109f2c23315675ea38dd3e03c83d001"
+      }
+    ],
+    "worker_error": null,
+    "switches": {
+      "EDIT_7_DIGITS": {
+        "rules": [
+          "D4b",
+          "D6"
+        ],
+        "title": "Printed amounts keep only 7 integer digits (PIC ZZZZZZ9.99)",
+        "cobol": "invoice.cob:79, 242, 278-317"
+      }
+    }
+  },
+  "verdict": "APPROVED_DIVERGENCE",
+  "verdict_reason": "Proven by counterfactual replay: re-creating only D6 inside the port reproduces the COBOL report byte for byte.",
+  "approvals": [
+    {
+      "rule": "D6",
+      "title": "Grand total of 10,000,000.00 or more",
+      "decision": "Keep Python: print the true grand total.",
+      "record": "docs/CHANGES-phaseA.md"
+    }
+  ],
+  "financial_impact": {
+    "observed": true,
+    "basis": "Read from the two reports produced by this run. Printed values, as shown (a printed COBOL value may itself be truncated, e.g. D6).",
+    "fields": [
+      {
+        "cobol_line": 72,
+        "port_line": 72,
+        "field": "grand_total",
+        "cobol": "1999399.88",
+        "port": "11999399.88",
+        "delta_port_minus_cobol": "10000000.00"
+      }
+    ],
+    "grand_total": {
+      "cobol": "1999399.88",
+      "port": "11999399.88",
+      "delta_port_minus_cobol": "10000000.00"
+    }
+  },
+  "provenance": {
+    "sha256": {
+      "cobol/invoice.cob": "c8287b7e539f71c620ae9fb63372621e889b9087ce5e7b7be41ddb9eb6250183",
+      "cobol/invoice.exe": "dee24e53af80e0e719058f42e2701ef784e67c918372ff79e3eb3b4c5fa88aac",
+      "python/invoice.py": "8d8dc3322861697b025ca68b5f1b8b913f8084b6b781a43f490a82bc4abf39a3",
+      "fuzz/legacy_switches.py": "10b081f0b2bca3b4d6e633cf9e0342f595027c091676f30f8391ce5803cf83b8",
+      "port_under_test": "8d8dc3322861697b025ca68b5f1b8b913f8084b6b781a43f490a82bc4abf39a3"
+    },
+    "shadow_sha256": {
+      "PORT": "8d8dc3322861697b025ca68b5f1b8b913f8084b6b781a43f490a82bc4abf39a3",
+      "MERGE_ON_HEADER+PIC9_8V99_WRAP+EDIT_7_DIGITS+STALE_FOOTER+NUMVAL_LENIENT": "f72e81d0c6672d6ccdf786cc17c78b50a34f673634c4d138ab7eb07c49bda3bf",
+      "PIC9_8V99_WRAP+EDIT_7_DIGITS+STALE_FOOTER+NUMVAL_LENIENT": "eb9fc0065f3e5011dd3751313ab04da45a33951474160ad01130edcc9159a303",
+      "MERGE_ON_HEADER+EDIT_7_DIGITS+STALE_FOOTER+NUMVAL_LENIENT": "8b2b5e440ca4e9f507b38110f115d3ba1ea8378e89314584ff7c6f06296a245f",
+      "MERGE_ON_HEADER+PIC9_8V99_WRAP+STALE_FOOTER+NUMVAL_LENIENT": "62b5fafab66a0ee423377b38693e8aad7aedd83a502aabc2e28ec836d78b3b3a",
+      "MERGE_ON_HEADER+PIC9_8V99_WRAP+EDIT_7_DIGITS+NUMVAL_LENIENT": "729634b69e9576af8b006924249d29d23a3dbeab22d1dcbd487611fb4aff8804",
+      "MERGE_ON_HEADER+PIC9_8V99_WRAP+EDIT_7_DIGITS+STALE_FOOTER": "79508d71bcb7dc11349378e10e3a459192c47db5b6845bd629897456d5e0c503",
+      "EDIT_7_DIGITS": "834705d9bd6414872944c93bb9fe2089e109f2c23315675ea38dd3e03c83d001"
+    },
+    "python": "3.11.9",
+    "cobc": "cobc (GnuCOBOL) 3.2.0",
+    "runner": "fuzz/shadow_worker.py (python -I, separate process, timeout)",
+    "oracle": "cobol/invoice.exe in a temporary folder"
+  }
+}

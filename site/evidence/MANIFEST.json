@@ -1,0 +1,101 @@
+{
+  "files": [
+    {
+      "bytes": 94722,
+      "path": "evidence/challenge-results-20261129T014856Z.json",
+      "sha256": "e0cc3131ec733f594589becb7c30be5146d2bd6ba8df43836482dd3bb333ac03"
+    },
+    {
+      "bytes": 49478,
+      "path": "evidence/challenge-results-js-python-20261128T133102Z.json",
+      "sha256": "30be6f594e92709a39548f84ecb2ff63d186b26013ec8ff6ab97cda9f1484d60"
+    },
+    {
+      "bytes": 8421,
+      "path": "evidence/benchmark-discovery-cobol-python-20261129T015440Z.json",
+      "sha256": "4ca4e09f3f9e2d46953a70281a7fcbb9eeed80b8d6f079eae6a9bace2973cf7d"
+    },
+    {
+      "bytes": 6738,
+      "path": "evidence/benchmark-discovery-js-python-20261128T134436Z.json",
+      "sha256": "2f34e73704b9b5f474279c3e4e8f05f7e47e4e758bdbfbba0fa5f1702fe4e886"
+    },
+    {
+      "bytes": 5019,
+      "path": "evidence/declared-fixes-ledger.json",
+      "sha256": "d829503bcda3113acd839c68213776b0ab248d405395f777674ca8ea7e7b5758"
+    },
+    {
+      "bytes": 2939,
+      "path": "pairs/js_pricing/ledger.json",
+      "sha256": "4d08aa7c9a1b3247bcb7b26031b2dff8387d1847a0acb5fe07c22924010a6cbf"
+    },
+    {
+      "bytes": 3635,
+      "path": "evidence/e2e-20261129T015817Z.json",
+      "sha256": "47a1de2d667b341f422719d91e71a611aa68028f2e998b4724aa03063a927a63"
+    },
+    {
+      "bytes": 8471,
+      "path": "evidence/casefiles/case-cx-adversarial-s2026-i0-py_reject-canonical-677f41b3bfa5.json",
+      "sha256": "3d3bb5846c76e7dc6bf8b858611702c19542655cd70130dfdff05ca38ac1255b"
+    },
+    {
+      "bytes": 17040,
+      "path": "evidence/casefiles/case-cx-count_more-s2026-i0-financial-canonical-f0f57fbd81bd.json",
+      "sha256": "5bc97a386fdf69fbbbc1506946b7e3899f5930e1a7a11d54212554d4de62c3b5"
+    },
+    {
+      "bytes": 8441,
+      "path": "evidence/casefiles/case-cx-junk_numeric-s2026-i19-financial-canonical-fa77f1c249f3.json",
+      "sha256": "96a844a09a68324f84adcadb6a6c1d3bd7dd7ac0d179149d170c35b4ebd1f4b7"
+    },
+    {
+      "bytes": 8812,
+      "path": "evidence/casefiles/case-cx-junk_numeric-s2026-i8-cobol_fail-canonical-ab02bcf30920.json",
+      "sha256": "3d8e1992bf0ede1fbe76dd0e3c25949376cc42d71d53bb54b7213e7f7fe0a415"
+    },
+    {
+      "bytes": 8373,
+      "path": "evidence/casefiles/case-cx-leading_space_text-s2026-i0-text-canonical-5f28461283d9.json",
+      "sha256": "082091f0b0461bed6d860b46b28044d6da166682721f72c3f8cc175945aa1318"
+    },
+    {
+      "bytes": 8525,
+      "path": "evidence/casefiles/case-cx-truncated_eof-s2026-i0-cobol_fail-canonical-1bb6c4943780.json",
+      "sha256": "6d0fff3e1b99f88f26790774379361bd04441fe8ad3769355063f72f35573c5f"
+    },
+    {
+      "bytes": 15430,
+      "path": "evidence/casefiles/case-cx-wide_grand_total-s2026-i0-financial-canonical-75e304182aab.json",
+      "sha256": "c399b44d1b0d1b0e98355473f4a779f034b4871a98dcbd66e3758e38cab59633"
+    },
+    {
+      "bytes": 11111,
+      "path": "evidence/casefiles/case-input_basic-canonical-5d067b7b67c4.json",
+      "sha256": "af7fe0de09a74d037dc6259efae94b7ffc5b03123259b4f20002d9dc9b99b9ae"
+    },
+    {
+      "bytes": 13711,
+      "path": "evidence/casefiles/case-manual-d4-line-total-wraps-canonical-14517f67a19f.json",
+      "sha256": "9aebf10815c9338b47a42067466df90726436f7dfd25fef7676c46da097bc99c"
+    },
+    {
+      "bytes": 13802,
+      "path": "evidence/casefiles/case-manual-d5-overflow-stale-footer-M2-ff7266cc1a04.json",
+      "sha256": "e618ffb33c186626c0ad588c25491da027eaab4ec137bffc5ca24282a7626e59"
+    },
+    {
+      "bytes": 11564,
+      "path": "evidence/casefiles/case-manual-d5-overflow-stale-footer-canonical-ff7266cc1a04.json",
+      "sha256": "e68bff8ea68fcf4f2cdb13763702467ea24d88948ffb1dda57501f98cd9d347a"
+    },
+    {
+      "bytes": 10991,
+      "path": "evidence/casefiles/case-mut-M8-s2026-M8-49aadef61c87.json",
+      "sha256": "96315a5ff1a940f434f6f8cb51618425e2e45de58720f72cc3faf785ad6ad073"
+    }
+  ],
+  "how_to_verify": "sha256sum each file and compare; re-run with: python scripts/challenge_all.py (COBOL pair) and python scripts/challenge_all.py --pair js-python",
+  "schema": "revive.evidence-manifest/1"
+}

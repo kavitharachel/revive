@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>REVIVE — Migration Truth Engine (Replay)</title>
+<meta name="description" content="REVIVE verifies legacy-to-Python migrations against the real legacy runtime and proves which differences are approved corrections. This page replays recorded evidence.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<div class="replay-banner" role="note">
+  <span class="pill pill-replay">REPLAY MODE</span>
+  <span>Every result below is <strong>recorded evidence</strong> from local runs against the real GnuCOBOL binary and real Node.js. Nothing on this page executes code. <a href="#run-live">Run it live yourself</a>.</span>
+</div>
+
+<header class="hero">
+  <div class="wrap">
+    <p class="eyebrow">Kiroween 2026 · Resurrection</p>
+    <h1>REVIVE <span class="thin">/ Migration Truth Engine</span></h1>
+    <p class="lede">Everyone can compare a port with the legacy program. REVIVE also proves when the legacy program was <em>wrong</em> — and the port's difference is an approved correction — by replaying the legacy behaviour inside the port and matching the real output byte for byte.</p>
+    <div class="tiles" id="tiles" aria-live="polite"></div>
+    <p class="fineprint" id="tiles-source"></p>
+  </div>
+</header>
+
+<nav class="app-nav" aria-label="Sections">
+  <div class="wrap nav-inner">
+    <a href="#challenge">Blind challenge</a>
+    <a href="#versus">Correction vs regression</a>
+    <a href="#casefiles">Case files</a>
+    <a href="#impact">Business impact</a>
+    <a href="#benchmark">Targeted vs random</a>
+    <a href="#evidence">Evidence</a>
+    <a href="#limits">Limits</a>
+  </div>
+</nav>
+
+<main id="main" class="wrap">
+
+<section id="challenge" aria-labelledby="h-challenge">
+  <h2 id="h-challenge">Blind defect challenge</h2>
+  <p class="section-lede">Each card is a build of the port. Some contain a planted regression, some are releases with approved corrections, some are harmless (equivalent) changes. The engine saw only the build — never the label. Pick a card, then reveal what was really inside.</p>
+  <div class="toolbar" role="group" aria-label="Migration pair">
+    <button class="seg" data-pair="cobol-python" aria-pressed="true">COBOL → Python</button>
+    <button class="seg" data-pair="js-python" aria-pressed="false">JavaScript → Python</button>
+  </div>
+  <p class="run-meta" id="run-meta"></p>
+  <div class="legend" aria-label="Verdict legend">
+    <span class="v v-PORT_DEFECT">✕ Regression</span>
+    <span class="v v-APPROVED_DIVERGENCE">◆ Approved correction</span>
+    <span class="v v-UNRESOLVED">? Held for review</span>
+    <span class="v v-FAITHFUL">✓ No difference found</span>
+  </div>
+  <div class="grid" id="cards"></div>
+  <div class="detail" id="card-detail" tabindex="-1" aria-live="polite"></div>
+</section>
+
+<section id="versus" aria-labelledby="h-versus">
+  <h2 id="h-versus">Same input. One correction, one regression.</h2>
+  <p class="section-lede">Both ports differ from COBOL on the same invoice file. REVIVE re-creates the declared legacy behaviour inside each port (counterfactual replay). Only one of them then reproduces the COBOL report exactly.</p>
+  <div class="versus" id="versus-body"></div>
+</section>
+
+<section id="casefiles" aria-labelledby="h-case">
+  <h2 id="h-case">Forensic case files</h2>
+  <p class="section-lede">Real outputs of the COBOL binary and the Python port for each recorded case, the differing lines, the replay attempts and their hashes.</p>
+  <label class="select-label" for="case-select">Case file</label>
+  <select id="case-select"></select>
+  <div id="case-body"></div>
+</section>
+
+<section id="impact" aria-labelledby="h-impact">
+  <h2 id="h-impact">Business impact of caught regressions</h2>
+  <p class="section-lede">For every regression the engine caught, the largest money difference on its <strong>minimal counterexample</strong>, read from the two real reports. This is what one small input already gets wrong — not an estimate for a whole portfolio.</p>
+  <div class="toolbar" role="group" aria-label="View">
+    <button class="seg" data-impact="chart" aria-pressed="true">Chart</button>
+    <button class="seg" data-impact="table" aria-pressed="false">Table</button>
+  </div>
+  <div id="impact-body"></div>
+</section>
+
+<section id="benchmark" aria-labelledby="h-bench">
+  <h2 id="h-bench">Targeted discovery vs random testing</h2>
+  <p class="section-lede">Held-out seeds, the same case budget for both, only regressions that pass every golden test.</p>
+  <div id="bench-body"></div>
+</section>
+
+<section id="evidence" aria-labelledby="h-evidence">
+  <h2 id="h-evidence">Download the genuine evidence</h2>
+  <p class="section-lede">The exact files this page is built from, with SHA-256. Re-run them yourself with the commands below.</p>
+  <p><a class="btn" href="downloads/revive-evidence-bundle.zip" download>Download evidence bundle (.zip)</a> <a class="btn btn-ghost" href="evidence/MANIFEST.json">Manifest (JSON)</a></p>
+  <div class="table-wrap"><table id="manifest"><caption class="sr-only">Evidence files</caption><thead><tr><th scope="col">File</th><th scope="col">Bytes</th><th scope="col">SHA-256</th></tr></thead><tbody></tbody></table></div>
+</section>
+
+<section id="run-live" aria-labelledby="h-live">
+  <h2 id="h-live">Run it live</h2>
+  <p>This page cannot run COBOL. To execute the real verification locally (Python 3.11+, GnuCOBOL 3.x, Node.js):</p>
+  <pre class="code">git clone &lt;repository&gt; revive &amp;&amp; cd revive
+python server.py            # http://127.0.0.1:7878 — LIVE mode, plays sealed cards
+python scripts/challenge_all.py                    # COBOL pair, all 27 cards
+python scripts/challenge_all.py --pair js-python   # JavaScript pair, all 16 cards
+python -m pytest -q</pre>
+</section>
+
+<section id="limits" aria-labelledby="h-limits">
+  <h2 id="h-limits">Limits (read these)</h2>
+  <ul class="limits">
+    <li>Finite testing: “no difference found” means on the inputs tested, not proof of correctness.</li>
+    <li>Two registered pairs only (COBOL → Python, JavaScript → Python). Both legacy programs were written for this project.</li>
+    <li>No EBCDIC, packed decimal (COMP-3) or copybook data yet.</li>
+    <li>Known blind spots, shown above as they happened: a regression whose effect equals a declared correction is approved (M21, JM12 missed); a change on the exact line a replay patches cannot be replayed (M19, JM3 held).</li>
+    <li>This page is a replay of recorded runs; it never simulates execution.</li>
+  </ul>
+</section>
+</main>
+
+<footer class="foot"><div class="wrap" id="foot"></div></footer>
+
+<script src="data/revive-data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

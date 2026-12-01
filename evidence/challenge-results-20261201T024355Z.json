@@ -1,0 +1,228 @@
+{
+  "tool": "scripts/challenge_all.py",
+  "observed": true,
+  "mode": "LIVE LOCAL EXECUTION",
+  "pair": "cobol-python",
+  "source_language": "COBOL",
+  "target_language": "Python",
+  "utc": "2026-12-01T02:43:55Z",
+  "seed": 2026,
+  "plan": {
+    "n_random": 30,
+    "n_boundary": 26,
+    "n_ties": 24,
+    "n_sweep": 72,
+    "n_struct": 40
+  },
+  "time_limit_seconds_per_card": 120.0,
+  "run_dir": "evidence/challenge-runs/20261201T024329Z",
+  "fingerprint_sha256": "501bfa52130f5bcb3346524f253834ce67ac2ea7a1b01df124f4a6788b076eba",
+  "complete": true,
+  "cards_expected": 2,
+  "cards_recorded": 2,
+  "environment": {
+    "legacy_runtime": "cobc (GnuCOBOL) 3.2.0",
+    "python": "3.11.9"
+  },
+  "hashes": {
+    "cobol/invoice.cob": "c8287b7e539f71c620ae9fb63372621e889b9087ce5e7b7be41ddb9eb6250183",
+    "python/invoice.py": "8d8dc3322861697b025ca68b5f1b8b913f8084b6b781a43f490a82bc4abf39a3"
+  },
+  "equivalent_mutants_declared": [
+    "M16",
+    "M18"
+  ],
+  "cards": [
+    {
+      "port": "M8",
+      "kind": "regression",
+      "equivalent": false,
+      "title": "M8: Overflow guard > changed to >=",
+      "expected": "PORT_DEFECT",
+      "verdict": "PORT_DEFECT",
+      "outcome": "CORRECT (regression caught)",
+      "golden": {
+        "basic": true,
+        "edge": true,
+        "invalid": true,
+        "rounding": true
+      },
+      "golden_all_pass": true,
+      "cases_run": 5,
+      "by_strategy": {
+        "golden": 4,
+        "random": 1
+      },
+      "cobol_runs": 24,
+      "discrepancies_found": 1,
+      "stop_reason": "found a discrepancy that no declared correction covers",
+      "first_found_by": "random",
+      "first_found_at_case": 5,
+      "shrink": {
+        "from_records": 6,
+        "to_records": 2,
+        "oracle_runs": 19
+      },
+      "cases": [
+        {
+          "strategy": "random",
+          "found_at_case": 5,
+          "verdict": "PORT_DEFECT",
+          "verdict_reason": "The outputs differ and no approved COBOL behaviour reproduces the COBOL report. Rules present in the input do not explain it.",
+          "ledger_rules_input": [],
+          "shrink": {
+            "from_records": 6,
+            "to_records": 2,
+            "oracle_runs": 19
+          },
+          "money": [
+            {
+              "cobol_line": 17,
+              "port_line": 13,
+              "field": "grand_total",
+              "cobol": " 999999.99",
+              "port": "      0.00",
+              "delta_port_minus_cobol": "-999999.99"
+            },
+            {
+              "cobol_line": 17,
+              "port_line": 13,
+              "field": "invoice_count",
+              "cobol": "   1",
+              "port": "   0",
+              "delta_port_minus_cobol": "-1"
+            }
+          ],
+          "minimal_records": [
+            "H204072CUSTOMER                      0100000000                                 ",
+            "IITEM                000333333333                                               "
+          ]
+        }
+      ],
+      "seconds": 3.7,
+      "free_mb_after": 966,
+      "finished_utc": "2026-12-01T02:43:33Z"
+    },
+    {
+      "port": "M12",
+      "kind": "regression",
+      "equivalent": false,
+      "title": "M12: Non-item record accepted as an item",
+      "expected": "PORT_DEFECT",
+      "verdict": "PORT_DEFECT",
+      "outcome": "CORRECT (regression caught)",
+      "golden": {
+        "basic": true,
+        "edge": true,
+        "invalid": true,
+        "rounding": true
+      },
+      "golden_all_pass": true,
+      "cases_run": 162,
+      "by_strategy": {
+        "golden": 4,
+        "random": 30,
+        "boundary": 26,
+        "tie": 23,
+        "field": 65,
+        "structure": 14
+      },
+      "cobol_runs": 209,
+      "discrepancies_found": 84,
+      "stop_reason": "found a discrepancy that no declared correction covers",
+      "first_found_by": "structure",
+      "first_found_at_case": 162,
+      "shrink": {
+        "from_records": 4,
+        "to_records": 4,
+        "oracle_runs": 21
+      },
+      "cases": [
+        {
+          "strategy": "structure",
+          "found_at_case": 162,
+          "verdict": "PORT_DEFECT",
+          "verdict_reason": "The outputs differ and no approved COBOL behaviour reproduces the COBOL report. Rules present in the input do not explain it.",
+          "ledger_rules_input": [
+            "D1"
+          ],
+          "shrink": {
+            "from_records": 4,
+            "to_records": 4,
+            "oracle_runs": 21
+          },
+          "money": [],
+          "minimal_records": [
+            "H079479CUSTOMER                      0300000000                                 ",
+            "IITEM                000100000001                                               ",
+            "                                                                                ",
+            "IITEM                000100000001                                               "
+          ]
+        },
+        {
+          "strategy": "random",
+          "found_at_case": 7,
+          "verdict": "APPROVED_DIVERGENCE",
+          "verdict_reason": "Proven by counterfactual replay: re-creating only D5 inside the port reproduces the COBOL report byte for byte.",
+          "ledger_rules_input": [
+            "D5"
+          ],
+          "shrink": {
+            "from_records": 8,
+            "to_records": 2,
+            "oracle_runs": 13
+          },
+          "money": [],
+          "minimal_records": [
+            "H295125CUSTOMER                      0100000000                                 ",
+            "IITEM                000250000000                                               "
+          ]
+        },
+        {
+          "strategy": "boundary",
+          "found_at_case": 49,
+          "verdict": "APPROVED_DIVERGENCE",
+          "verdict_reason": "Proven by counterfactual replay: re-creating only D5 inside the port reproduces the COBOL report byte for byte.",
+          "ledger_rules_input": [
+            "D4b",
+            "D5"
+          ],
+          "shrink": {
+            "from_records": 2,
+            "to_records": 2,
+            "oracle_runs": 13
+          },
+          "money": [],
+          "minimal_records": [
+            "H000001CUSTOMER                      0100010001                                 ",
+            "IITEM                001060000000                                               "
+          ]
+        }
+      ],
+      "seconds": 21.4,
+      "free_mb_after": 968,
+      "finished_utc": "2026-12-01T02:43:55Z"
+    }
+  ],
+  "tally": {
+    "CORRECT": 2
+  },
+  "groups": {
+    "regressions_caught": [
+      "M8",
+      "M12"
+    ],
+    "regressions_missed": [],
+    "equivalent_mutants": {},
+    "unresolved_held_for_review": [],
+    "approved_recognised": [],
+    "false_alarms": [],
+    "not_triggered": [],
+    "golden_tests_would_ship": [
+      "M8",
+      "M12"
+    ]
+  },
+  "aggregation_seconds_this_invocation": 25.9,
+  "reproduce": "python scripts\\challenge_all.py"
+}

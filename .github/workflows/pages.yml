@@ -1,0 +1,40 @@
+# Publishes the static REPLAY site (site/) to GitHub Pages.
+# Free for public repositories. Runs only after the owner pushes to main and enables
+# Pages with source "GitHub Actions". It checks the site matches the committed evidence,
+# then uploads site/ unchanged. It never runs the COBOL or JavaScript programs.
+name: Pages (replay site)
+
+on:
+  push:
+    branches: [main]
+    paths: ['site/**', 'evidence/**', 'scripts/build_site.py', '.github/workflows/pages.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Site matches committed evidence
+        run: python scripts/build_site.py --check
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+      - id: deployment
+        uses: actions/deploy-pages@v4

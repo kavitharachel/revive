@@ -9,7 +9,12 @@
 
 Priority = competitive impact ÷ implementation risk. Credit estimates are not given (no basis).
 
-## Path A — minimal, high impact (do in this order; stop where time runs out)
+## Path A — minimal, high impact (stop where time runs out)
+
+> **Execution order changed 2026-12-01 (owner request):** A2 (Copilot MCP) runs first as **K1**, then
+> A0 hooks (K2), A1 (K3), A3 (K4), A4 (K5), A5 (K6), A6 (K7), A8 (K8). Exact prompts:
+> `docs/KIRO-EXECUTION-PROMPT.md`. A7 (static replay site) was built by Claude Code on 2026-12-01
+> at the owner's request (`scripts/build_site.py`, `site/`) and is **not** Kiro work.
 
 - [ ] **A0 Kiro environment and hooks** (R2, R3.3, R10) — *impact: Stage 1 / Kiro criterion; risk: low*
   - Session rooted at `revive`; read-only check prompt (KIRO-HOOK-PLAN step 3).

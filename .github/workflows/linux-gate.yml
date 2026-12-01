@@ -1,0 +1,30 @@
+# Linux verification on a free GitHub-hosted runner (public repositories only).
+# Builds deploy/Dockerfile: Debian trixie, GnuCOBOL 3.2, Node.js; the build compiles the
+# unchanged invoice.cob and runs scripts/linux_gate.py, so it fails if Linux does not reproduce
+# the goldens, the case-file verdicts and the smoke cards. Then runs the test suite in the image.
+# Nothing is pushed or deployed.
+name: Linux gate
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  gate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build image (runs the Linux gate inside the build)
+        run: docker build -f deploy/Dockerfile -t revive-gate .
+      - name: Smoke the hosted server
+        run: |
+          docker run -d --name revive -p 8080:8080 revive-gate
+          for i in $(seq 1 30); do curl -fsS http://127.0.0.1:8080/health && break; sleep 1; done
+          curl -fsS http://127.0.0.1:8080/api/pairs | head -c 400
+          docker rm -f revive
