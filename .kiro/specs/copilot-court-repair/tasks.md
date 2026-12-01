@@ -1,5 +1,9 @@
 # Tasks — Migration Copilot, Migration Court, Autonomous Repair & Independent Reverification
 
+> **2026-12-01: superseded as the task list by `../migration-court/tasks.md`** (Path A / Path B).
+> This spec's requirements and design (R2–R4, algorithms) remain normative and are referenced
+> there as CCR.
+
 > **Provenance.** Task list drafted 2026-11-29 by **Claude Code**. **Implementer: Kiro's native
 > agent** (Kiro Crew, KAS backend). **Reviewer: Claude Code** (design.md §8). Nothing below is done.
 > Tick a box only when Kiro's commit exists AND `docs/reviews/<task>.md` says PASS.
