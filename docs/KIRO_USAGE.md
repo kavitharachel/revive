@@ -112,3 +112,10 @@ Done by Claude Code with the owner's approval; this is configuration, not develo
 README rewrite and the readiness/competitor documents were written by **Claude Code** at the
 owner's request while Kiro credits were pending. They are not Kiro usage. The next Kiro task is K1
 (`docs/KIRO-EXECUTION-PROMPT.md`).
+
+## 2026-12-01 — public release (Claude Code, not Kiro)
+
+Repository made public (`https://github.com/kavitharachel/revive`) and GitHub Pages enabled
+(`https://kavitharachel.github.io/revive/`) by **Claude Code** with the owner's approval. CI fixes
+to `scripts/build_site.py` (zip portability, CI user name) are Claude Code work. No Kiro agent work
+took place. Record: `docs/RELEASE-2026-12-01.md`.
