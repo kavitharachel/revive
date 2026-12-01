@@ -39,7 +39,7 @@ SBFL, counterexample; Copilot tools ⟂ sealed card identity before reveal.
 |---|---|---|
 | `revive_mcp/__init__.py`, `revive_mcp/server.py` | stdlib MCP stdio server (JSON-RPC 2.0, protocol `2025-06-18` or the version KAS offers in `initialize`) | R1, R9.2 |
 | `revive_mcp/tools.py` | tool implementations; argument allowlists; `untrusted_data` wrapping | R1.2–1.4 |
-| `.kiro/settings/mcp.json` | `{"mcpServers":{"revive":{"command":"python","args":["-I","-m","revive_mcp.server"],"cwd":"."}}}` (KAS may mark workspace MCP "untrustedAsk": owner confirms once) | R1.1 |
+| `.kiro/settings/mcp.json` | `{"mcpServers":{"revive":{"command":"python","args":["-E","-s","-m","revive_mcp.server"],"cwd":"."}}}` (KAS may mark workspace MCP "untrustedAsk": owner confirms once) | R1.1 |
 | `.kiro/steering/copilot.md` | Copilot rules (R1.5) | R1.5 |
 | `scripts/guard_scope.py` | PreToolUse guard; reads hook payload (stdin JSON — format captured in task A0) | R2 |
 | `.kiro/hooks/revive-guard.json`, `.kiro/hooks/revive-verify.json` | KAS v1 hook files, **created by Kiro's `createHook` tool** | R2, R3.3 |

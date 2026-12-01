@@ -7,6 +7,23 @@ Every number below comes from a named evidence file. Fields in **[brackets]** mu
 real results only; delete a sentence rather than guess. Deadline: **4 Dec 2026, 2:00 pm PT**
 (5 Dec 03:30 IST). Category: **Resurrection**.
 
+## Copy-paste fields (verified 2026-12-01)
+
+| Devpost field | Value |
+|---|---|
+| Project name | REVIVE — Migration Truth Engine |
+| Elevator pitch / tagline | REVIVE runs the real legacy program beside its migrated port, finds the transactions where they disagree, and proves which differences are approved corrections and which are regressions. |
+| Category | Resurrection |
+| Built with | python, gnucobol, cobol, node.js, javascript, docker, github-actions, github-pages, kiro |
+| Try it out — app | https://kavitharachel.github.io/revive/ (replay of recorded runs, labelled REPLAY MODE) |
+| Try it out — code | https://github.com/kavitharachel/revive (MIT licence; `.kiro/` at the root) |
+| Live backend | not deployed — add the Render URL only after `docs/DEPLOY-RENDER-FREE.md` §4 passes |
+| Video demo link | **owner: YouTube URL after upload (public, < 3 min)** |
+| Thumbnail | `docs/screenshots/public-site-1920-viewport.png` |
+| Image gallery | `docs/screenshots/app-casefile-d5-canonical-approved.jpg`, `app-casefile-d5-M2-regression.jpg`, `rehearsal-1-cobol-card15-M8.jpg`, `rehearsal-3-js-card12-JM4.jpg`, `public-site-mobile-390.png` |
+| Kiro write-up | section "How we used Kiro" below — only verified facts; extend after S1/S2 pass review |
+| Team / eligibility | owner (resident of India; India is not on the excluded list) |
+
 ## Links
 
 | Field | Value |

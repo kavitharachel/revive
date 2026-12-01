@@ -133,3 +133,10 @@ code was changed. K1/K2 (and the GUI fixes, K7) are reserved for Kiro's native a
 `scripts/demo_session.py` + `tests/test_demo_session.py` (seeded demo launcher; `server.py` unchanged),
 the demo rehearsal evidence, and the updated K1/K7a prompts, storyboard and Devpost draft are
 **Claude Code** work. K1, K2 and K7 remain reserved for Kiro's native agent.
+
+## 2026-12-01 — execution readiness (Claude Code, not Kiro)
+
+`tests/acceptance/` (S1–S5 acceptance tests; defects encoded as strict xfail, features skipped until
+built), `docs/KIRO-MASTER-PROMPT.md`, the demo rehearsal (screenshots + timings) and the Devpost
+fields are **Claude Code** work. Fixed the MCP launch args in the spec/prompt (`-I` cannot import
+the package). No reserved Kiro feature was implemented.

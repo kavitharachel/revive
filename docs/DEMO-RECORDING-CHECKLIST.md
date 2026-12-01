@@ -39,3 +39,16 @@ Rule: record only what runs on screen at that moment. Read numbers off the scree
 - [ ] Watch at 1× on a phone: text legible, no personal data on screen (home path, e-mail, other tabs).
 - [ ] Length < 3:00. Upload public on YouTube; paste URL into `docs/DEVPOST-SUBMISSION-DRAFT.md`.
 - [ ] Keep the run outputs (`evidence/…`) from the recording session; commit them as new files.
+
+## Rehearsal 2026-12-01 (Claude Code, real app via `scripts/demo_session.py`, Chrome 1600 px)
+
+| Storyboard shot | Action | Measured | Result on screen |
+|---|---|---|---|
+| 10–40 s | COBOL card 15 | 2.8 s to verdict | PORT DEFECT; grand total 999999.99 vs 0.00; reveal M8 — CORRECT |
+| 40–70 s | Case file D5, canonical then M2 | 0.6 s each | APPROVED DIVERGENCE (99.00 = 99.00); PORT DEFECT (99.00 vs 88.00, Δ −11.00) |
+| 70–90 s | COBOL card 02 | **20.9 s** to verdict | approved release (FIX-PIC9_8V99_WRAP per rehearsal evidence) — **cut the wait, caption "sped up"** |
+| 90–108 s | JS card 12 | 1.4 s | PORT DEFECT; 5.98 vs 5.99; reveal JM4 — CORRECT |
+
+Live waiting in total ≈ 26 s, so the 172 s cut fits. Screenshots: `docs/screenshots/rehearsal-*.jpg`.
+Known on-screen defect to avoid until S1: JS *approved* card reveal shows "undefined" (card 12 is a
+regression, so the storyboard does not hit it).
