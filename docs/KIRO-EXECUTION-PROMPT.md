@@ -72,8 +72,8 @@ Create:
     returns its run_id
   * get_case(run_id, case_no) -> the case's verdict, verdict_reason, money deltas, minimal
     records
-  Argument allowlists: pair in the registered set; card_id ^[A-Z0-9-]{1,24}$ and present in the
-  deck; seed integer 0..2147483647; run_id must be in the evidence index. Reject anything else
+  Argument allowlists: pair in the registered set; card_id ^(card-)?[0-9]{2}$ (normalise "15" to
+  "card-15") and present in the deck; seed integer 0..2147483647; run_id must be in the evidence index. Reject anything else
   with a JSON-RPC error. No tool accepts a path, code, a patch or a shell command.
   Every result: {"run_id", "evidence_path" (repo-relative), "code_fingerprint", "generated_at",
   "summary": {numbers and enums only}, "untrusted_data": {raw records, report lines, titles}}.
