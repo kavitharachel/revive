@@ -1,0 +1,76 @@
+# Free-tier sizing probe (manual only). Builds the real deploy/Dockerfile image on a free
+# GitHub-hosted runner, starts it with the Render free-plan size (0.1 CPU, 512 MB) and plays every
+# sealed card of both pairs through the hosted API (scripts/constrained_probe.py). It measures
+# card times, peak container memory and verdict agreement with the recorded evidence.
+# This SIMULATES the CPU/RAM caps on GitHub hardware; it is not a Render measurement.
+# Nothing is deployed and no paid service is used.
+name: Constrained probe (free-tier sizing)
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    strategy:
+      fail-fast: false
+      matrix:
+        pair: [cobol-python, js-python]
+    env:
+      PROBE_CPUS: "0.1"
+      PROBE_MEMORY: "512m"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Build image (runs the Linux gate inside the build)
+        run: docker build -f deploy/Dockerfile -t revive-probe .
+      - name: Start container at 0.1 CPU / 512 MB and time to first healthy response
+        run: |
+          t0=$(date +%s.%N)
+          docker run -d --name revive --cpus="$PROBE_CPUS" --memory="$PROBE_MEMORY" --memory-swap="$PROBE_MEMORY" \
+            -p 8080:8080 -e PORT=8080 revive-probe \
+            sh -c 'python3 server.py 8080 --host 0.0.0.0 --hosted --trust-proxy'
+          for i in $(seq 1 120); do curl -fsS http://127.0.0.1:8080/health >/dev/null 2>&1 && break; sleep 0.5; done
+          t1=$(date +%s.%N)
+          echo "COLD=$(python3 -c "print(round($t1-$t0,2))")" >> "$GITHUB_ENV"
+          curl -fsS http://127.0.0.1:8080/health
+      - name: Sample container memory every 2 s
+        run: |
+          nohup sh -c 'while true; do docker stats --no-stream --format "{{.MemUsage}}" revive >> mem.log 2>/dev/null; sleep 2; done' >/dev/null 2>&1 &
+      - name: Play every sealed card through the hosted API
+        run: python scripts/constrained_probe.py --base http://127.0.0.1:8080 --pair ${{ matrix.pair }} --cold-start-seconds "$COLD" --out probe-${{ matrix.pair }}.json
+      - name: Peak memory and container state
+        if: always()
+        run: |
+          python3 - <<'PY'
+          import json, re
+          vals = []
+          for line in open('mem.log'):
+              m = re.match(r'\s*([\d.]+)\s*(KiB|MiB|GiB|kB|MB|GB)', line)
+              if m:
+                  v, u = float(m.group(1)), m.group(2)
+                  vals.append(v / 1024 if u in ('KiB', 'kB') else v * 1024 if u in ('GiB', 'GB') else v)
+          peak = round(max(vals), 1) if vals else None
+          p = 'probe-${{ matrix.pair }}.json'
+          try:
+              d = json.load(open(p))
+          except Exception:
+              d = {}
+          d['peak_container_memory_mib'] = peak
+          d['memory_samples'] = len(vals)
+          json.dump(d, open(p, 'w'), indent=2)
+          print('peak MiB', peak, 'samples', len(vals))
+          PY
+          docker inspect revive --format 'OOMKilled={{.State.OOMKilled}} Running={{.State.Running}} Restarts={{.RestartCount}}'
+          docker logs revive 2>&1 | tail -20
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: probe-${{ matrix.pair }}
+          path: probe-${{ matrix.pair }}.json

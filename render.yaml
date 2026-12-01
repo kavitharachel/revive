@@ -1,0 +1,19 @@
+# Render Blueprint — PREPARED, NOT DEPLOYED (Claude Code, 2026-12-01). See docs/DEPLOY-RENDER-FREE.md.
+# Free plan only. Nothing happens until the owner creates a Render workspace and a Blueprint from
+# this repository. Do NOT add a payment method: without one, Render suspends free services that
+# exceed free limits instead of billing (render.com/docs/free).
+services:
+  - type: web
+    name: revive-live
+    runtime: docker
+    plan: free
+    region: singapore            # cannot be changed after creation
+    dockerfilePath: ./deploy/Dockerfile
+    dockerContext: .
+    healthCheckPath: /health
+    autoDeployTrigger: off       # deploy only by hand from the dashboard
+    envVars:
+      # Exact public origin of this service, e.g. https://revive-live.onrender.com (set after the
+      # first deploy shows the URL). The Dockerfile CMD passes it to --allowed-origin.
+      - key: REVIVE_ALLOWED_ORIGIN
+        sync: false
