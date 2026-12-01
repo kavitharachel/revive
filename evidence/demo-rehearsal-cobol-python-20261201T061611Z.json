@@ -1,0 +1,456 @@
+{
+  "tool": "scripts/demo_session.py --rehearse",
+  "observed": true,
+  "utc": "20261201T061611Z",
+  "deck_seed": 1202,
+  "discovery_seed": 2026,
+  "pair": "cobol-python",
+  "cards": [
+    "15",
+    "02",
+    "13",
+    "04"
+  ],
+  "two_fresh_server_processes": true,
+  "identical_outcomes": true,
+  "round_1": [
+    {
+      "card": "card-15",
+      "verdict": "PORT_DEFECT",
+      "port": "M8",
+      "outcome": "CORRECT (regression caught)",
+      "minimal_records": [
+        [
+          "H204072CUSTOMER                      0100000000                                 ",
+          "IITEM                000333333333                                               "
+        ]
+      ],
+      "money": [
+        [
+          {
+            "cobol_line": 17,
+            "port_line": 13,
+            "field": "grand_total",
+            "cobol": " 999999.99",
+            "port": "      0.00",
+            "delta_port_minus_cobol": "-999999.99"
+          },
+          {
+            "cobol_line": 17,
+            "port_line": 13,
+            "field": "invoice_count",
+            "cobol": "   1",
+            "port": "   0",
+            "delta_port_minus_cobol": "-1"
+          }
+        ]
+      ],
+      "seconds": 1.9
+    },
+    {
+      "card": "card-02",
+      "verdict": "APPROVED_DIVERGENCE",
+      "port": "FIX-PIC9_8V99_WRAP",
+      "outcome": "CORRECT (approved correction recognised)",
+      "minimal_records": [
+        [
+          "H999999CUSTOMER                      9900000000                                 ",
+          "H737391CUSTOMER                       +00000000                                 "
+        ],
+        [
+          "H000001CUSTOMER                      0100010001                                 ",
+          "IITEM                012580000000                                               "
+        ],
+        [
+          "H000001CUSTOMER                      0300010001                                 ",
+          "IITEM                999990000000                                               ",
+          "IITEM                000250000000                                               ",
+          "IITEM                000100000001                                               "
+        ]
+      ],
+      "money": [
+        [],
+        [
+          {
+            "cobol_line": 17,
+            "port_line": 18,
+            "field": "invoice_count",
+            "cobol": "   1",
+            "port": "   0",
+            "delta_port_minus_cobol": "-1"
+          }
+        ],
+        [
+          {
+            "cobol_line": 14,
+            "port_line": 15,
+            "field": "discount_amount",
+            "cobol": "     10.00",
+            "port": "      0.00",
+            "delta_port_minus_cobol": "-10.00"
+          },
+          {
+            "cobol_line": 15,
+            "port_line": 16,
+            "field": "after_discount",
+            "cobol": "  99990.01",
+            "port": "      0.00",
+            "delta_port_minus_cobol": "-99990.01"
+          },
+          {
+            "cobol_line": 16,
+            "port_line": 17,
+            "field": "tax_amount",
+            "cobol": "     10.00",
+            "port": "      0.00",
+            "delta_port_minus_cobol": "-10.00"
+          },
+          {
+            "cobol_line": 17,
+            "port_line": 18,
+            "field": "total",
+            "cobol": " 100000.01",
+            "port": "      0.00",
+            "delta_port_minus_cobol": "-100000.01"
+          },
+          {
+            "cobol_line": 19,
+            "port_line": 20,
+            "field": "grand_total",
+            "cobol": " 100000.01",
+            "port": "      0.00",
+            "delta_port_minus_cobol": "-100000.01"
+          },
+          {
+            "cobol_line": 19,
+            "port_line": 20,
+            "field": "invoice_count",
+            "cobol": "   1",
+            "port": "   0",
+            "delta_port_minus_cobol": "-1"
+          }
+        ]
+      ],
+      "seconds": 9.9
+    },
+    {
+      "card": "card-13",
+      "verdict": "APPROVED_DIVERGENCE",
+      "port": "M21",
+      "outcome": "MISSED (regression mistaken for an approved correction)",
+      "minimal_records": [
+        [
+          "H999999CUSTOMER                      9900000000                                 ",
+          "H737391CUSTOMER                       +00000000                                 "
+        ],
+        [
+          "H295125CUSTOMER                      0100000000                                 ",
+          "IITEM                000250000000                                               "
+        ],
+        [
+          "H000001CUSTOMER                      0100010001                                 ",
+          "IITEM                001060000000                                               "
+        ]
+      ],
+      "money": [
+        [],
+        [],
+        []
+      ],
+      "seconds": 11.3
+    },
+    {
+      "card": "card-04",
+      "verdict": "UNRESOLVED",
+      "port": "M19",
+      "outcome": "HELD FOR HUMAN REVIEW (not proven either way)",
+      "minimal_records": [
+        [
+          "H295125CUSTOMER                      0100000000                                 ",
+          "IITEM                000250000000                                               "
+        ],
+        [
+          "H000001CUSTOMER                      0100010001                                 ",
+          "IITEM                001060000000                                               "
+        ],
+        [
+          "H000001BOUNDARY GRAND                0100000000                                 ",
+          "IITEM 1              000199999999                                               ",
+          "H000002BOUNDARY GRAND                0100000000                                 ",
+          "IITEM 1              000199999999                                               ",
+          "H000003BOUNDARY GRAND                0100000000                                 ",
+          "IITEM 1              000199999999                                               ",
+          "H000004BOUNDARY GRAND                0100000000                                 ",
+          "IITEM 1              000199999999                                               ",
+          "H000005BOUNDARY GRAND                0100000000                                 ",
+          "IITEM 1              000199999999                                               ",
+          "H000006BOUNDARY GRAND                0100000000                                 ",
+          "IITEM 1              000199999999                                               ",
+          "H000007BOUNDARY GRAND                0100000000                                 ",
+          "IITEM 1              000199999999                                               ",
+          "H000008BOUNDARY GRAND                0100000000                                 ",
+          "IITEM 1              000199999999                                               ",
+          "H000009BOUNDARY GRAND                0100000000                                 ",
+          "IITEM 1              000199999999                                               ",
+          "H000010BOUNDARY GRAND                0100000000                                 ",
+          "IITEM 1              000199999999                                               ",
+          "H000011BOUNDARY GRAND                0100000000                                 ",
+          "IITEM 1              000100000010                                               "
+        ]
+      ],
+      "money": [
+        [
+          {
+            "cobol_line": 18,
+            "port_line": 13,
+            "field": "invoice_count",
+            "cobol": "   0",
+            "port": "   1",
+            "delta_port_minus_cobol": "1"
+          }
+        ],
+        [
+          {
+            "cobol_line": 18,
+            "port_line": 13,
+            "field": "invoice_count",
+            "cobol": "   0",
+            "port": "   1",
+            "delta_port_minus_cobol": "1"
+          }
+        ],
+        [
+          {
+            "cobol_line": 127,
+            "port_line": 127,
+            "field": "grand_total",
+            "cobol": "      0.00",
+            "port": "10000000.00",
+            "delta_port_minus_cobol": "10000000.00"
+          }
+        ]
+      ],
+      "seconds": 15.4
+    }
+  ],
+  "round_2": [
+    {
+      "card": "card-15",
+      "verdict": "PORT_DEFECT",
+      "port": "M8",
+      "outcome": "CORRECT (regression caught)",
+      "minimal_records": [
+        [
+          "H204072CUSTOMER                      0100000000                                 ",
+          "IITEM                000333333333                                               "
+        ]
+      ],
+      "money": [
+        [
+          {
+            "cobol_line": 17,
+            "port_line": 13,
+            "field": "grand_total",
+            "cobol": " 999999.99",
+            "port": "      0.00",
+            "delta_port_minus_cobol": "-999999.99"
+          },
+          {
+            "cobol_line": 17,
+            "port_line": 13,
+            "field": "invoice_count",
+            "cobol": "   1",
+            "port": "   0",
+            "delta_port_minus_cobol": "-1"
+          }
+        ]
+      ],
+      "seconds": 1.6
+    },
+    {
+      "card": "card-02",
+      "verdict": "APPROVED_DIVERGENCE",
+      "port": "FIX-PIC9_8V99_WRAP",
+      "outcome": "CORRECT (approved correction recognised)",
+      "minimal_records": [
+        [
+          "H999999CUSTOMER                      9900000000                                 ",
+          "H737391CUSTOMER                       +00000000                                 "
+        ],
+        [
+          "H000001CUSTOMER                      0100010001                                 ",
+          "IITEM                012580000000                                               "
+        ],
+        [
+          "H000001CUSTOMER                      0300010001                                 ",
+          "IITEM                999990000000                                               ",
+          "IITEM                000250000000                                               ",
+          "IITEM                000100000001                                               "
+        ]
+      ],
+      "money": [
+        [],
+        [
+          {
+            "cobol_line": 17,
+            "port_line": 18,
+            "field": "invoice_count",
+            "cobol": "   1",
+            "port": "   0",
+            "delta_port_minus_cobol": "-1"
+          }
+        ],
+        [
+          {
+            "cobol_line": 14,
+            "port_line": 15,
+            "field": "discount_amount",
+            "cobol": "     10.00",
+            "port": "      0.00",
+            "delta_port_minus_cobol": "-10.00"
+          },
+          {
+            "cobol_line": 15,
+            "port_line": 16,
+            "field": "after_discount",
+            "cobol": "  99990.01",
+            "port": "      0.00",
+            "delta_port_minus_cobol": "-99990.01"
+          },
+          {
+            "cobol_line": 16,
+            "port_line": 17,
+            "field": "tax_amount",
+            "cobol": "     10.00",
+            "port": "      0.00",
+            "delta_port_minus_cobol": "-10.00"
+          },
+          {
+            "cobol_line": 17,
+            "port_line": 18,
+            "field": "total",
+            "cobol": " 100000.01",
+            "port": "      0.00",
+            "delta_port_minus_cobol": "-100000.01"
+          },
+          {
+            "cobol_line": 19,
+            "port_line": 20,
+            "field": "grand_total",
+            "cobol": " 100000.01",
+            "port": "      0.00",
+            "delta_port_minus_cobol": "-100000.01"
+          },
+          {
+            "cobol_line": 19,
+            "port_line": 20,
+            "field": "invoice_count",
+            "cobol": "   1",
+            "port": "   0",
+            "delta_port_minus_cobol": "-1"
+          }
+        ]
+      ],
+      "seconds": 11.9
+    },
+    {
+      "card": "card-13",
+      "verdict": "APPROVED_DIVERGENCE",
+      "port": "M21",
+      "outcome": "MISSED (regression mistaken for an approved correction)",
+      "minimal_records": [
+        [
+          "H999999CUSTOMER                      9900000000                                 ",
+          "H737391CUSTOMER                       +00000000                                 "
+        ],
+        [
+          "H295125CUSTOMER                      0100000000                                 ",
+          "IITEM                000250000000                                               "
+        ],
+        [
+          "H000001CUSTOMER                      0100010001                                 ",
+          "IITEM                001060000000                                               "
+        ]
+      ],
+      "money": [
+        [],
+        [],
+        []
+      ],
+      "seconds": 11.2
+    },
+    {
+      "card": "card-04",
+      "verdict": "UNRESOLVED",
+      "port": "M19",
+      "outcome": "HELD FOR HUMAN REVIEW (not proven either way)",
+      "minimal_records": [
+        [
+          "H295125CUSTOMER                      0100000000                                 ",
+          "IITEM                000250000000                                               "
+        ],
+        [
+          "H000001CUSTOMER                      0100010001                                 ",
+          "IITEM                001060000000                                               "
+        ],
+        [
+          "H000001BOUNDARY GRAND                0100000000                                 ",
+          "IITEM 1              000199999999                                               ",
+          "H000002BOUNDARY GRAND                0100000000                                 ",
+          "IITEM 1              000199999999                                               ",
+          "H000003BOUNDARY GRAND                0100000000                                 ",
+          "IITEM 1              000199999999                                               ",
+          "H000004BOUNDARY GRAND                0100000000                                 ",
+          "IITEM 1              000199999999                                               ",
+          "H000005BOUNDARY GRAND                0100000000                                 ",
+          "IITEM 1              000199999999                                               ",
+          "H000006BOUNDARY GRAND                0100000000                                 ",
+          "IITEM 1              000199999999                                               ",
+          "H000007BOUNDARY GRAND                0100000000                                 ",
+          "IITEM 1              000199999999                                               ",
+          "H000008BOUNDARY GRAND                0100000000                                 ",
+          "IITEM 1              000199999999                                               ",
+          "H000009BOUNDARY GRAND                0100000000                                 ",
+          "IITEM 1              000199999999                                               ",
+          "H000010BOUNDARY GRAND                0100000000                                 ",
+          "IITEM 1              000199999999                                               ",
+          "H000011BOUNDARY GRAND                0100000000                                 ",
+          "IITEM 1              000100000010                                               "
+        ]
+      ],
+      "money": [
+        [
+          {
+            "cobol_line": 18,
+            "port_line": 13,
+            "field": "invoice_count",
+            "cobol": "   0",
+            "port": "   1",
+            "delta_port_minus_cobol": "1"
+          }
+        ],
+        [
+          {
+            "cobol_line": 18,
+            "port_line": 13,
+            "field": "invoice_count",
+            "cobol": "   0",
+            "port": "   1",
+            "delta_port_minus_cobol": "1"
+          }
+        ],
+        [
+          {
+            "cobol_line": 127,
+            "port_line": 127,
+            "field": "grand_total",
+            "cobol": "      0.00",
+            "port": "10000000.00",
+            "delta_port_minus_cobol": "10000000.00"
+          }
+        ]
+      ],
+      "seconds": 18.6
+    }
+  ]
+}

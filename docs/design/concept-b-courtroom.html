@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>REVIVE concept B — Courtroom</title>
+<link rel="stylesheet" href="concepts.css">
+<style>
+  header.top { display: flex; align-items: center; gap: 14px; padding: 14px 28px; background: var(--navy); border-bottom: 1px solid var(--border); }
+  .brand { font: 800 18px var(--sans); } .brand b { color: var(--gold); }
+  .wrap { max-width: 1360px; margin: 0 auto; padding: 24px 28px 110px; }
+  .lede { font-size: 17px; color: var(--muted); max-width: 70ch; margin: 6px 0 20px; }
+  .versus { display: grid; grid-template-columns: 1fr 64px 1fr; gap: 0; align-items: stretch; }
+  .vs { display: grid; place-items: center; font: 800 18px var(--mono); color: var(--faint); }
+  .exhibit { padding: 18px; display: grid; gap: 12px; border-top-width: 4px; }
+  .exhibit.gold { border-top-color: var(--gold); } .exhibit.red { border-top-color: var(--crimson); }
+  .exhibit h2 { font-size: 20px; }
+  .rail { display: grid; gap: 6px; }
+  .row { display: grid; grid-template-columns: 1fr 90px; gap: 8px; font: 12.5px var(--mono); padding: 6px 8px; border-radius: 6px; background: var(--navy); }
+  .row .y { color: var(--teal-2); text-align: right; } .row .n { color: var(--crimson); text-align: right; }
+  .big { font: 700 28px var(--mono); }
+  .drawer { position: fixed; right: 24px; bottom: 96px; width: 340px; padding: 14px; box-shadow: 0 12px 40px rgba(0,0,0,.5); }
+  .decision { position: fixed; left: 0; right: 0; bottom: 0; display: flex; gap: 14px; align-items: center; padding: 14px 28px;
+              background: var(--navy); border-top: 2px solid var(--crimson); }
+  .decision .state { font: 800 15px var(--mono); letter-spacing: .08em; background: var(--crimson-fill); color: #fff; padding: 8px 12px; border-radius: 8px; }
+</style></head>
+<body>
+<div class="concept-flag">CONCEPT B — COURTROOM <span>· static mockup · numbers from evidence/casefiles/case-manual-d5-overflow-stale-footer-{canonical,M2}-*.json and the live run shown in docs/screenshots/app-casefile-d5-*.jpg</span></div>
+<header class="top"><span class="brand">REVIVE <b>·</b> Court</span><span class="chip">Docket: manual-d5-overflow-stale-footer.dat</span><span class="chip">LIVE · GnuCOBOL 3.2.0</span>
+  <span style="margin-left:auto" class="btn">Copilot <span class="todo">K1</span></span></header>
+<div class="wrap">
+  <div class="label">Same input · two releases</div>
+  <h1 style="font-size:30px;margin-top:6px">Authorised correction or unintended regression?</h1>
+  <p class="lede">Both releases differ from the legacy report. The court admits a defence only if re-creating the declared legacy behaviour inside the port reproduces the COBOL report <b>byte for byte</b>.</p>
+  <div class="versus">
+    <section class="panel exhibit gold" aria-labelledby="ea">
+      <div style="display:flex;justify-content:space-between;align-items:center"><h2 id="ea">Release A · canonical port</h2><span class="v v-approved">APPROVED DIVERGENCE</span></div>
+      <div class="muted">Defence: <b class="mono" style="color:var(--gold)">D5 · STALE_FOOTER</b> (declared: do not copy)</div>
+      <div class="label">Counterfactual replay · 8 runs</div>
+      <div class="rail">
+        <div class="row"><span>none (the port itself)</span><span class="n">✕ no</span></div>
+        <div class="row"><span>STALE_FOOTER only</span><span class="y">✓ byte-exact</span></div>
+        <div class="row"><span>+ 6 more combinations</span><span class="faint" style="text-align:right">see case file</span></div>
+      </div>
+      <div><div class="label">Grand total</div><span class="big">99.00</span> <span class="muted">COBOL 99.00 · Δ 0.00</span></div>
+      <div class="muted" style="font-size:13px">Ruling: <b style="color:var(--gold)">defence admissible</b> — difference is the approved correction, proven.</div>
+    </section>
+    <div class="vs" aria-hidden="true">VS</div>
+    <section class="panel exhibit red" aria-labelledby="eb">
+      <div style="display:flex;justify-content:space-between;align-items:center"><h2 id="eb">Release B · port M2</h2><span class="v v-defect">PORT DEFECT</span></div>
+      <div class="muted">Defence offered: none admissible</div>
+      <div class="label">Counterfactual replay · 8 runs</div>
+      <div class="rail">
+        <div class="row"><span>none (the port itself)</span><span class="n">✕ no</span></div>
+        <div class="row"><span>STALE_FOOTER only</span><span class="n">✕ no</span></div>
+        <div class="row"><span>+ 6 more combinations</span><span class="n">✕ none match</span></div>
+      </div>
+      <div><div class="label">Grand total</div><span class="big" style="color:var(--crimson)">88.00</span> <span class="muted">COBOL 99.00 · Δ −11.00</span></div>
+      <div class="muted" style="font-size:13px">Ruling: <b style="color:var(--crimson)">regression</b> — discount subtracted twice (revealed after verdict).</div>
+    </section>
+  </div>
+  <section class="panel" style="margin-top:20px;padding:16px">
+    <div class="label">Source vs target · at the point of difference</div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:8px">
+<pre class="code"><span class="ln">268</span>COMPUTE WS-DISC-SUBTOTAL ROUNDED =
+<span class="ok"><span class="ln">269</span>    WS-INV-SUBTOTAL - WS-DISC-AMOUNT</span></pre>
+<pre class="code"><span class="ln">203</span>disc_amount   = _round(subtotal * disc_rate / Decimal(100))
+<span class="hit"><span class="ln">205</span>disc_subtotal = _round(subtotal - disc_amount - disc_amount)</span></pre>
+    </div><div class="src">cobol/invoice.cob:268–269 · python/invoice.py:205 with the M2 patch (mutations/catalog.py) — shown only after the verdict.</div>
+  </section>
+</div>
+<aside class="panel drawer" aria-label="Copilot (collapsed drawer)"><div style="display:flex;justify-content:space-between"><b>Copilot</b><span class="todo" style="margin:0">K1 · NOT BUILT</span></div>
+  <p class="muted" style="font-size:13px;margin:.6em 0 0">“Why is Release B blocked?” → answers from get_case only, citing the case file hash.</p></aside>
+<div class="decision"><span class="state">RELEASE B BLOCKED</span><span>Release A may ship · approval is a human decision</span><span class="btn" style="margin-left:auto">Approve Release A <span class="todo">R7</span></span></div>
+</body></html>

@@ -1,33 +1,31 @@
-# Demo storyboard — 172 seconds (drafted 2026-12-01 by Claude Code)
+# Demo storyboard — 172 seconds (final draft 2026-12-01, Claude Code)
 
-Rules for recording: show only what runs on screen at recording time; every number on screen must
-come from the run being shown or a named evidence file (no scripted numbers — the values in
-*italics* below are placeholders to be read off the real run). Status column: **NOW** = works in
-`main` today; **A1…A7** = needs that Path A task to pass review first; if it does not, use the
-fallback cut (§3).
+Rules: record only what runs on screen at that moment; every number comes from the run shown or a
+named evidence file. Start the app with `python scripts/demo_session.py` (deck seed 1202) and say
+once: "deck order fixed for this recording; the engine is never told what a card contains".
+Card outcomes below were rehearsed twice in fresh server processes
+(`evidence/demo-rehearsal-*-20261201T0616*.json`).
 
-## 1. Full cut (if Path A lands)
+Status: **NOW** = works on `main` today · **K1/K2/K3/K5/K7x** = only if that Kiro task has passed
+review; otherwise use the NOW alternative in the same row · **CONCEPT** = never shown as working.
 
-| t (s) | Screen | Voice-over (approx.) | Status |
+| t (s) | Screen | Voice-over (approx.) | Status · fallback |
 |---|---|---|---|
-| 0–10 | Title on obsidian: "REVIVE — the dead program testifies" | "Plenty of tools compare a port with real COBOL. But what if the COBOL was wrong — and you fixed it on purpose?" | NOW |
-| 10–22 | Pair selector: COBOL→Python and JavaScript→Python; sealed card 02 | "REVIVE runs the real legacy program — GnuCOBOL or Node — against the port. This build is sealed: even we don't know what changed." | NOW |
-| 22–50 | Kiro Crew chat (Kiro agent) asks: "Why is this release blocked?" → MCP tool calls `run_card`, `try_case` visible → answer citing *run id*, field *TOTAL*, legacy *x* vs port *y* | "Kiro is the copilot, but it can only answer from verification runs, and it cites each one." | A2, A4 |
-| 50–78 | Court view: case A (gold rail) defence admissible — replay of declared fix byte-exact → APPROVED; case B (crimson) defence inadmissible → REGRESSION; release BLOCKED | "Two differences. One is an approved correction — REVIVE proves it by replaying the legacy program with only that fix, byte for byte. The other has no defence. Blocked." | A1 (case logic NOW) |
-| 78–108 | Repair: suspect line highlighted (Ochiai), one-line diff; Reverifier checklist turns PASS on seeds 41–43 it never saw; "corrections preserved ✓"; reveal: *exact restore / alternative* | "REVIVE proposes a minimal patch, then a separate process that never saw the bug re-verifies it on fresh seeds — and checks the approved fixes are still fixed." | A5 |
-| 108–124 | Kiro agent tries to edit `golden/` → PreToolUse guard blocks; agent edits port → PostFileSave hook runs the challenger, `evidence/hook-runs/…kiro-hook.json` appears | "The agent can't touch the oracle, and can't grade its own work: every save triggers an independent challenger." | A0 |
-| 124–146 | Blind challenge results, both pairs: COBOL 17/19, JS 9/11, approvals 10/10, false alarms 0; M21, JM12 missed (named) | "Measured blind on 43 sealed builds across two languages: zero false alarms. We publish our misses." | NOW |
-| 146–162 | Assurance report (hashes, contracts, counterexamples, unresolved risks, limitations) → local approval form | "Release is a human decision, backed by a reproducible assurance report that states its own limits." | A3, R7 |
-| 162–172 | Close: "Finite testing, not proof. Built with Kiro specs, hooks and MCP." + URL | — | NOW |
+| 0–10 | Title on obsidian: "REVIVE — when the legacy program is wrong, prove it" | "Migration checkers call every difference a bug. Teams fix legacy bugs on purpose." | NOW |
+| 10–40 | COBOL card 15: stepper runs live → minimal 2-record input → grand total 999,999.99 vs 0.00 → PORT DEFECT → reveal M8 | "A sealed build. Golden tests pass. REVIVE searches against the real GnuCOBOL binary, shrinks to two records: one invoice vanishes from the total." | NOW |
+| 40–70 | Case file D5: canonical → APPROVED DIVERGENCE, replay row "STALE_FOOTER ✓ byte-exact"; then M2 on the same input → PORT DEFECT, 99.00 vs 88.00 | "Same input, two releases. One difference is an approved fix — proven by replaying only that legacy defect, byte for byte. The other has no defence." | NOW (K7c Court layout if passed) |
+| 70–90 | COBOL card 02 → APPROVED DIVERGENCE → reveal FIX-PIC9_8V99_WRAP "approved correction recognised" | "And a real fix is let through — zero false alarms on ten approved releases." | NOW |
+| 90–108 | JS card 12 → PORT DEFECT (5.98 vs 5.99) → reveal JM4 | "Same engine, different language: real Node.js as the oracle." | NOW |
+| 108–135 | Kiro Crew chat: "Is COBOL sealed card 15 safe to release?" → tool calls `run_card`, `get_case` → answer quoting run_id and money rows | "Kiro is the copilot — but it can only answer from verification runs it executes, and it cites them." | **K1** · fallback: skip; show `.kiro/steering` + specs (NOW) |
+| 135–148 | Kiro tries to edit `golden/` → guard blocks; `git diff` empty | "The agent cannot touch the oracle." | **K2** · fallback: cut |
+| 148–162 | Replay site: 17/19, 9/11, 10/10, 0 false alarms; JS card 03 / COBOL card 13 shown as **MISSED** | "Measured blind on 43 builds. We publish our misses — and why." | NOW |
+| 162–172 | Close: "Finite testing, not proof." Repo + Pages URLs | — | NOW |
 
-## 2. Kiro evidence shown
+Never shown as working unless built and reviewed: Migration Court records (K3), assurance report
+(K4), repair loop, appeal (B1), release approval form (R7), Copilot sidebar inside the web app (K5/K7c),
+contract-conformance gate (K6). Concept mockups (`docs/design/`) may appear only labelled CONCEPT.
 
-Kiro Crew chat header with the Kiro agent/model, MCP tool calls, the guard block message, the hook
-evidence file. Never show Claude Code sessions as Kiro work.
+## Kiro footage rules
 
-## 3. Fallback cut (current product only, all NOW)
-
-0–15 hook · 15–55 sealed card 02 BLOCKED, case file, counterexample · 55–85 card 05 APPROVED with
-replay proof · 85–115 JS pair same engine (card 03) · 115–145 blind results + benchmark (JS 13/15
-vs 6/15 random; COBOL 8/18 vs 3/18) · 145–172 honest limits, Kiro specs/steering, URL. In this cut
-Kiro usage is limited to what is genuinely recorded and must be described as such.
+Kiro Crew window with Kiro's own agent as provider (not `claude_code`); tool calls visible; never
+show Claude Code sessions as Kiro work.

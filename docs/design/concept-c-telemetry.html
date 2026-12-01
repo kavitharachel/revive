@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>REVIVE concept C — Telemetry Wall</title>
+<link rel="stylesheet" href="concepts.css">
+<style>
+  header.top { display: flex; align-items: center; gap: 12px; padding: 12px 20px; background: var(--navy); border-bottom: 1px solid var(--border); }
+  .brand { font: 800 17px var(--mono); letter-spacing: .12em; color: var(--teal-2); }
+  .grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 12px; padding: 14px 20px; }
+  .tile { padding: 14px; } .k { font: 700 34px var(--mono); } .k small { font-size: 15px; color: var(--muted); }
+  .s3 { grid-column: span 3; } .s4 { grid-column: span 4; } .s5 { grid-column: span 5; } .s7 { grid-column: span 7; } .s8 { grid-column: span 8; } .s12 { grid-column: span 12; }
+  .matrix { display: grid; grid-template-columns: repeat(14, 1fr); gap: 5px; margin-top: 10px; }
+  .cell { aspect-ratio: 1; border-radius: 5px; display: grid; place-items: center; font: 700 12px var(--mono); border: 1px solid currentColor; }
+  .stream { font: 12.5px/1.8 var(--mono); max-height: 300px; overflow: hidden; }
+  .stream .t { color: var(--faint); margin-right: 10px; }
+  .hb { display: grid; grid-template-columns: 70px 1fr 64px; gap: 8px; align-items: center; font: 12px var(--mono); margin-top: 7px; }
+  .hb .track { height: 12px; background: var(--raised); border-radius: 3px; position: relative; } .hb .fill { position: absolute; inset: 0 auto 0 0; border-radius: 3px; }
+  .float { position: fixed; right: 20px; bottom: 20px; width: 300px; padding: 12px; box-shadow: 0 10px 30px rgba(0,0,0,.5); }
+  .status { display: flex; gap: 8px; align-items: center; margin-left: auto; }
+</style></head>
+<body>
+<div class="concept-flag">CONCEPT C — TELEMETRY WALL <span>· static mockup · tiles from the recorded challenge results and benchmark files · matrix shows recorded verdicts per card</span></div>
+<header class="top"><span class="brand">REVIVE//TELEMETRY</span><span class="chip">REPLAY of recorded runs · seed 2026</span>
+  <div class="status"><span class="v v-defect">26 / 30 regressions caught</span><span class="v v-held">3 held</span><span class="v v-approved">2 missed (published)</span></div></header>
+<div class="grid">
+  <div class="panel tile s3"><div class="label">COBOL regressions caught</div><div class="k">17<small>/19</small></div></div>
+  <div class="panel tile s3"><div class="label">JS regressions caught</div><div class="k">9<small>/11</small></div></div>
+  <div class="panel tile s3"><div class="label">Approved releases recognised</div><div class="k" style="color:var(--gold)">10<small>/10</small></div></div>
+  <div class="panel tile s3"><div class="label">False alarms</div><div class="k" style="color:var(--teal-2)">0</div></div>
+
+  <section class="panel tile s7"><div class="label">Verdict matrix · 43 sealed builds</div>
+    <div class="matrix" id="m"></div>
+    <div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap"><span class="v v-defect">PORT DEFECT</span><span class="v v-approved">APPROVED</span><span class="v v-held">HELD</span><span class="chip">outlined = missed regression</span></div></section>
+  <section class="panel tile s5"><div class="label">Agent activity · live stream</div>
+    <div class="stream" aria-live="polite">
+      <div><span class="t">step 1</span>golden tests 4/4 pass</div>
+      <div><span class="t">step 2</span>search vs real COBOL → discrepancy</div>
+      <div><span class="t">step 3</span>minimise → 2 records (every step re-run on COBOL)</div>
+      <div><span class="t">step 4</span>replay declared switches → none reproduce</div>
+      <div style="color:var(--crimson)"><span class="t">step 5</span>VERDICT PORT_DEFECT · reveal M8</div>
+    </div><div class="src">Layout only; real lines stream from /api/challenge/status.</div></section>
+
+  <section class="panel tile s8"><div class="label">Targeted search vs random · same budget (recorded benchmark)</div>
+    <div class="hb"><span>JS</span><span class="track"><span class="fill" style="width:86.7%;background:var(--teal)"></span></span><span>13/15</span></div>
+    <div class="hb"><span>random</span><span class="track"><span class="fill" style="width:40%;background:#5B6577"></span></span><span>6/15</span></div>
+    <div class="hb"><span>COBOL</span><span class="track"><span class="fill" style="width:44.4%;background:var(--teal)"></span></span><span>8/18</span></div>
+    <div class="hb"><span>random</span><span class="track"><span class="fill" style="width:16.7%;background:#5B6577"></span></span><span>3/18</span></div></section>
+  <section class="panel tile s4"><div class="label">Largest money difference · one case</div><div class="k" style="color:var(--crimson)">−999,999.99</div><div class="muted" style="font-size:13px">M8 · grand total COBOL 999,999.99 vs port 0.00 (minimal 2-record input)</div></section>
+</div>
+<aside class="panel float"><div style="display:flex;justify-content:space-between"><b>Copilot</b><span class="todo" style="margin:0">K1 · NOT BUILT</span></div><p class="muted" style="font-size:13px;margin:.5em 0 0">Floating assistant; Court opens as a modal from any cell.</p></aside>
+<script>
+// Recorded verdicts per card, read from evidence/challenge-results-*.json at mockup time (D = defect, A = approved, H = held, M = missed).
+const cobol = 'DDDDDDDDDDDDDDDDDHM' + 'AAAAAA' + 'HA';  // 19 regressions, 6 approved, 2 equivalent (M16 held, M18 approved)
+const js = 'DDDDDDDDDHM' + 'AAAA' + 'A';               // 11 regressions, 4 approved, 1 equivalent (JM10 approved)
+const m = document.getElementById('m');
+for (const ch of cobol + js) {
+  const d = document.createElement('div');
+  d.className = 'cell ' + ({D: 'v-defect', A: 'v-approved', H: 'v-held', M: 'v-approved'})[ch];
+  d.textContent = ({D: '✕', A: '◆', H: '?', M: '◆'})[ch];
+  if (ch === 'M') d.style.outline = '2px dashed var(--crimson)';
+  m.appendChild(d);
+}
+</script>
+</body></html>

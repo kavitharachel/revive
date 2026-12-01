@@ -1,4 +1,7 @@
-# Devpost submission draft — REVIVE (drafted 2026-12-01 by Claude Code; owner edits and submits)
+# Devpost submission draft — REVIVE (final draft 2026-12-01 by Claude Code; owner edits and submits)
+
+> Status markers: **NOW** = on `main`, verified · **[K…]** = only if that Kiro task passes review —
+> otherwise delete the sentence · **CONCEPT** = design only, never described as working.
 
 Every number below comes from a named evidence file. Fields in **[brackets]** must be filled from
 real results only; delete a sentence rather than guess. Deadline: **4 Dec 2026, 2:00 pm PT**
@@ -52,7 +55,7 @@ evidence/constrained-probe-*.json]**.
 
 ## How we built it
 
-Python standard library engine (`engine/`), one adapter per language pair (`pairs/`), real
+Python standard library engine (`engine/`) **NOW**, one adapter per language pair (`pairs/`), real
 GnuCOBOL 3.2 and Node.js as oracles, a local web UI, case files with SHA-256 provenance, and a
 static replay site generated from the evidence files. Linux verification runs on every push in a
 Debian container (GitHub Actions): golden outputs, 12 case-file verdicts, COBOL and JS smoke cards.
@@ -71,6 +74,21 @@ and answered "is this release safe?" by calling `run_card` / `get_case` (transcr
 `docs/reviews/K1-transcript.md`). K2 — Kiro created a PreToolUse guard hook that blocked its own
 attempt to edit the golden files, and a file-save hook that re-runs verification
 (`evidence/hook-runs/*-kiro-hook.json`).
+
+## Why two regressions were missed (we publish this)
+
+* **JM12** accepted prices with three decimals. The input also triggered a rule the port must
+  *refuse*, but the verdict only checked the rule that replay proved (float money), so the case was
+  credited as approved. Fix in evaluation: a contract-conformance check on every detected
+  refuse-rule — **[K6, pre-registered, adopted only with 0 false alarms on three seeds]**.
+* **M21** re-introduced a legacy behaviour (D2). On those inputs it equals COBOL, which a
+  legacy-compatible release may legitimately do; output alone cannot separate them. Planned:
+  releases declare the corrections they claim **[not built]**.
+
+## Not built yet (stated so nobody mistakes the design for the product)
+
+Migration Court records, assurance report, repair loop, appeal, in-app Copilot sidebar and the
+Command Center layout are **CONCEPT / planned Kiro tasks** (`docs/KIRO-ENHANCEMENT-PLAN-2026-12-01.md`).
 
 ## Challenges
 

@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>REVIVE concept A — Command Center</title>
+<link rel="stylesheet" href="concepts.css">
+<style>
+  .decision { position: sticky; top: 0; z-index: 5; display: flex; align-items: center; gap: 16px; padding: 12px 20px;
+              background: linear-gradient(90deg, rgba(159,18,57,.55), var(--navy) 46%); border-bottom: 1px solid var(--crimson); }
+  .decision .state { font: 800 15px var(--mono); letter-spacing: .08em; color: #fff; background: var(--crimson-fill); border: 1px solid var(--crimson);
+                     padding: 8px 12px; border-radius: 8px; }
+  .decision .tally { display: flex; gap: 8px; flex-wrap: wrap; }
+  .decision .spacer { flex: 1; }
+  .shell { display: grid; grid-template-columns: 236px minmax(0, 1fr) 360px; min-height: calc(100vh - 90px); }
+  nav.rail { background: var(--navy); border-right: 1px solid var(--border); padding: 16px 12px; display: flex; flex-direction: column; gap: 14px; }
+  .brand { font: 800 18px var(--sans); letter-spacing: .02em; } .brand b { color: var(--teal-2); }
+  .pair { display: flex; gap: 6px; } .pair .btn { flex: 1; justify-content: center; padding: 7px; font-size: 12px; }
+  .pair .on { border-color: var(--teal); color: var(--teal-2); }
+  .docket { display: flex; flex-direction: column; gap: 6px; }
+  .docket a { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 8px 10px; border-radius: 8px;
+              color: var(--text); text-decoration: none; border: 1px solid transparent; font-size: 13px; }
+  .docket a.sel { background: var(--raised); border-color: var(--border-strong); }
+  .docket .v { padding: 3px 6px; font-size: 10.5px; }
+  main { padding: 18px 20px; display: grid; gap: 14px; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-content: start; }
+  .court { grid-column: 1 / -1; padding: 16px; display: grid; gap: 12px; }
+  .court-head { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+  .split { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .split .panel { background: var(--navy); }
+  .split header { display: flex; justify-content: space-between; padding: 8px 12px; border-bottom: 1px solid var(--border); }
+  .ruling { display: grid; grid-template-columns: 1.1fr .9fr; gap: 12px; }
+  .side { padding: 12px; }
+  .timeline { padding: 14px 16px; }
+  .tl { list-style: none; margin: 10px 0 0; padding: 0; display: grid; gap: 0; }
+  .tl li { display: grid; grid-template-columns: 54px 14px 1fr; gap: 10px; align-items: start; font-size: 13px; padding-bottom: 10px; }
+  .tl .t { font: 12px var(--mono); color: var(--faint); text-align: right; }
+  .tl .dot { width: 10px; height: 10px; border-radius: 50%; margin-top: 5px; background: var(--teal); box-shadow: 0 0 0 3px rgba(20,184,166,.18); }
+  .tl .dot.red { background: var(--crimson); box-shadow: 0 0 0 3px rgba(244,63,94,.2); }
+  .impact { padding: 14px 16px; }
+  .bar { display: grid; grid-template-columns: 110px 1fr 120px; gap: 10px; align-items: center; margin-top: 10px; font-size: 13px; }
+  .track { height: 14px; background: var(--raised); border-radius: 4px; position: relative; }
+  .fill { position: absolute; inset: 0 auto 0 0; border-radius: 0 4px 4px 0; }
+  aside.copilot { background: var(--navy); border-left: 1px solid var(--border); padding: 16px; display: flex; flex-direction: column; gap: 12px; }
+  .msg { padding: 10px 12px; border-radius: 10px; font-size: 13.5px; }
+  .msg.q { background: var(--raised); align-self: flex-end; max-width: 90%; }
+  .msg.a { background: var(--panel); border: 1px solid var(--border); }
+  .tool { font: 12px var(--mono); color: var(--teal-2); border-left: 2px solid var(--teal); padding: 4px 8px; background: rgba(20,184,166,.06); }
+  .cite { font: 11px var(--mono); color: var(--gold); }
+  .input { margin-top: auto; border: 1px solid var(--border-strong); border-radius: 10px; padding: 10px 12px; color: var(--faint); font-size: 13px; }
+  .legend { display: flex; gap: 8px; flex-wrap: wrap; }
+  main > *, .split > *, .ruling > *, .court > * { min-width: 0; }
+  .side { overflow-x: auto; }
+  @media (max-width: 1100px) { .shell { grid-template-columns: 1fr; } nav.rail { display: none; }
+    aside.copilot { border-left: 0; border-top: 1px solid var(--border); } }
+  @media (max-width: 720px) {
+    .decision { flex-wrap: wrap; gap: 8px; padding: 10px 16px; } .decision .spacer, .decision .chip { display: none; }
+    main { grid-template-columns: 1fr; padding: 12px 16px; } .split, .ruling { grid-template-columns: 1fr; }
+    .court-head span.muted { margin-left: 0 !important; } pre.code { font-size: 12px; }
+    aside.copilot { position: sticky; bottom: 0; max-height: 46vh; overflow: auto; border-radius: 14px 14px 0 0; }
+    .concept-flag span { display: none; }
+  }
+</style></head>
+<body>
+<div class="concept-flag">CONCEPT A — COMMAND CENTER <span>· static mockup · numbers from evidence/demo-rehearsal-cobol-python-20261201T061611Z.json and the challenge results · Copilot panel = K1 (not built)</span></div>
+
+<div class="decision" role="status" aria-live="polite">
+  <span class="state">RELEASE BLOCKED</span>
+  <span>COBOL → Python · 4 cards played this session</span>
+  <div class="tally">
+    <span class="v v-defect">1 REGRESSION</span><span class="v v-approved">1 APPROVED</span><span class="v v-held">1 HELD</span>
+    <span class="v v-approved" title="Published miss">1 MISSED (M21)</span>
+  </div>
+  <span class="spacer"></span>
+  <span class="chip">false alarms 0</span>
+  <span class="btn">Assurance report <span class="todo">K4</span></span>
+</div>
+
+<div class="shell">
+  <nav class="rail" aria-label="Workspace">
+    <div class="brand">REVIVE <b>/</b> <span class="muted" style="font-weight:500">Migration Court</span></div>
+    <div class="pair" role="tablist"><span class="btn on" role="tab" aria-selected="true">COBOL → Py</span><span class="btn" role="tab">JS → Py</span></div>
+    <div class="label">Docket · this session</div>
+    <div class="docket">
+      <a class="sel" href="#"><span>Card 15 · minimal 2 rec</span><span class="v v-defect">DEFECT</span></a>
+      <a href="#"><span>Card 02</span><span class="v v-approved">APPROVED</span></a>
+      <a href="#"><span>Card 04</span><span class="v v-held">HELD</span></a>
+      <a href="#"><span>Card 13</span><span class="v v-approved">APPROVED</span></a>
+    </div>
+    <div class="label">Views</div>
+    <div class="docket"><a href="#">Blind challenge</a><a href="#">Trace one input</a><a href="#">Evidence &amp; hashes</a><a href="#">Business impact</a></div>
+    <div class="legend" style="margin-top:auto">
+      <span class="v v-faithful">FAITHFUL</span><span class="v v-approved">APPROVED</span><span class="v v-defect">PORT DEFECT</span><span class="v v-held">HELD</span>
+    </div>
+  </nav>
+
+  <main>
+    <section class="panel court" aria-labelledby="court-h">
+      <div class="court-head">
+        <h2 id="court-h">Case · Card 15</h2><span class="v v-defect">PORT DEFECT</span>
+        <span class="chip">LIVE · GnuCOBOL 3.2.0</span><span class="chip">1.9 s</span><span class="chip">minimised → 2 records</span>
+        <span class="muted" style="margin-left:auto;font-size:13px">Revealed after verdict: <b class="mono">M8 · Overflow guard &gt; changed to &gt;=</b></span>
+      </div>
+      <div class="split">
+        <div class="panel"><header><span class="label">Legacy · cobol/invoice.cob</span><span class="src">4000-COMPUTE-TOTALS</span></header>
+<pre class="code"><span class="ln">252</span>4000-COMPUTE-TOTALS.
+<span class="ok"><span class="ln">253</span>    IF WS-INV-SUBTOTAL &gt; 999999.99</span><span class="ln">254</span>        MOVE WS-INV-NUM TO WS-OUT-INV
+<span class="ln">256</span>        STRING "  OVERFLOW INV#" WS-OUT-INV
+<span class="ln">262</span>        SUBTRACT 1 FROM WS-INVOICE-COUNT</pre></div>
+        <div class="panel"><header><span class="label">Target · port under test</span><span class="src">python/invoice.py (sealed build)</span></header>
+<pre class="code"><span class="ln">342</span># Overflow check
+<span class="hit"><span class="ln">343</span>if subtotal &gt;= Decimal("999999.99"):</span><span class="ln">344</span>    inv_str = fmt_inv(hdr["inv_num"])
+<span class="ln">345</span>    out.append(f"  OVERFLOW INV#{inv_str}: …")
+<span class="ln">347</span>    invoice_count -= 1</pre></div>
+      </div>
+      <div class="ruling">
+        <div class="panel side"><div class="label">Minimal counterexample (fed to both programs)</div>
+<pre class="code" style="font-size:12px">H204072CUSTOMER                      0100000000
+IITEM                000333333333</pre>
+          <table><thead><tr><th>Field</th><th style="text-align:right">COBOL printed</th><th style="text-align:right">Port printed</th><th style="text-align:right">Port − COBOL</th></tr></thead>
+          <tbody><tr><td>grand_total</td><td class="num">999,999.99</td><td class="num">0.00</td><td class="num" style="color:var(--crimson)">−999,999.99</td></tr>
+          <tr><td>invoice_count</td><td class="num">1</td><td class="num">0</td><td class="num" style="color:var(--crimson)">−1</td></tr></tbody></table></div>
+        <div class="panel side"><div class="label">Ruling</div>
+          <p style="margin:.5em 0">The outputs differ and <b>no approved legacy behaviour</b> reproduces the COBOL report. Defence (declared corrections D1–D9) inadmissible.</p>
+          <div class="label" style="margin-top:10px">Counterfactual replay</div>
+          <table><tbody><tr><td>none (port itself)</td><td class="num" style="color:var(--crimson)">no match</td></tr><tr><td>each declared switch</td><td class="num" style="color:var(--crimson)">no match</td></tr></tbody></table>
+          <div style="display:flex;gap:8px;margin-top:12px"><span class="btn btn-primary">Download verdict bundle</span><span class="btn">Appeal <span class="todo">B1</span></span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel timeline" aria-labelledby="tl-h"><h3 id="tl-h" style="font-size:15px">Agent activity</h3>
+      <ol class="tl">
+        <li><span class="t">1</span><span class="dot"></span><span>Golden tests: 4 / 4 pass <span class="muted">— existing tests notice nothing</span></span></li>
+        <li><span class="t">2</span><span class="dot"></span><span>Search vs real COBOL: discrepancy no declared correction covers</span></li>
+        <li><span class="t">3</span><span class="dot"></span><span>Minimised → 2 records, every step re-checked against COBOL</span></li>
+        <li><span class="t">4</span><span class="dot red"></span><span>Counterfactual replay: no approved behaviour reproduces COBOL</span></li>
+        <li><span class="t">5</span><span class="dot red"></span><span><b>Verdict PORT DEFECT</b> · then card revealed</span></li>
+      </ol><div class="src">Step layout only; real timestamps stream from /api/challenge/status (whole card: 1.9 s recorded).</div></section>
+
+    <section class="panel impact" aria-labelledby="im-h"><h3 id="im-h" style="font-size:15px">Business impact <span class="muted" style="font-weight:400;font-size:13px">· this case, printed values only</span></h3>
+      <div class="bar"><span class="mono">COBOL</span><span class="track"><span class="fill" style="width:100%;background:var(--teal)"></span></span><span class="mono num">999,999.99</span></div>
+      <div class="bar"><span class="mono">Port</span><span class="track"><span class="fill" style="width:0.6%;background:var(--crimson)"></span></span><span class="mono num">0.00</span></div>
+      <p class="muted" style="font-size:13px;margin:.8em 0 0">One invoice silently dropped from the grand total. Not an estimate for a portfolio.</p>
+      <div class="label" style="margin-top:12px">Blind challenge (recorded)</div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:6px"><span class="chip">COBOL 17/19 caught</span><span class="chip">JS 9/11 caught</span><span class="chip">approved 10/10</span><span class="chip">false alarms 0</span></div>
+    </section>
+  </main>
+
+  <aside class="copilot" aria-label="Copilot">
+    <div style="display:flex;justify-content:space-between;align-items:center"><h3 style="font-size:15px">Copilot</h3><span class="todo" style="margin:0">K1 · NOT BUILT</span></div>
+    <div class="muted" style="font-size:12px">Answers only from verification runs. Every number cites a run id. Untrusted record text is never treated as instructions.</div>
+    <div class="msg q">Is card 15 safe to release? Why?</div>
+    <div class="tool">run_card(pair="cobol-python", card_id="15", seed=2026)</div>
+    <div class="tool">get_case(run_id="…", case_no=1)</div>
+    <div class="msg a">No. The run found a 2-record invoice where COBOL prints a grand total of <b>999,999.99</b> and the port prints <b>0.00</b>. No declared correction reproduces COBOL's report, so this is an unintended regression.
+      <div class="cite">cites run_id · evidence/challenge-runs/…/card-15.json</div></div>
+    <div class="msg q">What changed in the code?</div>
+    <div class="msg a muted">Not verified until the card is revealed. After reveal: overflow guard <code>&gt;</code> became <code>&gt;=</code>.</div>
+    <div class="input">Ask about this release…</div>
+  </aside>
+</div>
+</body></html>

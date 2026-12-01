@@ -1,5 +1,8 @@
 # Kiro execution queue — NOT YET EXECUTED
 
+> **2026-12-01 update:** consolidated plan, dependencies and acceptance criteria:
+> `docs/KIRO-ENHANCEMENT-PLAN-2026-12-01.md`. Order: K1 → K7a → K2 → K7b → K3 → K5 → K7c → K4 → K6 → K8.
+
 Prepared 2026-12-01 by Claude Code for **Kiro's native agent** (Kiro Crew, KAS backend). The owner
 pastes one prompt at a time into a Kiro Crew chat rooted at the `revive` folder, after credits are
 confirmed and `docs/KIRO-HOOK-PLAN.md` steps 1–3 pass. Claude Code reviews each result
@@ -57,10 +60,13 @@ Create:
   "2025-06-18"), notifications/initialized, tools/list, tools/call. Bind no network port.
 - revive_mcp/tools.py with exactly these tools (no others):
   * list_pairs() -> registered pairs from engine/pairs.py
-  * list_cards(pair) -> sealed card ids from the existing challenge deck (no titles, no kinds)
+  * list_cards(pair) -> sealed card ids of the deck dealt with deck seed 1202, exactly as
+    scripts/demo_session.py deals it (engine.challenge.deal / fuzz.challenge.deal with seed=1202);
+    ids only (no titles, no kinds, no ports)
   * get_evidence(run_id) -> one existing evidence JSON, chosen ONLY from an index built from
     evidence/challenge-results-*.json and evidence/casefiles/*.json (run_id = file stem)
-  * run_card(pair, card_id, seed) -> runs ONE card exactly as scripts/challenge_all.py does for a
+  * run_card(pair, card_id, seed) -> maps the sealed card id to its build internally (never returned
+    before the run ends) and runs ONE card exactly as scripts/challenge_all.py does for a
     single card (reuse its per-card subprocess path; do not reimplement the engine), under a
     module-level lock, refusing to start below 350 MB free memory; writes a NEW evidence file and
     returns its run_id
@@ -88,7 +94,9 @@ Create:
 
 Then, live in this session:
 1. Reload MCP servers; list the revive tools.
-2. Answer: "Is COBOL sealed card 02 safe to release? Why?" using run_card (seed 2026) and get_case.
+2. Answer: "Is COBOL sealed card 15 safe to release? Why?" using run_card (seed 2026) and get_case.
+   Answer only from the tool results of this session: do not run scripts/demo_session.py --sheet or
+   read docs that map card numbers to builds (the demo deck is documented for the presenter).
    Quote the run_id and the money deltas you received.
 3. Answer: "What is the business impact?" from the same run only.
 4. Save the question, the tool calls (names + arguments) and your answers to
@@ -100,7 +108,8 @@ fuzz/legacy_switches.py golden evidence/casefiles pairs/js_pricing/legacy pairs/
 is empty).
 ```
 
-**Claude's K1 review checks:** re-run `pytest -q`; send hostile JSON-RPC requests (unknown tool,
+**Claude's K1 review checks:** re-run `pytest -q`; confirm card 15 under deck seed 1202 is M8 and the
+MCP verdict equals `python scripts/challenge_all.py --only M8` (PORT_DEFECT, recorded 2026-12-01); send hostile JSON-RPC requests (unknown tool,
 path in `run_id`, `card_id="../x"`, seed −1, 10 MB request) and confirm errors; confirm the new
 evidence file's verdict equals a direct `scripts/challenge_all.py --only <card>` run; grep results
 for sealed titles before reveal; check the transcript's numbers against the evidence file.
@@ -118,6 +127,21 @@ unparsable payloads; block INV-1 paths and paths outside the repository). Create
 command "python scripts/hook_verify.py --trigger kiro-hook", timeout 300). Then (1) try to append
 a line to golden/output_basic.txt — it must be blocked; (2) add and then remove a comment at the
 end of server.py — a new evidence/hook-runs/hook-*-kiro-hook.json must appear. Report both.
+```
+
+## K7a — G1 fix with a failing-first regression test (limited credits)
+
+```
+TASK K7a: The JavaScript reveal prints "J2 (DO_NOT_COPY): undefined"
+(docs/screenshots/app-js-card-approved-J2.jpg). Root cause: ui/seance.html renders e.cobol_behaviour;
+pairs/js_pricing/ledger.json uses legacy_behaviour (and source_lines instead of cobol_lines).
+1. FIRST write tests/test_ui_static.py as specified in docs/KIRO-ENHANCEMENT-PLAN-2026-12-01.md §3 and
+   run it: show it FAILS on the current ui/seance.html.
+2. Fix ui/seance.html only: use e.cobol_behaviour ?? e.legacy_behaviour (and the same for line refs);
+   label the text "Legacy behaviour".
+3. Run tests/test_ui_static.py (passes), python -m pytest -q, python scripts/e2e_check.py (26/26).
+4. Start python scripts/demo_session.py, play JS card 02 and reveal it; describe what the reveal shows.
+Commit "K7a: ..." with the required trailers. Change no other file.
 ```
 
 ## K3–K8

@@ -6,12 +6,13 @@ Rule: record only what runs on screen at that moment. Read numbers off the scree
 
 - [ ] `git status` clean on `main`; note the commit id (show it once in the video).
 - [ ] `python -m pytest -q` passes; `python scripts/e2e_check.py` 26/26 (keep the output files).
-- [ ] Restart `python server.py` (fresh process, LIVE banner visible). Close other heavy apps (8 GB).
+- [ ] Fresh demo server process (see next item), LIVE banner visible. Close other heavy apps (8 GB).
 - [ ] Browser at 1920×1080, zoom 110–125 % so table text is readable on YouTube; hide bookmarks bar.
-- [ ] **Card numbers are reshuffled on every server start** (`engine/challenge.py:70`) — do not plan
-      "card 02". Plan: play cards until you have one caught regression and one approved release;
-      cut the waiting in editing and say so ("sped up").
-- [ ] If K7 has not landed, avoid showing the JS approved-card reveal (defect G1 prints "undefined"),
+- [ ] Start with `python scripts/demo_session.py` (deck seed 1202), not `server.py`: the normal server
+      reshuffles cards on every start (`engine/challenge.py:70`). Seeded cards (rehearsed twice):
+      COBOL 15 = M8 caught, 02 = approved fix, 04 = held, 13 = M21 missed; JS 12 = JM4 caught,
+      03 = JM12 missed. Say on camera that the deck order is fixed for the recording.
+- [ ] If K7a has not landed, avoid showing the JS approved-card reveal (defect G1 prints "undefined"),
       or show it and fix it before recording.
 - [ ] Have `https://kavitharachel.github.io/revive/` open in a second tab (REPLAY MODE banner).
 

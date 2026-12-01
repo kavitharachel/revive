@@ -126,3 +126,10 @@ took place. Record: `docs/RELEASE-2026-12-01.md`.
 `docs/DEPLOY-RENDER-FREE.md`, `docs/GUI-REVIEW-2026-12-01.md`, `docs/DEVPOST-SUBMISSION-DRAFT.md`,
 `docs/DEMO-RECORDING-CHECKLIST.md` and the app screenshots are **Claude Code** work. No UI or engine
 code was changed. K1/K2 (and the GUI fixes, K7) are reserved for Kiro's native agent.
+
+## 2026-12-01 — competitive enhancement package (Claude Code, not Kiro)
+
+`docs/KIRO-ENHANCEMENT-PLAN-2026-12-01.md`, `docs/design/*` (three static GUI concept mockups),
+`scripts/demo_session.py` + `tests/test_demo_session.py` (seeded demo launcher; `server.py` unchanged),
+the demo rehearsal evidence, and the updated K1/K7a prompts, storyboard and Devpost draft are
+**Claude Code** work. K1, K2 and K7 remain reserved for Kiro's native agent.
