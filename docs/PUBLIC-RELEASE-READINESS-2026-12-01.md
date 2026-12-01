@@ -11,7 +11,7 @@ visibility is unchanged. Product code (engine, server, UI, pairs) was not change
 | Personal e-mail | history scan for the owner's personal address and `gmail.com` | **none**; every commit uses the GitHub noreply address |
 | Author name | commit metadata | owner's display name on all 16 commits (normal for a public repo) |
 | Local paths, working tree | scan of tracked files | 3 lines in 2 docs + 1 unrelated workspace name → **redacted** (`%USERPROFILE%`, "one unrelated workspace") |
-| Local paths, history | history scan | (a) the Windows username appears in 2 earlier doc commits (`71040ab`, `5a977a9`); (b) an **older revision** of `cobol/invoice.exe` (`c000633`) embeds the build path `C:\Users\<user>\...\invoice.cob`. The current binary does not. Exposure: Windows username and folder layout only. |
+| Local paths, history | history scan | (a) the Windows username appears in 2 earlier doc commits (`71040ab`, `5a977a9`) and in the leak-check pattern of `55a5dfd` (removed in `f61cbca`); (b) an **older revision** of `cobol/invoice.exe` (`c000633`) embeds the build path `C:\Users\<user>\...\invoice.cob`. The current binary does not. Exposure: Windows username and folder layout only. |
 | Protected evidence | `evidence/test-results-20261124T120526Z.json` | already redacted to `~\AppData\...`; no username |
 | Unrelated projects | history scan for other project names | one workspace name in an earlier audit commit (now redacted in the working tree) |
 | Binaries | `cobol/invoice.exe` (69 KB, MinGW GnuCOBOL build) | only tracked binary; current revision clean of personal paths |
