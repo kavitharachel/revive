@@ -8,7 +8,7 @@ Supersedes `WINNER-READINESS-2026-11-28.md`. Every result names its evidence fil
 |---|---|---|
 | Deadline | Submissions close **4 Dec 2026, 2:00 pm Pacific** ("No extensions") | open |
 | Kiro credits | request by 1 Dec 2026 12:00 pm PT | owner |
-| **Eligibility** | not open to residents of a list of countries that **includes the United Arab Emirates** (also Quebec, Argentina, Brazil, Italy, Philippines, Russia, sanctioned countries); age of majority; teams ≤ 3 | owner confirmed residence in **Bangalore, India** (2026-11-29); India is not on the excluded list |
+| **Eligibility** | not open to residents of a list of countries that **includes the United Arab Emirates** (also Quebec, Argentina, Brazil, Italy, Philippines, Russia, sanctioned countries); age of majority; teams ≤ 3 | owner confirmed residence in **India** (2026-11-29); India is not on the excluded list |
 | New projects only | built after 30 Oct 2026; disclose pre-existing code | first Kiro Crew chat 2026-11-09, first commit 2026-11-15 |
 | Must use Kiro | "using Kiro (IDE, CLI, Web, and/or Kiro Crew)"; "Insufficient use of Kiro will result in disqualification" | **weakest point** (section 5) |
 | Working app URL | "Provide a URL to your functional application(s)" | not hosted yet (section 6) |
