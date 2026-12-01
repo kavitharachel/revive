@@ -40,6 +40,14 @@ jobs:
           t1=$(date +%s.%N)
           echo "COLD=$(python3 -c "print(round($t1-$t0,2))")" >> "$GITHUB_ENV"
           curl -fsS http://127.0.0.1:8080/health
+      - name: Prove the CPU cap is enforced (cgroup value + calibration loop inside vs outside)
+        run: |
+          docker inspect revive --format 'NanoCpus={{.HostConfig.NanoCpus}} Memory={{.HostConfig.Memory}}'
+          docker exec revive cat /sys/fs/cgroup/cpu.max || true
+          docker exec revive cat /sys/fs/cgroup/memory.max || true
+          CAL='import time;t=time.time();sum(i*i for i in range(3000000));print(round(time.time()-t,2))'
+          echo "calibration outside container (s): $(python3 -c "$CAL")"
+          echo "calibration inside capped container (s): $(docker exec revive python3 -c "$CAL")"
       - name: Sample container memory every 2 s
         run: |
           nohup sh -c 'while true; do docker stats --no-stream --format "{{.MemUsage}}" revive >> mem.log 2>/dev/null; sleep 2; done' >/dev/null 2>&1 &
