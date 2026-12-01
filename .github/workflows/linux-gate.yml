@@ -1,7 +1,8 @@
 # Linux verification on a free GitHub-hosted runner (public repositories only).
 # Builds deploy/Dockerfile: Debian trixie, GnuCOBOL 3.2, Node.js; the build compiles the
 # unchanged invoice.cob and runs scripts/linux_gate.py, so it fails if Linux does not reproduce
-# the goldens, the case-file verdicts and the smoke cards. Then runs the test suite in the image.
+# the goldens, the case-file verdicts and the smoke cards. Then starts the image and smoke-tests
+# /health and /api/pairs. (The pytest suite is not run inside the image.)
 # Nothing is pushed or deployed.
 name: Linux gate
 

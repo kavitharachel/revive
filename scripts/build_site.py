@@ -44,8 +44,10 @@ E2E = 'evidence/e2e-20261129T015817Z.json'
 CASEFILE_GLOB = 'evidence/casefiles/*.json'
 
 # Anything that looks like a machine-specific path or a personal identifier blocks the build.
-# The current OS user name is added at run time, so no name is written in this file.
-_ME = re.escape(os.environ.get('USERNAME') or os.environ.get('USER') or '')
+# The current OS user name is added at run time, so no name is written in this file. On CI
+# runners the account is a generic service user ("runner"), which is not personal and is also an
+# ordinary English word, so the name check applies only outside CI; the path patterns always apply.
+_ME = '' if os.environ.get('CI') else re.escape(os.environ.get('USERNAME') or os.environ.get('USER') or '')
 LEAK = re.compile(r'(?i)([a-z]:[\\/]+users[\\/])|(/home/[a-z])|(/users/[a-z])|appdata[\\/]+(local|roaming)'
                   + (r'|\b' + _ME + r'\b' if len(_ME) >= 4 else ''))
 
