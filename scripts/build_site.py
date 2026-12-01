@@ -118,15 +118,20 @@ def build_outputs() -> dict[str, bytes]:
     man_b = json.dumps(man, indent=2, sort_keys=True).encode('utf-8')
     out['evidence/MANIFEST.json'] = man_b
 
+    def entry(name: str) -> zipfile.ZipInfo:
+        # Byte-identical on every OS: stored (deflate bytes differ between zlib builds), fixed
+        # date, and a fixed "made by" system and permissions (ZipInfo otherwise records the host OS).
+        zi = zipfile.ZipInfo(name, date_time=(2026, 12, 1, 0, 0, 0))
+        zi.compress_type = zipfile.ZIP_STORED
+        zi.create_system = 3
+        zi.external_attr = 0o100644 << 16
+        return zi
+
     buf = io.BytesIO()
     with zipfile.ZipFile(buf, "w", zipfile.ZIP_STORED) as z:
         for p in sorted(raw):
-            zi = zipfile.ZipInfo('revive-evidence/' + p, date_time=(2026, 12, 1, 0, 0, 0))
-            zi.compress_type = zipfile.ZIP_STORED  # stored: deflate bytes differ between zlib builds (Windows vs Linux CI)
-            z.writestr(zi, raw[p])
-        zi = zipfile.ZipInfo('revive-evidence/MANIFEST.json', date_time=(2026, 12, 1, 0, 0, 0))
-        zi.compress_type = zipfile.ZIP_STORED  # stored: deflate bytes differ between zlib builds (Windows vs Linux CI)
-        z.writestr(zi, man_b)
+            z.writestr(entry('revive-evidence/' + p), raw[p])
+        z.writestr(entry('revive-evidence/MANIFEST.json'), man_b)
     out['downloads/revive-evidence-bundle.zip'] = buf.getvalue()
     return out
 
