@@ -15,8 +15,9 @@ original JavaScript under Node.js) and decides, for every difference, whether it
 No expected value is written by hand or by an AI. Supported and verified pairs: **COBOL → Python**
 and **JavaScript → Python**. Nothing else is claimed.
 
-**Replay demo (recorded evidence, no execution):** `site/index.html` — published via GitHub Pages
-once the repository is public. Screenshots: `docs/screenshots/`.
+**Replay demo (recorded evidence, no execution):** https://kavitharachel.github.io/revive/ — built
+from `site/` by GitHub Pages. Labelled REPLAY MODE: it shows recorded runs and never executes code.
+Live execution: run `python server.py` locally (below). Screenshots: `docs/screenshots/`.
 
 ## Measured results (from evidence files, not typed)
 

@@ -13,7 +13,7 @@
 
 <div class="replay-banner" role="note">
   <span class="pill pill-replay">REPLAY MODE</span>
-  <span>Every result below is <strong>recorded evidence</strong> from local runs against the real GnuCOBOL binary and real Node.js. Nothing on this page executes code. <a href="#run-live">Run it live yourself</a>.</span>
+  <span>Every result below is <strong>recorded evidence</strong> from local runs against the real GnuCOBOL binary and real Node.js. Nothing on this page executes code. <a href="#run-live">Run it live yourself</a> · <a href="https://github.com/kavitharachel/revive">Source on GitHub</a>.</span>
 </div>
 
 <header class="hero">
@@ -98,7 +98,7 @@
 <section id="run-live" aria-labelledby="h-live">
   <h2 id="h-live">Run it live</h2>
   <p>This page cannot run COBOL. To execute the real verification locally (Python 3.11+, GnuCOBOL 3.x, Node.js):</p>
-  <pre class="code">git clone &lt;repository&gt; revive &amp;&amp; cd revive
+  <pre class="code">git clone https://github.com/kavitharachel/revive.git revive &amp;&amp; cd revive
 python server.py            # http://127.0.0.1:7878 — LIVE mode, plays sealed cards
 python scripts/challenge_all.py                    # COBOL pair, all 27 cards
 python scripts/challenge_all.py --pair js-python   # JavaScript pair, all 16 cards
