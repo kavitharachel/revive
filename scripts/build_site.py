@@ -44,7 +44,10 @@ E2E = 'evidence/e2e-20261129T015817Z.json'
 CASEFILE_GLOB = 'evidence/casefiles/*.json'
 
 # Anything that looks like a machine-specific path or a personal identifier blocks the build.
-LEAK = re.compile(r'(?i)([a-z]:[\\/]+users[\\/])|(/home/[a-z])|(/users/[a-z])|kavit|appdata[\\/]+(local|roaming)')
+# The current OS user name is added at run time, so no name is written in this file.
+_ME = re.escape(os.environ.get('USERNAME') or os.environ.get('USER') or '')
+LEAK = re.compile(r'(?i)([a-z]:[\\/]+users[\\/])|(/home/[a-z])|(/users/[a-z])|appdata[\\/]+(local|roaming)'
+                  + (r'|\b' + _ME + r'\b' if len(_ME) >= 4 else ''))
 
 
 def rel(p: str) -> str:

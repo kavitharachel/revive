@@ -51,7 +51,7 @@ def test_manifest_hashes_match_files():
 
 def test_no_machine_paths_in_any_published_file():
     b = _builder()
-    leak = re.compile(r'(?i)[a-z]:[\\/]+users[\\/]|/home/[a-z]|kavit')
+    leak = b.LEAK
     for path, content in b.build_outputs().items():
         if path.endswith('.zip'):
             continue
