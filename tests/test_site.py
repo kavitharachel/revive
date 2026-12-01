@@ -82,3 +82,13 @@ def test_headline_counts_match_recorded_tallies():
         assert (sum(c['verdict'] == 'PORT_DEFECT' for c in r), len(r)) == (caught, regs)
         assert sum(c['kind'] == 'approved' and c['verdict'] == 'APPROVED_DIVERGENCE' for c in cards) == approved_ok
         assert sum((c['kind'] == 'approved' or c['equivalent']) and c['verdict'] == 'PORT_DEFECT' for c in cards) == false_alarms
+
+
+def test_bundle_is_stored_so_bytes_match_on_every_os():
+    """Deflate output differs between zlib builds; the Pages CI on Linux must reproduce the zip."""
+    import io
+    import zipfile
+    b = _builder()
+    z = zipfile.ZipFile(io.BytesIO(b.build_outputs()['downloads/revive-evidence-bundle.zip']))
+    assert z.infolist() and all(i.compress_type == zipfile.ZIP_STORED for i in z.infolist())
+    assert z.testzip() is None
