@@ -14,7 +14,7 @@ request: the evidence-grounded Copilot comes first.
 | K4 | Assurance report + `assurance_report` MCP tool | R6 (A3) | 4,000 credits |
 | K5 | Deterministic Copilot fallback Q1–Q5 + server route | R1.7–1.8 (A4) | 4,000 credits |
 | K6 | Repair + independent reverification (time-boxed; cut first) | R5 (A5) | 4,000 credits |
-| K7 | UI views + token re-skin | R8 (A6) | 4,000 credits |
+| K7 | UI fixes G1–G11 + token re-skin — exact prompt in `docs/GUI-REVIEW-2026-12-01.md` (G1 is a visible "undefined" bug: do first) | R8 (A6) | 4,000 credits (G1–G3 fit limited credits) |
 | K8 | Docs, KIRO_USAGE, fresh-clone check | R10 (A8) | either |
 
 Every prompt is sent with the **common rules** block below.

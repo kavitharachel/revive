@@ -119,3 +119,10 @@ Repository made public (`https://github.com/kavitharachel/revive`) and GitHub Pa
 (`https://kavitharachel.github.io/revive/`) by **Claude Code** with the owner's approval. CI fixes
 to `scripts/build_site.py` (zip portability, CI user name) are Claude Code work. No Kiro agent work
 took place. Record: `docs/RELEASE-2026-12-01.md`.
+
+## 2026-12-01 — live-backend investigation, GUI review, submission drafts (Claude Code, not Kiro)
+
+`render.yaml`, `scripts/constrained_probe.py`, `.github/workflows/constrained-probe.yml`,
+`docs/DEPLOY-RENDER-FREE.md`, `docs/GUI-REVIEW-2026-12-01.md`, `docs/DEVPOST-SUBMISSION-DRAFT.md`,
+`docs/DEMO-RECORDING-CHECKLIST.md` and the app screenshots are **Claude Code** work. No UI or engine
+code was changed. K1/K2 (and the GUI fixes, K7) are reserved for Kiro's native agent.
