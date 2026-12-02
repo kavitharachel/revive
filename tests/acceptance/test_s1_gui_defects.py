@@ -65,7 +65,6 @@ def test_g1_every_ledger_field_the_reveal_reads_exists_for_both_pairs():
             assert field in cobol and field in js, f'{field} missing from a ledger: renders "undefined"'
 
 
-@pytest.mark.xfail(strict=True, reason='G3: muted text 3.90:1 on panels — raise to >= 4.5:1 in K7b')
 def test_g3_muted_text_meets_wcag_aa_on_panels():
     ui = _ui()
     assert _contrast(_token(ui, 'muted'), _token(ui, 'panel')) >= 4.5

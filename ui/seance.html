@@ -11,14 +11,14 @@
   :root {
     --bg:        #0a0608;
     --panel:     #130d10;
-    --border:    #3a1f2a;
+    --border:    #5a3a48;
     --accent:    #c4783b;
     --ghost:     #6b9e8a;
     --python:    #7eb8d4;
     --gold:      #e8c96d;
     --warn:      #d46b4f;
     --text:      #d4c9c0;
-    --muted:     #7a6e68;
+    --muted:     #a69b94;
     --candle:    #f5c842;
     --font-mono: 'Courier New', Courier, monospace;
     --font-serif:'Georgia', serif;
@@ -363,7 +363,16 @@
     box-shadow:inset 0 0 0 2px rgba(0,0,0,.25); }
   .bc-card .num { font-size:.62rem; letter-spacing:.12em; color:var(--muted); }
   .bc-card.played .seal { background:radial-gradient(circle at 35% 35%,#5a5450,#2a2522); color:var(--muted); }
-  .bc-card.active { border-color:var(--candle); box-shadow:0 0 0 1px var(--candle), 0 0 22px rgba(245,200,66,.25); }
+  .bc-card.played.v-PORT_DEFECT { border-color:#ff8a70; } .bc-card.played.v-PORT_DEFECT .seal { background:#7a2414; color:#fff; }
+  .bc-card.played.v-APPROVED_DIVERGENCE { border-color:var(--gold); } .bc-card.played.v-APPROVED_DIVERGENCE .seal { background:#5c4a12; color:#fff; }
+  .bc-card.played.v-UNRESOLVED { border-color:#e0a030; } .bc-card.played.v-UNRESOLVED .seal { background:#6b4a08; color:#fff; }
+  .bc-card.played.v-FAITHFUL { border-color:#4cc0ae; } .bc-card.played.v-FAITHFUL .seal { background:#0f5a50; color:#fff; }
+  .bc-card .vl { font-size:.56rem; letter-spacing:.06em; margin-top:.15rem; color:var(--text); text-align:center; }
+  #bc-session { position:sticky; top:0; z-index:5; margin:.2rem 0 .8rem; padding:.55rem .8rem; border:1px solid var(--border);
+                border-left-width:4px; border-radius:8px; background:var(--panel); font-size:.74rem; display:flex; flex-wrap:wrap; gap:.3rem 1rem; align-items:baseline; }
+  #bc-session .dec { font-weight:700; letter-spacing:.08em; font-size:.9rem; }
+  #bc-session.block { border-left-color:#ff8a70; } #bc-session.hold { border-left-color:#e0a030; }
+  #bc-session.clear { border-left-color:#4cc0ae; }  .bc-card.active { border-color:var(--candle); box-shadow:0 0 0 1px var(--candle), 0 0 22px rgba(245,200,66,.25); }
   .bc-stage { display:grid; grid-template-columns:repeat(7,1fr); gap:.35rem; margin:.6rem 0 .8rem; }
   .bc-step { border:1px solid var(--border); border-radius:5px; padding:.45rem .4rem; font-size:.64rem; text-align:center;
     color:var(--muted); background:rgba(0,0,0,.18); min-height:3.1rem; display:flex; flex-direction:column; gap:.2rem;
@@ -467,6 +476,7 @@
       <div><dt><span class="verdict PORT_DEFECT">PORT DEFECT</span></dt><dd>unintended regression: no declared correction reproduces the legacy output</dd></div>
       <div><dt><span class="verdict UNRESOLVED">UNRESOLVED</span></dt><dd>not proven either way: held for human review, never counted as caught</dd></div>
     </dl>
+    <div id="bc-session" role="status" aria-live="polite" aria-label="Release decisions this session"></div>
     <div class="bc-deck" id="bc-deck" role="list" aria-label="Sealed cards">
       <div class="muted" style="font-size:.72rem">Start <code>python server.py</code> to deal the cards.</div>
     </div>
@@ -516,7 +526,7 @@
     </div>
 
     <div class="btn-row">
-      <button class="btn btn-primary" onclick="runSeance()">🕯️ Perform the Séance</button>
+      <button class="btn btn-primary" onclick="runSeance()">Run legacy program and port on this input <span class="muted">(the séance)</span></button>
       <button class="btn btn-muted" onclick="loadDemo('basic')">Load demo: basic</button>
       <button class="btn btn-muted" onclick="loadDemo('edge')">Load demo: edge cases</button>
       <button class="btn btn-muted" onclick="clearAll()">Clear</button>
@@ -1522,7 +1532,23 @@ const BC_STEPS = [
   ['execute', 'Run both'], ['money', 'Money'], ['verdict', 'Verdict'], ['reveal', 'Reveal']];
 const BC_SEARCH_LABEL = {random: 'seeded random', boundary: 'boundary mining', tie: 'rounding ties', field: 'field-validation sweep',
                          structure: 'structural', golden: 'golden scenarios'};
-let bc = {run: null, next: 0, timer: null, cases: 0, cobol: 0, disc: 0, card: null, result: null, pair: 'cobol-python', pairs: []};
+let bc = {run: null, next: 0, timer: null, cases: 0, cobol: 0, disc: 0, card: null, result: null, pair: 'cobol-python', pairs: [], seen: {}};
+// Verdicts of cards played in THIS page session, taken only from engine results (never typed in).
+const BC_VERDICT_UI = {PORT_DEFECT: ['✖', 'DEFECT'], APPROVED_DIVERGENCE: ['✔', 'APPROVED'], UNRESOLVED: ['?', 'HELD'], FAITHFUL: ['=', 'FAITHFUL']};
+function bcSeen() { return bc.seen[bc.pair] || (bc.seen[bc.pair] = {}); }
+function bcSessionBar() {
+  const el = document.getElementById('bc-session');
+  if (!el) return;
+  const v = Object.values(bcSeen());
+  const n = k => v.filter(x => x === k).length;
+  if (!v.length) { el.className = ''; el.innerHTML = '<span class="muted">Release decisions this session: no card played yet.</span>'; return; }
+  const cls = n('PORT_DEFECT') ? 'block' : n('UNRESOLVED') ? 'hold' : 'clear';
+  const dec = n('PORT_DEFECT') ? 'BLOCKED' : n('UNRESOLVED') ? 'HOLD FOR REVIEW' : 'NO DEFECT FOUND';
+  el.className = cls;
+  el.innerHTML = `<span class="dec">${dec}</span><span>${v.length} release candidate${v.length > 1 ? 's' : ''} checked:
+    <b>${n('PORT_DEFECT')}</b> defect · <b>${n('APPROVED_DIVERGENCE')}</b> approved correction · <b>${n('UNRESOLVED')}</b> held · <b>${n('FAITHFUL')}</b> identical</span>
+    <span class="muted">Tally of this page session, from the engine's verdicts.</span>`;
+}
 const bcPairInfo = () => bc.pairs.find(p => p.id === bc.pair) || {source_lang: 'COBOL', target_lang: 'Python'};
 const bcLegacy = () => bcPairInfo().source_lang;
 
@@ -1589,10 +1615,12 @@ async function bcLoadDeck() {
     deck.dataset.pair = want;
     deck.innerHTML = d.cards.map(c => {
       const n = c.card.slice(5);
-      return `<button class="bc-card${c.played ? ' played' : ''}" role="listitem" data-card="${esc(c.card)}"
-        onclick="bcStart('${esc(c.card)}')" aria-label="Sealed card ${esc(n)}${c.played ? ' (played)' : ''}">
-        <span class="seal" aria-hidden="true">${c.played ? '✓' : '?'}</span><span class="num">CARD ${esc(n)}</span></button>`;
+      const sv = bcSeen()[c.card], ui = BC_VERDICT_UI[sv];
+      return `<button class="bc-card${c.played ? ' played' : ''}${ui ? ' v-' + esc(sv) : ''}" role="listitem" data-card="${esc(c.card)}"
+        onclick="bcStart('${esc(c.card)}')" aria-label="Sealed card ${esc(n)}${c.played ? ' (played' + (ui ? ', verdict ' + ui[1] : '') + ')' : ''}">
+        <span class="seal" aria-hidden="true">${ui ? ui[0] : c.played ? '✓' : '?'}</span><span class="num">CARD ${esc(n)}</span>${ui ? `<span class="vl">${ui[1]}</span>` : ''}</button>`;
     }).join('');
+    bcSessionBar();
   } catch (e) {
     if (want === bc.pair && deck.dataset.pair !== want)
       deck.innerHTML = '<div class="muted" style="font-size:.72rem">Could not deal the cards (is <code>python server.py</code> running?). Select the pair again to retry.</div>';
@@ -1699,6 +1727,7 @@ function bcMoneyTable(rows) {
 
 function bcShowResult(s) {
   bc.result = s;
+  if (s.verdict) bcSeen()[bc.card] = s.verdict;
   const out = document.getElementById('bc-res');
   const golden = Object.entries(s.golden || {}).map(([k, v]) => `<span class="bc-chip ${v ? 'pass' : 'fail'}">${esc(k)} ${v ? 'PASS' : 'FAIL'}</span>`).join('');
   const c = (s.cases || [])[0];
