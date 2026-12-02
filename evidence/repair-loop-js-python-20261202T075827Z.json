@@ -1,0 +1,1502 @@
+{
+ "schema": "revive.repair-loop-run/1",
+ "tool": "scripts/repair_all.py",
+ "observed": true,
+ "pair": "js-python",
+ "utc": "20261202T075827Z",
+ "recorded_run": "evidence/challenge-results-js-python-20261128T133102Z.json",
+ "reverify_seed": 7,
+ "reverify_seconds": 45.0,
+ "cards_expected": 9,
+ "complete": true,
+ "environment": {
+  "python": "3.11.9",
+  "platform": "Windows-10-10.0.26200-SP0"
+ },
+ "rule": "a repair is only proposed; release always needs a human decision",
+ "results": [
+  {
+   "schema": "revive.repair-loop/1",
+   "pair": "js-python",
+   "court": {
+    "rulings": [
+     "REGRESSION",
+     "APPROVED_CORRECTION",
+     "APPROVED_CORRECTION"
+    ],
+    "release_ruling": "BLOCK",
+    "counterexamples": [
+     [
+      "O,0,C,1,1",
+      "L,S,1,50"
+     ]
+    ]
+   },
+   "human_approval_required": true,
+   "repair": {
+    "status": "CANDIDATES",
+    "stats": {
+     "tried": 549,
+     "compile": 2,
+     "no_effect": 43,
+     "counterexample": 503,
+     "golden": 0,
+     "passing": 0,
+     "screened": 1
+    },
+    "stop_reason": "candidates exhausted",
+    "seconds": 6.6,
+    "original_sha256": "41a87902c32b41df7507e96a81f0a652de73c7d0678b0a59e1a9d9c7d12d4bb4",
+    "golden_before": {
+     "basic": true,
+     "edge": true,
+     "mixed": true
+    },
+    "passing_inputs": 9,
+    "counterexamples": 1,
+    "sbfl_top": [
+     {
+      "line": 36,
+      "score": 0.316228,
+      "failed": 1,
+      "passed": 9,
+      "text": "if not _INT.fullmatch(text):"
+     },
+     {
+      "line": 38,
+      "score": 0.316228,
+      "failed": 1,
+      "passed": 9,
+      "text": "return text"
+     },
+     {
+      "line": 42,
+      "score": 0.316228,
+      "failed": 1,
+      "passed": 9,
+      "text": "if not pattern.fullmatch(text):"
+     },
+     {
+      "line": 44,
+      "score": 0.316228,
+      "failed": 1,
+      "passed": 9,
+      "text": "return text"
+     },
+     {
+      "line": 48,
+      "score": 0.316228,
+      "failed": 1,
+      "passed": 9,
+      "text": "return Decimal(text)"
+     },
+     {
+      "line": 52,
+      "score": 0.316228,
+      "failed": 1,
+      "passed": 9,
+      "text": "return x.quantize(CENT, rounding=ROUND_HALF_UP)"
+     },
+     {
+      "line": 56,
+      "score": 0.316228,
+      "failed": 1,
+      "passed": 9,
+      "text": "return f\"{x:.2f}\""
+     },
+     {
+      "line": 60,
+      "score": 0.316228,
+      "failed": 1,
+      "passed": 9,
+      "text": "return _fmt(max(totals))"
+     }
+    ],
+    "candidates_screened": 1
+   },
+   "candidates": [
+    {
+     "op": "CMP_SWAP",
+     "line": 87,
+     "old": ">",
+     "new": ">=",
+     "sbfl_rank": 23,
+     "sbfl_score": 0.316228,
+     "diff": "--- port (sealed, as tested)\n+++ port (repair candidate)\n@@ -86,3 +86,3 @@\n         disc = _round2(subtotal * coupon / 100)\n-        ship = ZERO if subtotal > FREE_SHIP_MIN else SHIP_FEE\n+        ship = ZERO if subtotal >= FREE_SHIP_MIN else SHIP_FEE\n         taxable = subtotal - disc + ship\n",
+     "source_sha256": "9c9a37743bd1b5cefdae2a59ac495ad2eef91865619ad13151ea26e69ca5cef1",
+     "reverification": {
+      "schema": "revive.reverify/1",
+      "pair": "js-python",
+      "candidate_sha256": "9c9a37743bd1b5cefdae2a59ac495ad2eef91865619ad13151ea26e69ca5cef1",
+      "seed": 7,
+      "status": "REVERIFIED",
+      "clauses": {
+       "e_interface": {
+        "pass": true
+       },
+       "a_golden": {
+        "pass": true,
+        "scenarios": {
+         "basic": true,
+         "edge": true,
+         "mixed": true
+        }
+       },
+       "b_blind_search": {
+        "pass": true,
+        "seed": 7,
+        "cases_run": 191,
+        "legacy_runs": 318,
+        "discrepancies_found": 129,
+        "verdicts": [
+         {
+          "verdict": "APPROVED_DIVERGENCE",
+          "minimal_records": [
+           "O,0,C,0,0",
+           "L,S,149,18",
+           "L,S,100,1757"
+          ],
+          "strategy": "random"
+         },
+         {
+          "verdict": "APPROVED_DIVERGENCE",
+          "minimal_records": [
+           "O,0,C,0,0",
+           "L,S,1,9.00",
+           "L,S,1,40"
+          ],
+          "strategy": "random"
+         },
+         {
+          "verdict": "APPROVED_DIVERGENCE",
+          "minimal_records": [
+           "O,0,C,1,1",
+           "L,S,10,1427",
+           "L,S,1,2063"
+          ],
+          "strategy": "random"
+         }
+        ],
+        "stop_reason": "schedule complete"
+       },
+       "d_corrections_preserved": {
+        "pass": true,
+        "inputs": 3,
+        "verdicts": [
+         {
+          "verdict": "APPROVED_DIVERGENCE",
+          "proof": "PROVEN",
+          "causal_switches": [
+           "LEX_SORT"
+          ]
+         },
+         {
+          "verdict": "APPROVED_DIVERGENCE",
+          "proof": "PROVEN",
+          "causal_switches": [
+           "LEX_SORT"
+          ]
+         },
+         {
+          "verdict": "APPROVED_DIVERGENCE",
+          "proof": "PROVEN",
+          "causal_switches": [
+           "FLOAT_MONEY"
+          ]
+         }
+        ]
+       }
+      },
+      "independence": "separate python -I process; no counterexample, suspects, operator, card or mutant given",
+      "sealed_sha256": "93940c87835701bc09bf91e901d49a48a30326fe1c225437673335fc4e418ca0",
+      "seconds": 0.7
+     },
+     "c_counterexample_after_seal": {
+      "pass": true,
+      "verdicts": [
+       "FAITHFUL"
+      ]
+     },
+     "decision": "ACCEPTED_FOR_HUMAN_REVIEW"
+    }
+   ],
+   "status": "REPAIRED_AWAITING_HUMAN_APPROVAL",
+   "reveal": {
+    "port": "JM1",
+    "exact_restore": true,
+    "alternative_repair": false,
+    "note": "compared with the shipped release after sealing; import lines are ignored"
+   },
+   "seconds": 7.5,
+   "card_port": "JM1"
+  },
+  {
+   "schema": "revive.repair-loop/1",
+   "pair": "js-python",
+   "court": {
+    "rulings": [
+     "REGRESSION"
+    ],
+    "release_ruling": "BLOCK",
+    "counterexamples": [
+     [
+      "O,0,C,35,0",
+      "L,S,1,1"
+     ]
+    ]
+   },
+   "human_approval_required": true,
+   "repair": {
+    "status": "NO_REPAIR_FOUND",
+    "stats": {
+     "tried": 549,
+     "compile": 2,
+     "no_effect": 59,
+     "counterexample": 488,
+     "golden": 0,
+     "passing": 0,
+     "screened": 0
+    },
+    "stop_reason": "candidates exhausted",
+    "seconds": 6.6,
+    "original_sha256": "4fb5c9a54c4c352cdfd441c0192f64aef863e6231bc167a972487ec791878a46",
+    "golden_before": {
+     "basic": true,
+     "edge": false,
+     "mixed": true
+    },
+    "passing_inputs": 8,
+    "counterexamples": 1,
+    "sbfl_top": [
+     {
+      "line": 36,
+      "score": 0.333333,
+      "failed": 1,
+      "passed": 8,
+      "text": "if not _INT.fullmatch(text):"
+     },
+     {
+      "line": 38,
+      "score": 0.333333,
+      "failed": 1,
+      "passed": 8,
+      "text": "return text"
+     },
+     {
+      "line": 42,
+      "score": 0.333333,
+      "failed": 1,
+      "passed": 8,
+      "text": "if not pattern.fullmatch(text):"
+     },
+     {
+      "line": 44,
+      "score": 0.333333,
+      "failed": 1,
+      "passed": 8,
+      "text": "return text"
+     },
+     {
+      "line": 48,
+      "score": 0.333333,
+      "failed": 1,
+      "passed": 8,
+      "text": "return Decimal(text)"
+     },
+     {
+      "line": 52,
+      "score": 0.333333,
+      "failed": 1,
+      "passed": 8,
+      "text": "return x.quantize(CENT, rounding=ROUND_HALF_UP)"
+     },
+     {
+      "line": 56,
+      "score": 0.333333,
+      "failed": 1,
+      "passed": 8,
+      "text": "return f\"{x:.2f}\""
+     },
+     {
+      "line": 60,
+      "score": 0.333333,
+      "failed": 1,
+      "passed": 8,
+      "text": "return _fmt(max(totals))"
+     }
+    ],
+    "candidates_screened": 0
+   },
+   "candidates": [],
+   "status": "NO_REPAIR_FOUND",
+   "reveal": {
+    "port": "JM2",
+    "exact_restore": false,
+    "alternative_repair": false,
+    "note": "compared with the shipped release after sealing; import lines are ignored"
+   },
+   "seconds": 6.6,
+   "card_port": "JM2"
+  },
+  {
+   "schema": "revive.repair-loop/1",
+   "pair": "js-python",
+   "court": {
+    "rulings": [
+     "REGRESSION"
+    ],
+    "release_ruling": "BLOCK",
+    "counterexamples": [
+     [
+      "O,0,C,1,0",
+      "L,S,1,1"
+     ]
+    ]
+   },
+   "human_approval_required": true,
+   "repair": {
+    "status": "NO_REPAIR_FOUND",
+    "stats": {
+     "tried": 540,
+     "compile": 2,
+     "no_effect": 64,
+     "counterexample": 474,
+     "golden": 0,
+     "passing": 0,
+     "screened": 0
+    },
+    "stop_reason": "candidates exhausted",
+    "seconds": 7.0,
+    "original_sha256": "ad66425eb6f736b9363c76c49c933745705558b21a02c6b2ad3f0c854b3caf70",
+    "golden_before": {
+     "basic": false,
+     "edge": false,
+     "mixed": false
+    },
+    "passing_inputs": 1,
+    "counterexamples": 1,
+    "sbfl_top": [
+     {
+      "line": 36,
+      "score": 0.707107,
+      "failed": 1,
+      "passed": 1,
+      "text": "if not _INT.fullmatch(text):"
+     },
+     {
+      "line": 38,
+      "score": 0.707107,
+      "failed": 1,
+      "passed": 1,
+      "text": "return text"
+     },
+     {
+      "line": 42,
+      "score": 0.707107,
+      "failed": 1,
+      "passed": 1,
+      "text": "if not pattern.fullmatch(text):"
+     },
+     {
+      "line": 44,
+      "score": 0.707107,
+      "failed": 1,
+      "passed": 1,
+      "text": "return text"
+     },
+     {
+      "line": 48,
+      "score": 0.707107,
+      "failed": 1,
+      "passed": 1,
+      "text": "return Decimal(text)"
+     },
+     {
+      "line": 52,
+      "score": 0.707107,
+      "failed": 1,
+      "passed": 1,
+      "text": "return x.quantize(CENT, rounding=ROUND_HALF_UP)"
+     },
+     {
+      "line": 56,
+      "score": 0.707107,
+      "failed": 1,
+      "passed": 1,
+      "text": "return f\"{x:.2f}\""
+     },
+     {
+      "line": 60,
+      "score": 0.707107,
+      "failed": 1,
+      "passed": 1,
+      "text": "return _fmt(max(totals))"
+     }
+    ],
+    "candidates_screened": 0
+   },
+   "candidates": [],
+   "status": "NO_REPAIR_FOUND",
+   "reveal": {
+    "port": "JM4",
+    "exact_restore": false,
+    "alternative_repair": false,
+    "note": "compared with the shipped release after sealing; import lines are ignored"
+   },
+   "seconds": 7.0,
+   "card_port": "JM4"
+  },
+  {
+   "schema": "revive.repair-loop/1",
+   "pair": "js-python",
+   "court": {
+    "rulings": [
+     "REGRESSION"
+    ],
+    "release_ruling": "BLOCK",
+    "counterexamples": [
+     [
+      "O,0,C,1,1",
+      "L,S,0,0"
+     ]
+    ]
+   },
+   "human_approval_required": true,
+   "repair": {
+    "status": "NO_REPAIR_FOUND",
+    "stats": {
+     "tried": 549,
+     "compile": 2,
+     "no_effect": 111,
+     "counterexample": 435,
+     "golden": 1,
+     "passing": 0,
+     "screened": 0
+    },
+    "stop_reason": "candidates exhausted",
+    "seconds": 10.0,
+    "original_sha256": "63ef3150b2ecada24775d10e3c397a0ed48f7f5fa8c3fc611ab05f9b7c8c4cd6",
+    "golden_before": {
+     "basic": true,
+     "edge": false,
+     "mixed": true
+    },
+    "passing_inputs": 6,
+    "counterexamples": 1,
+    "sbfl_top": [
+     {
+      "line": 36,
+      "score": 0.377964,
+      "failed": 1,
+      "passed": 6,
+      "text": "if not _INT.fullmatch(text):"
+     },
+     {
+      "line": 38,
+      "score": 0.377964,
+      "failed": 1,
+      "passed": 6,
+      "text": "return text"
+     },
+     {
+      "line": 42,
+      "score": 0.377964,
+      "failed": 1,
+      "passed": 6,
+      "text": "if not pattern.fullmatch(text):"
+     },
+     {
+      "line": 44,
+      "score": 0.377964,
+      "failed": 1,
+      "passed": 6,
+      "text": "return text"
+     },
+     {
+      "line": 48,
+      "score": 0.377964,
+      "failed": 1,
+      "passed": 6,
+      "text": "return Decimal(text)"
+     },
+     {
+      "line": 52,
+      "score": 0.377964,
+      "failed": 1,
+      "passed": 6,
+      "text": "return x.quantize(CENT, rounding=ROUND_HALF_UP)"
+     },
+     {
+      "line": 56,
+      "score": 0.377964,
+      "failed": 1,
+      "passed": 6,
+      "text": "return f\"{x:.2f}\""
+     },
+     {
+      "line": 60,
+      "score": 0.377964,
+      "failed": 1,
+      "passed": 6,
+      "text": "return _fmt(max(totals))"
+     }
+    ],
+    "candidates_screened": 0
+   },
+   "candidates": [],
+   "status": "NO_REPAIR_FOUND",
+   "reveal": {
+    "port": "JM5",
+    "exact_restore": false,
+    "alternative_repair": false,
+    "note": "compared with the shipped release after sealing; import lines are ignored"
+   },
+   "seconds": 10.0,
+   "card_port": "JM5"
+  },
+  {
+   "schema": "revive.repair-loop/1",
+   "pair": "js-python",
+   "court": {
+    "rulings": [
+     "REGRESSION"
+    ],
+    "release_ruling": "BLOCK",
+    "counterexamples": [
+     [
+      "O,0,C,0,0",
+      "L,S,0,0"
+     ]
+    ]
+   },
+   "human_approval_required": true,
+   "repair": {
+    "status": "NO_REPAIR_FOUND",
+    "stats": {
+     "tried": 549,
+     "compile": 2,
+     "no_effect": 121,
+     "counterexample": 424,
+     "golden": 2,
+     "passing": 0,
+     "screened": 0
+    },
+    "stop_reason": "candidates exhausted",
+    "seconds": 5.9,
+    "original_sha256": "2f867c529d72277d62624a1e5a4f748de260f04b163afe919aa80a1789f9680d",
+    "golden_before": {
+     "basic": false,
+     "edge": false,
+     "mixed": false
+    },
+    "passing_inputs": 0,
+    "counterexamples": 1,
+    "sbfl_top": [
+     {
+      "line": 36,
+      "score": 1.0,
+      "failed": 1,
+      "passed": 0,
+      "text": "if not _INT.fullmatch(text):"
+     },
+     {
+      "line": 38,
+      "score": 1.0,
+      "failed": 1,
+      "passed": 0,
+      "text": "return text"
+     },
+     {
+      "line": 42,
+      "score": 1.0,
+      "failed": 1,
+      "passed": 0,
+      "text": "if not pattern.fullmatch(text):"
+     },
+     {
+      "line": 44,
+      "score": 1.0,
+      "failed": 1,
+      "passed": 0,
+      "text": "return text"
+     },
+     {
+      "line": 48,
+      "score": 1.0,
+      "failed": 1,
+      "passed": 0,
+      "text": "return Decimal(text)"
+     },
+     {
+      "line": 52,
+      "score": 1.0,
+      "failed": 1,
+      "passed": 0,
+      "text": "return x.quantize(CENT, rounding=ROUND_HALF_UP)"
+     },
+     {
+      "line": 56,
+      "score": 1.0,
+      "failed": 1,
+      "passed": 0,
+      "text": "return f\"{x:.2f}\""
+     },
+     {
+      "line": 60,
+      "score": 1.0,
+      "failed": 1,
+      "passed": 0,
+      "text": "return _fmt(max(totals))"
+     }
+    ],
+    "candidates_screened": 0
+   },
+   "candidates": [],
+   "status": "NO_REPAIR_FOUND",
+   "reveal": {
+    "port": "JM6",
+    "exact_restore": false,
+    "alternative_repair": false,
+    "note": "compared with the shipped release after sealing; import lines are ignored"
+   },
+   "seconds": 5.9,
+   "card_port": "JM6"
+  },
+  {
+   "schema": "revive.repair-loop/1",
+   "pair": "js-python",
+   "court": {
+    "rulings": [
+     "REGRESSION",
+     "APPROVED_CORRECTION",
+     "APPROVED_CORRECTION"
+    ],
+    "release_ruling": "BLOCK",
+    "counterexamples": [
+     [
+      "O,0,C,0,0",
+      "L,S,12A4,0"
+     ]
+    ]
+   },
+   "human_approval_required": true,
+   "repair": {
+    "status": "NO_REPAIR_FOUND",
+    "stats": {
+     "tried": 155,
+     "compile": 2,
+     "no_effect": 147,
+     "counterexample": 6,
+     "golden": 0,
+     "passing": 0,
+     "screened": 0
+    },
+    "stop_reason": "candidates exhausted",
+    "seconds": 1.0,
+    "original_sha256": "8529d0ceafa239186e4213828b857484594da0e772640645338e2b229bf063c7",
+    "golden_before": {
+     "basic": true,
+     "edge": true,
+     "mixed": true
+    },
+    "passing_inputs": 9,
+    "counterexamples": 1,
+    "sbfl_top": [
+     {
+      "line": 36,
+      "score": 0.316228,
+      "failed": 1,
+      "passed": 9,
+      "text": "if not _INT.fullmatch(text):"
+     },
+     {
+      "line": 38,
+      "score": 0.316228,
+      "failed": 1,
+      "passed": 9,
+      "text": "return text"
+     },
+     {
+      "line": 42,
+      "score": 0.316228,
+      "failed": 1,
+      "passed": 9,
+      "text": "if not pattern.fullmatch(text):"
+     },
+     {
+      "line": 44,
+      "score": 0.316228,
+      "failed": 1,
+      "passed": 9,
+      "text": "return text"
+     },
+     {
+      "line": 48,
+      "score": 0.316228,
+      "failed": 1,
+      "passed": 9,
+      "text": "return Decimal(text)"
+     },
+     {
+      "line": 64,
+      "score": 0.316228,
+      "failed": 1,
+      "passed": 9,
+      "text": "f = rec.split(\",\")"
+     },
+     {
+      "line": 65,
+      "score": 0.316228,
+      "failed": 1,
+      "passed": 9,
+      "text": "if len(f) < need:"
+     },
+     {
+      "line": 67,
+      "score": 0.316228,
+      "failed": 1,
+      "passed": 9,
+      "text": "return f"
+     }
+    ],
+    "candidates_screened": 0
+   },
+   "candidates": [],
+   "status": "NO_REPAIR_FOUND",
+   "reveal": {
+    "port": "JM7",
+    "exact_restore": false,
+    "alternative_repair": false,
+    "note": "compared with the shipped release after sealing; import lines are ignored"
+   },
+   "seconds": 1.0,
+   "card_port": "JM7"
+  },
+  {
+   "schema": "revive.repair-loop/1",
+   "pair": "js-python",
+   "court": {
+    "rulings": [
+     "REGRESSION"
+    ],
+    "release_ruling": "BLOCK",
+    "counterexamples": [
+     [
+      "O,0,C,1,0",
+      "L,S,0,0",
+      "L,S,1,1"
+     ]
+    ]
+   },
+   "human_approval_required": true,
+   "repair": {
+    "status": "CANDIDATES",
+    "stats": {
+     "tried": 242,
+     "compile": 2,
+     "no_effect": 38,
+     "counterexample": 199,
+     "golden": 0,
+     "passing": 0,
+     "screened": 3
+    },
+    "stop_reason": "enough screened candidates",
+    "seconds": 2.9,
+    "original_sha256": "cccd14eb1840b300ffc43210bfb02bc4ae7a0c02007c02b4dc2434c2ae58d826",
+    "golden_before": {
+     "basic": true,
+     "edge": true,
+     "mixed": true
+    },
+    "passing_inputs": 7,
+    "counterexamples": 1,
+    "sbfl_top": [
+     {
+      "line": 36,
+      "score": 0.353553,
+      "failed": 1,
+      "passed": 7,
+      "text": "if not _INT.fullmatch(text):"
+     },
+     {
+      "line": 38,
+      "score": 0.353553,
+      "failed": 1,
+      "passed": 7,
+      "text": "return text"
+     },
+     {
+      "line": 42,
+      "score": 0.353553,
+      "failed": 1,
+      "passed": 7,
+      "text": "if not pattern.fullmatch(text):"
+     },
+     {
+      "line": 44,
+      "score": 0.353553,
+      "failed": 1,
+      "passed": 7,
+      "text": "return text"
+     },
+     {
+      "line": 48,
+      "score": 0.353553,
+      "failed": 1,
+      "passed": 7,
+      "text": "return Decimal(text)"
+     },
+     {
+      "line": 52,
+      "score": 0.353553,
+      "failed": 1,
+      "passed": 7,
+      "text": "return x.quantize(CENT, rounding=ROUND_HALF_UP)"
+     },
+     {
+      "line": 56,
+      "score": 0.353553,
+      "failed": 1,
+      "passed": 7,
+      "text": "return f\"{x:.2f}\""
+     },
+     {
+      "line": 60,
+      "score": 0.353553,
+      "failed": 1,
+      "passed": 7,
+      "text": "return _fmt(max(totals))"
+     }
+    ],
+    "candidates_screened": 3
+   },
+   "candidates": [
+    {
+     "op": "CONST_TWEAK",
+     "line": 96,
+     "old": "1",
+     "new": "2",
+     "sbfl_rank": 32,
+     "sbfl_score": 0.353553,
+     "diff": "--- port (sealed, as tested)\n+++ port (repair candidate)\n@@ -95,3 +95,3 @@\n         out.append(\"  TOTAL \" + _fmt(total))\n-        out.append(\"  TOP LINE \" + _top(order[\"items\"][:1]))\n+        out.append(\"  TOP LINE \" + _top(order[\"items\"][:2]))\n         count += 1\n",
+     "source_sha256": "fea27e2a7b947129e67722856da772ae1bbac4a212ec09726640c6b769a15e27",
+     "reverification": {
+      "schema": "revive.reverify/1",
+      "pair": "js-python",
+      "candidate_sha256": "fea27e2a7b947129e67722856da772ae1bbac4a212ec09726640c6b769a15e27",
+      "seed": 7,
+      "status": "REJECTED",
+      "clauses": {
+       "e_interface": {
+        "pass": true
+       },
+       "a_golden": {
+        "pass": true,
+        "scenarios": {
+         "basic": true,
+         "edge": true,
+         "mixed": true
+        }
+       },
+       "b_blind_search": {
+        "pass": false,
+        "seed": 7,
+        "cases_run": 5,
+        "legacy_runs": 43,
+        "discrepancies_found": 1,
+        "verdicts": [
+         {
+          "verdict": "PORT_DEFECT",
+          "minimal_records": [
+           "O,0,C,0,0",
+           "L,S,0,0",
+           "L,S,0,0",
+           "L,S,1,1"
+          ],
+          "strategy": "random"
+         }
+        ],
+        "stop_reason": "found a discrepancy that no declared correction covers"
+       },
+       "d_corrections_preserved": {
+        "pass": true,
+        "inputs": 3,
+        "verdicts": [
+         {
+          "verdict": "APPROVED_DIVERGENCE",
+          "proof": "PROVEN",
+          "causal_switches": [
+           "LEX_SORT"
+          ]
+         },
+         {
+          "verdict": "APPROVED_DIVERGENCE",
+          "proof": "PROVEN",
+          "causal_switches": [
+           "LEX_SORT"
+          ]
+         },
+         {
+          "verdict": "APPROVED_DIVERGENCE",
+          "proof": "PROVEN",
+          "causal_switches": [
+           "FLOAT_MONEY"
+          ]
+         }
+        ]
+       }
+      },
+      "independence": "separate python -I process; no counterexample, suspects, operator, card or mutant given",
+      "sealed_sha256": "8e3859f1d000d68e18196b0c5072952ac8a7869f36946ba77dffcce4ebea280f",
+      "seconds": 0.4
+     },
+     "decision": "ROLLED_BACK"
+    },
+    {
+     "op": "CONST_TWEAK",
+     "line": 96,
+     "old": "1",
+     "new": "10",
+     "sbfl_rank": 32,
+     "sbfl_score": 0.353553,
+     "diff": "--- port (sealed, as tested)\n+++ port (repair candidate)\n@@ -95,3 +95,3 @@\n         out.append(\"  TOTAL \" + _fmt(total))\n-        out.append(\"  TOP LINE \" + _top(order[\"items\"][:1]))\n+        out.append(\"  TOP LINE \" + _top(order[\"items\"][:10]))\n         count += 1\n",
+     "source_sha256": "0e0fdff536d5c296f31440a916a8d123345c1ea08a56f35cdb9874f1dd95e66f",
+     "reverification": {
+      "schema": "revive.reverify/1",
+      "pair": "js-python",
+      "candidate_sha256": "0e0fdff536d5c296f31440a916a8d123345c1ea08a56f35cdb9874f1dd95e66f",
+      "seed": 7,
+      "status": "REVERIFIED",
+      "clauses": {
+       "e_interface": {
+        "pass": true
+       },
+       "a_golden": {
+        "pass": true,
+        "scenarios": {
+         "basic": true,
+         "edge": true,
+         "mixed": true
+        }
+       },
+       "b_blind_search": {
+        "pass": true,
+        "seed": 7,
+        "cases_run": 191,
+        "legacy_runs": 318,
+        "discrepancies_found": 129,
+        "verdicts": [
+         {
+          "verdict": "APPROVED_DIVERGENCE",
+          "minimal_records": [
+           "O,0,C,0,0",
+           "L,S,149,18",
+           "L,S,100,1757"
+          ],
+          "strategy": "random"
+         },
+         {
+          "verdict": "APPROVED_DIVERGENCE",
+          "minimal_records": [
+           "O,0,C,0,0",
+           "L,S,1,9.00",
+           "L,S,1,40"
+          ],
+          "strategy": "random"
+         },
+         {
+          "verdict": "APPROVED_DIVERGENCE",
+          "minimal_records": [
+           "O,0,C,1,1",
+           "L,S,10,1427",
+           "L,S,1,2063"
+          ],
+          "strategy": "random"
+         }
+        ],
+        "stop_reason": "schedule complete"
+       },
+       "d_corrections_preserved": {
+        "pass": true,
+        "inputs": 3,
+        "verdicts": [
+         {
+          "verdict": "APPROVED_DIVERGENCE",
+          "proof": "PROVEN",
+          "causal_switches": [
+           "LEX_SORT"
+          ]
+         },
+         {
+          "verdict": "APPROVED_DIVERGENCE",
+          "proof": "PROVEN",
+          "causal_switches": [
+           "LEX_SORT"
+          ]
+         },
+         {
+          "verdict": "APPROVED_DIVERGENCE",
+          "proof": "PROVEN",
+          "causal_switches": [
+           "FLOAT_MONEY"
+          ]
+         }
+        ]
+       }
+      },
+      "independence": "separate python -I process; no counterexample, suspects, operator, card or mutant given",
+      "sealed_sha256": "7664975a40f6eb9417cc58e9410746394ed2d54acfad4ab2a1c331d9f42b7310",
+      "seconds": 0.9
+     },
+     "c_counterexample_after_seal": {
+      "pass": true,
+      "verdicts": [
+       "FAITHFUL"
+      ]
+     },
+     "decision": "ACCEPTED_FOR_HUMAN_REVIEW"
+    }
+   ],
+   "status": "REPAIRED_AWAITING_HUMAN_APPROVAL",
+   "reveal": {
+    "port": "JM8",
+    "exact_restore": false,
+    "alternative_repair": true,
+    "note": "compared with the shipped release after sealing; import lines are ignored"
+   },
+   "seconds": 4.6,
+   "card_port": "JM8"
+  },
+  {
+   "schema": "revive.repair-loop/1",
+   "pair": "js-python",
+   "court": {
+    "rulings": [
+     "REGRESSION"
+    ],
+    "release_ruling": "BLOCK",
+    "counterexamples": [
+     [
+      "O,0,C,1,1"
+     ]
+    ]
+   },
+   "human_approval_required": true,
+   "repair": {
+    "status": "CANDIDATES",
+    "stats": {
+     "tried": 174,
+     "compile": 2,
+     "no_effect": 15,
+     "counterexample": 154,
+     "golden": 1,
+     "passing": 0,
+     "screened": 2
+    },
+    "stop_reason": "candidates exhausted",
+    "seconds": 2.0,
+    "original_sha256": "0a9fb5f2f62c186ca0a696013f7aaa1e6a9c241af273c9f6e88168512ed43559",
+    "golden_before": {
+     "basic": true,
+     "edge": false,
+     "mixed": true
+    },
+    "passing_inputs": 8,
+    "counterexamples": 1,
+    "sbfl_top": [
+     {
+      "line": 81,
+      "score": 1.0,
+      "failed": 1,
+      "passed": 0,
+      "text": "out.append(\"  NO ITEMS\")"
+     },
+     {
+      "line": 82,
+      "score": 1.0,
+      "failed": 1,
+      "passed": 0,
+      "text": "count += 1"
+     },
+     {
+      "line": 83,
+      "score": 1.0,
+      "failed": 1,
+      "passed": 0,
+      "text": "order = None"
+     },
+     {
+      "line": 84,
+      "score": 1.0,
+      "failed": 1,
+      "passed": 0,
+      "text": "return"
+     },
+     {
+      "line": 36,
+      "score": 0.333333,
+      "failed": 1,
+      "passed": 8,
+      "text": "if not _INT.fullmatch(text):"
+     },
+     {
+      "line": 38,
+      "score": 0.333333,
+      "failed": 1,
+      "passed": 8,
+      "text": "return text"
+     },
+     {
+      "line": 42,
+      "score": 0.333333,
+      "failed": 1,
+      "passed": 8,
+      "text": "if not pattern.fullmatch(text):"
+     },
+     {
+      "line": 44,
+      "score": 0.333333,
+      "failed": 1,
+      "passed": 8,
+      "text": "return text"
+     }
+    ],
+    "candidates_screened": 2
+   },
+   "candidates": [
+    {
+     "op": "CONST_TWEAK",
+     "line": 82,
+     "old": "1",
+     "new": "0",
+     "sbfl_rank": 2,
+     "sbfl_score": 1.0,
+     "diff": "--- port (sealed, as tested)\n+++ port (repair candidate)\n@@ -81,3 +81,3 @@\n             out.append(\"  NO ITEMS\")\n-            count += 1\n+            count += 0\n             order = None\n",
+     "source_sha256": "944de6b05a2d0d0676c74a3cbe8c584f59c214a10fb510904480cb69ebae2c3e",
+     "reverification": {
+      "schema": "revive.reverify/1",
+      "pair": "js-python",
+      "candidate_sha256": "944de6b05a2d0d0676c74a3cbe8c584f59c214a10fb510904480cb69ebae2c3e",
+      "seed": 7,
+      "status": "REVERIFIED",
+      "clauses": {
+       "e_interface": {
+        "pass": true
+       },
+       "a_golden": {
+        "pass": true,
+        "scenarios": {
+         "basic": true,
+         "edge": true,
+         "mixed": true
+        }
+       },
+       "b_blind_search": {
+        "pass": true,
+        "seed": 7,
+        "cases_run": 191,
+        "legacy_runs": 318,
+        "discrepancies_found": 129,
+        "verdicts": [
+         {
+          "verdict": "APPROVED_DIVERGENCE",
+          "minimal_records": [
+           "O,0,C,0,0",
+           "L,S,149,18",
+           "L,S,100,1757"
+          ],
+          "strategy": "random"
+         },
+         {
+          "verdict": "APPROVED_DIVERGENCE",
+          "minimal_records": [
+           "O,0,C,0,0",
+           "L,S,1,9.00",
+           "L,S,1,40"
+          ],
+          "strategy": "random"
+         },
+         {
+          "verdict": "APPROVED_DIVERGENCE",
+          "minimal_records": [
+           "O,0,C,1,1",
+           "L,S,10,1427",
+           "L,S,1,2063"
+          ],
+          "strategy": "random"
+         }
+        ],
+        "stop_reason": "schedule complete"
+       },
+       "d_corrections_preserved": {
+        "pass": true,
+        "inputs": 3,
+        "verdicts": [
+         {
+          "verdict": "APPROVED_DIVERGENCE",
+          "proof": "PROVEN",
+          "causal_switches": [
+           "LEX_SORT"
+          ]
+         },
+         {
+          "verdict": "APPROVED_DIVERGENCE",
+          "proof": "PROVEN",
+          "causal_switches": [
+           "LEX_SORT"
+          ]
+         },
+         {
+          "verdict": "APPROVED_DIVERGENCE",
+          "proof": "PROVEN",
+          "causal_switches": [
+           "FLOAT_MONEY"
+          ]
+         }
+        ]
+       }
+      },
+      "independence": "separate python -I process; no counterexample, suspects, operator, card or mutant given",
+      "sealed_sha256": "eb14da47adb18794cb7712628e6ddff7a5f949d2a43d492ecf22f651b14af65d",
+      "seconds": 0.8
+     },
+     "c_counterexample_after_seal": {
+      "pass": true,
+      "verdicts": [
+       "FAITHFUL"
+      ]
+     },
+     "decision": "ACCEPTED_FOR_HUMAN_REVIEW"
+    }
+   ],
+   "status": "REPAIRED_AWAITING_HUMAN_APPROVAL",
+   "reveal": {
+    "port": "JM9",
+    "exact_restore": false,
+    "alternative_repair": true,
+    "note": "compared with the shipped release after sealing; import lines are ignored"
+   },
+   "seconds": 3.0,
+   "card_port": "JM9"
+  },
+  {
+   "schema": "revive.repair-loop/1",
+   "pair": "js-python",
+   "court": {
+    "rulings": [
+     "REGRESSION"
+    ],
+    "release_ruling": "BLOCK",
+    "counterexamples": [
+     [
+      "O,0,C,1,0",
+      "L,S,1,1"
+     ]
+    ]
+   },
+   "human_approval_required": true,
+   "repair": {
+    "status": "CANDIDATES",
+    "stats": {
+     "tried": 558,
+     "compile": 2,
+     "no_effect": 64,
+     "counterexample": 485,
+     "golden": 6,
+     "passing": 0,
+     "screened": 1
+    },
+    "stop_reason": "candidates exhausted",
+    "seconds": 7.6,
+    "original_sha256": "91f6425ef7f5fdbf42a94ca86b878a3eb4a66b65668b8ccd95955b02b916f609",
+    "golden_before": {
+     "basic": false,
+     "edge": false,
+     "mixed": false
+    },
+    "passing_inputs": 1,
+    "counterexamples": 1,
+    "sbfl_top": [
+     {
+      "line": 36,
+      "score": 0.707107,
+      "failed": 1,
+      "passed": 1,
+      "text": "if not _INT.fullmatch(text):"
+     },
+     {
+      "line": 38,
+      "score": 0.707107,
+      "failed": 1,
+      "passed": 1,
+      "text": "return text"
+     },
+     {
+      "line": 42,
+      "score": 0.707107,
+      "failed": 1,
+      "passed": 1,
+      "text": "if not pattern.fullmatch(text):"
+     },
+     {
+      "line": 44,
+      "score": 0.707107,
+      "failed": 1,
+      "passed": 1,
+      "text": "return text"
+     },
+     {
+      "line": 48,
+      "score": 0.707107,
+      "failed": 1,
+      "passed": 1,
+      "text": "return Decimal(text)"
+     },
+     {
+      "line": 52,
+      "score": 0.707107,
+      "failed": 1,
+      "passed": 1,
+      "text": "return x.quantize(CENT, rounding=ROUND_HALF_UP)"
+     },
+     {
+      "line": 56,
+      "score": 0.707107,
+      "failed": 1,
+      "passed": 1,
+      "text": "return f\"{x:.2f}\""
+     },
+     {
+      "line": 60,
+      "score": 0.707107,
+      "failed": 1,
+      "passed": 1,
+      "text": "return _fmt(max(totals))"
+     }
+    ],
+    "candidates_screened": 1
+   },
+   "candidates": [
+    {
+     "op": "DROP_OPERAND",
+     "line": 90,
+     "old": "taxable + tax - disc",
+     "new": "taxable + tax",
+     "sbfl_rank": 26,
+     "sbfl_score": 0.707107,
+     "diff": "--- port (sealed, as tested)\n+++ port (repair candidate)\n@@ -89,3 +89,3 @@\n         tax = _round2(taxable * order[\"tax\"] / 100)\n-        total = _round2(taxable + tax - disc)\n+        total = _round2(taxable + tax)\n         out.append(\"  SUBTOTAL \" + _fmt(subtotal))\n",
+     "source_sha256": "9c9a37743bd1b5cefdae2a59ac495ad2eef91865619ad13151ea26e69ca5cef1",
+     "reverification": {
+      "schema": "revive.reverify/1",
+      "pair": "js-python",
+      "candidate_sha256": "9c9a37743bd1b5cefdae2a59ac495ad2eef91865619ad13151ea26e69ca5cef1",
+      "seed": 7,
+      "status": "REVERIFIED",
+      "clauses": {
+       "e_interface": {
+        "pass": true
+       },
+       "a_golden": {
+        "pass": true,
+        "scenarios": {
+         "basic": true,
+         "edge": true,
+         "mixed": true
+        }
+       },
+       "b_blind_search": {
+        "pass": true,
+        "seed": 7,
+        "cases_run": 191,
+        "legacy_runs": 318,
+        "discrepancies_found": 129,
+        "verdicts": [
+         {
+          "verdict": "APPROVED_DIVERGENCE",
+          "minimal_records": [
+           "O,0,C,0,0",
+           "L,S,149,18",
+           "L,S,100,1757"
+          ],
+          "strategy": "random"
+         },
+         {
+          "verdict": "APPROVED_DIVERGENCE",
+          "minimal_records": [
+           "O,0,C,0,0",
+           "L,S,1,9.00",
+           "L,S,1,40"
+          ],
+          "strategy": "random"
+         },
+         {
+          "verdict": "APPROVED_DIVERGENCE",
+          "minimal_records": [
+           "O,0,C,1,1",
+           "L,S,10,1427",
+           "L,S,1,2063"
+          ],
+          "strategy": "random"
+         }
+        ],
+        "stop_reason": "schedule complete"
+       },
+       "d_corrections_preserved": {
+        "pass": true,
+        "inputs": 3,
+        "verdicts": [
+         {
+          "verdict": "APPROVED_DIVERGENCE",
+          "proof": "PROVEN",
+          "causal_switches": [
+           "LEX_SORT"
+          ]
+         },
+         {
+          "verdict": "APPROVED_DIVERGENCE",
+          "proof": "PROVEN",
+          "causal_switches": [
+           "LEX_SORT"
+          ]
+         },
+         {
+          "verdict": "APPROVED_DIVERGENCE",
+          "proof": "PROVEN",
+          "causal_switches": [
+           "FLOAT_MONEY"
+          ]
+         }
+        ]
+       }
+      },
+      "independence": "separate python -I process; no counterexample, suspects, operator, card or mutant given",
+      "sealed_sha256": "93940c87835701bc09bf91e901d49a48a30326fe1c225437673335fc4e418ca0",
+      "seconds": 0.7
+     },
+     "c_counterexample_after_seal": {
+      "pass": true,
+      "verdicts": [
+       "FAITHFUL"
+      ]
+     },
+     "decision": "ACCEPTED_FOR_HUMAN_REVIEW"
+    }
+   ],
+   "status": "REPAIRED_AWAITING_HUMAN_APPROVAL",
+   "reveal": {
+    "port": "JM11",
+    "exact_restore": true,
+    "alternative_repair": false,
+    "note": "compared with the shipped release after sealing; import lines are ignored"
+   },
+   "seconds": 8.6,
+   "card_port": "JM11"
+  }
+ ],
+ "tally": {
+  "REPAIRED_AWAITING_HUMAN_APPROVAL": 4,
+  "NO_REPAIR_FOUND": 5,
+  "exact_restore": 2,
+  "alternative_repair": 2
+ }
+}

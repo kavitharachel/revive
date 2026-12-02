@@ -1,0 +1,2982 @@
+{
+ "schema": "revive.repair-loop-run/1",
+ "tool": "scripts/repair_all.py",
+ "observed": true,
+ "pair": "cobol-python",
+ "utc": "20261202T075040Z",
+ "recorded_run": "evidence/challenge-results-20261129T014856Z.json",
+ "reverify_seed": 7,
+ "reverify_seconds": 45.0,
+ "cards_expected": 17,
+ "complete": true,
+ "environment": {
+  "python": "3.11.9",
+  "platform": "Windows-10-10.0.26200-SP0"
+ },
+ "rule": "a repair is only proposed; release always needs a human decision",
+ "results": [
+  {
+   "schema": "revive.repair-loop/1",
+   "pair": "cobol-python",
+   "court": {
+    "rulings": [
+     "REGRESSION"
+    ],
+    "release_ruling": "BLOCK",
+    "counterexamples": [
+     [
+      "H000013CUSTOMER                      0112500001                                 ",
+      "IITEM                000200000010                                               "
+     ]
+    ]
+   },
+   "human_approval_required": true,
+   "repair": {
+    "status": "CANDIDATES",
+    "stats": {
+     "tried": 591,
+     "compile": 0,
+     "no_effect": 85,
+     "counterexample": 504,
+     "golden": 1,
+     "passing": 0,
+     "screened": 1
+    },
+    "stop_reason": "candidates exhausted",
+    "seconds": 15.8,
+    "original_sha256": "9aa1df30407d5a1db17227d5a301e7455abcdbb59d8a3fa03af2b0d9446d4b40",
+    "golden_before": {
+     "basic": true,
+     "edge": true,
+     "invalid": true,
+     "rounding": false
+    },
+    "passing_inputs": 10,
+    "counterexamples": 1,
+    "sbfl_top": [
+     {
+      "line": 46,
+      "score": 0.301511,
+      "failed": 1,
+      "passed": 10,
+      "text": "text = raw.strip()"
+     },
+     {
+      "line": 47,
+      "score": 0.301511,
+      "failed": 1,
+      "passed": 10,
+      "text": "if not text:"
+     },
+     {
+      "line": 49,
+      "score": 0.301511,
+      "failed": 1,
+      "passed": 10,
+      "text": "if not _DIGITS.fullmatch(text):"
+     },
+     {
+      "line": 52,
+      "score": 0.301511,
+      "failed": 1,
+      "passed": 10,
+      "text": "return int(text)"
+     },
+     {
+      "line": 68,
+      "score": 0.301511,
+      "failed": 1,
+      "passed": 10,
+      "text": "return value.quantize(CENT, rounding=ROUND_HALF_EVEN)"
+     },
+     {
+      "line": 78,
+      "score": 0.301511,
+      "failed": 1,
+      "passed": 10,
+      "text": "s = f\"{value:.2f}\""
+     },
+     {
+      "line": 79,
+      "score": 0.301511,
+      "failed": 1,
+      "passed": 10,
+      "text": "return s.rjust(10)"
+     },
+     {
+      "line": 84,
+      "score": 0.301511,
+      "failed": 1,
+      "passed": 10,
+      "text": "return fmt_amt(value)"
+     }
+    ],
+    "candidates_screened": 1
+   },
+   "candidates": [
+    {
+     "op": "ROUNDING_SWAP",
+     "line": 68,
+     "old": "ROUND_HALF_EVEN",
+     "new": "ROUND_HALF_UP",
+     "sbfl_rank": 5,
+     "sbfl_score": 0.301511,
+     "diff": "--- port (sealed, as tested)\n+++ port (repair candidate)\n@@ -67,3 +67,3 @@\n     \"\"\"\n-    return value.quantize(CENT, rounding=ROUND_HALF_EVEN)\n+    return value.quantize(CENT, rounding=ROUND_HALF_UP)\n \n",
+     "source_sha256": "b7c34a9dcdfc3049502bc4431655080f18d7823a4f18bf9f49e9d87c4f876ab6",
+     "reverification": {
+      "schema": "revive.reverify/1",
+      "pair": "cobol-python",
+      "candidate_sha256": "b7c34a9dcdfc3049502bc4431655080f18d7823a4f18bf9f49e9d87c4f876ab6",
+      "seed": 7,
+      "status": "REVERIFIED",
+      "clauses": {
+       "e_interface": {
+        "pass": true
+       },
+       "a_golden": {
+        "pass": true,
+        "scenarios": {
+         "basic": true,
+         "edge": true,
+         "invalid": true,
+         "rounding": true
+        }
+       },
+       "b_blind_search": {
+        "pass": true,
+        "seed": 7,
+        "cases_run": 188,
+        "legacy_runs": 294,
+        "discrepancies_found": 96,
+        "verdicts": [
+         {
+          "verdict": "APPROVED_DIVERGENCE",
+          "minimal_records": [
+           "H736025CUSTOMER                      0100000000                                 ",
+           "IITEM                000250000000                                               "
+          ],
+          "strategy": "random"
+         },
+         {
+          "verdict": "APPROVED_DIVERGENCE",
+          "minimal_records": [
+           "H000001CUSTOMER                      0100010001                                 ",
+           "IITEM                001060000000                                               "
+          ],
+          "strategy": "boundary"
+         },
+         {
+          "verdict": "APPROVED_DIVERGENCE",
+          "minimal_records": [
+           "H000001BOUNDARY GRAND                0100000000                                 ",
+           "IITEM 1              000199999999                                               ",
+           "H000002BOUNDARY GRAND                0100000000                                 ",
+           "IITEM 1              000199999999                                               ",
+           "H000003BOUNDARY GRAND                0100000000                                 ",
+           "IITEM 1              000199999999                                               ",
+           "H000004BOUNDARY GRAND                0100000000                                 ",
+           "IITEM 1              000199999999                                               ",
+           "H000005BOUNDARY GRAND                0100000000                                 ",
+           "IITEM 1              000199999999                                               ",
+           "H000006BOUNDARY GRAND                0100000000                                 ",
+           "IITEM 1              000199999999                                               ",
+           "H000007BOUNDARY GRAND                0100000000                                 ",
+           "IITEM 1              000199999999                                               ",
+           "H000008BOUNDARY GRAND                0100000000                                 ",
+           "IITEM 1              000199999999                                               ",
+           "H000009BOUNDARY GRAND                0100000000                                 ",
+           "IITEM 1              000199999999                                               ",
+           "H000010BOUNDARY GRAND                0100000000                                 ",
+           "IITEM 1              000199999999                                               ",
+           "H000011BOUNDARY GRAND                0100000000                                 ",
+           "IITEM 1              000100000010                                               "
+          ],
+          "strategy": "boundary"
+         }
+        ],
+        "stop_reason": "schedule complete"
+       },
+       "d_corrections_preserved": {
+        "pass": true,
+        "inputs": 3,
+        "verdicts": [
+         {
+          "verdict": "APPROVED_DIVERGENCE",
+          "proof": "PROVEN",
+          "causal_switches": [
+           "STALE_FOOTER"
+          ]
+         },
+         {
+          "verdict": "APPROVED_DIVERGENCE",
+          "proof": "PROVEN",
+          "causal_switches": [
+           "STALE_FOOTER"
+          ]
+         },
+         {
+          "verdict": "APPROVED_DIVERGENCE",
+          "proof": "PROVEN",
+          "causal_switches": [
+           "EDIT_7_DIGITS"
+          ]
+         }
+        ]
+       }
+      },
+      "independence": "separate python -I process; no counterexample, suspects, operator, card or mutant given",
+      "sealed_sha256": "43c30139311413635ca531678ebdd680bd26cd1e45cddf1f0170c6a2d4f5aa99",
+      "seconds": 17.7
+     },
+     "c_counterexample_after_seal": {
+      "pass": true,
+      "verdicts": [
+       "FAITHFUL"
+      ]
+     },
+     "decision": "ACCEPTED_FOR_HUMAN_REVIEW"
+    }
+   ],
+   "status": "REPAIRED_AWAITING_HUMAN_APPROVAL",
+   "reveal": {
+    "port": "M1",
+    "exact_restore": true,
+    "alternative_repair": false,
+    "note": "compared with the shipped release after sealing; import lines are ignored"
+   },
+   "seconds": 34.0,
+   "card_port": "M1"
+  },
+  {
+   "schema": "revive.repair-loop/1",
+   "pair": "cobol-python",
+   "court": {
+    "rulings": [
+     "REGRESSION"
+    ],
+    "release_ruling": "BLOCK",
+    "counterexamples": [
+     [
+      "H000002CUSTOMER                      0200010000                                 ",
+      "IITEM                000100000001                                               ",
+      "IITEM                000100010000                                               "
+     ]
+    ]
+   },
+   "human_approval_required": true,
+   "repair": {
+    "status": "CANDIDATES",
+    "stats": {
+     "tried": 599,
+     "compile": 0,
+     "no_effect": 95,
+     "counterexample": 501,
+     "golden": 2,
+     "passing": 0,
+     "screened": 1
+    },
+    "stop_reason": "candidates exhausted",
+    "seconds": 15.4,
+    "original_sha256": "0a2631eecde1e4feea11586223bc383e95b37fa67914a54ddaac525f47b37394",
+    "golden_before": {
+     "basic": false,
+     "edge": false,
+     "invalid": false,
+     "rounding": false
+    },
+    "passing_inputs": 0,
+    "counterexamples": 1,
+    "sbfl_top": [
+     {
+      "line": 46,
+      "score": 1.0,
+      "failed": 1,
+      "passed": 0,
+      "text": "text = raw.strip()"
+     },
+     {
+      "line": 47,
+      "score": 1.0,
+      "failed": 1,
+      "passed": 0,
+      "text": "if not text:"
+     },
+     {
+      "line": 49,
+      "score": 1.0,
+      "failed": 1,
+      "passed": 0,
+      "text": "if not _DIGITS.fullmatch(text):"
+     },
+     {
+      "line": 52,
+      "score": 1.0,
+      "failed": 1,
+      "passed": 0,
+      "text": "return int(text)"
+     },
+     {
+      "line": 68,
+      "score": 1.0,
+      "failed": 1,
+      "passed": 0,
+      "text": "return value.quantize(CENT, rounding=ROUND_HALF_UP)"
+     },
+     {
+      "line": 78,
+      "score": 1.0,
+      "failed": 1,
+      "passed": 0,
+      "text": "s = f\"{value:.2f}\""
+     },
+     {
+      "line": 79,
+      "score": 1.0,
+      "failed": 1,
+      "passed": 0,
+      "text": "return s.rjust(10)"
+     },
+     {
+      "line": 84,
+      "score": 1.0,
+      "failed": 1,
+      "passed": 0,
+      "text": "return fmt_amt(value)"
+     }
+    ],
+    "candidates_screened": 1
+   },
+   "candidates": [
+    {
+     "op": "DROP_OPERAND",
+     "line": 205,
+     "old": "subtotal - disc_amount - disc_amount",
+     "new": "subtotal - disc_amount",
+     "sbfl_rank": 53,
+     "sbfl_score": 1.0,
+     "diff": "--- port (sealed, as tested)\n+++ port (repair candidate)\n@@ -204,3 +204,3 @@\n     # COMPUTE WS-DISC-SUBTOTAL ROUNDED = WS-INV-SUBTOTAL - WS-DISC-AMOUNT\n-    disc_subtotal = _round(subtotal - disc_amount - disc_amount)\n+    disc_subtotal = _round(subtotal - disc_amount)\n     # COMPUTE WS-TAX-AMOUNT ROUNDED = WS-DISC-SUBTOTAL * WS-TAX-RATE / 100\n",
+     "source_sha256": "b7c34a9dcdfc3049502bc4431655080f18d7823a4f18bf9f49e9d87c4f876ab6",
+     "reverification": {
+      "schema": "revive.reverify/1",
+      "pair": "cobol-python",
+      "candidate_sha256": "b7c34a9dcdfc3049502bc4431655080f18d7823a4f18bf9f49e9d87c4f876ab6",
+      "seed": 7,
+      "status": "REVERIFIED",
+      "clauses": {
+       "e_interface": {
+        "pass": true
+       },
+       "a_golden": {
+        "pass": true,
+        "scenarios": {
+         "basic": true,
+         "edge": true,
+         "invalid": true,
+         "rounding": true
+        }
+       },
+       "b_blind_search": {
+        "pass": true,
+        "seed": 7,
+        "cases_run": 188,
+        "legacy_runs": 294,
+        "discrepancies_found": 96,
+        "verdicts": [
+         {
+          "verdict": "APPROVED_DIVERGENCE",
+          "minimal_records": [
+           "H736025CUSTOMER                      0100000000                                 ",
+           "IITEM                000250000000                                               "
+          ],
+          "strategy": "random"
+         },
+         {
+          "verdict": "APPROVED_DIVERGENCE",
+          "minimal_records": [
+           "H000001CUSTOMER                      0100010001                                 ",
+           "IITEM                001060000000                                               "
+          ],
+          "strategy": "boundary"
+         },
+         {
+          "verdict": "APPROVED_DIVERGENCE",
+          "minimal_records": [
+           "H000001BOUNDARY GRAND                0100000000                                 ",
+           "IITEM 1              000199999999                                               ",
+           "H000002BOUNDARY GRAND                0100000000                                 ",
+           "IITEM 1              000199999999                                               ",
+           "H000003BOUNDARY GRAND                0100000000                                 ",
+           "IITEM 1              000199999999                                               ",
+           "H000004BOUNDARY GRAND                0100000000                                 ",
+           "IITEM 1              000199999999                                               ",
+           "H000005BOUNDARY GRAND                0100000000                                 ",
+           "IITEM 1              000199999999                                               ",
+           "H000006BOUNDARY GRAND                0100000000                                 ",
+           "IITEM 1              000199999999                                               ",
+           "H000007BOUNDARY GRAND                0100000000                                 ",
+           "IITEM 1              000199999999                                               ",
+           "H000008BOUNDARY GRAND                0100000000                                 ",
+           "IITEM 1              000199999999                                               ",
+           "H000009BOUNDARY GRAND                0100000000                                 ",
+           "IITEM 1              000199999999                                               ",
+           "H000010BOUNDARY GRAND                0100000000                                 ",
+           "IITEM 1              000199999999                                               ",
+           "H000011BOUNDARY GRAND                0100000000                                 ",
+           "IITEM 1              000100000010                                               "
+          ],
+          "strategy": "boundary"
+         }
+        ],
+        "stop_reason": "schedule complete"
+       },
+       "d_corrections_preserved": {
+        "pass": true,
+        "inputs": 3,
+        "verdicts": [
+         {
+          "verdict": "APPROVED_DIVERGENCE",
+          "proof": "PROVEN",
+          "causal_switches": [
+           "STALE_FOOTER"
+          ]
+         },
+         {
+          "verdict": "APPROVED_DIVERGENCE",
+          "proof": "PROVEN",
+          "causal_switches": [
+           "STALE_FOOTER"
+          ]
+         },
+         {
+          "verdict": "APPROVED_DIVERGENCE",
+          "proof": "PROVEN",
+          "causal_switches": [
+           "EDIT_7_DIGITS"
+          ]
+         }
+        ]
+       }
+      },
+      "independence": "separate python -I process; no counterexample, suspects, operator, card or mutant given",
+      "sealed_sha256": "43c30139311413635ca531678ebdd680bd26cd1e45cddf1f0170c6a2d4f5aa99",
+      "seconds": 15.8
+     },
+     "c_counterexample_after_seal": {
+      "pass": true,
+      "verdicts": [
+       "FAITHFUL"
+      ]
+     },
+     "decision": "ACCEPTED_FOR_HUMAN_REVIEW"
+    }
+   ],
+   "status": "REPAIRED_AWAITING_HUMAN_APPROVAL",
+   "reveal": {
+    "port": "M2",
+    "exact_restore": true,
+    "alternative_repair": false,
+    "note": "compared with the shipped release after sealing; import lines are ignored"
+   },
+   "seconds": 31.6,
+   "card_port": "M2"
+  },
+  {
+   "schema": "revive.repair-loop/1",
+   "pair": "cobol-python",
+   "court": {
+    "rulings": [
+     "REGRESSION"
+    ],
+    "release_ruling": "BLOCK",
+    "counterexamples": [
+     [
+      "H000002CUSTOMER                      0200011000                                 ",
+      "IITEM                000100500000                                               ",
+      "IITEM                000100000001                                               "
+     ]
+    ]
+   },
+   "human_approval_required": true,
+   "repair": {
+    "status": "CANDIDATES",
+    "stats": {
+     "tried": 591,
+     "compile": 0,
+     "no_effect": 62,
+     "counterexample": 528,
+     "golden": 0,
+     "passing": 0,
+     "screened": 1
+    },
+    "stop_reason": "candidates exhausted",
+    "seconds": 19.8,
+    "original_sha256": "9441028ba3506f6789214e7bf4d2ab494b42504781603d440808e6ded691706a",
+    "golden_before": {
+     "basic": false,
+     "edge": false,
+     "invalid": false,
+     "rounding": true
+    },
+    "passing_inputs": 1,
+    "counterexamples": 1,
+    "sbfl_top": [
+     {
+      "line": 46,
+      "score": 0.707107,
+      "failed": 1,
+      "passed": 1,
+      "text": "text = raw.strip()"
+     },
+     {
+      "line": 47,
+      "score": 0.707107,
+      "failed": 1,
+      "passed": 1,
+      "text": "if not text:"
+     },
+     {
+      "line": 49,
+      "score": 0.707107,
+      "failed": 1,
+      "passed": 1,
+      "text": "if not _DIGITS.fullmatch(text):"
+     },
+     {
+      "line": 52,
+      "score": 0.707107,
+      "failed": 1,
+      "passed": 1,
+      "text": "return int(text)"
+     },
+     {
+      "line": 68,
+      "score": 0.707107,
+      "failed": 1,
+      "passed": 1,
+      "text": "return value.quantize(CENT, rounding=ROUND_HALF_UP)"
+     },
+     {
+      "line": 78,
+      "score": 0.707107,
+      "failed": 1,
+      "passed": 1,
+      "text": "s = f\"{value:.2f}\""
+     },
+     {
+      "line": 79,
+      "score": 0.707107,
+      "failed": 1,
+      "passed": 1,
+      "text": "return s.rjust(10)"
+     },
+     {
+      "line": 84,
+      "score": 0.707107,
+      "failed": 1,
+      "passed": 1,
+      "text": "return fmt_amt(value)"
+     }
+    ],
+    "candidates_screened": 1
+   },
+   "candidates": [
+    {
+     "op": "NAME_SWAP",
+     "line": 207,
+     "old": "subtotal",
+     "new": "disc_subtotal",
+     "sbfl_rank": 54,
+     "sbfl_score": 0.707107,
+     "diff": "--- port (sealed, as tested)\n+++ port (repair candidate)\n@@ -206,3 +206,3 @@\n     # COMPUTE WS-TAX-AMOUNT ROUNDED = WS-DISC-SUBTOTAL * WS-TAX-RATE / 100\n-    tax_amount    = _round(subtotal * tax_rate / Decimal(100))\n+    tax_amount    = _round(disc_subtotal * tax_rate / Decimal(100))\n     # COMPUTE WS-INV-TOTAL = WS-DISC-SUBTOTAL + WS-TAX-AMOUNT  (no ROUNDED)\n",
+     "source_sha256": "b7c34a9dcdfc3049502bc4431655080f18d7823a4f18bf9f49e9d87c4f876ab6",
+     "reverification": {
+      "schema": "revive.reverify/1",
+      "pair": "cobol-python",
+      "candidate_sha256": "b7c34a9dcdfc3049502bc4431655080f18d7823a4f18bf9f49e9d87c4f876ab6",
+      "seed": 7,
+      "status": "REVERIFIED",
+      "clauses": {
+       "e_interface": {
+        "pass": true
+       },
+       "a_golden": {
+        "pass": true,
+        "scenarios": {
+         "basic": true,
+         "edge": true,
+         "invalid": true,
+         "rounding": true
+        }
+       },
+       "b_blind_search": {
+        "pass": true,
+        "seed": 7,
+        "cases_run": 188,
+        "legacy_runs": 294,
+        "discrepancies_found": 96,
+        "verdicts": [
+         {
+          "verdict": "APPROVED_DIVERGENCE",
+          "minimal_records": [
+           "H736025CUSTOMER                      0100000000                                 ",
+           "IITEM                000250000000                                               "
+          ],
+          "strategy": "random"
+         },
+         {
+          "verdict": "APPROVED_DIVERGENCE",
+          "minimal_records": [
+           "H000001CUSTOMER                      0100010001                                 ",
+           "IITEM                001060000000                                               "
+          ],
+          "strategy": "boundary"
+         },
+         {
+          "verdict": "APPROVED_DIVERGENCE",
+          "minimal_records": [
+           "H000001BOUNDARY GRAND                0100000000                                 ",
+           "IITEM 1              000199999999                                               ",
+           "H000002BOUNDARY GRAND                0100000000                                 ",
+           "IITEM 1              000199999999                                               ",
+           "H000003BOUNDARY GRAND                0100000000                                 ",
+           "IITEM 1              000199999999                                               ",
+           "H000004BOUNDARY GRAND                0100000000                                 ",
+           "IITEM 1              000199999999                                               ",
+           "H000005BOUNDARY GRAND                0100000000                                 ",
+           "IITEM 1              000199999999                                               ",
+           "H000006BOUNDARY GRAND                0100000000                                 ",
+           "IITEM 1              000199999999                                               ",
+           "H000007BOUNDARY GRAND                0100000000                                 ",
+           "IITEM 1              000199999999                                               ",
+           "H000008BOUNDARY GRAND                0100000000                                 ",
+           "IITEM 1              000199999999                                               ",
+           "H000009BOUNDARY GRAND                0100000000                                 ",
+           "IITEM 1              000199999999                                               ",
+           "H000010BOUNDARY GRAND                0100000000                                 ",
+           "IITEM 1              000199999999                                               ",
+           "H000011BOUNDARY GRAND                0100000000                                 ",
+           "IITEM 1              000100000010                                               "
+          ],
+          "strategy": "boundary"
+         }
+        ],
+        "stop_reason": "schedule complete"
+       },
+       "d_corrections_preserved": {
+        "pass": true,
+        "inputs": 3,
+        "verdicts": [
+         {
+          "verdict": "APPROVED_DIVERGENCE",
+          "proof": "PROVEN",
+          "causal_switches": [
+           "STALE_FOOTER"
+          ]
+         },
+         {
+          "verdict": "APPROVED_DIVERGENCE",
+          "proof": "PROVEN",
+          "causal_switches": [
+           "STALE_FOOTER"
+          ]
+         },
+         {
+          "verdict": "APPROVED_DIVERGENCE",
+          "proof": "PROVEN",
+          "causal_switches": [
+           "EDIT_7_DIGITS"
+          ]
+         }
+        ]
+       }
+      },
+      "independence": "separate python -I process; no counterexample, suspects, operator, card or mutant given",
+      "sealed_sha256": "43c30139311413635ca531678ebdd680bd26cd1e45cddf1f0170c6a2d4f5aa99",
+      "seconds": 16.1
+     },
+     "c_counterexample_after_seal": {
+      "pass": true,
+      "verdicts": [
+       "FAITHFUL"
+      ]
+     },
+     "decision": "ACCEPTED_FOR_HUMAN_REVIEW"
+    }
+   ],
+   "status": "REPAIRED_AWAITING_HUMAN_APPROVAL",
+   "reveal": {
+    "port": "M3",
+    "exact_restore": true,
+    "alternative_repair": false,
+    "note": "compared with the shipped release after sealing; import lines are ignored"
+   },
+   "seconds": 36.3,
+   "card_port": "M3"
+  },
+  {
+   "schema": "revive.repair-loop/1",
+   "pair": "cobol-python",
+   "court": {
+    "rulings": [
+     "REGRESSION"
+    ],
+    "release_ruling": "BLOCK",
+    "counterexamples": [
+     [
+      "H000002CUSTOMER                      0200000001                                 ",
+      "IITEM                000100000001                                               ",
+      "IITEM                000100010000                                               "
+     ]
+    ]
+   },
+   "human_approval_required": true,
+   "repair": {
+    "status": "NO_REPAIR_FOUND",
+    "stats": {
+     "tried": 581,
+     "compile": 0,
+     "no_effect": 96,
+     "counterexample": 485,
+     "golden": 0,
+     "passing": 0,
+     "screened": 0
+    },
+    "stop_reason": "candidates exhausted",
+    "seconds": 16.0,
+    "original_sha256": "aaba1ba7134b8bc2b9050ce6ab4990b61de456e4762e7bf36e35fe7ec6d21a3a",
+    "golden_before": {
+     "basic": false,
+     "edge": false,
+     "invalid": false,
+     "rounding": true
+    },
+    "passing_inputs": 1,
+    "counterexamples": 1,
+    "sbfl_top": [
+     {
+      "line": 46,
+      "score": 0.707107,
+      "failed": 1,
+      "passed": 1,
+      "text": "text = raw.strip()"
+     },
+     {
+      "line": 47,
+      "score": 0.707107,
+      "failed": 1,
+      "passed": 1,
+      "text": "if not text:"
+     },
+     {
+      "line": 49,
+      "score": 0.707107,
+      "failed": 1,
+      "passed": 1,
+      "text": "if not _DIGITS.fullmatch(text):"
+     },
+     {
+      "line": 52,
+      "score": 0.707107,
+      "failed": 1,
+      "passed": 1,
+      "text": "return int(text)"
+     },
+     {
+      "line": 68,
+      "score": 0.707107,
+      "failed": 1,
+      "passed": 1,
+      "text": "return value.quantize(CENT, rounding=ROUND_HALF_UP)"
+     },
+     {
+      "line": 78,
+      "score": 0.707107,
+      "failed": 1,
+      "passed": 1,
+      "text": "s = f\"{value:.2f}\""
+     },
+     {
+      "line": 79,
+      "score": 0.707107,
+      "failed": 1,
+      "passed": 1,
+      "text": "return s.rjust(10)"
+     },
+     {
+      "line": 84,
+      "score": 0.707107,
+      "failed": 1,
+      "passed": 1,
+      "text": "return fmt_amt(value)"
+     }
+    ],
+    "candidates_screened": 0
+   },
+   "candidates": [],
+   "status": "NO_REPAIR_FOUND",
+   "reveal": {
+    "port": "M4",
+    "exact_restore": false,
+    "alternative_repair": false,
+    "note": "compared with the shipped release after sealing; import lines are ignored"
+   },
+   "seconds": 16.0,
+   "card_port": "M4"
+  },
+  {
+   "schema": "revive.repair-loop/1",
+   "pair": "cobol-python",
+   "court": {
+    "rulings": [
+     "REGRESSION"
+    ],
+    "release_ruling": "BLOCK",
+    "counterexamples": [
+     [
+      "H000002CUSTOMER                      0200010000                                 ",
+      "IITEM                000100000001                                               ",
+      "IITEM                000100010000                                               "
+     ]
+    ]
+   },
+   "human_approval_required": true,
+   "repair": {
+    "status": "NO_REPAIR_FOUND",
+    "stats": {
+     "tried": 584,
+     "compile": 0,
+     "no_effect": 88,
+     "counterexample": 495,
+     "golden": 1,
+     "passing": 0,
+     "screened": 0
+    },
+    "stop_reason": "candidates exhausted",
+    "seconds": 17.4,
+    "original_sha256": "0901aa96b94bc2d0d8df8f56bde6bedf6e797998e97b7d1b3b0a8112f0501ea7",
+    "golden_before": {
+     "basic": false,
+     "edge": false,
+     "invalid": false,
+     "rounding": false
+    },
+    "passing_inputs": 0,
+    "counterexamples": 1,
+    "sbfl_top": [
+     {
+      "line": 46,
+      "score": 1.0,
+      "failed": 1,
+      "passed": 0,
+      "text": "text = raw.strip()"
+     },
+     {
+      "line": 47,
+      "score": 1.0,
+      "failed": 1,
+      "passed": 0,
+      "text": "if not text:"
+     },
+     {
+      "line": 49,
+      "score": 1.0,
+      "failed": 1,
+      "passed": 0,
+      "text": "if not _DIGITS.fullmatch(text):"
+     },
+     {
+      "line": 52,
+      "score": 1.0,
+      "failed": 1,
+      "passed": 0,
+      "text": "return int(text)"
+     },
+     {
+      "line": 68,
+      "score": 1.0,
+      "failed": 1,
+      "passed": 0,
+      "text": "return value.quantize(CENT, rounding=ROUND_HALF_UP)"
+     },
+     {
+      "line": 78,
+      "score": 1.0,
+      "failed": 1,
+      "passed": 0,
+      "text": "s = f\"{value:.2f}\""
+     },
+     {
+      "line": 79,
+      "score": 1.0,
+      "failed": 1,
+      "passed": 0,
+      "text": "return s.rjust(10)"
+     },
+     {
+      "line": 84,
+      "score": 1.0,
+      "failed": 1,
+      "passed": 0,
+      "text": "return fmt_amt(value)"
+     }
+    ],
+    "candidates_screened": 0
+   },
+   "candidates": [],
+   "status": "NO_REPAIR_FOUND",
+   "reveal": {
+    "port": "M5",
+    "exact_restore": false,
+    "alternative_repair": false,
+    "note": "compared with the shipped release after sealing; import lines are ignored"
+   },
+   "seconds": 17.4,
+   "card_port": "M5"
+  },
+  {
+   "schema": "revive.repair-loop/1",
+   "pair": "cobol-python",
+   "court": {
+    "rulings": [
+     "REGRESSION"
+    ],
+    "release_ruling": "BLOCK",
+    "counterexamples": [
+     [
+      "H000001CUSTOMER                      0300010000                                 ",
+      "IITEM                000200002500                                               ",
+      "IITEM                000100000001                                               ",
+      "IITEM                000100000001                                               "
+     ]
+    ]
+   },
+   "human_approval_required": true,
+   "repair": {
+    "status": "CANDIDATES",
+    "stats": {
+     "tried": 591,
+     "compile": 0,
+     "no_effect": 105,
+     "counterexample": 483,
+     "golden": 2,
+     "passing": 0,
+     "screened": 1
+    },
+    "stop_reason": "candidates exhausted",
+    "seconds": 17.0,
+    "original_sha256": "f4e969941ef8b0137bc346c57e46c9d8ddc8b44b94aa94c60b487aff550e219a",
+    "golden_before": {
+     "basic": false,
+     "edge": false,
+     "invalid": true,
+     "rounding": false
+    },
+    "passing_inputs": 1,
+    "counterexamples": 1,
+    "sbfl_top": [
+     {
+      "line": 46,
+      "score": 0.707107,
+      "failed": 1,
+      "passed": 1,
+      "text": "text = raw.strip()"
+     },
+     {
+      "line": 47,
+      "score": 0.707107,
+      "failed": 1,
+      "passed": 1,
+      "text": "if not text:"
+     },
+     {
+      "line": 49,
+      "score": 0.707107,
+      "failed": 1,
+      "passed": 1,
+      "text": "if not _DIGITS.fullmatch(text):"
+     },
+     {
+      "line": 52,
+      "score": 0.707107,
+      "failed": 1,
+      "passed": 1,
+      "text": "return int(text)"
+     },
+     {
+      "line": 68,
+      "score": 0.707107,
+      "failed": 1,
+      "passed": 1,
+      "text": "return value.quantize(CENT, rounding=ROUND_DOWN)"
+     },
+     {
+      "line": 78,
+      "score": 0.707107,
+      "failed": 1,
+      "passed": 1,
+      "text": "s = f\"{value:.2f}\""
+     },
+     {
+      "line": 79,
+      "score": 0.707107,
+      "failed": 1,
+      "passed": 1,
+      "text": "return s.rjust(10)"
+     },
+     {
+      "line": 84,
+      "score": 0.707107,
+      "failed": 1,
+      "passed": 1,
+      "text": "return fmt_amt(value)"
+     }
+    ],
+    "candidates_screened": 1
+   },
+   "candidates": [
+    {
+     "op": "ROUNDING_SWAP",
+     "line": 68,
+     "old": "ROUND_DOWN",
+     "new": "ROUND_HALF_UP",
+     "sbfl_rank": 5,
+     "sbfl_score": 0.707107,
+     "diff": "--- port (sealed, as tested)\n+++ port (repair candidate)\n@@ -67,3 +67,3 @@\n     \"\"\"\n-    return value.quantize(CENT, rounding=ROUND_DOWN)\n+    return value.quantize(CENT, rounding=ROUND_HALF_UP)\n \n",
+     "source_sha256": "b7c34a9dcdfc3049502bc4431655080f18d7823a4f18bf9f49e9d87c4f876ab6",
+     "reverification": {
+      "schema": "revive.reverify/1",
+      "pair": "cobol-python",
+      "candidate_sha256": "b7c34a9dcdfc3049502bc4431655080f18d7823a4f18bf9f49e9d87c4f876ab6",
+      "seed": 7,
+      "status": "REVERIFIED",
+      "clauses": {
+       "e_interface": {
+        "pass": true
+       },
+       "a_golden": {
+        "pass": true,
+        "scenarios": {
+         "basic": true,
+         "edge": true,
+         "invalid": true,
+         "rounding": true
+        }
+       },
+       "b_blind_search": {
+        "pass": true,
+        "seed": 7,
+        "cases_run": 188,
+        "legacy_runs": 294,
+        "discrepancies_found": 96,
+        "verdicts": [
+         {
+          "verdict": "APPROVED_DIVERGENCE",
+          "minimal_records": [
+           "H736025CUSTOMER                      0100000000                                 ",
+           "IITEM                000250000000                                               "
+          ],
+          "strategy": "random"
+         },
+         {
+          "verdict": "APPROVED_DIVERGENCE",
+          "minimal_records": [
+           "H000001CUSTOMER                      0100010001                                 ",
+           "IITEM                001060000000                                               "
+          ],
+          "strategy": "boundary"
+         },
+         {
+          "verdict": "APPROVED_DIVERGENCE",
+          "minimal_records": [
+           "H000001BOUNDARY GRAND                0100000000                                 ",
+           "IITEM 1              000199999999                                               ",
+           "H000002BOUNDARY GRAND                0100000000                                 ",
+           "IITEM 1              000199999999                                               ",
+           "H000003BOUNDARY GRAND                0100000000                                 ",
+           "IITEM 1              000199999999                                               ",
+           "H000004BOUNDARY GRAND                0100000000                                 ",
+           "IITEM 1              000199999999                                               ",
+           "H000005BOUNDARY GRAND                0100000000                                 ",
+           "IITEM 1              000199999999                                               ",
+           "H000006BOUNDARY GRAND                0100000000                                 ",
+           "IITEM 1              000199999999                                               ",
+           "H000007BOUNDARY GRAND                0100000000                                 ",
+           "IITEM 1              000199999999                                               ",
+           "H000008BOUNDARY GRAND                0100000000                                 ",
+           "IITEM 1              000199999999                                               ",
+           "H000009BOUNDARY GRAND                0100000000                                 ",
+           "IITEM 1              000199999999                                               ",
+           "H000010BOUNDARY GRAND                0100000000                                 ",
+           "IITEM 1              000199999999                                               ",
+           "H000011BOUNDARY GRAND                0100000000                                 ",
+           "IITEM 1              000100000010                                               "
+          ],
+          "strategy": "boundary"
+         }
+        ],
+        "stop_reason": "schedule complete"
+       },
+       "d_corrections_preserved": {
+        "pass": true,
+        "inputs": 3,
+        "verdicts": [
+         {
+          "verdict": "APPROVED_DIVERGENCE",
+          "proof": "PROVEN",
+          "causal_switches": [
+           "STALE_FOOTER"
+          ]
+         },
+         {
+          "verdict": "APPROVED_DIVERGENCE",
+          "proof": "PROVEN",
+          "causal_switches": [
+           "STALE_FOOTER"
+          ]
+         },
+         {
+          "verdict": "APPROVED_DIVERGENCE",
+          "proof": "PROVEN",
+          "causal_switches": [
+           "EDIT_7_DIGITS"
+          ]
+         }
+        ]
+       }
+      },
+      "independence": "separate python -I process; no counterexample, suspects, operator, card or mutant given",
+      "sealed_sha256": "43c30139311413635ca531678ebdd680bd26cd1e45cddf1f0170c6a2d4f5aa99",
+      "seconds": 18.5
+     },
+     "c_counterexample_after_seal": {
+      "pass": true,
+      "verdicts": [
+       "FAITHFUL"
+      ]
+     },
+     "decision": "ACCEPTED_FOR_HUMAN_REVIEW"
+    }
+   ],
+   "status": "REPAIRED_AWAITING_HUMAN_APPROVAL",
+   "reveal": {
+    "port": "M6",
+    "exact_restore": true,
+    "alternative_repair": false,
+    "note": "compared with the shipped release after sealing; import lines are ignored"
+   },
+   "seconds": 36.1,
+   "card_port": "M6"
+  },
+  {
+   "schema": "revive.repair-loop/1",
+   "pair": "cobol-python",
+   "court": {
+    "rulings": [
+     "REGRESSION",
+     "REGRESSION",
+     "APPROVED_CORRECTION"
+    ],
+    "release_ruling": "BLOCK",
+    "counterexamples": [
+     [
+      "H295125CUSTOMER                      0100000000                                 ",
+      "IITEM                000250000000                                               "
+     ],
+     [
+      "H000001CUSTOMER                      0100010001                                 ",
+      "IITEM                001060000000                                               "
+     ]
+    ]
+   },
+   "human_approval_required": true,
+   "repair": {
+    "status": "NO_REPAIR_FOUND",
+    "stats": {
+     "tried": 591,
+     "compile": 0,
+     "no_effect": 62,
+     "counterexample": 529,
+     "golden": 0,
+     "passing": 0,
+     "screened": 0
+    },
+    "stop_reason": "candidates exhausted",
+    "seconds": 22.1,
+    "original_sha256": "aa25c6aa20094a509c63ff8605362e351fa2f874939093971d5cde3035c62a2e",
+    "golden_before": {
+     "basic": true,
+     "edge": true,
+     "invalid": true,
+     "rounding": true
+    },
+    "passing_inputs": 18,
+    "counterexamples": 2,
+    "sbfl_top": [
+     {
+      "line": 46,
+      "score": 0.316228,
+      "failed": 2,
+      "passed": 18,
+      "text": "text = raw.strip()"
+     },
+     {
+      "line": 47,
+      "score": 0.316228,
+      "failed": 2,
+      "passed": 18,
+      "text": "if not text:"
+     },
+     {
+      "line": 49,
+      "score": 0.316228,
+      "failed": 2,
+      "passed": 18,
+      "text": "if not _DIGITS.fullmatch(text):"
+     },
+     {
+      "line": 52,
+      "score": 0.316228,
+      "failed": 2,
+      "passed": 18,
+      "text": "return int(text)"
+     },
+     {
+      "line": 68,
+      "score": 0.316228,
+      "failed": 2,
+      "passed": 18,
+      "text": "return value.quantize(CENT, rounding=ROUND_HALF_UP)"
+     },
+     {
+      "line": 78,
+      "score": 0.316228,
+      "failed": 2,
+      "passed": 18,
+      "text": "s = f\"{value:.2f}\""
+     },
+     {
+      "line": 79,
+      "score": 0.316228,
+      "failed": 2,
+      "passed": 18,
+      "text": "return s.rjust(10)"
+     },
+     {
+      "line": 84,
+      "score": 0.316228,
+      "failed": 2,
+      "passed": 18,
+      "text": "return fmt_amt(value)"
+     }
+    ],
+    "candidates_screened": 0
+   },
+   "candidates": [],
+   "status": "NO_REPAIR_FOUND",
+   "reveal": {
+    "port": "M7",
+    "exact_restore": false,
+    "alternative_repair": false,
+    "note": "compared with the shipped release after sealing; import lines are ignored"
+   },
+   "seconds": 22.1,
+   "card_port": "M7"
+  },
+  {
+   "schema": "revive.repair-loop/1",
+   "pair": "cobol-python",
+   "court": {
+    "rulings": [
+     "REGRESSION"
+    ],
+    "release_ruling": "BLOCK",
+    "counterexamples": [
+     [
+      "H204072CUSTOMER                      0100000000                                 ",
+      "IITEM                000333333333                                               "
+     ]
+    ]
+   },
+   "human_approval_required": true,
+   "repair": {
+    "status": "CANDIDATES",
+    "stats": {
+     "tried": 13,
+     "compile": 0,
+     "no_effect": 1,
+     "counterexample": 9,
+     "golden": 0,
+     "passing": 0,
+     "screened": 3
+    },
+    "stop_reason": "enough screened candidates",
+    "seconds": 2.2,
+    "original_sha256": "d0dd7252b0de298c307ac852a2f570466ba147c982ea47299c40dc665889fdeb",
+    "golden_before": {
+     "basic": true,
+     "edge": true,
+     "invalid": true,
+     "rounding": true
+    },
+    "passing_inputs": 14,
+    "counterexamples": 1,
+    "sbfl_top": [
+     {
+      "line": 344,
+      "score": 1.0,
+      "failed": 1,
+      "passed": 0,
+      "text": "inv_str = fmt_inv(hdr[\"inv_num\"])"
+     },
+     {
+      "line": 345,
+      "score": 1.0,
+      "failed": 1,
+      "passed": 0,
+      "text": "out.append(f\"  OVERFLOW INV#{inv_str}: SUBTOTAL EXCEEDS MAX\")"
+     },
+     {
+      "line": 346,
+      "score": 1.0,
+      "failed": 1,
+      "passed": 0,
+      "text": "error_count += 1"
+     },
+     {
+      "line": 347,
+      "score": 1.0,
+      "failed": 1,
+      "passed": 0,
+      "text": "invoice_count -= 1"
+     },
+     {
+      "line": 348,
+      "score": 1.0,
+      "failed": 1,
+      "passed": 0,
+      "text": "continue"
+     },
+     {
+      "line": 46,
+      "score": 0.258199,
+      "failed": 1,
+      "passed": 14,
+      "text": "text = raw.strip()"
+     },
+     {
+      "line": 47,
+      "score": 0.258199,
+      "failed": 1,
+      "passed": 14,
+      "text": "if not text:"
+     },
+     {
+      "line": 49,
+      "score": 0.258199,
+      "failed": 1,
+      "passed": 14,
+      "text": "if not _DIGITS.fullmatch(text):"
+     }
+    ],
+    "candidates_screened": 3
+   },
+   "candidates": [
+    {
+     "op": "CMP_SWAP",
+     "line": 343,
+     "old": ">=",
+     "new": ">",
+     "sbfl_rank": 108,
+     "sbfl_score": 0.258199,
+     "diff": "--- port (sealed, as tested)\n+++ port (repair candidate)\n@@ -342,3 +342,3 @@\n         # Overflow check\n-        if subtotal >= Decimal(\"999999.99\"):\n+        if subtotal > Decimal(\"999999.99\"):\n             inv_str = fmt_inv(hdr[\"inv_num\"])\n",
+     "source_sha256": "b7c34a9dcdfc3049502bc4431655080f18d7823a4f18bf9f49e9d87c4f876ab6",
+     "reverification": {
+      "schema": "revive.reverify/1",
+      "pair": "cobol-python",
+      "candidate_sha256": "b7c34a9dcdfc3049502bc4431655080f18d7823a4f18bf9f49e9d87c4f876ab6",
+      "seed": 7,
+      "status": "REVERIFIED",
+      "clauses": {
+       "e_interface": {
+        "pass": true
+       },
+       "a_golden": {
+        "pass": true,
+        "scenarios": {
+         "basic": true,
+         "edge": true,
+         "invalid": true,
+         "rounding": true
+        }
+       },
+       "b_blind_search": {
+        "pass": true,
+        "seed": 7,
+        "cases_run": 188,
+        "legacy_runs": 294,
+        "discrepancies_found": 96,
+        "verdicts": [
+         {
+          "verdict": "APPROVED_DIVERGENCE",
+          "minimal_records": [
+           "H736025CUSTOMER                      0100000000                                 ",
+           "IITEM                000250000000                                               "
+          ],
+          "strategy": "random"
+         },
+         {
+          "verdict": "APPROVED_DIVERGENCE",
+          "minimal_records": [
+           "H000001CUSTOMER                      0100010001                                 ",
+           "IITEM                001060000000                                               "
+          ],
+          "strategy": "boundary"
+         },
+         {
+          "verdict": "APPROVED_DIVERGENCE",
+          "minimal_records": [
+           "H000001BOUNDARY GRAND                0100000000                                 ",
+           "IITEM 1              000199999999                                               ",
+           "H000002BOUNDARY GRAND                0100000000                                 ",
+           "IITEM 1              000199999999                                               ",
+           "H000003BOUNDARY GRAND                0100000000                                 ",
+           "IITEM 1              000199999999                                               ",
+           "H000004BOUNDARY GRAND                0100000000                                 ",
+           "IITEM 1              000199999999                                               ",
+           "H000005BOUNDARY GRAND                0100000000                                 ",
+           "IITEM 1              000199999999                                               ",
+           "H000006BOUNDARY GRAND                0100000000                                 ",
+           "IITEM 1              000199999999                                               ",
+           "H000007BOUNDARY GRAND                0100000000                                 ",
+           "IITEM 1              000199999999                                               ",
+           "H000008BOUNDARY GRAND                0100000000                                 ",
+           "IITEM 1              000199999999                                               ",
+           "H000009BOUNDARY GRAND                0100000000                                 ",
+           "IITEM 1              000199999999                                               ",
+           "H000010BOUNDARY GRAND                0100000000                                 ",
+           "IITEM 1              000199999999                                               ",
+           "H000011BOUNDARY GRAND                0100000000                                 ",
+           "IITEM 1              000100000010                                               "
+          ],
+          "strategy": "boundary"
+         }
+        ],
+        "stop_reason": "schedule complete"
+       },
+       "d_corrections_preserved": {
+        "pass": true,
+        "inputs": 3,
+        "verdicts": [
+         {
+          "verdict": "APPROVED_DIVERGENCE",
+          "proof": "PROVEN",
+          "causal_switches": [
+           "STALE_FOOTER"
+          ]
+         },
+         {
+          "verdict": "APPROVED_DIVERGENCE",
+          "proof": "PROVEN",
+          "causal_switches": [
+           "STALE_FOOTER"
+          ]
+         },
+         {
+          "verdict": "APPROVED_DIVERGENCE",
+          "proof": "PROVEN",
+          "causal_switches": [
+           "EDIT_7_DIGITS"
+          ]
+         }
+        ]
+       }
+      },
+      "independence": "separate python -I process; no counterexample, suspects, operator, card or mutant given",
+      "sealed_sha256": "43c30139311413635ca531678ebdd680bd26cd1e45cddf1f0170c6a2d4f5aa99",
+      "seconds": 15.9
+     },
+     "c_counterexample_after_seal": {
+      "pass": true,
+      "verdicts": [
+       "FAITHFUL"
+      ]
+     },
+     "decision": "ACCEPTED_FOR_HUMAN_REVIEW"
+    }
+   ],
+   "status": "REPAIRED_AWAITING_HUMAN_APPROVAL",
+   "reveal": {
+    "port": "M8",
+    "exact_restore": true,
+    "alternative_repair": false,
+    "note": "compared with the shipped release after sealing; import lines are ignored"
+   },
+   "seconds": 18.7,
+   "card_port": "M8"
+  },
+  {
+   "schema": "revive.repair-loop/1",
+   "pair": "cobol-python",
+   "court": {
+    "rulings": [
+     "REGRESSION"
+    ],
+    "release_ruling": "BLOCK",
+    "counterexamples": [
+     [
+      "H000008                              0100010000                                 ",
+      "IITEM                000100000001                                               "
+     ]
+    ]
+   },
+   "human_approval_required": true,
+   "repair": {
+    "status": "NO_REPAIR_FOUND",
+    "stats": {
+     "tried": 591,
+     "compile": 0,
+     "no_effect": 135,
+     "counterexample": 456,
+     "golden": 0,
+     "passing": 0,
+     "screened": 0
+    },
+    "stop_reason": "candidates exhausted",
+    "seconds": 26.1,
+    "original_sha256": "d80cb64e1d8f96424b9d660eea853e74877e149a81df072a41febb45c6353e51",
+    "golden_before": {
+     "basic": true,
+     "edge": true,
+     "invalid": false,
+     "rounding": true
+    },
+    "passing_inputs": 16,
+    "counterexamples": 1,
+    "sbfl_top": [
+     {
+      "line": 46,
+      "score": 0.242536,
+      "failed": 1,
+      "passed": 16,
+      "text": "text = raw.strip()"
+     },
+     {
+      "line": 47,
+      "score": 0.242536,
+      "failed": 1,
+      "passed": 16,
+      "text": "if not text:"
+     },
+     {
+      "line": 49,
+      "score": 0.242536,
+      "failed": 1,
+      "passed": 16,
+      "text": "if not _DIGITS.fullmatch(text):"
+     },
+     {
+      "line": 52,
+      "score": 0.242536,
+      "failed": 1,
+      "passed": 16,
+      "text": "return int(text)"
+     },
+     {
+      "line": 68,
+      "score": 0.242536,
+      "failed": 1,
+      "passed": 16,
+      "text": "return value.quantize(CENT, rounding=ROUND_HALF_UP)"
+     },
+     {
+      "line": 78,
+      "score": 0.242536,
+      "failed": 1,
+      "passed": 16,
+      "text": "s = f\"{value:.2f}\""
+     },
+     {
+      "line": 79,
+      "score": 0.242536,
+      "failed": 1,
+      "passed": 16,
+      "text": "return s.rjust(10)"
+     },
+     {
+      "line": 84,
+      "score": 0.242536,
+      "failed": 1,
+      "passed": 16,
+      "text": "return fmt_amt(value)"
+     }
+    ],
+    "candidates_screened": 0
+   },
+   "candidates": [],
+   "status": "NO_REPAIR_FOUND",
+   "reveal": {
+    "port": "M9",
+    "exact_restore": false,
+    "alternative_repair": false,
+    "note": "compared with the shipped release after sealing; import lines are ignored"
+   },
+   "seconds": 26.1,
+   "card_port": "M9"
+  },
+  {
+   "schema": "revive.repair-loop/1",
+   "pair": "cobol-python",
+   "court": {
+    "rulings": [
+     "REGRESSION"
+    ],
+    "release_ruling": "BLOCK",
+    "counterexamples": [
+     [
+      "H000009CUSTOMER                      0200010000                                 ",
+      "IITEM                000000000001                                               ",
+      "IITEM                000100000001                                               "
+     ]
+    ]
+   },
+   "human_approval_required": true,
+   "repair": {
+    "status": "NO_REPAIR_FOUND",
+    "stats": {
+     "tried": 583,
+     "compile": 0,
+     "no_effect": 119,
+     "counterexample": 464,
+     "golden": 0,
+     "passing": 0,
+     "screened": 0
+    },
+    "stop_reason": "candidates exhausted",
+    "seconds": 16.0,
+    "original_sha256": "e62add6c8ef6e92a671acc5e623a3cc4118dab3c24405e1bec97f6ebb9585c51",
+    "golden_before": {
+     "basic": true,
+     "edge": true,
+     "invalid": false,
+     "rounding": true
+    },
+    "passing_inputs": 16,
+    "counterexamples": 1,
+    "sbfl_top": [
+     {
+      "line": 46,
+      "score": 0.242536,
+      "failed": 1,
+      "passed": 16,
+      "text": "text = raw.strip()"
+     },
+     {
+      "line": 47,
+      "score": 0.242536,
+      "failed": 1,
+      "passed": 16,
+      "text": "if not text:"
+     },
+     {
+      "line": 49,
+      "score": 0.242536,
+      "failed": 1,
+      "passed": 16,
+      "text": "if not _DIGITS.fullmatch(text):"
+     },
+     {
+      "line": 52,
+      "score": 0.242536,
+      "failed": 1,
+      "passed": 16,
+      "text": "return int(text)"
+     },
+     {
+      "line": 68,
+      "score": 0.242536,
+      "failed": 1,
+      "passed": 16,
+      "text": "return value.quantize(CENT, rounding=ROUND_HALF_UP)"
+     },
+     {
+      "line": 78,
+      "score": 0.242536,
+      "failed": 1,
+      "passed": 16,
+      "text": "s = f\"{value:.2f}\""
+     },
+     {
+      "line": 79,
+      "score": 0.242536,
+      "failed": 1,
+      "passed": 16,
+      "text": "return s.rjust(10)"
+     },
+     {
+      "line": 84,
+      "score": 0.242536,
+      "failed": 1,
+      "passed": 16,
+      "text": "return fmt_amt(value)"
+     }
+    ],
+    "candidates_screened": 0
+   },
+   "candidates": [],
+   "status": "NO_REPAIR_FOUND",
+   "reveal": {
+    "port": "M10",
+    "exact_restore": false,
+    "alternative_repair": false,
+    "note": "compared with the shipped release after sealing; import lines are ignored"
+   },
+   "seconds": 16.0,
+   "card_port": "M10"
+  },
+  {
+   "schema": "revive.repair-loop/1",
+   "pair": "cobol-python",
+   "court": {
+    "rulings": [
+     "REGRESSION"
+    ],
+    "release_ruling": "BLOCK",
+    "counterexamples": [
+     [
+      "H000003CUSTOMER                      0100010001                                 ",
+      "IITEM                000100000001                                               "
+     ]
+    ]
+   },
+   "human_approval_required": true,
+   "repair": {
+    "status": "CANDIDATES",
+    "stats": {
+     "tried": 571,
+     "compile": 0,
+     "no_effect": 133,
+     "counterexample": 435,
+     "golden": 2,
+     "passing": 0,
+     "screened": 1
+    },
+    "stop_reason": "candidates exhausted",
+    "seconds": 17.6,
+    "original_sha256": "f49157129791b96a7b961dea94d2fa058fe19aa9f41cc4edc6d2c9d0869bc3df",
+    "golden_before": {
+     "basic": false,
+     "edge": false,
+     "invalid": false,
+     "rounding": false
+    },
+    "passing_inputs": 0,
+    "counterexamples": 1,
+    "sbfl_top": [
+     {
+      "line": 46,
+      "score": 1.0,
+      "failed": 1,
+      "passed": 0,
+      "text": "text = raw.strip()"
+     },
+     {
+      "line": 47,
+      "score": 1.0,
+      "failed": 1,
+      "passed": 0,
+      "text": "if not text:"
+     },
+     {
+      "line": 49,
+      "score": 1.0,
+      "failed": 1,
+      "passed": 0,
+      "text": "if not _DIGITS.fullmatch(text):"
+     },
+     {
+      "line": 52,
+      "score": 1.0,
+      "failed": 1,
+      "passed": 0,
+      "text": "return int(text)"
+     },
+     {
+      "line": 68,
+      "score": 1.0,
+      "failed": 1,
+      "passed": 0,
+      "text": "return value.quantize(CENT, rounding=ROUND_HALF_UP)"
+     },
+     {
+      "line": 78,
+      "score": 1.0,
+      "failed": 1,
+      "passed": 0,
+      "text": "s = f\"{value:.2f}\""
+     },
+     {
+      "line": 79,
+      "score": 1.0,
+      "failed": 1,
+      "passed": 0,
+      "text": "return s.rjust(10)"
+     },
+     {
+      "line": 84,
+      "score": 1.0,
+      "failed": 1,
+      "passed": 0,
+      "text": "return fmt_amt(value)"
+     }
+    ],
+    "candidates_screened": 1
+   },
+   "candidates": [
+    {
+     "op": "CONST_TWEAK",
+     "line": 120,
+     "old": "39",
+     "new": "40",
+     "sbfl_rank": 15,
+     "sbfl_score": 1.0,
+     "diff": "--- port (sealed, as tested)\n+++ port (repair candidate)\n@@ -119,3 +119,3 @@\n     raw_cust  = record[7:37]\n-    raw_count = record[37:39]\n+    raw_count = record[37:40]\n     raw_disc  = record[39:43]\n",
+     "source_sha256": "7dbde6b47b7650665ca05eace54078c8705c22827452b88ed994dc12a3055c19",
+     "reverification": {
+      "schema": "revive.reverify/1",
+      "pair": "cobol-python",
+      "candidate_sha256": "7dbde6b47b7650665ca05eace54078c8705c22827452b88ed994dc12a3055c19",
+      "seed": 7,
+      "status": "REJECTED",
+      "clauses": {
+       "e_interface": {
+        "pass": true
+       },
+       "a_golden": {
+        "pass": true,
+        "scenarios": {
+         "basic": true,
+         "edge": true,
+         "invalid": true,
+         "rounding": true
+        }
+       },
+       "b_blind_search": {
+        "pass": false,
+        "seed": 7,
+        "cases_run": 109,
+        "legacy_runs": 143,
+        "discrepancies_found": 43,
+        "verdicts": [
+         {
+          "verdict": "PORT_DEFECT",
+          "minimal_records": [
+           "H100001CUSTOMER                      01   70000                                 ",
+           "IITEM                000100000001                                               "
+          ],
+          "strategy": "field"
+         },
+         {
+          "verdict": "APPROVED_DIVERGENCE",
+          "minimal_records": [
+           "H736025CUSTOMER                      0100000000                                 ",
+           "IITEM                000250000000                                               "
+          ],
+          "strategy": "random"
+         },
+         {
+          "verdict": "APPROVED_DIVERGENCE",
+          "minimal_records": [
+           "H000001CUSTOMER                      0100010001                                 ",
+           "IITEM                001060000000                                               "
+          ],
+          "strategy": "boundary"
+         }
+        ],
+        "stop_reason": "found a discrepancy that no declared correction covers"
+       },
+       "d_corrections_preserved": {
+        "pass": false,
+        "inputs": 3,
+        "verdicts": [
+         {
+          "verdict": "APPROVED_DIVERGENCE",
+          "proof": "PROVEN",
+          "causal_switches": [
+           "STALE_FOOTER"
+          ]
+         },
+         {
+          "verdict": "APPROVED_DIVERGENCE",
+          "proof": "PROVEN",
+          "causal_switches": [
+           "STALE_FOOTER"
+          ]
+         },
+         {
+          "verdict": "PORT_DEFECT",
+          "proof": "NOT_REPRODUCED",
+          "causal_switches": []
+         }
+        ]
+       }
+      },
+      "independence": "separate python -I process; no counterexample, suspects, operator, card or mutant given",
+      "sealed_sha256": "900245c2fb1490735f85b807dd57ea1fbae763ddeb6ec99944fcf3387843f219",
+      "seconds": 7.7
+     },
+     "decision": "ROLLED_BACK"
+    }
+   ],
+   "status": "REJECTED",
+   "reveal": {
+    "port": "M11",
+    "exact_restore": false,
+    "alternative_repair": false,
+    "note": "compared with the shipped release after sealing; import lines are ignored"
+   },
+   "seconds": 25.4,
+   "card_port": "M11"
+  },
+  {
+   "schema": "revive.repair-loop/1",
+   "pair": "cobol-python",
+   "court": {
+    "rulings": [
+     "REGRESSION",
+     "APPROVED_CORRECTION",
+     "APPROVED_CORRECTION"
+    ],
+    "release_ruling": "BLOCK",
+    "counterexamples": [
+     [
+      "H079479CUSTOMER                      0300000000                                 ",
+      "IITEM                000100000001                                               ",
+      "                                                                                ",
+      "IITEM                000100000001                                               "
+     ]
+    ]
+   },
+   "human_approval_required": true,
+   "repair": {
+    "status": "NO_REPAIR_FOUND",
+    "stats": {
+     "tried": 610,
+     "compile": 0,
+     "no_effect": 131,
+     "counterexample": 478,
+     "golden": 1,
+     "passing": 0,
+     "screened": 0
+    },
+    "stop_reason": "candidates exhausted",
+    "seconds": 15.8,
+    "original_sha256": "b0859341b306ff481ffe069cce49b356310d9bb81aafd35e7333c1470cd50f68",
+    "golden_before": {
+     "basic": true,
+     "edge": true,
+     "invalid": true,
+     "rounding": true
+    },
+    "passing_inputs": 18,
+    "counterexamples": 1,
+    "sbfl_top": [
+     {
+      "line": 48,
+      "score": 1.0,
+      "failed": 1,
+      "passed": 0,
+      "text": "return 0"
+     },
+     {
+      "line": 181,
+      "score": 0.57735,
+      "failed": 1,
+      "passed": 2,
+      "text": "desc_trimmed = desc.strip()  # FUNCTION TRIM (D9)"
+     },
+     {
+      "line": 182,
+      "score": 0.57735,
+      "failed": 1,
+      "passed": 2,
+      "text": "lines.append(f\"    WARN: '{desc_trimmed}' QTY=0, SKIPPED\")"
+     },
+     {
+      "line": 183,
+      "score": 0.57735,
+      "failed": 1,
+      "passed": 2,
+      "text": "return Decimal(\"0\"), False"
+     },
+     {
+      "line": 46,
+      "score": 0.229416,
+      "failed": 1,
+      "passed": 18,
+      "text": "text = raw.strip()"
+     },
+     {
+      "line": 47,
+      "score": 0.229416,
+      "failed": 1,
+      "passed": 18,
+      "text": "if not text:"
+     },
+     {
+      "line": 49,
+      "score": 0.229416,
+      "failed": 1,
+      "passed": 18,
+      "text": "if not _DIGITS.fullmatch(text):"
+     },
+     {
+      "line": 52,
+      "score": 0.229416,
+      "failed": 1,
+      "passed": 18,
+      "text": "return int(text)"
+     }
+    ],
+    "candidates_screened": 0
+   },
+   "candidates": [],
+   "status": "NO_REPAIR_FOUND",
+   "reveal": {
+    "port": "M12",
+    "exact_restore": false,
+    "alternative_repair": false,
+    "note": "compared with the shipped release after sealing; import lines are ignored"
+   },
+   "seconds": 15.8,
+   "card_port": "M12"
+  },
+  {
+   "schema": "revive.repair-loop/1",
+   "pair": "cobol-python",
+   "court": {
+    "rulings": [
+     "REGRESSION"
+    ],
+    "release_ruling": "BLOCK",
+    "counterexamples": [
+     [
+      "H000008                              0100010000                                 ",
+      "IITEM                000100000001                                               ",
+      "H000010CUSTOMER                      0100000000                                 ",
+      "IITEM                000100000001                                               "
+     ]
+    ]
+   },
+   "human_approval_required": true,
+   "repair": {
+    "status": "CANDIDATES",
+    "stats": {
+     "tried": 504,
+     "compile": 0,
+     "no_effect": 135,
+     "counterexample": 368,
+     "golden": 0,
+     "passing": 0,
+     "screened": 1
+    },
+    "stop_reason": "candidates exhausted",
+    "seconds": 22.9,
+    "original_sha256": "b5e52e3971efd9d82ef23e7db5efd17afda388b492fca533a0fff2828820f36c",
+    "golden_before": {
+     "basic": true,
+     "edge": true,
+     "invalid": false,
+     "rounding": true
+    },
+    "passing_inputs": 16,
+    "counterexamples": 1,
+    "sbfl_top": [
+     {
+      "line": 295,
+      "score": 1.0,
+      "failed": 1,
+      "passed": 0,
+      "text": "inv_str = fmt_inv(hdr[\"inv_num\"])"
+     },
+     {
+      "line": 296,
+      "score": 1.0,
+      "failed": 1,
+      "passed": 0,
+      "text": "out.append(f\"  ERROR INV#{inv_str}: EMPTY CUSTOMER NAME -- SKIPPED\")"
+     },
+     {
+      "line": 297,
+      "score": 1.0,
+      "failed": 1,
+      "passed": 0,
+      "text": "error_count += 1"
+     },
+     {
+      "line": 299,
+      "score": 1.0,
+      "failed": 1,
+      "passed": 0,
+      "text": "for _ in range(hdr[\"item_count\"]):"
+     },
+     {
+      "line": 300,
+      "score": 1.0,
+      "failed": 1,
+      "passed": 0,
+      "text": "if i < len(records) and records[i] and records[i][0] == \"I\":"
+     },
+     {
+      "line": 301,
+      "score": 1.0,
+      "failed": 1,
+      "passed": 0,
+      "text": "i += 1"
+     },
+     {
+      "line": 302,
+      "score": 1.0,
+      "failed": 1,
+      "passed": 0,
+      "text": "break"
+     },
+     {
+      "line": 46,
+      "score": 0.242536,
+      "failed": 1,
+      "passed": 16,
+      "text": "text = raw.strip()"
+     }
+    ],
+    "candidates_screened": 1
+   },
+   "candidates": [
+    {
+     "op": "KW_SWAP",
+     "line": 302,
+     "old": "break",
+     "new": "continue",
+     "sbfl_rank": 7,
+     "sbfl_score": 1.0,
+     "diff": "--- port (sealed, as tested)\n+++ port (repair candidate)\n@@ -301,3 +301,3 @@\n                     i += 1\n-            break\n+            continue\n \n",
+     "source_sha256": "b7c34a9dcdfc3049502bc4431655080f18d7823a4f18bf9f49e9d87c4f876ab6",
+     "reverification": {
+      "schema": "revive.reverify/1",
+      "pair": "cobol-python",
+      "candidate_sha256": "b7c34a9dcdfc3049502bc4431655080f18d7823a4f18bf9f49e9d87c4f876ab6",
+      "seed": 7,
+      "status": "REVERIFIED",
+      "clauses": {
+       "e_interface": {
+        "pass": true
+       },
+       "a_golden": {
+        "pass": true,
+        "scenarios": {
+         "basic": true,
+         "edge": true,
+         "invalid": true,
+         "rounding": true
+        }
+       },
+       "b_blind_search": {
+        "pass": true,
+        "seed": 7,
+        "cases_run": 188,
+        "legacy_runs": 294,
+        "discrepancies_found": 96,
+        "verdicts": [
+         {
+          "verdict": "APPROVED_DIVERGENCE",
+          "minimal_records": [
+           "H736025CUSTOMER                      0100000000                                 ",
+           "IITEM                000250000000                                               "
+          ],
+          "strategy": "random"
+         },
+         {
+          "verdict": "APPROVED_DIVERGENCE",
+          "minimal_records": [
+           "H000001CUSTOMER                      0100010001                                 ",
+           "IITEM                001060000000                                               "
+          ],
+          "strategy": "boundary"
+         },
+         {
+          "verdict": "APPROVED_DIVERGENCE",
+          "minimal_records": [
+           "H000001BOUNDARY GRAND                0100000000                                 ",
+           "IITEM 1              000199999999                                               ",
+           "H000002BOUNDARY GRAND                0100000000                                 ",
+           "IITEM 1              000199999999                                               ",
+           "H000003BOUNDARY GRAND                0100000000                                 ",
+           "IITEM 1              000199999999                                               ",
+           "H000004BOUNDARY GRAND                0100000000                                 ",
+           "IITEM 1              000199999999                                               ",
+           "H000005BOUNDARY GRAND                0100000000                                 ",
+           "IITEM 1              000199999999                                               ",
+           "H000006BOUNDARY GRAND                0100000000                                 ",
+           "IITEM 1              000199999999                                               ",
+           "H000007BOUNDARY GRAND                0100000000                                 ",
+           "IITEM 1              000199999999                                               ",
+           "H000008BOUNDARY GRAND                0100000000                                 ",
+           "IITEM 1              000199999999                                               ",
+           "H000009BOUNDARY GRAND                0100000000                                 ",
+           "IITEM 1              000199999999                                               ",
+           "H000010BOUNDARY GRAND                0100000000                                 ",
+           "IITEM 1              000199999999                                               ",
+           "H000011BOUNDARY GRAND                0100000000                                 ",
+           "IITEM 1              000100000010                                               "
+          ],
+          "strategy": "boundary"
+         }
+        ],
+        "stop_reason": "schedule complete"
+       },
+       "d_corrections_preserved": {
+        "pass": true,
+        "inputs": 3,
+        "verdicts": [
+         {
+          "verdict": "APPROVED_DIVERGENCE",
+          "proof": "PROVEN",
+          "causal_switches": [
+           "STALE_FOOTER"
+          ]
+         },
+         {
+          "verdict": "APPROVED_DIVERGENCE",
+          "proof": "PROVEN",
+          "causal_switches": [
+           "STALE_FOOTER"
+          ]
+         },
+         {
+          "verdict": "APPROVED_DIVERGENCE",
+          "proof": "PROVEN",
+          "causal_switches": [
+           "EDIT_7_DIGITS"
+          ]
+         }
+        ]
+       }
+      },
+      "independence": "separate python -I process; no counterexample, suspects, operator, card or mutant given",
+      "sealed_sha256": "43c30139311413635ca531678ebdd680bd26cd1e45cddf1f0170c6a2d4f5aa99",
+      "seconds": 16.9
+     },
+     "c_counterexample_after_seal": {
+      "pass": true,
+      "verdicts": [
+       "FAITHFUL"
+      ]
+     },
+     "decision": "ACCEPTED_FOR_HUMAN_REVIEW"
+    }
+   ],
+   "status": "REPAIRED_AWAITING_HUMAN_APPROVAL",
+   "reveal": {
+    "port": "M13",
+    "exact_restore": true,
+    "alternative_repair": false,
+    "note": "compared with the shipped release after sealing; import lines are ignored"
+   },
+   "seconds": 40.4,
+   "card_port": "M13"
+  },
+  {
+   "schema": "revive.repair-loop/1",
+   "pair": "cobol-python",
+   "court": {
+    "rulings": [
+     "REGRESSION"
+    ],
+    "release_ruling": "BLOCK",
+    "counterexamples": [
+     [
+      "H000002CUSTOMER                      0200000000                                 ",
+      "IITEM                000100000001                                               ",
+      "IITEM                000100000001                                               ",
+      "H000003CUSTOMER                      0100010001                                 ",
+      "IITEM                000100000001                                               "
+     ]
+    ]
+   },
+   "human_approval_required": true,
+   "repair": {
+    "status": "NO_REPAIR_FOUND",
+    "stats": {
+     "tried": 591,
+     "compile": 0,
+     "no_effect": 110,
+     "counterexample": 481,
+     "golden": 0,
+     "passing": 0,
+     "screened": 0
+    },
+    "stop_reason": "candidates exhausted",
+    "seconds": 28.2,
+    "original_sha256": "0ed3b0ee74c2a300467d1965195924038806281748af2bd1953f3eae1220aa98",
+    "golden_before": {
+     "basic": false,
+     "edge": false,
+     "invalid": false,
+     "rounding": false
+    },
+    "passing_inputs": 3,
+    "counterexamples": 1,
+    "sbfl_top": [
+     {
+      "line": 46,
+      "score": 0.5,
+      "failed": 1,
+      "passed": 3,
+      "text": "text = raw.strip()"
+     },
+     {
+      "line": 47,
+      "score": 0.5,
+      "failed": 1,
+      "passed": 3,
+      "text": "if not text:"
+     },
+     {
+      "line": 49,
+      "score": 0.5,
+      "failed": 1,
+      "passed": 3,
+      "text": "if not _DIGITS.fullmatch(text):"
+     },
+     {
+      "line": 52,
+      "score": 0.5,
+      "failed": 1,
+      "passed": 3,
+      "text": "return int(text)"
+     },
+     {
+      "line": 68,
+      "score": 0.5,
+      "failed": 1,
+      "passed": 3,
+      "text": "return value.quantize(CENT, rounding=ROUND_HALF_UP)"
+     },
+     {
+      "line": 78,
+      "score": 0.5,
+      "failed": 1,
+      "passed": 3,
+      "text": "s = f\"{value:.2f}\""
+     },
+     {
+      "line": 79,
+      "score": 0.5,
+      "failed": 1,
+      "passed": 3,
+      "text": "return s.rjust(10)"
+     },
+     {
+      "line": 84,
+      "score": 0.5,
+      "failed": 1,
+      "passed": 3,
+      "text": "return fmt_amt(value)"
+     }
+    ],
+    "candidates_screened": 0
+   },
+   "candidates": [],
+   "status": "NO_REPAIR_FOUND",
+   "reveal": {
+    "port": "M14",
+    "exact_restore": false,
+    "alternative_repair": false,
+    "note": "compared with the shipped release after sealing; import lines are ignored"
+   },
+   "seconds": 28.2,
+   "card_port": "M14"
+  },
+  {
+   "schema": "revive.repair-loop/1",
+   "pair": "cobol-python",
+   "court": {
+    "rulings": [
+     "REGRESSION"
+    ],
+    "release_ruling": "BLOCK",
+    "counterexamples": [
+     [
+      "H000013CUSTOMER                      0112500001                                 ",
+      "IITEM                000200000010                                               "
+     ]
+    ]
+   },
+   "human_approval_required": true,
+   "repair": {
+    "status": "CANDIDATES",
+    "stats": {
+     "tried": 591,
+     "compile": 0,
+     "no_effect": 84,
+     "counterexample": 505,
+     "golden": 1,
+     "passing": 0,
+     "screened": 1
+    },
+    "stop_reason": "candidates exhausted",
+    "seconds": 23.5,
+    "original_sha256": "e7f8a76163a6436b40bc47b7358c51301116035ef4f03e8f264fc7ca03a87240",
+    "golden_before": {
+     "basic": true,
+     "edge": true,
+     "invalid": true,
+     "rounding": false
+    },
+    "passing_inputs": 9,
+    "counterexamples": 1,
+    "sbfl_top": [
+     {
+      "line": 46,
+      "score": 0.316228,
+      "failed": 1,
+      "passed": 9,
+      "text": "text = raw.strip()"
+     },
+     {
+      "line": 47,
+      "score": 0.316228,
+      "failed": 1,
+      "passed": 9,
+      "text": "if not text:"
+     },
+     {
+      "line": 49,
+      "score": 0.316228,
+      "failed": 1,
+      "passed": 9,
+      "text": "if not _DIGITS.fullmatch(text):"
+     },
+     {
+      "line": 52,
+      "score": 0.316228,
+      "failed": 1,
+      "passed": 9,
+      "text": "return int(text)"
+     },
+     {
+      "line": 68,
+      "score": 0.316228,
+      "failed": 1,
+      "passed": 9,
+      "text": "return value.quantize(CENT, rounding=ROUND_HALF_UP)"
+     },
+     {
+      "line": 78,
+      "score": 0.316228,
+      "failed": 1,
+      "passed": 9,
+      "text": "s = f\"{value:.2f}\""
+     },
+     {
+      "line": 79,
+      "score": 0.316228,
+      "failed": 1,
+      "passed": 9,
+      "text": "return s.rjust(10)"
+     },
+     {
+      "line": 84,
+      "score": 0.316228,
+      "failed": 1,
+      "passed": 9,
+      "text": "return fmt_amt(value)"
+     }
+    ],
+    "candidates_screened": 1
+   },
+   "candidates": [
+    {
+     "op": "WRAP_CALL",
+     "line": 203,
+     "old": "subtotal * disc_rate / Decimal(100)",
+     "new": "_round(subtotal * disc_rate / Decimal(100))",
+     "sbfl_rank": 52,
+     "sbfl_score": 0.316228,
+     "diff": "--- port (sealed, as tested)\n+++ port (repair candidate)\n@@ -202,3 +202,3 @@\n     # COMPUTE WS-DISC-AMOUNT ROUNDED = WS-INV-SUBTOTAL * WS-DISC-RATE / 100\n-    disc_amount   = (subtotal * disc_rate / Decimal(100))\n+    disc_amount   = (_round(subtotal * disc_rate / Decimal(100)))\n     # COMPUTE WS-DISC-SUBTOTAL ROUNDED = WS-INV-SUBTOTAL - WS-DISC-AMOUNT\n",
+     "source_sha256": "c17843a5a33c00047c46415b8bd9c3b3859d622ec1b3a1daf7465dec94611a15",
+     "reverification": {
+      "schema": "revive.reverify/1",
+      "pair": "cobol-python",
+      "candidate_sha256": "c17843a5a33c00047c46415b8bd9c3b3859d622ec1b3a1daf7465dec94611a15",
+      "seed": 7,
+      "status": "REVERIFIED",
+      "clauses": {
+       "e_interface": {
+        "pass": true
+       },
+       "a_golden": {
+        "pass": true,
+        "scenarios": {
+         "basic": true,
+         "edge": true,
+         "invalid": true,
+         "rounding": true
+        }
+       },
+       "b_blind_search": {
+        "pass": true,
+        "seed": 7,
+        "cases_run": 188,
+        "legacy_runs": 294,
+        "discrepancies_found": 96,
+        "verdicts": [
+         {
+          "verdict": "APPROVED_DIVERGENCE",
+          "minimal_records": [
+           "H736025CUSTOMER                      0100000000                                 ",
+           "IITEM                000250000000                                               "
+          ],
+          "strategy": "random"
+         },
+         {
+          "verdict": "APPROVED_DIVERGENCE",
+          "minimal_records": [
+           "H000001CUSTOMER                      0100010001                                 ",
+           "IITEM                001060000000                                               "
+          ],
+          "strategy": "boundary"
+         },
+         {
+          "verdict": "APPROVED_DIVERGENCE",
+          "minimal_records": [
+           "H000001BOUNDARY GRAND                0100000000                                 ",
+           "IITEM 1              000199999999                                               ",
+           "H000002BOUNDARY GRAND                0100000000                                 ",
+           "IITEM 1              000199999999                                               ",
+           "H000003BOUNDARY GRAND                0100000000                                 ",
+           "IITEM 1              000199999999                                               ",
+           "H000004BOUNDARY GRAND                0100000000                                 ",
+           "IITEM 1              000199999999                                               ",
+           "H000005BOUNDARY GRAND                0100000000                                 ",
+           "IITEM 1              000199999999                                               ",
+           "H000006BOUNDARY GRAND                0100000000                                 ",
+           "IITEM 1              000199999999                                               ",
+           "H000007BOUNDARY GRAND                0100000000                                 ",
+           "IITEM 1              000199999999                                               ",
+           "H000008BOUNDARY GRAND                0100000000                                 ",
+           "IITEM 1              000199999999                                               ",
+           "H000009BOUNDARY GRAND                0100000000                                 ",
+           "IITEM 1              000199999999                                               ",
+           "H000010BOUNDARY GRAND                0100000000                                 ",
+           "IITEM 1              000199999999                                               ",
+           "H000011BOUNDARY GRAND                0100000000                                 ",
+           "IITEM 1              000100000010                                               "
+          ],
+          "strategy": "boundary"
+         }
+        ],
+        "stop_reason": "schedule complete"
+       },
+       "d_corrections_preserved": {
+        "pass": true,
+        "inputs": 3,
+        "verdicts": [
+         {
+          "verdict": "APPROVED_DIVERGENCE",
+          "proof": "PROVEN",
+          "causal_switches": [
+           "STALE_FOOTER"
+          ]
+         },
+         {
+          "verdict": "APPROVED_DIVERGENCE",
+          "proof": "PROVEN",
+          "causal_switches": [
+           "STALE_FOOTER"
+          ]
+         },
+         {
+          "verdict": "APPROVED_DIVERGENCE",
+          "proof": "PROVEN",
+          "causal_switches": [
+           "EDIT_7_DIGITS"
+          ]
+         }
+        ]
+       }
+      },
+      "independence": "separate python -I process; no counterexample, suspects, operator, card or mutant given",
+      "sealed_sha256": "fdd2fb044404ac72e3953983d8d042002647ff6e7b9506653e65f90dec21a63c",
+      "seconds": 16.3
+     },
+     "c_counterexample_after_seal": {
+      "pass": true,
+      "verdicts": [
+       "FAITHFUL"
+      ]
+     },
+     "decision": "ACCEPTED_FOR_HUMAN_REVIEW"
+    }
+   ],
+   "status": "REPAIRED_AWAITING_HUMAN_APPROVAL",
+   "reveal": {
+    "port": "M15",
+    "exact_restore": false,
+    "alternative_repair": true,
+    "note": "compared with the shipped release after sealing; import lines are ignored"
+   },
+   "seconds": 40.2,
+   "card_port": "M15"
+  },
+  {
+   "schema": "revive.repair-loop/1",
+   "pair": "cobol-python",
+   "court": {
+    "rulings": [
+     "REGRESSION"
+    ],
+    "release_ruling": "BLOCK",
+    "counterexamples": [
+     [
+      "H000003CUSTOMER                      0100010001                                 ",
+      "IITEM                000100000001                                               "
+     ]
+    ]
+   },
+   "human_approval_required": true,
+   "repair": {
+    "status": "CANDIDATES",
+    "stats": {
+     "tried": 591,
+     "compile": 0,
+     "no_effect": 115,
+     "counterexample": 475,
+     "golden": 0,
+     "passing": 0,
+     "screened": 1
+    },
+    "stop_reason": "candidates exhausted",
+    "seconds": 24.1,
+    "original_sha256": "fdcdb7c2a40256acd0b1474b8dc7c9698b6cddaf0744afffb183070d49ef81da",
+    "golden_before": {
+     "basic": false,
+     "edge": false,
+     "invalid": false,
+     "rounding": false
+    },
+    "passing_inputs": 0,
+    "counterexamples": 1,
+    "sbfl_top": [
+     {
+      "line": 46,
+      "score": 1.0,
+      "failed": 1,
+      "passed": 0,
+      "text": "text = raw.strip()"
+     },
+     {
+      "line": 47,
+      "score": 1.0,
+      "failed": 1,
+      "passed": 0,
+      "text": "if not text:"
+     },
+     {
+      "line": 49,
+      "score": 1.0,
+      "failed": 1,
+      "passed": 0,
+      "text": "if not _DIGITS.fullmatch(text):"
+     },
+     {
+      "line": 52,
+      "score": 1.0,
+      "failed": 1,
+      "passed": 0,
+      "text": "return int(text)"
+     },
+     {
+      "line": 68,
+      "score": 1.0,
+      "failed": 1,
+      "passed": 0,
+      "text": "return value.quantize(CENT, rounding=ROUND_HALF_UP)"
+     },
+     {
+      "line": 78,
+      "score": 1.0,
+      "failed": 1,
+      "passed": 0,
+      "text": "s = f\"{value:.2f}\""
+     },
+     {
+      "line": 79,
+      "score": 1.0,
+      "failed": 1,
+      "passed": 0,
+      "text": "return s.rjust(10)"
+     },
+     {
+      "line": 84,
+      "score": 1.0,
+      "failed": 1,
+      "passed": 0,
+      "text": "return fmt_amt(value)"
+     }
+    ],
+    "candidates_screened": 1
+   },
+   "candidates": [
+    {
+     "op": "CONST_TWEAK",
+     "line": 158,
+     "old": "10",
+     "new": "100",
+     "sbfl_rank": 36,
+     "sbfl_score": 1.0,
+     "diff": "--- port (sealed, as tested)\n+++ port (repair candidate)\n@@ -157,3 +157,3 @@\n     # COMPUTE WS-UNIT-PRICE = WS-PRICE-INT / 100\n-    unit_price = Decimal(price_int) / Decimal(10)\n+    unit_price = Decimal(price_int) / Decimal(100)\n \n",
+     "source_sha256": "b7c34a9dcdfc3049502bc4431655080f18d7823a4f18bf9f49e9d87c4f876ab6",
+     "reverification": {
+      "schema": "revive.reverify/1",
+      "pair": "cobol-python",
+      "candidate_sha256": "b7c34a9dcdfc3049502bc4431655080f18d7823a4f18bf9f49e9d87c4f876ab6",
+      "seed": 7,
+      "status": "REVERIFIED",
+      "clauses": {
+       "e_interface": {
+        "pass": true
+       },
+       "a_golden": {
+        "pass": true,
+        "scenarios": {
+         "basic": true,
+         "edge": true,
+         "invalid": true,
+         "rounding": true
+        }
+       },
+       "b_blind_search": {
+        "pass": true,
+        "seed": 7,
+        "cases_run": 188,
+        "legacy_runs": 294,
+        "discrepancies_found": 96,
+        "verdicts": [
+         {
+          "verdict": "APPROVED_DIVERGENCE",
+          "minimal_records": [
+           "H736025CUSTOMER                      0100000000                                 ",
+           "IITEM                000250000000                                               "
+          ],
+          "strategy": "random"
+         },
+         {
+          "verdict": "APPROVED_DIVERGENCE",
+          "minimal_records": [
+           "H000001CUSTOMER                      0100010001                                 ",
+           "IITEM                001060000000                                               "
+          ],
+          "strategy": "boundary"
+         },
+         {
+          "verdict": "APPROVED_DIVERGENCE",
+          "minimal_records": [
+           "H000001BOUNDARY GRAND                0100000000                                 ",
+           "IITEM 1              000199999999                                               ",
+           "H000002BOUNDARY GRAND                0100000000                                 ",
+           "IITEM 1              000199999999                                               ",
+           "H000003BOUNDARY GRAND                0100000000                                 ",
+           "IITEM 1              000199999999                                               ",
+           "H000004BOUNDARY GRAND                0100000000                                 ",
+           "IITEM 1              000199999999                                               ",
+           "H000005BOUNDARY GRAND                0100000000                                 ",
+           "IITEM 1              000199999999                                               ",
+           "H000006BOUNDARY GRAND                0100000000                                 ",
+           "IITEM 1              000199999999                                               ",
+           "H000007BOUNDARY GRAND                0100000000                                 ",
+           "IITEM 1              000199999999                                               ",
+           "H000008BOUNDARY GRAND                0100000000                                 ",
+           "IITEM 1              000199999999                                               ",
+           "H000009BOUNDARY GRAND                0100000000                                 ",
+           "IITEM 1              000199999999                                               ",
+           "H000010BOUNDARY GRAND                0100000000                                 ",
+           "IITEM 1              000199999999                                               ",
+           "H000011BOUNDARY GRAND                0100000000                                 ",
+           "IITEM 1              000100000010                                               "
+          ],
+          "strategy": "boundary"
+         }
+        ],
+        "stop_reason": "schedule complete"
+       },
+       "d_corrections_preserved": {
+        "pass": true,
+        "inputs": 3,
+        "verdicts": [
+         {
+          "verdict": "APPROVED_DIVERGENCE",
+          "proof": "PROVEN",
+          "causal_switches": [
+           "STALE_FOOTER"
+          ]
+         },
+         {
+          "verdict": "APPROVED_DIVERGENCE",
+          "proof": "PROVEN",
+          "causal_switches": [
+           "STALE_FOOTER"
+          ]
+         },
+         {
+          "verdict": "APPROVED_DIVERGENCE",
+          "proof": "PROVEN",
+          "causal_switches": [
+           "EDIT_7_DIGITS"
+          ]
+         }
+        ]
+       }
+      },
+      "independence": "separate python -I process; no counterexample, suspects, operator, card or mutant given",
+      "sealed_sha256": "43c30139311413635ca531678ebdd680bd26cd1e45cddf1f0170c6a2d4f5aa99",
+      "seconds": 17.9
+     },
+     "c_counterexample_after_seal": {
+      "pass": true,
+      "verdicts": [
+       "FAITHFUL"
+      ]
+     },
+     "decision": "ACCEPTED_FOR_HUMAN_REVIEW"
+    }
+   ],
+   "status": "REPAIRED_AWAITING_HUMAN_APPROVAL",
+   "reveal": {
+    "port": "M17",
+    "exact_restore": true,
+    "alternative_repair": false,
+    "note": "compared with the shipped release after sealing; import lines are ignored"
+   },
+   "seconds": 42.6,
+   "card_port": "M17"
+  },
+  {
+   "schema": "revive.repair-loop/1",
+   "pair": "cobol-python",
+   "court": {
+    "rulings": [
+     "REGRESSION",
+     "APPROVED_CORRECTION",
+     "APPROVED_CORRECTION"
+    ],
+    "release_ruling": "BLOCK",
+    "counterexamples": [
+     [
+      "H    -5CUSTOMER                      0100000000                                 ",
+      "IITEM                000100000001                                               "
+     ]
+    ]
+   },
+   "human_approval_required": true,
+   "repair": {
+    "status": "NO_REPAIR_FOUND",
+    "stats": {
+     "tried": 591,
+     "compile": 0,
+     "no_effect": 139,
+     "counterexample": 429,
+     "golden": 23,
+     "passing": 0,
+     "screened": 0
+    },
+    "stop_reason": "candidates exhausted",
+    "seconds": 19.1,
+    "original_sha256": "df444165bcdb9fadf874908b8bd9f6ff0d9ebe17d65ca12341608ad162c3a61a",
+    "golden_before": {
+     "basic": true,
+     "edge": true,
+     "invalid": true,
+     "rounding": true
+    },
+    "passing_inputs": 18,
+    "counterexamples": 1,
+    "sbfl_top": [
+     {
+      "line": 46,
+      "score": 0.229416,
+      "failed": 1,
+      "passed": 18,
+      "text": "text = raw.strip()"
+     },
+     {
+      "line": 47,
+      "score": 0.229416,
+      "failed": 1,
+      "passed": 18,
+      "text": "if not text:"
+     },
+     {
+      "line": 49,
+      "score": 0.229416,
+      "failed": 1,
+      "passed": 18,
+      "text": "if not _DIGITS.fullmatch(text):"
+     },
+     {
+      "line": 52,
+      "score": 0.229416,
+      "failed": 1,
+      "passed": 18,
+      "text": "return int(text)"
+     },
+     {
+      "line": 68,
+      "score": 0.229416,
+      "failed": 1,
+      "passed": 18,
+      "text": "return value.quantize(CENT, rounding=ROUND_HALF_UP)"
+     },
+     {
+      "line": 78,
+      "score": 0.229416,
+      "failed": 1,
+      "passed": 18,
+      "text": "s = f\"{value:.2f}\""
+     },
+     {
+      "line": 79,
+      "score": 0.229416,
+      "failed": 1,
+      "passed": 18,
+      "text": "return s.rjust(10)"
+     },
+     {
+      "line": 84,
+      "score": 0.229416,
+      "failed": 1,
+      "passed": 18,
+      "text": "return fmt_amt(value)"
+     }
+    ],
+    "candidates_screened": 0
+   },
+   "candidates": [],
+   "status": "NO_REPAIR_FOUND",
+   "reveal": {
+    "port": "M20",
+    "exact_restore": false,
+    "alternative_repair": false,
+    "note": "compared with the shipped release after sealing; import lines are ignored"
+   },
+   "seconds": 19.1,
+   "card_port": "M20"
+  }
+ ],
+ "tally": {
+  "REPAIRED_AWAITING_HUMAN_APPROVAL": 8,
+  "NO_REPAIR_FOUND": 8,
+  "REJECTED": 1,
+  "exact_restore": 7,
+  "alternative_repair": 1
+ }
+}
