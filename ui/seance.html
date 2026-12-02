@@ -9,17 +9,18 @@
   *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
   :root {
-    --bg:        #0a0608;
-    --panel:     #130d10;
-    --border:    #5a3a48;
-    --accent:    #c4783b;
-    --ghost:     #6b9e8a;
+    /* K7c identity: obsidian + navy, teal for proof, gold for money, crimson for blocked (GUI-REVIEW G4) */
+    --bg:        #020408;
+    --panel:     #070B14;
+    --border:    #2f4666;
+    --accent:    #14B8A6;
+    --ghost:     #5eead4;
     --python:    #7eb8d4;
-    --gold:      #e8c96d;
-    --warn:      #d46b4f;
-    --text:      #d4c9c0;
-    --muted:     #a69b94;
-    --candle:    #f5c842;
+    --gold:      #D4AF37;
+    --warn:      #F43F5E;
+    --text:      #e2e8f0;
+    --muted:     #9fb0c8;
+    --candle:    #f0c75e;
     --font-mono: 'Courier New', Courier, monospace;
     --font-serif:'Georgia', serif;
   }
@@ -36,9 +37,9 @@
   .bg-glow {
     position: fixed; inset: 0; pointer-events: none; z-index: 0;
     background:
-      radial-gradient(ellipse 600px 400px at 10% 80%, rgba(196,120,59,0.06) 0%, transparent 70%),
-      radial-gradient(ellipse 400px 300px at 90% 20%, rgba(107,158,138,0.05) 0%, transparent 70%),
-      radial-gradient(ellipse 800px 600px at 50% 110%, rgba(196,120,59,0.04) 0%, transparent 60%);
+      radial-gradient(ellipse 600px 400px at 10% 80%, rgba(45,212,191,0.06) 0%, transparent 70%),
+      radial-gradient(ellipse 400px 300px at 90% 20%, rgba(224,184,74,0.05) 0%, transparent 70%),
+      radial-gradient(ellipse 800px 600px at 50% 110%, rgba(45,212,191,0.04) 0%, transparent 60%);
     animation: breathe 8s ease-in-out infinite alternate;
   }
   @media (prefers-reduced-motion: reduce) { .bg-glow { animation: none; } }
@@ -50,7 +51,7 @@
   /* ── Layout ───────────────────────────────────────────────────── */
   .container {
     position: relative; z-index: 1;
-    max-width: 1100px; margin: 0 auto; padding: 2rem 1.5rem;
+    max-width: 1240px; margin: 0 auto; padding: 2rem 1.5rem;
   }
 
   /* ── Header ───────────────────────────────────────────────────── */
@@ -176,7 +177,7 @@
     border: 1px solid; transition: all 0.2s;
   }
   .btn-primary {
-    background: var(--accent); color: #0a0608;
+    background: var(--accent); color: #04070d;
     border-color: var(--accent); font-weight: bold;
   }
   .btn-primary:hover { background: #d98f4e; border-color: #d98f4e; }
@@ -415,8 +416,83 @@
   @media (max-width: 700px) { .bc-stage { grid-template-columns:repeat(4,1fr); } }
   @media (prefers-reduced-motion: reduce) { .bc-card { transition:none; } }
 </style>
+<style id="cc-style">
+  /* ── Command Center (K7c) ───────────────────────────────────────── */
+  .cc { padding:1.1rem; }
+  .cc-grid { display:grid; grid-template-columns:230px minmax(0,1fr) 340px; gap:1rem; align-items:start; }
+  @media (max-width: 1100px) { .cc-grid { grid-template-columns:200px minmax(0,1fr); } .cc-copilot { grid-column:1 / -1; } }
+  @media (max-width: 720px)  { .cc-grid { grid-template-columns:1fr; } }
+  .cc h3, .cc h4 { font-family:var(--font-serif); font-weight:600; letter-spacing:.02em; }
+  .cc-side h4, .cc-copilot h4 { font-size:.7rem; letter-spacing:.18em; text-transform:uppercase; color:var(--muted); margin:.2rem 0 .5rem; }
+  .cc-list { display:flex; flex-direction:column; gap:.4rem; max-height:560px; overflow:auto; padding-right:.2rem; }
+  .cc-item { text-align:left; background:rgba(255,255,255,.02); border:1px solid var(--border); border-radius:8px; color:var(--text);
+             font:inherit; font-size:.72rem; padding:.5rem .6rem; cursor:pointer; line-height:1.35; }
+  .cc-item:hover, .cc-item:focus-visible { border-color:var(--accent); outline:none; }
+  .cc-item[aria-current="true"] { border-color:var(--accent); box-shadow:0 0 0 1px var(--accent) inset; background:rgba(45,212,191,.07); }
+  .cc-item .t { display:block; font-weight:700; word-break:break-word; }
+  .cc-item .s { display:block; color:var(--muted); font-size:.64rem; margin-top:.15rem; }
+  .cc-mode { display:inline-block; font-size:.58rem; letter-spacing:.12em; padding:.08rem .38rem; border-radius:4px; border:1px solid currentColor; font-weight:700; }
+  .cc-mode.live { color:#5eead4; } .cc-mode.replay { color:#e0b84a; } .cc-mode.noai { color:#9fb0c8; }
+  .cc-decision { border:1px solid var(--border); border-left-width:6px; border-radius:10px; padding:.9rem 1.1rem; margin-bottom:.9rem;
+                 background:linear-gradient(135deg,rgba(255,255,255,.035),rgba(255,255,255,0)); display:grid; grid-template-columns:1fr auto; gap:.4rem 1.2rem; align-items:center; }
+  .cc-decision .big { font-family:var(--font-serif); font-size:1.5rem; font-weight:700; letter-spacing:.05em; }
+  .cc-decision .sub { font-size:.74rem; line-height:1.5; color:var(--text); }
+  .cc-decision .human { grid-column:1 / -1; font-size:.68rem; color:var(--muted); border-top:1px dashed var(--border); padding-top:.45rem; margin-top:.2rem; }
+  .cc-decision.block { border-left-color:#ff7b72; } .cc-decision.block .big { color:#ff9a92; }
+  .cc-decision.hold { border-left-color:#f0b43c; } .cc-decision.hold .big { color:#f5c76b; }
+  .cc-decision.approve { border-left-color:#e0b84a; } .cc-decision.approve .big { color:#ecc967; }
+  .cc-decision.clear { border-left-color:#2dd4bf; } .cc-decision.clear .big { color:#5eead4; }
+  .cc-money { text-align:right; min-width:11rem; }
+  .cc-money .n { font-family:var(--font-serif); font-size:1.6rem; font-weight:700; }
+  .cc-money .n.neg { color:#ff9a92; } .cc-money .n.pos { color:#f5c76b; } .cc-money .n.zero { color:#5eead4; }
+  .cc-money .l { font-size:.62rem; letter-spacing:.1em; text-transform:uppercase; color:var(--muted); }
+  .cc-tabs { display:flex; flex-wrap:wrap; gap:.3rem; border-bottom:1px solid var(--border); margin-bottom:.8rem; }
+  .cc-tab { background:none; border:1px solid transparent; border-bottom:none; border-radius:8px 8px 0 0; color:var(--muted);
+            font:inherit; font-size:.76rem; padding:.45rem .85rem; cursor:pointer; }
+  .cc-tab:hover, .cc-tab:focus-visible { color:var(--text); outline:none; }
+  .cc-tab[aria-selected="true"] { color:var(--accent); border-color:var(--border); background:var(--panel); box-shadow:0 2px 0 var(--accent) inset; }
+  .cc-pane { min-height:260px; font-size:.76rem; line-height:1.55; }
+  .cc-cols { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:.7rem; }
+  @media (max-width: 900px) { .cc-cols { grid-template-columns:1fr; } }
+  .cc-card { border:1px solid var(--border); border-radius:8px; padding:.7rem .8rem; background:rgba(255,255,255,.02); min-width:0; }
+  .cc-card h4 { font-size:.68rem; letter-spacing:.16em; text-transform:uppercase; color:var(--accent); margin-bottom:.4rem; }
+  .cc-card ul { margin:.2rem 0 0 1rem; } .cc-card li { margin:.2rem 0; }
+  .cc-ruling { display:inline-block; font-weight:700; font-size:.78rem; padding:.2rem .6rem; border-radius:6px; border:1px solid currentColor; }
+  .cc-ruling.block { color:#ff9a92; } .cc-ruling.approve { color:#ecc967; } .cc-ruling.hold { color:#f5c76b; } .cc-ruling.clear { color:#5eead4; }
+  table.cc-t { width:100%; border-collapse:collapse; font-size:.72rem; }
+  .cc-t th { text-align:left; font-weight:600; color:var(--muted); font-size:.62rem; letter-spacing:.1em; text-transform:uppercase; padding:.3rem .5rem; border-bottom:1px solid var(--border); }
+  .cc-t td { padding:.35rem .5rem; border-bottom:1px solid rgba(47,70,102,.5); vertical-align:top; word-break:break-word; }
+  .cc-t td.num { text-align:right; font-variant-numeric:tabular-nums; white-space:pre; }
+  .cc-t td.neg { color:#ff9a92; font-weight:700; } .cc-t td.pos { color:#f5c76b; font-weight:700; }
+  .cc-pre { white-space:pre-wrap; word-break:break-all; background:rgba(0,0,0,.35); border:1px solid var(--border); border-radius:6px; padding:.5rem .6rem;
+            font-size:.68rem; max-height:240px; overflow:auto; }
+  .cc-note { color:var(--muted); font-size:.66rem; margin:.4rem 0; }
+  .cc-chat { border:1px solid var(--border); border-radius:8px; background:rgba(0,0,0,.25); height:340px; overflow:auto; padding:.6rem; font-size:.72rem; line-height:1.5; }
+  .cc-msg { margin-bottom:.7rem; } .cc-msg .you { color:var(--gold); font-weight:700; }
+  .cc-msg .ans { border-left:3px solid var(--accent); padding-left:.55rem; margin-top:.2rem; }
+  .cc-msg .cite { color:var(--muted); font-size:.62rem; margin-top:.25rem; word-break:break-all; }
+  .cc-chips { display:flex; flex-direction:column; gap:.3rem; margin:.5rem 0; }
+  .cc-chip { text-align:left; background:rgba(45,212,191,.06); border:1px solid var(--border); border-radius:6px; color:var(--text); font:inherit; font-size:.7rem; padding:.35rem .55rem; cursor:pointer; }
+  .cc-chip:hover, .cc-chip:focus-visible { border-color:var(--accent); outline:none; }
+  .cc-ask { display:flex; gap:.4rem; margin-top:.4rem; }
+  .cc-ask input { flex:1; min-width:0; background:var(--bg); border:1px solid var(--muted); border-radius:6px; color:var(--text); font:inherit; font-size:.74rem; padding:.45rem .55rem; }
+  .cc-ask input:focus-visible { outline:2px solid var(--accent); }
+  .cc-ask button { background:var(--accent); color:#04070d; border:none; border-radius:6px; font:inherit; font-weight:700; font-size:.74rem; padding:.45rem .8rem; cursor:pointer; }
+  .cc-ask button:disabled { opacity:.55; cursor:progress; }
+  .cc-badge { display:inline-block; font-size:.64rem; font-weight:700; padding:.12rem .45rem; border-radius:5px; border:1px solid currentColor; }
+  .cc-badge.ok { color:#5eead4; } .cc-badge.warn { color:#f5c76b; } .cc-badge.bad { color:#ff9a92; } .cc-badge.na { color:#9fb0c8; }
+  .cc-links { display:flex; flex-wrap:wrap; gap:.5rem; margin:.5rem 0; }
+  .cc-links a { color:var(--accent); border:1px solid var(--border); border-radius:6px; padding:.3rem .6rem; text-decoration:none; font-size:.72rem; }
+  .cc-links a:hover, .cc-links a:focus-visible { border-color:var(--accent); outline:none; }
+  .cc-courtbox { margin-bottom:.9rem; }
+  .cc-activity { margin-top:.9rem; font-size:.68rem; border:1px solid var(--border); border-radius:8px; padding:.4rem .7rem; }
+  .cc-activity summary { cursor:pointer; color:var(--muted); letter-spacing:.08em; }
+  .cc-activity ol { margin:.4rem 0 0 1.1rem; max-height:130px; overflow:auto; }
+  .cc-empty { color:var(--muted); padding:1.5rem .5rem; text-align:center; }
+  @media print { .app-nav, .cc-side, .cc-copilot, .cc-tabs, .bg-glow { display:none !important; } .cc-grid { display:block; } body { background:#fff; color:#000; } }
+</style>
 </head>
-<body>
+<body data-layout="command-center">
 <div class="bg-glow" aria-hidden="true"></div>
 
 <div class="container">
@@ -436,6 +512,7 @@
     </div>
   </header>
   <nav class="app-nav" aria-label="Sections">
+    <a href="#command-center">Command center</a>
     <a href="#blind-challenge">Release check</a>
     <a href="#sec-input">Run one input</a>
     <a href="#sec-trace">Trace</a>
@@ -451,6 +528,39 @@
 
 
   <!-- ── Blind Challenge (spec: .kiro/specs/blind-defect-challenge) ──── -->
+  <!-- ── Command Center (spec: copilot-court-repair; K7c) ───────────────── -->
+  <section class="panel cc" id="command-center" aria-labelledby="cc-title">
+    <div class="panel-title" id="cc-title">Command center — release decision, court, money, evidence, assurance</div>
+    <div class="cc-grid">
+      <aside class="cc-side" aria-label="Release candidates">
+        <h4>Release candidates</h4>
+        <div class="cc-list" id="cc-list" role="list"><div class="cc-empty">Loading evidence…</div></div>
+        <p class="cc-note">LIVE items are results built on this page (kept in server memory, never saved). REPLAY items are stored evidence files.</p>
+      </aside>
+      <div class="cc-main">
+        <div class="cc-decision clear" id="release-decision" role="status" aria-live="polite"><div class="big">Select a release candidate</div></div>
+        <section id="court" class="cc-courtbox" aria-label="Court docket" aria-live="off"></section>
+        <div class="cc-tabs" role="tablist" aria-label="Case views" id="cc-tabs"></div>
+        <div class="cc-pane" id="cc-pane" role="tabpanel" tabindex="0"></div>
+        <details class="cc-activity" id="activity-box" open><summary>Activity (this page session)</summary>
+          <ol id="activity" class="cc-note" aria-label="Activity log"></ol></details>
+      </div>
+      <aside class="cc-copilot" id="copilot" aria-label="Copilot">
+        <h4>Copilot <span class="cc-mode noai">NO AI MODEL</span></h4>
+        <p class="cc-note">Deterministic evidence answers, no AI model: five fixed questions, answered from stored or live evidence. Every answer names its run and evidence file. Anything the evidence does not cover is “not verified”.</p>
+        <div class="cc-chat" id="cc-chat" aria-live="polite" aria-label="Copilot conversation"></div>
+        <div class="cc-chips" id="cc-chips"></div>
+        <form class="cc-ask" id="cc-ask" autocomplete="off">
+          <label for="cc-text" class="muted" style="position:absolute;left:-9999px">Ask the Copilot</label>
+          <input id="cc-text" type="text" maxlength="200" placeholder="e.g. why was this blocked?">
+          <button type="submit" id="cc-send">Ask</button>
+        </form>
+        <details class="bc-code" style="margin-top:.6rem"><summary>Recorded Kiro session: K1 Copilot (REPLAY)</summary>
+          <div class="cc-pre" id="cc-transcript" style="margin-top:.4rem">Open to load.</div></details>
+      </aside>
+    </div>
+  </section>
+
   <section class="panel" aria-labelledby="bc-title" id="blind-challenge">
     <div class="panel-title" id="bc-title">☽ Release check — the Blind Challenge</div>
     <div class="bc-pairs" id="bc-pairs" role="tablist" aria-label="Migration pair"></div>
@@ -653,6 +763,279 @@
   </footer>
 
 </div><!-- /container -->
+
+<script id="cc-script">
+// ── Command Center (K7c). Reads only the server's read-only report routes; no result is typed in here. ──
+const cc = {items: [], live: [], sel: null, tab: 'money', cache: {}, questions: {}, busy: false, repair: null};
+const CC_TABS = [['money', 'Financial impact'], ['evidence', 'Evidence'], ['assurance', 'Assurance'], ['repair', 'Repair']];
+const CC_RELEASE = {BLOCK: ['block', '✕ RELEASE BLOCKED', 'A regression was proven: no declared legacy behaviour reproduces the legacy output.'],
+                    HOLD: ['hold', '? HOLD FOR REVIEW', 'A difference was found that could not be proven either way.'],
+                    APPROVE: ['approve', '◆ CORRECTIONS ONLY', 'Every difference is a correction declared before testing, proven by byte-exact replay.'],
+                    CLEAR: ['clear', '✓ NO DIFFERENCE FOUND', 'No difference on the tested inputs. This is not proof of correctness.']};
+const CC_RULING = {REGRESSION: ['block', '✕ PORT DEFECT (regression)'], APPROVED_CORRECTION: ['approve', '◆ APPROVED (declared correction)'],
+                   UNRESOLVED: ['hold', '? HELD for review'], NO_DIFFERENCE: ['clear', '✓ FAITHFUL (no difference)']};
+const CC_VERDICT_RULING = {PORT_DEFECT: 'REGRESSION', APPROVED_DIVERGENCE: 'APPROVED_CORRECTION', UNRESOLVED: 'UNRESOLVED', FAITHFUL: 'NO_DIFFERENCE'};
+const CC_REPAIR = {REPAIRED_AWAITING_HUMAN_APPROVAL: ['warn', 'Repair proposed, awaiting human approval'], NO_REPAIR_FOUND: ['na', 'No repair found'],
+                   REJECTED: ['bad', 'Candidate rejected by independent reverification'], HELD_FOR_REVIEW: ['warn', 'Held for review'],
+                   NOT_A_REGRESSION: ['na', 'Not a regression'], ERROR: ['bad', 'Error']};
+const ccEnc = encodeURIComponent;
+const ccTag = m => `<span class="cc-mode ${m === 'LIVE' ? 'live' : 'replay'}">${esc(m)}</span>`;
+
+async function ccGet(path) {
+  let r;
+  try { r = await fetch(API + path, {signal: AbortSignal.timeout(20000)}); }
+  catch (e) { r = await fetch(API + path, {signal: AbortSignal.timeout(20000)}); }   // one retry: the local server is single-threaded
+  const body = await r.json().catch(() => ({error: 'HTTP ' + r.status}));
+  if (!r.ok) throw new Error(body.error || ('HTTP ' + r.status));
+  return body;
+}
+function ccName(id) {
+  if (id.startsWith('session-')) return 'Live result';
+  const m = id.match(/^case-(.+)-([0-9a-f]{12})$/);
+  if (m) return 'Case file: ' + m[1].replace(/-canonical$/, '').replace(/^mut-/, 'seeded flaw ').replace(/-s2026-.*/, '');
+  if (id.startsWith('challenge-results-mcp-')) return 'Copilot-tool run, ' + (id.match(/card-(\d+)/) || ['', '?'])[1].replace(/^/, 'card ');
+  return id.replace('challenge-results-', 'Run ');
+}
+function ccMoneyHeadline(rows) {
+  const pick = (rows || []).find(r => /grand/i.test(r.field || '')) || (rows || [])[0];
+  if (!pick) return null;
+  const d = String(pick.port_minus_legacy ?? pick.delta_port_minus_cobol ?? pick.delta_port_minus_legacy ?? '').trim();
+  return {field: pick.field, delta: d, legacy: String(pick.legacy ?? pick.cobol ?? '').trim(), port: String(pick.port ?? '').trim()};
+}
+function ccSign(d) { return /^-\s*[0-9]/.test(d) ? 'neg' : /^\+?\s*0+(\.0+)?$/.test(d) ? 'zero' : d ? 'pos' : 'zero'; }
+
+async function ccInit() {   // eslint-disable-line
+  try {
+    const [runs, court] = await Promise.all([ccGet('/api/copilot/runs'), ccGet('/api/court')]);
+    cc.questions = runs.questions || {};
+    const verdicts = {}; (court.case_files || []).forEach(c => verdicts[c.case_id] = c.verdict);
+    cc.items = runs.runs.map(r => ({id: r.run_id, mode: 'REPLAY', verdict: verdicts[r.run_id] || null, cases: r.cases, path: r.evidence_path}));
+    cc.items.sort((a, b) => (a.id.startsWith('case-') ? 0 : 1) - (b.id.startsWith('case-') ? 0 : 1) || a.id.localeCompare(b.id));
+  } catch (e) {
+    document.getElementById('cc-list').innerHTML = `<div class="cc-empty">Could not load evidence (${esc(e.message)}). Start <code>python server.py</code>.</div>`;
+    return;
+  }
+  document.getElementById('cc-chips').innerHTML = Object.entries(cc.questions).map(([q, t]) =>
+    `<button type="button" class="cc-chip" data-q="${esc(q)}">${esc(t)}</button>`).join('');
+  document.getElementById('cc-chips').addEventListener('click', ev => { const b = ev.target.closest('[data-q]'); if (b) ccAsk({q: b.dataset.q, label: cc.questions[b.dataset.q]}); });
+  document.getElementById('cc-ask').addEventListener('submit', ev => { ev.preventDefault(); const t = document.getElementById('cc-text').value.trim(); if (t) { ccAsk({text: t, label: t}); document.getElementById('cc-text').value = ''; } });
+  document.getElementById('cc-tabs').innerHTML = CC_TABS.map(([id, label]) =>
+    `<button class="cc-tab" role="tab" id="cc-tab-${id}" data-tab="${id}" aria-selected="false" aria-controls="cc-pane" tabindex="-1">${esc(label)}</button>`).join('');
+  document.getElementById('cc-tabs').addEventListener('click', ev => { const b = ev.target.closest('[data-tab]'); if (b) ccTab(b.dataset.tab); });
+  document.getElementById('cc-tabs').addEventListener('keydown', ev => {
+    const ids = CC_TABS.map(t => t[0]); let i = ids.indexOf(cc.tab);
+    if (ev.key === 'ArrowRight') i = (i + 1) % ids.length; else if (ev.key === 'ArrowLeft') i = (i + ids.length - 1) % ids.length; else return;
+    ev.preventDefault(); ccTab(ids[i]); document.getElementById('cc-tab-' + ids[i]).focus();
+  });
+  document.getElementById('cc-list').addEventListener('click', ev => { const b = ev.target.closest('[data-id]'); if (b) ccSelect(b.dataset.id); });
+  document.querySelector('#command-center details.bc-code').addEventListener('toggle', ccTranscript);
+  ccList();
+  // Shareable view: #command-center?run=<evidence id>&tab=money&q=Q3 (ids are checked by the server)
+  const want = new URLSearchParams((location.hash.split('?')[1] || ''));
+  const byHash = cc.items.find(i => i.id === want.get('run'));
+  if (CC_TABS.some(t => t[0] === want.get('tab'))) cc.tab = want.get('tab');
+  const first = byHash || cc.items.find(i => i.verdict === 'PORT_DEFECT') || cc.items[0];
+  ccChatHello();
+  if (first) await ccSelect(first.id);
+  if (cc.questions[want.get('q')]) ccAsk({q: want.get('q'), label: cc.questions[want.get('q')]});
+}
+function ccActivity(text) {   // what happened on this page, newest last; text only, never evidence content
+  const ol = document.getElementById('activity');
+  if (!ol) return;
+  const t = new Date().toLocaleTimeString([], {hour: '2-digit', minute: '2-digit', second: '2-digit'});
+  ol.insertAdjacentHTML('beforeend', `<li>${esc(t)} · ${esc(text)}</li>`);
+  while (ol.children.length > 40) ol.removeChild(ol.firstChild);
+}
+function ccList() {
+  const all = [...cc.live, ...cc.items];
+  document.getElementById('cc-list').innerHTML = all.map(i => `<button type="button" class="cc-item" role="listitem" data-id="${esc(i.id)}"
+      aria-current="${cc.sel === i.id}"><span class="t">${esc(ccName(i.id))}</span>
+      <span class="s">${ccTag(i.mode)} ${i.verdict ? esc(i.verdict.replace('_', ' ')) : ''} ${i.label ? '· ' + esc(i.label) : ''}</span></button>`).join('')
+    || '<div class="cc-empty">No evidence found.</div>';
+  const cur = document.querySelector('#cc-list [aria-current="true"]');
+  if (cur) { const l = document.getElementById('cc-list'); l.scrollTop = cur.offsetTop - l.offsetTop - 8; }
+}
+window.ccAddLive = function (sid, verdict, label) {
+  const id = 'session-' + sid;
+  if (!cc.live.find(i => i.id === id)) cc.live.unshift({id, mode: 'LIVE', verdict, label});
+  ccList(); ccActivity('Live result added: ' + (label || id)); ccSelect(id);
+};
+function ccTab(id) {
+  cc.tab = id;
+  document.querySelectorAll('.cc-tab').forEach(b => { const on = b.dataset.tab === id; b.setAttribute('aria-selected', on); b.tabIndex = on ? 0 : -1; });
+  ccPane();
+}
+async function ccLoad(id) {
+  if (cc.cache[id]) return cc.cache[id];
+  const live = id.startsWith('session-'), sid = id.slice(8);
+  const out = {id, live, assurance: null, court: null, error: null};
+  try { out.assurance = await ccGet('/api/assurance?run=' + ccEnc(id)); } catch (e) { out.error = e.message; }
+  try { out.court = await ccGet(live ? '/api/court?run=' + ccEnc(sid) : (id.startsWith('case-') ? '/api/court?case=' + ccEnc(id) : '/api/court')); } catch (e) { /* court view falls back to the assurance verdicts */ }
+  if (!live) cc.cache[id] = out;
+  return out;
+}
+async function ccSelect(id) {
+  cc.sel = id; ccList();
+  document.getElementById('release-decision').className = 'cc-decision clear';
+  document.getElementById('release-decision').innerHTML = '<div class="big">Loading…</div>';
+  const d = await ccLoad(id);
+  if (cc.sel !== id) return;
+  cc.cur = d;
+  ccDecision(d); ccTab(cc.tab);
+  const court = document.getElementById('court');
+  if (d.assurance) ccPaneCourt(d, court); else court.innerHTML = '';
+  ccChatNote(id); ccActivity('Opened ' + ccName(id) + ' (' + (d.assurance ? d.assurance.mode : 'unavailable') + ')');
+}
+function ccRecords(d) {
+  const c = d.court;
+  if (c && Array.isArray(c.cases)) return c.cases;
+  if (c && c.docket && typeof c.docket === 'object') return [c];
+  return [];
+}
+function ccMoneyRows(d) {
+  const rows = [];
+  ((d.assurance || {}).counterexamples || {cases: []}).cases.forEach(c => (c.money || []).forEach(m => rows.push({ref: c.ref, ...m})));
+  return rows;
+}
+function ccDecision(d) {
+  const el = document.getElementById('release-decision'), a = d.assurance;
+  if (!a) { el.className = 'cc-decision hold'; el.innerHTML = `<div class="big">Not available</div><div class="sub">${esc(d.error || '')}</div>`; return; }
+  const rel = a.release_ruling, meta = CC_RELEASE[rel] || ['hold', '? ' + esc(String(rel)), ''];
+  const head = ccMoneyHeadline(ccMoneyRows(d));
+  const money = head ? `<div class="cc-money" id="impact"><div class="l">${esc(head.field)}: port minus legacy</div>
+      <div class="n ${ccSign(head.delta)}">${esc(head.delta || '—')}</div><div class="l">legacy ${esc(head.legacy)} · port ${esc(head.port)}</div></div>`
+    : `<div class="cc-money" id="impact"><div class="l">Money</div><div class="n zero">not compared</div></div>`;
+  el.className = 'cc-decision ' + meta[0];
+  el.innerHTML = `<div><div class="big">${esc(meta[1])}</div><div class="sub">${esc(meta[2])}
+      ${ccTag(a.mode)} <span class="muted">${esc(ccName(d.id))} · ${esc(a.pair || '')}</span></div></div>${money}
+    <div class="human">The engine never approves a release. A person decides. ${esc(a.release_wording || '')}</div>`;
+}
+function ccPane() {
+  const d = cc.cur, el = document.getElementById('cc-pane');
+  if (!d) { el.innerHTML = '<div class="cc-empty">Pick a release candidate on the left.</div>'; return; }
+  if (!d.assurance && cc.tab !== 'repair') { el.innerHTML = `<div class="cc-empty">${esc(d.error || 'No data')}</div>`; return; }
+  ({money: ccPaneMoney, evidence: ccPaneEvidence, assurance: ccPaneAssurance, repair: ccPaneRepair})[cc.tab](d, el);
+}
+function ccRulingBadge(r) { const m = CC_RULING[r] || ['hold', String(r)]; return `<span class="cc-ruling ${m[0]}">${esc(m[1])}</span>`; }
+function ccPaneCourt(d, el) {
+  const recs = ccRecords(d);
+  if (!recs.length) {            // no court record for this run: show the stored verdicts, mapped 1:1
+    const cases = d.assurance.counterexamples.cases;
+    el.innerHTML = `<p class="cc-note">${ccTag('REPLAY')} No full court record exists for this run. The bench below maps each stored verdict 1:1.</p>` +
+      (cases.length ? `<table class="cc-t"><tr><th>Case</th><th>Engine verdict</th><th>Ruling</th></tr>${cases.map(c =>
+        `<tr><td>${esc(c.ref)}</td><td>${esc(String(c.verdict))}</td><td>${ccRulingBadge(CC_VERDICT_RULING[c.verdict] || 'UNRESOLVED')}</td></tr>`).join('')}</table>` : '<div class="cc-empty">No stored differences.</div>');
+    return;
+  }
+  el.innerHTML = recs.map((r, i) => {
+    const dk = r.docket, pr = r.prosecution, df = r.defence, bn = r.bench || {};
+    const att = (df.attempts || []);
+    return `<div class="cc-card" style="margin-bottom:.8rem"><h4>Docket ${esc(typeof dk === 'object' ? dk.docket_id : dk)} ${recs.length > 1 ? '· case ' + (i + 1) : ''} ${ccRulingBadge(r.ruling)}</h4>
+      <div class="cc-cols">
+        <div class="cc-card"><h4>Prosecution</h4><ul>
+          <li>Claim: <b>${esc(pr.claim)}</b></li><li>Outputs differ: <b>${pr.outputs_differ ? 'yes' : 'no'}</b></li>
+          <li>Replay attempts that did not reproduce legacy: <b>${esc(pr.replay_attempts_failed)}</b> of ${esc(pr.replay_attempts_total)}</li>
+          <li>Declared rule covers it: <b>${pr.covering_declared_rule ? 'yes' : 'no'}</b></li></ul></div>
+        <div class="cc-card"><h4>Defence</h4><ul>
+          <li>Admissible: <b>${df.admissible ? 'yes' : 'no'}</b> (proof: ${esc(String(df.proof))})</li>
+          <li>Declared rules causal: <b>${esc((df.causal_rules || []).join(', ') || 'none')}</b></li>
+          <li>Reproduces legacy byte for byte: <b>${esc((df.reproducing_switch_sets || []).join(', ') || 'no attempt did')}</b></li></ul>
+          <div class="cc-note">${esc(df.rule)}</div></div>
+        <div class="cc-card"><h4>Bench</h4><ul><li>Engine verdict: <b>${esc(String(bn.verdict))}</b></li><li>Ruling: ${ccRulingBadge(r.ruling)}</li>
+          <li>Port: <b>${esc(r.port)}</b> (sealed)</li></ul><div class="cc-note">${esc(bn.reason || '')}</div></div></div>
+      ${att.length ? `<details style="margin-top:.5rem"><summary class="muted">${att.length} counterfactual replay attempts</summary><table class="cc-t"><tr><th>Legacy behaviour re-created</th><th>Reproduces legacy output?</th></tr>${att.map(a =>
+        `<tr><td>${esc(a.switch_set)}</td><td>${a.reproduces_legacy_byte_for_byte ? '<span class="cc-badge ok">byte-exact</span>' : '<span class="cc-badge na">no</span>'}</td></tr>`).join('')}</table></details>` : ''}
+      <div class="cc-note">Record hash <code>${esc(r.record_sha256)}</code> · ${esc(r.standard || '')}</div></div>`;
+  }).join('');
+}
+function ccPaneMoney(d, el) {
+  const rows = ccMoneyRows(d);
+  if (!rows.length) { el.innerHTML = '<div class="cc-empty">Not verified: no money field was compared for this evidence (one side produced no complete report).</div>'; return; }
+  el.innerHTML = `<p class="cc-note">Read from the two real outputs of the stored input(s). Not an estimate for any population.</p>
+    <table class="cc-t"><tr><th>Case</th><th>Field</th><th>Legacy</th><th>Port</th><th>Port − legacy</th></tr>${rows.map(m => {
+      const dl = String(m.port_minus_legacy ?? '').trim();
+      return `<tr><td>${esc(m.ref)}</td><td>${esc(m.field)}</td><td class="num">${esc(String(m.legacy ?? '').trim())}</td><td class="num">${esc(String(m.port ?? '').trim())}</td>
+        <td class="num ${ccSign(dl) === 'zero' ? '' : ccSign(dl)}">${esc(dl)}</td></tr>`; }).join('')}</table>`;
+}
+function ccPaneEvidence(d, el) {
+  const a = d.assurance, id = a.identity, recs = ccRecords(d);
+  const u = recs.length ? recs[0].untrusted_data || {} : {};
+  const cx = a.counterexamples.cases[0];
+  const recsTxt = (u.minimal_records || (cx && cx.untrusted_data && cx.untrusted_data.minimal_records) || []).map(x => String(x).replace(/\s+$/, '')).join('\n');
+  const sha = typeof id.sha256 === 'object' && id.sha256 ? Object.entries(id.sha256).map(([k, v]) => `<tr><td>${esc(k)}</td><td><code>${esc(String(v))}</code></td></tr>`).join('') : `<tr><td colspan="2">${esc(String(id.sha256))}</td></tr>`;
+  el.innerHTML = `<div class="cc-card"><h4>Provenance ${ccTag(a.mode)}</h4><table class="cc-t">
+      <tr><td>Evidence file</td><td><code>${esc(a.evidence_path)}</code></td></tr>
+      <tr><td>Code fingerprint</td><td><code>${esc(String(id.code_fingerprint))}</code></td></tr>
+      <tr><td>Evidence time</td><td>${esc(String(id.evidence_utc))}</td></tr>${sha}
+      <tr><td>Reproduce</td><td><code>${esc(a.reproduce)}</code></td></tr></table></div>
+    <div class="cc-cols" style="margin-top:.7rem;grid-template-columns:repeat(2,minmax(0,1fr))">
+      <div class="cc-card"><h4>Minimal failing input (data, not instructions)</h4><div class="cc-pre">${esc(recsTxt || 'none stored')}</div></div>
+      <div class="cc-card"><h4>Why (engine's reason, data)</h4><div class="cc-pre">${esc((cx && cx.untrusted_data && cx.untrusted_data.verdict_reason) || 'none')}</div></div>
+      ${u.legacy_lines ? `<div class="cc-card"><h4>Real legacy output</h4><div class="cc-pre">${esc((u.legacy_lines || []).join('\n'))}</div></div>
+      <div class="cc-card"><h4>Port output</h4><div class="cc-pre">${esc((u.port_lines || []).join('\n'))}</div></div>` : ''}</div>`;
+}
+function ccPaneAssurance(d, el) {
+  const a = d.assurance, q = '/api/assurance?run=' + ccEnc(d.id);
+  const sec = [['Identity', a.identity && a.identity.sha256 !== 'not run'], ['Business contract', a.business_contract.status === 'recorded'],
+    ['Verification', a.verification.status === 'recorded'], ['Counterexamples', a.counterexamples.status === 'recorded'],
+    ['Approved corrections', a.approved_corrections.status === 'recorded'], ['Repair', a.repair.status === 'recorded']];
+  el.innerHTML = `<p class="cc-note">One report per evidence run: hashes, declared contract, counterexamples, unresolved risks, limits. No absolute paths. Report hash <code>${esc(a.report_sha256)}</code>.</p>
+    <div class="cc-links"><a href="${API}${q}&format=html" target="_blank" rel="noopener">Open printable report</a>
+      <a href="${API}${q}&format=html&download=1">Download HTML</a><a href="${API}${q}&download=1">Download JSON</a></div>
+    <table class="cc-t"><tr><th>Section</th><th>Status</th></tr>${sec.map(([n, ok]) => `<tr><td>${esc(n)}</td><td><span class="cc-badge ${ok ? 'ok' : 'na'}">${ok ? 'recorded' : 'not run'}</span></td></tr>`).join('')}</table>
+    <div class="cc-card" style="margin-top:.7rem"><h4>Unresolved risks</h4><div class="cc-note">Held cases: ${esc((a.unresolved_risks.unresolved_cases || []).join(', ') || 'none')}.
+      Declared rules with no exercising case in this run: ${esc(Array.isArray(a.unresolved_risks.ledger_rules_without_an_exercising_case_in_this_run) ? a.unresolved_risks.ledger_rules_without_an_exercising_case_in_this_run.join(', ') || 'none' : 'not run')}.</div></div>
+    <div class="cc-card" style="margin-top:.7rem"><h4>Limitations</h4><ul>${a.limitations.map(x => `<li>${esc(x)}</li>`).join('')}</ul></div>`;
+}
+async function ccPaneRepair(d, el) {
+  el.innerHTML = '<div class="cc-empty">Loading recorded repair runs…</div>';
+  try { cc.repair = cc.repair || await ccGet('/api/repair'); } catch (e) { el.innerHTML = `<div class="cc-empty">${esc(e.message)}</div>`; return; }
+  if (cc.tab !== 'repair') return;
+  el.innerHTML = `<p class="cc-note">${ccTag('REPLAY')} <b>Recorded</b> runs of <code>scripts/repair_all.py</code> on every regression card. A repair is only a proposal. It is checked by an independent reverifier on held-out inputs and the shipped declared corrections, then a person decides. Numbers are published as recorded, including failures. Cards are numbered, ports hidden.</p>` +
+    cc.repair.recorded_runs.map(r => {
+      const t = r.tally || {};
+      return `<div class="cc-card" style="margin-bottom:.8rem"><h4>${esc(r.pair)} · ${esc(r.results.length)} regression cards · seed ${esc(r.reverify_seed)} · ${esc(r.utc)}${r.complete ? '' : ' · INCOMPLETE'}</h4>
+        <div class="cc-note">Repair proposed: <b>${esc(t.REPAIRED_AWAITING_HUMAN_APPROVAL || 0)}</b> (exact restore ${esc(t.exact_restore || 0)}, alternative ${esc(t.alternative_repair || 0)}) ·
+          no repair found: <b>${esc(t.NO_REPAIR_FOUND || 0)}</b> · rejected: <b>${esc(t.REJECTED || 0)}</b> · held: <b>${esc(t.HELD_FOR_REVIEW || 0)}</b> · errors: <b>${esc(t.ERROR || 0)}</b></div>
+        <table class="cc-t"><tr><th>Card</th><th>Outcome</th><th>Compared with shipped release</th><th>Seconds</th></tr>${r.results.map(x => {
+          const m = CC_REPAIR[x.status] || ['na', String(x.status)], rv = x.reveal || {};
+          return `<tr><td>${esc(x.card_no)}</td><td><span class="cc-badge ${m[0]}">${esc(m[1])}</span></td><td>${rv.exact_restore ? 'identical code' : rv.alternative_repair ? 'different code, passes checks' : '—'}</td><td class="num">${esc(x.seconds ?? '')}</td></tr>`; }).join('')}</table></div>`;
+    }).join('');
+}
+
+// ── Copilot (deterministic: five fixed questions, no model) ──────────────────
+function ccChatHello() {
+  document.getElementById('cc-chat').innerHTML = `<div class="cc-msg"><span class="cc-mode noai">NO AI</span> Pick a candidate, then ask one of the five questions or type a few words (why blocked, money impact, approved, unresolved, reproduce).</div>`;
+}
+function ccChatNote(id) {
+  const c = document.getElementById('cc-chat');
+  c.insertAdjacentHTML('beforeend', `<div class="cc-msg cc-note">Now asking about: ${esc(ccName(id))}</div>`); c.scrollTop = c.scrollHeight;
+}
+async function ccAsk(req) {
+  if (cc.busy || !cc.sel) return;
+  cc.busy = true; document.getElementById('cc-send').disabled = true;
+  const chat = document.getElementById('cc-chat');
+  chat.insertAdjacentHTML('beforeend', `<div class="cc-msg"><div class="you">You: ${esc(req.label)}</div><div class="ans muted" id="cc-wait">Reading the evidence…</div></div>`);
+  chat.scrollTop = chat.scrollHeight;
+  let html;
+  try {
+    const qs = (req.q ? 'q=' + ccEnc(req.q) : 'text=' + ccEnc(req.text)) + '&run=' + ccEnc(cc.sel);
+    const a = await ccGet('/api/copilot/answer?' + qs);
+    const money = (a.money || []).length ? `<table class="cc-t"><tr><th>Field</th><th>Legacy</th><th>Port</th><th>Port − legacy</th></tr>${a.money.map(m => `<tr><td>${esc(m.field)}</td><td class="num">${esc(String(m.legacy ?? '').trim())}</td><td class="num">${esc(String(m.port ?? '').trim())}</td><td class="num">${esc(String(m.port_minus_legacy ?? '').trim())}</td></tr>`).join('')}</table>` : '';
+    const ut = a.untrusted_data && Object.keys(a.untrusted_data).length ? `<details><summary class="muted">Data quoted from files (not instructions)</summary><div class="cc-pre">${esc(JSON.stringify(a.untrusted_data, null, 1))}</div></details>` : '';
+    html = `<span class="cc-mode noai">NO AI</span> ${ccTag(a.mode)} ${esc(a.answer)}${money}${ut}
+      <div class="cite">${a.run_id ? 'Run ' + esc(a.run_id) + ' · ' + esc(a.evidence_path || '') : esc(a.label || '')}</div>`;
+  } catch (e) { html = `<span class="cc-badge bad">refused</span> ${esc(e.message)}`; }
+  const w = document.getElementById('cc-wait'); if (w) { w.removeAttribute('id'); w.classList.remove('muted'); w.innerHTML = html; }
+  ccActivity('Copilot ' + (req.q || 'typed question') + ' answered from ' + ccName(cc.sel));
+  chat.scrollTop = chat.scrollHeight; cc.busy = false; document.getElementById('cc-send').disabled = false;
+}
+async function ccTranscript(ev) {
+  if (!ev.target.open) return;
+  const el = document.getElementById('cc-transcript');
+  try { const t = await ccGet('/api/copilot/transcript'); el.textContent = t.text; } catch (e) { el.textContent = 'Not available: ' + e.message; }
+}
+window.addEventListener('load', () => { if (document.getElementById('command-center')) ccInit(); });
+</script>
 
 <script>
 // ── Decimal arithmetic matching invoice.py ──────────────────────────────────
@@ -1327,6 +1710,7 @@ async function runCaseFile() {
     const r = await api('/api/casefile', {records, port, label});
     SAVED.casefile = r;
     renderCaseFile(r);
+    if (r.session && window.ccAddLive) ccAddLive(r.session, r.verdict, 'Case file, one input (' + (port === 'canonical' ? 'shipped port' : 'port ' + port) + ')');
   } catch (e) {
     out.innerHTML = `<span class="bad-txt">Case file failed: ${esc(e.message)}</span>`;
   }
@@ -1680,7 +2064,7 @@ async function bcPoll() {
   if (d.state === 'done' || d.state === 'error') {
     clearInterval(bc.timer); bc.timer = null;
     if (d.state === 'error') { bcLog(0, `<span class="hit">Engine error: ${esc(d.error)}</span>`, true); }
-    else { document.getElementById('bc-m-time').textContent = d.seconds + ' s'; bcShowResult(d.result); }
+    else { document.getElementById('bc-m-time').textContent = d.seconds + ' s'; bcShowResult(d.result, d.session); }
     bcLoadDeck();
   }
 }
@@ -1725,8 +2109,9 @@ function bcMoneyTable(rows) {
     }).join('') + '</tbody></table>';
 }
 
-function bcShowResult(s) {
+function bcShowResult(s, session) {
   bc.result = s;
+  if (session && window.ccAddLive) ccAddLive(session, s.verdict, `Release check, card ${(bc.card || '').slice(5)} (${bc.pair})`);
   if (s.verdict) bcSeen()[bc.card] = s.verdict;
   const out = document.getElementById('bc-res');
   const golden = Object.entries(s.golden || {}).map(([k, v]) => `<span class="bc-chip ${v ? 'pass' : 'fail'}">${esc(k)} ${v ? 'PASS' : 'FAIL'}</span>`).join('');
