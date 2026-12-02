@@ -46,7 +46,6 @@ def _token(css, name):
     return m.group(1)
 
 
-@pytest.mark.xfail(strict=True, reason='G1: JS reveal prints "undefined" (cobol_behaviour vs legacy_behaviour) — fix in K7a')
 def test_g1_every_ledger_field_the_reveal_reads_exists_for_both_pairs():
     """Every `e.<field>` read by the reveal ledger template exists in BOTH ledgers, or is read with a
     `??` fallback whose alternative exists in the other ledger."""

@@ -1785,7 +1785,7 @@ async function bcReveal() {
     <div class="bc-outcome ${good ? 'good' : warn ? 'warn' : 'bad'}">${esc(v.outcome)}</div>
     <div class="muted" style="font-size:.72rem;margin-bottom:.4rem">${esc(v.note)}</div>`;
   if (v.patch) h += `<div class="bc-patch">${v.patch.map(p => `<div class="old">− ${esc(p.old)}</div><div class="new">+ ${esc(p.new)}</div>`).join('')}</div>`;
-  if (v.ledger) h += v.ledger.map(e => `<div style="font-size:.7rem;margin-top:.35rem"><b>${esc(e.rule)}</b> (${esc(e.decision)}): ${esc(e.cobol_behaviour)}
+  if (v.ledger) h += v.ledger.map(e => `<div style="font-size:.7rem;margin-top:.35rem"><b>${esc(e.rule)}</b> (${esc(e.decision)}): <span class="muted">Legacy behaviour:</span> ${esc(e.cobol_behaviour ?? e.legacy_behaviour)}
       <span class="muted">Approved: ${esc(e.approved_port_behaviour)} — ${esc(e.approval)}</span></div>`).join('');
   h += `</div>`;
   document.getElementById('bc-reveal').innerHTML = h;
