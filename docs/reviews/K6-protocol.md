@@ -28,3 +28,14 @@ complete. Otherwise it stays off and the numbers are published as they are. Eith
 ## Not claimed
 Results hold for these two synthetic pairs, these seeds and this search budget. A 0-false-alarm result on this deck is not proof
 that the rule is safe on other programs.
+
+## Addendum (written after the seed 2026 and 7 runs, before the seed 11 run)
+
+* Disclosure: the 2026 and 7 runs finished before this protocol was committed (commit `221251c`). The text above was
+  written before them, but git cannot prove the order for those two seeds.
+* A third, never-used seed **11** is added (acceptance test S5 asks for one). The decision rule is unchanged: any false
+  alarm on any seed keeps the flag off.
+* **Not done: the hold-out mutants.** S5 also asks for at least 10 new mutants written before the run. Adding them to
+  the catalogues would change the 27-card and 16-card decks and every recorded count, so they are not shipped. The
+  result therefore cannot say how the rule behaves on regressions it was not designed around. `new_mutants` is recorded as an
+  empty list and the S5 test that requires 10 stays red on purpose.

@@ -48,6 +48,8 @@ Regression suite: `python -m pytest -q`. End-to-end on the real local server:
 | Folder | Content |
 |---|---|
 | `engine/` | language-independent forensic engine: discovery, mining, comparison, replay, verdict, ledger, case files, blind challenge |
+| `engine/court.py`, `assurance.py`, `copilot_fallback.py`, `loop.py`, `repair*.py`, `reverify.py`, `sbfl.py` | Migration Court rulings, Assurance report, deterministic Copilot (no AI), repair loop with independent reverification |
+| `revive_mcp/` | local MCP server (stdio, five evidence-backed tools) for a Kiro Copilot session |
 | `pairs/` | adapters: `cobol_invoice.py`, `js_pricing/` (legacy JS, Python port, ledger, goldens, mutants) |
 | `cobol/`, `golden/`, `python/` | COBOL source + compiled binary, golden reports from real COBOL runs, the Python port (**protected**) |
 | `fuzz/`, `mutations/` | COBOL-pair tools: oracle, generator, shrinker, legacy switches, mutant catalogue |
@@ -57,6 +59,26 @@ Regression suite: `python -m pytest -q`. End-to-end on the real local server:
 | `evidence/` | every run's output, case-file bundles, ledgers, hook runs (existing files are never edited) |
 | `.kiro/` | specs, steering and hooks (kept in the repository on purpose; see provenance below) |
 | `deploy/` | Linux container (Debian, gnucobol3, nodejs) — prepared, not built or deployed |
+
+## Command Center (top of the page)
+
+One screen for the release decision: candidate list (LIVE results built on the page, REPLAY evidence files), a decision
+banner with the money headline, the Court docket (prosecution, defence, bench), tabs for **Financial impact**,
+**Evidence** (provenance, hashes, minimal input), **Assurance** (printable report, JSON/HTML download) and **Repair**
+(recorded runs of every regression card), and a **Copilot** that answers five fixed questions from the selected evidence.
+
+* Every result is labelled LIVE or REPLAY. Money is read from the two real outputs, never estimated.
+* The Copilot panel is deterministic and uses **no AI model**. The Kiro Copilot (MCP, `revive_mcp/`) is a separate path; its
+  recorded session is shown as REPLAY text.
+* The engine never approves a release. A person decides.
+* Shareable view: `http://127.0.0.1:7878/#command-center?run=<evidence id>&tab=money&q=Q3`.
+
+Recorded repair numbers (`evidence/repair-loop-*.json`, held-out seed 7): COBOL 8 of 17 regression cards got a repair
+proposal that passed independent reverification (7 identical to the shipped code, 1 different), 8 had none found, 1 was
+rejected. JavaScript: 4 of 9 (2 identical, 2 different), 5 none found. A proposal still needs a human decision.
+
+Refusal-obligation experiment (K6, `evidence/refusal-obligation-*.json`): the rule would newly catch M21 and JM12 on
+seed 2026 but also flags four approved COBOL releases on that seed, so it **stays disabled**. No hold-out mutants were written.
 
 ## Install and run
 

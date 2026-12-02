@@ -1,0 +1,27 @@
+{
+ "schema": "revive.refusal-obligation-summary/1",
+ "observed": true,
+ "protocol": "docs/reviews/K6-protocol.md",
+ "utc": "20261202T115033Z",
+ "files": {
+  "cobol-python": "evidence/refusal-obligation-cobol-python-20261202T114121Z.json",
+  "js-python": "evidence/refusal-obligation-js-python-20261202T114027Z.json"
+ },
+ "complete": true,
+ "cards_seeds": 86,
+ "newly_caught": [
+  "M21@seed2026",
+  "JM12@seed2026"
+ ],
+ "false_alarms": [
+  "FIX-EDIT_7_DIGITS@seed2026",
+  "FIX-NUMVAL_LENIENT@seed2026",
+  "FIX-PIC9_8V99_WRAP@seed2026",
+  "FIX-STALE_FOOTER@seed2026"
+ ],
+ "unchanged": 80,
+ "decision": "KEEP_DISABLED",
+ "reason": "4 false alarm(s): FIX-EDIT_7_DIGITS@seed2026, FIX-NUMVAL_LENIENT@seed2026, FIX-PIC9_8V99_WRAP@seed2026, FIX-STALE_FOOTER@seed2026",
+ "flag_in_code": false,
+ "note": "The flag in engine/court.py is changed by a person after reading this file; this script never edits code."
+}

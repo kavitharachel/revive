@@ -201,3 +201,27 @@ Why that line was added: the second hook firing (server.py edit at 10:40 IST) pr
 `hook-20261202T051043Z`, `hook-20261202T051236Z` and `hook-20261202T051357Z` (all `-kiro-hook`, 6/6 passed each).
 The Kiro IDE terminal echoed the command instead of its output, so the agent retried twice before reading the
 evidence file. All three files are kept as written; they are one trigger, not three.
+
+
+## 2026-12-02 — K1, K2 (prepared), K7a/K7b/K7c, K6, assurance and Copilot tests (Kiro Crew chat, KAS backend running)
+
+**What this section can and cannot prove.** The work below was done in a Kiro Crew dashboard chat. While it ran, the
+gateway had two KAS processes (`~/.kiro/crew/engines/kas/0.66.33/.../acp-server.js`, started 07:23 IST, children of the
+gateway's `python.exe`); the `claude.exe` processes on the machine belong to separate terminal and desktop-app windows.
+That shows the KAS backend was running. It does **not** show which engine wrote each message, and no Kiro session id was
+available, so no commit carries an `Implemented-by` session trailer. The commit bodies say "written in a Kiro Crew chat on the
+KAS backend; no session id is available".
+
+| Item | Done here | Evidence | Not proven |
+|---|---|---|---|
+| K1 `revive_mcp` (5 tools, steering, mcp.json) | yes | `tests/test_mcp.py`, `tests/test_injection.py`; live run `evidence/challenge-results-mcp-20261202T022128Z-card-15-s2026-cobol-python.json` | The transcript `docs/reviews/K1-transcript.md` was made by `scripts/mcp_probe.py`, not by a Kiro MCP client |
+| K2 guard (`scripts/guard_scope.py`, hook file) | prepared by hand | `tests/test_guard.py` (23 tests) | The hook has not been seen blocking a write. The real PreToolUse payload format is a guess |
+| K7a "undefined" bug | fixed, failing-first test | `tests/acceptance/test_s1_gui_defects.py` | — |
+| K7b contrast, persistent verdicts, session bar | yes | `tests/test_ui_static.py` | — |
+| K7c Command Center | yes (`ui/seance.html`, section `#command-center`) | five screenshots `docs/screenshots/app-k7c-*.png` taken with headless Edge on a server started from this tree on port 7990; acceptance S4 passes | Keyboard path and 360 px layout were not checked in a browser; only the shareable-URL views were captured, no clicks |
+| Live sessions (`session-<id>` in Court, Copilot, Assurance) | yes (`server.py`) | `tests/test_copilot_fallback.py` | — |
+| Repair and reverification tests | yes | `tests/test_repair.py` (21 tests) | The repair runs themselves (`evidence/repair-loop-*.json`) came from the Kiro IDE session, not from this chat |
+| K6 refusal-obligation experiment | yes, run here | `evidence/refusal-obligation-*.json`, `docs/reviews/K6-protocol.md`, `tests/test_k6_experiment.py` | Protocol was committed after the 2026 and 7 runs; hold-out mutants not written |
+
+Other Kiro-IDE work (K3 court records, K4 assurance, K5 Copilot fallback, the hook firing recorded above, the repair engine
+files) is described by the commits and sections above. It was **not** re-run or re-attributed in this chat.

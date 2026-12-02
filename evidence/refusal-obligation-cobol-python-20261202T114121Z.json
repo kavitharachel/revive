@@ -1,0 +1,2068 @@
+{
+ "schema": "revive.refusal-obligation/1",
+ "tool": "scripts/k6_refusal_experiment.py",
+ "observed": true,
+ "protocol": "docs/reviews/K6-protocol.md",
+ "pair": "cobol-python",
+ "utc": "20261202T114121Z",
+ "seeds": [
+  2026,
+  7,
+  11
+ ],
+ "time_limit_seconds_per_card": 60.0,
+ "refuse_rules": [
+  "D7",
+  "D8"
+ ],
+ "refusal_obligation_flag_in_code": false,
+ "complete": true,
+ "cards_expected": 81,
+ "rows": [
+  {
+   "port": "M1",
+   "kind": "regression",
+   "equivalent": false,
+   "seed": 2026,
+   "engine_verdict": "PORT_DEFECT",
+   "cases": 1,
+   "cases_run": 4,
+   "rulings_off": [
+    "REGRESSION"
+   ],
+   "rulings_on": [
+    "REGRESSION"
+   ],
+   "breached_rules": [
+    []
+   ],
+   "release_off": "BLOCK",
+   "release_on": "BLOCK",
+   "class": "unchanged",
+   "seconds": 2.4
+  },
+  {
+   "port": "M2",
+   "kind": "regression",
+   "equivalent": false,
+   "seed": 2026,
+   "engine_verdict": "PORT_DEFECT",
+   "cases": 1,
+   "cases_run": 1,
+   "rulings_off": [
+    "REGRESSION"
+   ],
+   "rulings_on": [
+    "REGRESSION"
+   ],
+   "breached_rules": [
+    []
+   ],
+   "release_off": "BLOCK",
+   "release_on": "BLOCK",
+   "class": "unchanged",
+   "seconds": 3.5
+  },
+  {
+   "port": "M3",
+   "kind": "regression",
+   "equivalent": false,
+   "seed": 2026,
+   "engine_verdict": "PORT_DEFECT",
+   "cases": 1,
+   "cases_run": 1,
+   "rulings_off": [
+    "REGRESSION"
+   ],
+   "rulings_on": [
+    "REGRESSION"
+   ],
+   "breached_rules": [
+    []
+   ],
+   "release_off": "BLOCK",
+   "release_on": "BLOCK",
+   "class": "unchanged",
+   "seconds": 3.3
+  },
+  {
+   "port": "M4",
+   "kind": "regression",
+   "equivalent": false,
+   "seed": 2026,
+   "engine_verdict": "PORT_DEFECT",
+   "cases": 1,
+   "cases_run": 1,
+   "rulings_off": [
+    "REGRESSION"
+   ],
+   "rulings_on": [
+    "REGRESSION"
+   ],
+   "breached_rules": [
+    []
+   ],
+   "release_off": "BLOCK",
+   "release_on": "BLOCK",
+   "class": "unchanged",
+   "seconds": 3.1
+  },
+  {
+   "port": "M5",
+   "kind": "regression",
+   "equivalent": false,
+   "seed": 2026,
+   "engine_verdict": "PORT_DEFECT",
+   "cases": 1,
+   "cases_run": 1,
+   "rulings_off": [
+    "REGRESSION"
+   ],
+   "rulings_on": [
+    "REGRESSION"
+   ],
+   "breached_rules": [
+    []
+   ],
+   "release_off": "BLOCK",
+   "release_on": "BLOCK",
+   "class": "unchanged",
+   "seconds": 2.9
+  },
+  {
+   "port": "M6",
+   "kind": "regression",
+   "equivalent": false,
+   "seed": 2026,
+   "engine_verdict": "PORT_DEFECT",
+   "cases": 1,
+   "cases_run": 1,
+   "rulings_off": [
+    "REGRESSION"
+   ],
+   "rulings_on": [
+    "REGRESSION"
+   ],
+   "breached_rules": [
+    []
+   ],
+   "release_off": "BLOCK",
+   "release_on": "BLOCK",
+   "class": "unchanged",
+   "seconds": 5.0
+  },
+  {
+   "port": "M7",
+   "kind": "regression",
+   "equivalent": false,
+   "seed": 2026,
+   "engine_verdict": "PORT_DEFECT",
+   "cases": 3,
+   "cases_run": 188,
+   "rulings_off": [
+    "REGRESSION",
+    "REGRESSION",
+    "APPROVED_CORRECTION"
+   ],
+   "rulings_on": [
+    "REGRESSION",
+    "REGRESSION",
+    "APPROVED_CORRECTION"
+   ],
+   "breached_rules": [
+    [],
+    [],
+    []
+   ],
+   "release_off": "BLOCK",
+   "release_on": "BLOCK",
+   "class": "unchanged",
+   "seconds": 20.8
+  },
+  {
+   "port": "M8",
+   "kind": "regression",
+   "equivalent": false,
+   "seed": 2026,
+   "engine_verdict": "PORT_DEFECT",
+   "cases": 1,
+   "cases_run": 5,
+   "rulings_off": [
+    "REGRESSION"
+   ],
+   "rulings_on": [
+    "REGRESSION"
+   ],
+   "breached_rules": [
+    []
+   ],
+   "release_off": "BLOCK",
+   "release_on": "BLOCK",
+   "class": "unchanged",
+   "seconds": 2.4
+  },
+  {
+   "port": "M9",
+   "kind": "regression",
+   "equivalent": false,
+   "seed": 2026,
+   "engine_verdict": "PORT_DEFECT",
+   "cases": 1,
+   "cases_run": 3,
+   "rulings_off": [
+    "REGRESSION"
+   ],
+   "rulings_on": [
+    "REGRESSION"
+   ],
+   "breached_rules": [
+    []
+   ],
+   "release_off": "BLOCK",
+   "release_on": "BLOCK",
+   "class": "unchanged",
+   "seconds": 3.3
+  },
+  {
+   "port": "M10",
+   "kind": "regression",
+   "equivalent": false,
+   "seed": 2026,
+   "engine_verdict": "PORT_DEFECT",
+   "cases": 1,
+   "cases_run": 3,
+   "rulings_off": [
+    "REGRESSION"
+   ],
+   "rulings_on": [
+    "REGRESSION"
+   ],
+   "breached_rules": [
+    []
+   ],
+   "release_off": "BLOCK",
+   "release_on": "BLOCK",
+   "class": "unchanged",
+   "seconds": 3.3
+  },
+  {
+   "port": "M11",
+   "kind": "regression",
+   "equivalent": false,
+   "seed": 2026,
+   "engine_verdict": "PORT_DEFECT",
+   "cases": 1,
+   "cases_run": 1,
+   "rulings_off": [
+    "REGRESSION"
+   ],
+   "rulings_on": [
+    "REGRESSION"
+   ],
+   "breached_rules": [
+    []
+   ],
+   "release_off": "BLOCK",
+   "release_on": "BLOCK",
+   "class": "unchanged",
+   "seconds": 1.7
+  },
+  {
+   "port": "M12",
+   "kind": "regression",
+   "equivalent": false,
+   "seed": 2026,
+   "engine_verdict": "PORT_DEFECT",
+   "cases": 3,
+   "cases_run": 162,
+   "rulings_off": [
+    "REGRESSION",
+    "APPROVED_CORRECTION",
+    "APPROVED_CORRECTION"
+   ],
+   "rulings_on": [
+    "REGRESSION",
+    "APPROVED_CORRECTION",
+    "APPROVED_CORRECTION"
+   ],
+   "breached_rules": [
+    [],
+    [],
+    []
+   ],
+   "release_off": "BLOCK",
+   "release_on": "BLOCK",
+   "class": "unchanged",
+   "seconds": 14.3
+  },
+  {
+   "port": "M13",
+   "kind": "regression",
+   "equivalent": false,
+   "seed": 2026,
+   "engine_verdict": "PORT_DEFECT",
+   "cases": 1,
+   "cases_run": 3,
+   "rulings_off": [
+    "REGRESSION"
+   ],
+   "rulings_on": [
+    "REGRESSION"
+   ],
+   "breached_rules": [
+    []
+   ],
+   "release_off": "BLOCK",
+   "release_on": "BLOCK",
+   "class": "unchanged",
+   "seconds": 2.9
+  },
+  {
+   "port": "M14",
+   "kind": "regression",
+   "equivalent": false,
+   "seed": 2026,
+   "engine_verdict": "PORT_DEFECT",
+   "cases": 1,
+   "cases_run": 1,
+   "rulings_off": [
+    "REGRESSION"
+   ],
+   "rulings_on": [
+    "REGRESSION"
+   ],
+   "breached_rules": [
+    []
+   ],
+   "release_off": "BLOCK",
+   "release_on": "BLOCK",
+   "class": "unchanged",
+   "seconds": 3.3
+  },
+  {
+   "port": "M15",
+   "kind": "regression",
+   "equivalent": false,
+   "seed": 2026,
+   "engine_verdict": "PORT_DEFECT",
+   "cases": 1,
+   "cases_run": 4,
+   "rulings_off": [
+    "REGRESSION"
+   ],
+   "rulings_on": [
+    "REGRESSION"
+   ],
+   "breached_rules": [
+    []
+   ],
+   "release_off": "BLOCK",
+   "release_on": "BLOCK",
+   "class": "unchanged",
+   "seconds": 2.2
+  },
+  {
+   "port": "M16",
+   "kind": "regression",
+   "equivalent": true,
+   "seed": 2026,
+   "engine_verdict": "UNRESOLVED",
+   "cases": 3,
+   "cases_run": 188,
+   "rulings_off": [
+    "APPROVED_CORRECTION",
+    "APPROVED_CORRECTION",
+    "UNRESOLVED"
+   ],
+   "rulings_on": [
+    "APPROVED_CORRECTION",
+    "APPROVED_CORRECTION",
+    "UNRESOLVED"
+   ],
+   "breached_rules": [
+    [],
+    [],
+    []
+   ],
+   "release_off": "HOLD",
+   "release_on": "HOLD",
+   "class": "unchanged",
+   "seconds": 15.4
+  },
+  {
+   "port": "M17",
+   "kind": "regression",
+   "equivalent": false,
+   "seed": 2026,
+   "engine_verdict": "PORT_DEFECT",
+   "cases": 1,
+   "cases_run": 1,
+   "rulings_off": [
+    "REGRESSION"
+   ],
+   "rulings_on": [
+    "REGRESSION"
+   ],
+   "breached_rules": [
+    []
+   ],
+   "release_off": "BLOCK",
+   "release_on": "BLOCK",
+   "class": "unchanged",
+   "seconds": 1.3
+  },
+  {
+   "port": "M18",
+   "kind": "regression",
+   "equivalent": true,
+   "seed": 2026,
+   "engine_verdict": "APPROVED_DIVERGENCE",
+   "cases": 3,
+   "cases_run": 188,
+   "rulings_off": [
+    "APPROVED_CORRECTION",
+    "APPROVED_CORRECTION",
+    "APPROVED_CORRECTION"
+   ],
+   "rulings_on": [
+    "APPROVED_CORRECTION",
+    "APPROVED_CORRECTION",
+    "APPROVED_CORRECTION"
+   ],
+   "breached_rules": [
+    [],
+    [],
+    []
+   ],
+   "release_off": "APPROVE",
+   "release_on": "APPROVE",
+   "class": "unchanged",
+   "seconds": 16.2
+  },
+  {
+   "port": "M19",
+   "kind": "regression",
+   "equivalent": false,
+   "seed": 2026,
+   "engine_verdict": "UNRESOLVED",
+   "cases": 3,
+   "cases_run": 188,
+   "rulings_off": [
+    "UNRESOLVED",
+    "UNRESOLVED",
+    "UNRESOLVED"
+   ],
+   "rulings_on": [
+    "UNRESOLVED",
+    "UNRESOLVED",
+    "UNRESOLVED"
+   ],
+   "breached_rules": [
+    [],
+    [],
+    []
+   ],
+   "release_off": "HOLD",
+   "release_on": "HOLD",
+   "class": "unchanged",
+   "seconds": 14.6
+  },
+  {
+   "port": "M20",
+   "kind": "regression",
+   "equivalent": false,
+   "seed": 2026,
+   "engine_verdict": "PORT_DEFECT",
+   "cases": 3,
+   "cases_run": 85,
+   "rulings_off": [
+    "REGRESSION",
+    "APPROVED_CORRECTION",
+    "APPROVED_CORRECTION"
+   ],
+   "rulings_on": [
+    "REGRESSION",
+    "APPROVED_CORRECTION",
+    "APPROVED_CORRECTION"
+   ],
+   "breached_rules": [
+    [],
+    [],
+    []
+   ],
+   "release_off": "BLOCK",
+   "release_on": "BLOCK",
+   "class": "unchanged",
+   "seconds": 7.0
+  },
+  {
+   "port": "M21",
+   "kind": "regression",
+   "equivalent": false,
+   "seed": 2026,
+   "engine_verdict": "APPROVED_DIVERGENCE",
+   "cases": 3,
+   "cases_run": 157,
+   "rulings_off": [
+    "APPROVED_CORRECTION",
+    "APPROVED_CORRECTION",
+    "APPROVED_CORRECTION"
+   ],
+   "rulings_on": [
+    "REGRESSION",
+    "APPROVED_CORRECTION",
+    "APPROVED_CORRECTION"
+   ],
+   "breached_rules": [
+    [
+     "D8"
+    ],
+    [],
+    []
+   ],
+   "release_off": "APPROVE",
+   "release_on": "BLOCK",
+   "class": "newly_caught",
+   "seconds": 10.8
+  },
+  {
+   "port": "canonical",
+   "kind": "approved",
+   "equivalent": false,
+   "seed": 2026,
+   "engine_verdict": "APPROVED_DIVERGENCE",
+   "cases": 3,
+   "cases_run": 188,
+   "rulings_off": [
+    "APPROVED_CORRECTION",
+    "APPROVED_CORRECTION",
+    "APPROVED_CORRECTION"
+   ],
+   "rulings_on": [
+    "APPROVED_CORRECTION",
+    "APPROVED_CORRECTION",
+    "APPROVED_CORRECTION"
+   ],
+   "breached_rules": [
+    [],
+    [],
+    []
+   ],
+   "release_off": "APPROVE",
+   "release_on": "APPROVE",
+   "class": "unchanged",
+   "seconds": 15.1
+  },
+  {
+   "port": "FIX-EDIT_7_DIGITS",
+   "kind": "approved",
+   "equivalent": false,
+   "seed": 2026,
+   "engine_verdict": "APPROVED_DIVERGENCE",
+   "cases": 3,
+   "cases_run": 157,
+   "rulings_off": [
+    "APPROVED_CORRECTION",
+    "APPROVED_CORRECTION",
+    "APPROVED_CORRECTION"
+   ],
+   "rulings_on": [
+    "REGRESSION",
+    "APPROVED_CORRECTION",
+    "APPROVED_CORRECTION"
+   ],
+   "breached_rules": [
+    [
+     "D8"
+    ],
+    [],
+    []
+   ],
+   "release_off": "APPROVE",
+   "release_on": "BLOCK",
+   "class": "false_alarm",
+   "seconds": 16.8
+  },
+  {
+   "port": "FIX-MERGE_ON_HEADER",
+   "kind": "approved",
+   "equivalent": false,
+   "seed": 2026,
+   "engine_verdict": "APPROVED_DIVERGENCE",
+   "cases": 3,
+   "cases_run": 188,
+   "rulings_off": [
+    "APPROVED_CORRECTION",
+    "APPROVED_CORRECTION",
+    "APPROVED_CORRECTION"
+   ],
+   "rulings_on": [
+    "APPROVED_CORRECTION",
+    "APPROVED_CORRECTION",
+    "APPROVED_CORRECTION"
+   ],
+   "breached_rules": [
+    [],
+    [],
+    []
+   ],
+   "release_off": "APPROVE",
+   "release_on": "APPROVE",
+   "class": "unchanged",
+   "seconds": 12.2
+  },
+  {
+   "port": "FIX-NUMVAL_LENIENT",
+   "kind": "approved",
+   "equivalent": false,
+   "seed": 2026,
+   "engine_verdict": "APPROVED_DIVERGENCE",
+   "cases": 3,
+   "cases_run": 157,
+   "rulings_off": [
+    "APPROVED_CORRECTION",
+    "APPROVED_CORRECTION",
+    "APPROVED_CORRECTION"
+   ],
+   "rulings_on": [
+    "REGRESSION",
+    "APPROVED_CORRECTION",
+    "APPROVED_CORRECTION"
+   ],
+   "breached_rules": [
+    [
+     "D8"
+    ],
+    [],
+    []
+   ],
+   "release_off": "APPROVE",
+   "release_on": "BLOCK",
+   "class": "false_alarm",
+   "seconds": 11.9
+  },
+  {
+   "port": "FIX-PIC9_8V99_WRAP",
+   "kind": "approved",
+   "equivalent": false,
+   "seed": 2026,
+   "engine_verdict": "APPROVED_DIVERGENCE",
+   "cases": 3,
+   "cases_run": 157,
+   "rulings_off": [
+    "APPROVED_CORRECTION",
+    "APPROVED_CORRECTION",
+    "APPROVED_CORRECTION"
+   ],
+   "rulings_on": [
+    "REGRESSION",
+    "APPROVED_CORRECTION",
+    "APPROVED_CORRECTION"
+   ],
+   "breached_rules": [
+    [
+     "D8"
+    ],
+    [],
+    []
+   ],
+   "release_off": "APPROVE",
+   "release_on": "BLOCK",
+   "class": "false_alarm",
+   "seconds": 12.8
+  },
+  {
+   "port": "FIX-STALE_FOOTER",
+   "kind": "approved",
+   "equivalent": false,
+   "seed": 2026,
+   "engine_verdict": "APPROVED_DIVERGENCE",
+   "cases": 3,
+   "cases_run": 157,
+   "rulings_off": [
+    "APPROVED_CORRECTION",
+    "APPROVED_CORRECTION",
+    "APPROVED_CORRECTION"
+   ],
+   "rulings_on": [
+    "REGRESSION",
+    "APPROVED_CORRECTION",
+    "APPROVED_CORRECTION"
+   ],
+   "breached_rules": [
+    [
+     "D8"
+    ],
+    [],
+    []
+   ],
+   "release_off": "APPROVE",
+   "release_on": "BLOCK",
+   "class": "false_alarm",
+   "seconds": 11.1
+  },
+  {
+   "port": "M1",
+   "kind": "regression",
+   "equivalent": false,
+   "seed": 7,
+   "engine_verdict": "PORT_DEFECT",
+   "cases": 1,
+   "cases_run": 4,
+   "rulings_off": [
+    "REGRESSION"
+   ],
+   "rulings_on": [
+    "REGRESSION"
+   ],
+   "breached_rules": [
+    []
+   ],
+   "release_off": "BLOCK",
+   "release_on": "BLOCK",
+   "class": "unchanged",
+   "seconds": 1.8
+  },
+  {
+   "port": "M2",
+   "kind": "regression",
+   "equivalent": false,
+   "seed": 7,
+   "engine_verdict": "PORT_DEFECT",
+   "cases": 1,
+   "cases_run": 1,
+   "rulings_off": [
+    "REGRESSION"
+   ],
+   "rulings_on": [
+    "REGRESSION"
+   ],
+   "breached_rules": [
+    []
+   ],
+   "release_off": "BLOCK",
+   "release_on": "BLOCK",
+   "class": "unchanged",
+   "seconds": 2.4
+  },
+  {
+   "port": "M3",
+   "kind": "regression",
+   "equivalent": false,
+   "seed": 7,
+   "engine_verdict": "PORT_DEFECT",
+   "cases": 1,
+   "cases_run": 1,
+   "rulings_off": [
+    "REGRESSION"
+   ],
+   "rulings_on": [
+    "REGRESSION"
+   ],
+   "breached_rules": [
+    []
+   ],
+   "release_off": "BLOCK",
+   "release_on": "BLOCK",
+   "class": "unchanged",
+   "seconds": 2.3
+  },
+  {
+   "port": "M4",
+   "kind": "regression",
+   "equivalent": false,
+   "seed": 7,
+   "engine_verdict": "PORT_DEFECT",
+   "cases": 1,
+   "cases_run": 1,
+   "rulings_off": [
+    "REGRESSION"
+   ],
+   "rulings_on": [
+    "REGRESSION"
+   ],
+   "breached_rules": [
+    []
+   ],
+   "release_off": "BLOCK",
+   "release_on": "BLOCK",
+   "class": "unchanged",
+   "seconds": 2.3
+  },
+  {
+   "port": "M5",
+   "kind": "regression",
+   "equivalent": false,
+   "seed": 7,
+   "engine_verdict": "PORT_DEFECT",
+   "cases": 1,
+   "cases_run": 1,
+   "rulings_off": [
+    "REGRESSION"
+   ],
+   "rulings_on": [
+    "REGRESSION"
+   ],
+   "breached_rules": [
+    []
+   ],
+   "release_off": "BLOCK",
+   "release_on": "BLOCK",
+   "class": "unchanged",
+   "seconds": 2.4
+  },
+  {
+   "port": "M6",
+   "kind": "regression",
+   "equivalent": false,
+   "seed": 7,
+   "engine_verdict": "PORT_DEFECT",
+   "cases": 1,
+   "cases_run": 1,
+   "rulings_off": [
+    "REGRESSION"
+   ],
+   "rulings_on": [
+    "REGRESSION"
+   ],
+   "breached_rules": [
+    []
+   ],
+   "release_off": "BLOCK",
+   "release_on": "BLOCK",
+   "class": "unchanged",
+   "seconds": 3.7
+  },
+  {
+   "port": "M7",
+   "kind": "regression",
+   "equivalent": false,
+   "seed": 7,
+   "engine_verdict": "PORT_DEFECT",
+   "cases": 3,
+   "cases_run": 188,
+   "rulings_off": [
+    "REGRESSION",
+    "REGRESSION",
+    "APPROVED_CORRECTION"
+   ],
+   "rulings_on": [
+    "REGRESSION",
+    "REGRESSION",
+    "APPROVED_CORRECTION"
+   ],
+   "breached_rules": [
+    [],
+    [],
+    []
+   ],
+   "release_off": "BLOCK",
+   "release_on": "BLOCK",
+   "class": "unchanged",
+   "seconds": 15.6
+  },
+  {
+   "port": "M8",
+   "kind": "regression",
+   "equivalent": false,
+   "seed": 7,
+   "engine_verdict": "PORT_DEFECT",
+   "cases": 2,
+   "cases_run": 30,
+   "rulings_off": [
+    "REGRESSION",
+    "APPROVED_CORRECTION"
+   ],
+   "rulings_on": [
+    "REGRESSION",
+    "APPROVED_CORRECTION"
+   ],
+   "breached_rules": [
+    [],
+    []
+   ],
+   "release_off": "BLOCK",
+   "release_on": "BLOCK",
+   "class": "unchanged",
+   "seconds": 3.8
+  },
+  {
+   "port": "M9",
+   "kind": "regression",
+   "equivalent": false,
+   "seed": 7,
+   "engine_verdict": "PORT_DEFECT",
+   "cases": 1,
+   "cases_run": 3,
+   "rulings_off": [
+    "REGRESSION"
+   ],
+   "rulings_on": [
+    "REGRESSION"
+   ],
+   "breached_rules": [
+    []
+   ],
+   "release_off": "BLOCK",
+   "release_on": "BLOCK",
+   "class": "unchanged",
+   "seconds": 1.4
+  },
+  {
+   "port": "M10",
+   "kind": "regression",
+   "equivalent": false,
+   "seed": 7,
+   "engine_verdict": "PORT_DEFECT",
+   "cases": 1,
+   "cases_run": 3,
+   "rulings_off": [
+    "REGRESSION"
+   ],
+   "rulings_on": [
+    "REGRESSION"
+   ],
+   "breached_rules": [
+    []
+   ],
+   "release_off": "BLOCK",
+   "release_on": "BLOCK",
+   "class": "unchanged",
+   "seconds": 2.4
+  },
+  {
+   "port": "M11",
+   "kind": "regression",
+   "equivalent": false,
+   "seed": 7,
+   "engine_verdict": "PORT_DEFECT",
+   "cases": 1,
+   "cases_run": 1,
+   "rulings_off": [
+    "REGRESSION"
+   ],
+   "rulings_on": [
+    "REGRESSION"
+   ],
+   "breached_rules": [
+    []
+   ],
+   "release_off": "BLOCK",
+   "release_on": "BLOCK",
+   "class": "unchanged",
+   "seconds": 1.3
+  },
+  {
+   "port": "M12",
+   "kind": "regression",
+   "equivalent": false,
+   "seed": 7,
+   "engine_verdict": "PORT_DEFECT",
+   "cases": 3,
+   "cases_run": 181,
+   "rulings_off": [
+    "REGRESSION",
+    "APPROVED_CORRECTION",
+    "APPROVED_CORRECTION"
+   ],
+   "rulings_on": [
+    "REGRESSION",
+    "APPROVED_CORRECTION",
+    "APPROVED_CORRECTION"
+   ],
+   "breached_rules": [
+    [],
+    [],
+    []
+   ],
+   "release_off": "BLOCK",
+   "release_on": "BLOCK",
+   "class": "unchanged",
+   "seconds": 12.9
+  },
+  {
+   "port": "M13",
+   "kind": "regression",
+   "equivalent": false,
+   "seed": 7,
+   "engine_verdict": "PORT_DEFECT",
+   "cases": 1,
+   "cases_run": 3,
+   "rulings_off": [
+    "REGRESSION"
+   ],
+   "rulings_on": [
+    "REGRESSION"
+   ],
+   "breached_rules": [
+    []
+   ],
+   "release_off": "BLOCK",
+   "release_on": "BLOCK",
+   "class": "unchanged",
+   "seconds": 2.6
+  },
+  {
+   "port": "M14",
+   "kind": "regression",
+   "equivalent": false,
+   "seed": 7,
+   "engine_verdict": "PORT_DEFECT",
+   "cases": 1,
+   "cases_run": 1,
+   "rulings_off": [
+    "REGRESSION"
+   ],
+   "rulings_on": [
+    "REGRESSION"
+   ],
+   "breached_rules": [
+    []
+   ],
+   "release_off": "BLOCK",
+   "release_on": "BLOCK",
+   "class": "unchanged",
+   "seconds": 2.8
+  },
+  {
+   "port": "M15",
+   "kind": "regression",
+   "equivalent": false,
+   "seed": 7,
+   "engine_verdict": "PORT_DEFECT",
+   "cases": 1,
+   "cases_run": 4,
+   "rulings_off": [
+    "REGRESSION"
+   ],
+   "rulings_on": [
+    "REGRESSION"
+   ],
+   "breached_rules": [
+    []
+   ],
+   "release_off": "BLOCK",
+   "release_on": "BLOCK",
+   "class": "unchanged",
+   "seconds": 1.9
+  },
+  {
+   "port": "M16",
+   "kind": "regression",
+   "equivalent": true,
+   "seed": 7,
+   "engine_verdict": "UNRESOLVED",
+   "cases": 3,
+   "cases_run": 188,
+   "rulings_off": [
+    "APPROVED_CORRECTION",
+    "APPROVED_CORRECTION",
+    "UNRESOLVED"
+   ],
+   "rulings_on": [
+    "APPROVED_CORRECTION",
+    "APPROVED_CORRECTION",
+    "UNRESOLVED"
+   ],
+   "breached_rules": [
+    [],
+    [],
+    []
+   ],
+   "release_off": "HOLD",
+   "release_on": "HOLD",
+   "class": "unchanged",
+   "seconds": 14.4
+  },
+  {
+   "port": "M17",
+   "kind": "regression",
+   "equivalent": false,
+   "seed": 7,
+   "engine_verdict": "PORT_DEFECT",
+   "cases": 1,
+   "cases_run": 1,
+   "rulings_off": [
+    "REGRESSION"
+   ],
+   "rulings_on": [
+    "REGRESSION"
+   ],
+   "breached_rules": [
+    []
+   ],
+   "release_off": "BLOCK",
+   "release_on": "BLOCK",
+   "class": "unchanged",
+   "seconds": 1.3
+  },
+  {
+   "port": "M18",
+   "kind": "regression",
+   "equivalent": true,
+   "seed": 7,
+   "engine_verdict": "APPROVED_DIVERGENCE",
+   "cases": 3,
+   "cases_run": 188,
+   "rulings_off": [
+    "APPROVED_CORRECTION",
+    "APPROVED_CORRECTION",
+    "APPROVED_CORRECTION"
+   ],
+   "rulings_on": [
+    "APPROVED_CORRECTION",
+    "APPROVED_CORRECTION",
+    "APPROVED_CORRECTION"
+   ],
+   "breached_rules": [
+    [],
+    [],
+    []
+   ],
+   "release_off": "APPROVE",
+   "release_on": "APPROVE",
+   "class": "unchanged",
+   "seconds": 14.6
+  },
+  {
+   "port": "M19",
+   "kind": "regression",
+   "equivalent": false,
+   "seed": 7,
+   "engine_verdict": "UNRESOLVED",
+   "cases": 3,
+   "cases_run": 188,
+   "rulings_off": [
+    "UNRESOLVED",
+    "UNRESOLVED",
+    "UNRESOLVED"
+   ],
+   "rulings_on": [
+    "UNRESOLVED",
+    "UNRESOLVED",
+    "UNRESOLVED"
+   ],
+   "breached_rules": [
+    [],
+    [],
+    []
+   ],
+   "release_off": "HOLD",
+   "release_on": "HOLD",
+   "class": "unchanged",
+   "seconds": 14.6
+  },
+  {
+   "port": "M20",
+   "kind": "regression",
+   "equivalent": false,
+   "seed": 7,
+   "engine_verdict": "PORT_DEFECT",
+   "cases": 3,
+   "cases_run": 85,
+   "rulings_off": [
+    "REGRESSION",
+    "APPROVED_CORRECTION",
+    "APPROVED_CORRECTION"
+   ],
+   "rulings_on": [
+    "REGRESSION",
+    "APPROVED_CORRECTION",
+    "APPROVED_CORRECTION"
+   ],
+   "breached_rules": [
+    [],
+    [],
+    []
+   ],
+   "release_off": "BLOCK",
+   "release_on": "BLOCK",
+   "class": "unchanged",
+   "seconds": 8.1
+  },
+  {
+   "port": "M21",
+   "kind": "regression",
+   "equivalent": false,
+   "seed": 7,
+   "engine_verdict": "UNRESOLVED",
+   "cases": 3,
+   "cases_run": 188,
+   "rulings_off": [
+    "APPROVED_CORRECTION",
+    "APPROVED_CORRECTION",
+    "UNRESOLVED"
+   ],
+   "rulings_on": [
+    "APPROVED_CORRECTION",
+    "APPROVED_CORRECTION",
+    "UNRESOLVED"
+   ],
+   "breached_rules": [
+    [],
+    [],
+    []
+   ],
+   "release_off": "HOLD",
+   "release_on": "HOLD",
+   "class": "unchanged",
+   "seconds": 15.9
+  },
+  {
+   "port": "canonical",
+   "kind": "approved",
+   "equivalent": false,
+   "seed": 7,
+   "engine_verdict": "APPROVED_DIVERGENCE",
+   "cases": 3,
+   "cases_run": 188,
+   "rulings_off": [
+    "APPROVED_CORRECTION",
+    "APPROVED_CORRECTION",
+    "APPROVED_CORRECTION"
+   ],
+   "rulings_on": [
+    "APPROVED_CORRECTION",
+    "APPROVED_CORRECTION",
+    "APPROVED_CORRECTION"
+   ],
+   "breached_rules": [
+    [],
+    [],
+    []
+   ],
+   "release_off": "APPROVE",
+   "release_on": "APPROVE",
+   "class": "unchanged",
+   "seconds": 82.4
+  },
+  {
+   "port": "FIX-EDIT_7_DIGITS",
+   "kind": "approved",
+   "equivalent": false,
+   "seed": 7,
+   "engine_verdict": "APPROVED_DIVERGENCE",
+   "cases": 3,
+   "cases_run": 188,
+   "rulings_off": [
+    "APPROVED_CORRECTION",
+    "APPROVED_CORRECTION",
+    "APPROVED_CORRECTION"
+   ],
+   "rulings_on": [
+    "APPROVED_CORRECTION",
+    "APPROVED_CORRECTION",
+    "APPROVED_CORRECTION"
+   ],
+   "breached_rules": [
+    [],
+    [],
+    []
+   ],
+   "release_off": "APPROVE",
+   "release_on": "APPROVE",
+   "class": "unchanged",
+   "seconds": 20.7
+  },
+  {
+   "port": "FIX-MERGE_ON_HEADER",
+   "kind": "approved",
+   "equivalent": false,
+   "seed": 7,
+   "engine_verdict": "APPROVED_DIVERGENCE",
+   "cases": 3,
+   "cases_run": 188,
+   "rulings_off": [
+    "APPROVED_CORRECTION",
+    "APPROVED_CORRECTION",
+    "APPROVED_CORRECTION"
+   ],
+   "rulings_on": [
+    "APPROVED_CORRECTION",
+    "APPROVED_CORRECTION",
+    "APPROVED_CORRECTION"
+   ],
+   "breached_rules": [
+    [],
+    [],
+    []
+   ],
+   "release_off": "APPROVE",
+   "release_on": "APPROVE",
+   "class": "unchanged",
+   "seconds": 14.5
+  },
+  {
+   "port": "FIX-NUMVAL_LENIENT",
+   "kind": "approved",
+   "equivalent": false,
+   "seed": 7,
+   "engine_verdict": "APPROVED_DIVERGENCE",
+   "cases": 3,
+   "cases_run": 188,
+   "rulings_off": [
+    "APPROVED_CORRECTION",
+    "APPROVED_CORRECTION",
+    "APPROVED_CORRECTION"
+   ],
+   "rulings_on": [
+    "APPROVED_CORRECTION",
+    "APPROVED_CORRECTION",
+    "APPROVED_CORRECTION"
+   ],
+   "breached_rules": [
+    [],
+    [],
+    []
+   ],
+   "release_off": "APPROVE",
+   "release_on": "APPROVE",
+   "class": "unchanged",
+   "seconds": 12.6
+  },
+  {
+   "port": "FIX-PIC9_8V99_WRAP",
+   "kind": "approved",
+   "equivalent": false,
+   "seed": 7,
+   "engine_verdict": "APPROVED_DIVERGENCE",
+   "cases": 3,
+   "cases_run": 188,
+   "rulings_off": [
+    "APPROVED_CORRECTION",
+    "APPROVED_CORRECTION",
+    "APPROVED_CORRECTION"
+   ],
+   "rulings_on": [
+    "APPROVED_CORRECTION",
+    "APPROVED_CORRECTION",
+    "APPROVED_CORRECTION"
+   ],
+   "breached_rules": [
+    [],
+    [],
+    []
+   ],
+   "release_off": "APPROVE",
+   "release_on": "APPROVE",
+   "class": "unchanged",
+   "seconds": 14.5
+  },
+  {
+   "port": "FIX-STALE_FOOTER",
+   "kind": "approved",
+   "equivalent": false,
+   "seed": 7,
+   "engine_verdict": "APPROVED_DIVERGENCE",
+   "cases": 3,
+   "cases_run": 188,
+   "rulings_off": [
+    "APPROVED_CORRECTION",
+    "APPROVED_CORRECTION",
+    "APPROVED_CORRECTION"
+   ],
+   "rulings_on": [
+    "APPROVED_CORRECTION",
+    "APPROVED_CORRECTION",
+    "APPROVED_CORRECTION"
+   ],
+   "breached_rules": [
+    [],
+    [],
+    []
+   ],
+   "release_off": "APPROVE",
+   "release_on": "APPROVE",
+   "class": "unchanged",
+   "seconds": 14.6
+  },
+  {
+   "port": "M1",
+   "kind": "regression",
+   "equivalent": false,
+   "seed": 11,
+   "engine_verdict": "PORT_DEFECT",
+   "cases": 1,
+   "cases_run": 4,
+   "rulings_off": [
+    "REGRESSION"
+   ],
+   "rulings_on": [
+    "REGRESSION"
+   ],
+   "breached_rules": [
+    []
+   ],
+   "release_off": "BLOCK",
+   "release_on": "BLOCK",
+   "class": "unchanged",
+   "seconds": 2.2
+  },
+  {
+   "port": "M2",
+   "kind": "regression",
+   "equivalent": false,
+   "seed": 11,
+   "engine_verdict": "PORT_DEFECT",
+   "cases": 1,
+   "cases_run": 1,
+   "rulings_off": [
+    "REGRESSION"
+   ],
+   "rulings_on": [
+    "REGRESSION"
+   ],
+   "breached_rules": [
+    []
+   ],
+   "release_off": "BLOCK",
+   "release_on": "BLOCK",
+   "class": "unchanged",
+   "seconds": 2.7
+  },
+  {
+   "port": "M3",
+   "kind": "regression",
+   "equivalent": false,
+   "seed": 11,
+   "engine_verdict": "PORT_DEFECT",
+   "cases": 1,
+   "cases_run": 1,
+   "rulings_off": [
+    "REGRESSION"
+   ],
+   "rulings_on": [
+    "REGRESSION"
+   ],
+   "breached_rules": [
+    []
+   ],
+   "release_off": "BLOCK",
+   "release_on": "BLOCK",
+   "class": "unchanged",
+   "seconds": 2.5
+  },
+  {
+   "port": "M4",
+   "kind": "regression",
+   "equivalent": false,
+   "seed": 11,
+   "engine_verdict": "PORT_DEFECT",
+   "cases": 1,
+   "cases_run": 1,
+   "rulings_off": [
+    "REGRESSION"
+   ],
+   "rulings_on": [
+    "REGRESSION"
+   ],
+   "breached_rules": [
+    []
+   ],
+   "release_off": "BLOCK",
+   "release_on": "BLOCK",
+   "class": "unchanged",
+   "seconds": 2.5
+  },
+  {
+   "port": "M5",
+   "kind": "regression",
+   "equivalent": false,
+   "seed": 11,
+   "engine_verdict": "PORT_DEFECT",
+   "cases": 1,
+   "cases_run": 1,
+   "rulings_off": [
+    "REGRESSION"
+   ],
+   "rulings_on": [
+    "REGRESSION"
+   ],
+   "breached_rules": [
+    []
+   ],
+   "release_off": "BLOCK",
+   "release_on": "BLOCK",
+   "class": "unchanged",
+   "seconds": 2.4
+  },
+  {
+   "port": "M6",
+   "kind": "regression",
+   "equivalent": false,
+   "seed": 11,
+   "engine_verdict": "PORT_DEFECT",
+   "cases": 1,
+   "cases_run": 1,
+   "rulings_off": [
+    "REGRESSION"
+   ],
+   "rulings_on": [
+    "REGRESSION"
+   ],
+   "breached_rules": [
+    []
+   ],
+   "release_off": "BLOCK",
+   "release_on": "BLOCK",
+   "class": "unchanged",
+   "seconds": 3.7
+  },
+  {
+   "port": "M7",
+   "kind": "regression",
+   "equivalent": false,
+   "seed": 11,
+   "engine_verdict": "PORT_DEFECT",
+   "cases": 3,
+   "cases_run": 189,
+   "rulings_off": [
+    "REGRESSION",
+    "REGRESSION",
+    "APPROVED_CORRECTION"
+   ],
+   "rulings_on": [
+    "REGRESSION",
+    "REGRESSION",
+    "APPROVED_CORRECTION"
+   ],
+   "breached_rules": [
+    [],
+    [],
+    []
+   ],
+   "release_off": "BLOCK",
+   "release_on": "BLOCK",
+   "class": "unchanged",
+   "seconds": 19.3
+  },
+  {
+   "port": "M8",
+   "kind": "regression",
+   "equivalent": false,
+   "seed": 11,
+   "engine_verdict": "PORT_DEFECT",
+   "cases": 2,
+   "cases_run": 7,
+   "rulings_off": [
+    "REGRESSION",
+    "APPROVED_CORRECTION"
+   ],
+   "rulings_on": [
+    "REGRESSION",
+    "APPROVED_CORRECTION"
+   ],
+   "breached_rules": [
+    [],
+    []
+   ],
+   "release_off": "BLOCK",
+   "release_on": "BLOCK",
+   "class": "unchanged",
+   "seconds": 4.0
+  },
+  {
+   "port": "M9",
+   "kind": "regression",
+   "equivalent": false,
+   "seed": 11,
+   "engine_verdict": "PORT_DEFECT",
+   "cases": 1,
+   "cases_run": 3,
+   "rulings_off": [
+    "REGRESSION"
+   ],
+   "rulings_on": [
+    "REGRESSION"
+   ],
+   "breached_rules": [
+    []
+   ],
+   "release_off": "BLOCK",
+   "release_on": "BLOCK",
+   "class": "unchanged",
+   "seconds": 1.9
+  },
+  {
+   "port": "M10",
+   "kind": "regression",
+   "equivalent": false,
+   "seed": 11,
+   "engine_verdict": "PORT_DEFECT",
+   "cases": 1,
+   "cases_run": 3,
+   "rulings_off": [
+    "REGRESSION"
+   ],
+   "rulings_on": [
+    "REGRESSION"
+   ],
+   "breached_rules": [
+    []
+   ],
+   "release_off": "BLOCK",
+   "release_on": "BLOCK",
+   "class": "unchanged",
+   "seconds": 2.3
+  },
+  {
+   "port": "M11",
+   "kind": "regression",
+   "equivalent": false,
+   "seed": 11,
+   "engine_verdict": "PORT_DEFECT",
+   "cases": 1,
+   "cases_run": 1,
+   "rulings_off": [
+    "REGRESSION"
+   ],
+   "rulings_on": [
+    "REGRESSION"
+   ],
+   "breached_rules": [
+    []
+   ],
+   "release_off": "BLOCK",
+   "release_on": "BLOCK",
+   "class": "unchanged",
+   "seconds": 1.3
+  },
+  {
+   "port": "M12",
+   "kind": "regression",
+   "equivalent": false,
+   "seed": 11,
+   "engine_verdict": "PORT_DEFECT",
+   "cases": 3,
+   "cases_run": 162,
+   "rulings_off": [
+    "REGRESSION",
+    "APPROVED_CORRECTION",
+    "APPROVED_CORRECTION"
+   ],
+   "rulings_on": [
+    "REGRESSION",
+    "APPROVED_CORRECTION",
+    "APPROVED_CORRECTION"
+   ],
+   "breached_rules": [
+    [],
+    [],
+    []
+   ],
+   "release_off": "BLOCK",
+   "release_on": "BLOCK",
+   "class": "unchanged",
+   "seconds": 14.1
+  },
+  {
+   "port": "M13",
+   "kind": "regression",
+   "equivalent": false,
+   "seed": 11,
+   "engine_verdict": "PORT_DEFECT",
+   "cases": 1,
+   "cases_run": 3,
+   "rulings_off": [
+    "REGRESSION"
+   ],
+   "rulings_on": [
+    "REGRESSION"
+   ],
+   "breached_rules": [
+    []
+   ],
+   "release_off": "BLOCK",
+   "release_on": "BLOCK",
+   "class": "unchanged",
+   "seconds": 3.1
+  },
+  {
+   "port": "M14",
+   "kind": "regression",
+   "equivalent": false,
+   "seed": 11,
+   "engine_verdict": "PORT_DEFECT",
+   "cases": 1,
+   "cases_run": 1,
+   "rulings_off": [
+    "REGRESSION"
+   ],
+   "rulings_on": [
+    "REGRESSION"
+   ],
+   "breached_rules": [
+    []
+   ],
+   "release_off": "BLOCK",
+   "release_on": "BLOCK",
+   "class": "unchanged",
+   "seconds": 2.7
+  },
+  {
+   "port": "M15",
+   "kind": "regression",
+   "equivalent": false,
+   "seed": 11,
+   "engine_verdict": "PORT_DEFECT",
+   "cases": 1,
+   "cases_run": 4,
+   "rulings_off": [
+    "REGRESSION"
+   ],
+   "rulings_on": [
+    "REGRESSION"
+   ],
+   "breached_rules": [
+    []
+   ],
+   "release_off": "BLOCK",
+   "release_on": "BLOCK",
+   "class": "unchanged",
+   "seconds": 1.8
+  },
+  {
+   "port": "M16",
+   "kind": "regression",
+   "equivalent": true,
+   "seed": 11,
+   "engine_verdict": "UNRESOLVED",
+   "cases": 3,
+   "cases_run": 189,
+   "rulings_off": [
+    "APPROVED_CORRECTION",
+    "APPROVED_CORRECTION",
+    "UNRESOLVED"
+   ],
+   "rulings_on": [
+    "APPROVED_CORRECTION",
+    "APPROVED_CORRECTION",
+    "UNRESOLVED"
+   ],
+   "breached_rules": [
+    [],
+    [],
+    []
+   ],
+   "release_off": "HOLD",
+   "release_on": "HOLD",
+   "class": "unchanged",
+   "seconds": 22.9
+  },
+  {
+   "port": "M17",
+   "kind": "regression",
+   "equivalent": false,
+   "seed": 11,
+   "engine_verdict": "PORT_DEFECT",
+   "cases": 1,
+   "cases_run": 1,
+   "rulings_off": [
+    "REGRESSION"
+   ],
+   "rulings_on": [
+    "REGRESSION"
+   ],
+   "breached_rules": [
+    []
+   ],
+   "release_off": "BLOCK",
+   "release_on": "BLOCK",
+   "class": "unchanged",
+   "seconds": 2.2
+  },
+  {
+   "port": "M18",
+   "kind": "regression",
+   "equivalent": true,
+   "seed": 11,
+   "engine_verdict": "APPROVED_DIVERGENCE",
+   "cases": 3,
+   "cases_run": 189,
+   "rulings_off": [
+    "APPROVED_CORRECTION",
+    "APPROVED_CORRECTION",
+    "APPROVED_CORRECTION"
+   ],
+   "rulings_on": [
+    "APPROVED_CORRECTION",
+    "APPROVED_CORRECTION",
+    "APPROVED_CORRECTION"
+   ],
+   "breached_rules": [
+    [],
+    [],
+    []
+   ],
+   "release_off": "APPROVE",
+   "release_on": "APPROVE",
+   "class": "unchanged",
+   "seconds": 17.5
+  },
+  {
+   "port": "M19",
+   "kind": "regression",
+   "equivalent": false,
+   "seed": 11,
+   "engine_verdict": "UNRESOLVED",
+   "cases": 3,
+   "cases_run": 189,
+   "rulings_off": [
+    "UNRESOLVED",
+    "UNRESOLVED",
+    "UNRESOLVED"
+   ],
+   "rulings_on": [
+    "UNRESOLVED",
+    "UNRESOLVED",
+    "UNRESOLVED"
+   ],
+   "breached_rules": [
+    [],
+    [],
+    []
+   ],
+   "release_off": "HOLD",
+   "release_on": "HOLD",
+   "class": "unchanged",
+   "seconds": 17.2
+  },
+  {
+   "port": "M20",
+   "kind": "regression",
+   "equivalent": false,
+   "seed": 11,
+   "engine_verdict": "PORT_DEFECT",
+   "cases": 3,
+   "cases_run": 86,
+   "rulings_off": [
+    "REGRESSION",
+    "APPROVED_CORRECTION",
+    "APPROVED_CORRECTION"
+   ],
+   "rulings_on": [
+    "REGRESSION",
+    "APPROVED_CORRECTION",
+    "APPROVED_CORRECTION"
+   ],
+   "breached_rules": [
+    [],
+    [],
+    []
+   ],
+   "release_off": "BLOCK",
+   "release_on": "BLOCK",
+   "class": "unchanged",
+   "seconds": 8.5
+  },
+  {
+   "port": "M21",
+   "kind": "regression",
+   "equivalent": false,
+   "seed": 11,
+   "engine_verdict": "UNRESOLVED",
+   "cases": 3,
+   "cases_run": 189,
+   "rulings_off": [
+    "APPROVED_CORRECTION",
+    "APPROVED_CORRECTION",
+    "UNRESOLVED"
+   ],
+   "rulings_on": [
+    "APPROVED_CORRECTION",
+    "APPROVED_CORRECTION",
+    "UNRESOLVED"
+   ],
+   "breached_rules": [
+    [],
+    [],
+    []
+   ],
+   "release_off": "HOLD",
+   "release_on": "HOLD",
+   "class": "unchanged",
+   "seconds": 34.5
+  },
+  {
+   "port": "canonical",
+   "kind": "approved",
+   "equivalent": false,
+   "seed": 11,
+   "engine_verdict": "APPROVED_DIVERGENCE",
+   "cases": 3,
+   "cases_run": 189,
+   "rulings_off": [
+    "APPROVED_CORRECTION",
+    "APPROVED_CORRECTION",
+    "APPROVED_CORRECTION"
+   ],
+   "rulings_on": [
+    "APPROVED_CORRECTION",
+    "APPROVED_CORRECTION",
+    "APPROVED_CORRECTION"
+   ],
+   "breached_rules": [
+    [],
+    [],
+    []
+   ],
+   "release_off": "APPROVE",
+   "release_on": "APPROVE",
+   "class": "unchanged",
+   "seconds": 39.0
+  },
+  {
+   "port": "FIX-EDIT_7_DIGITS",
+   "kind": "approved",
+   "equivalent": false,
+   "seed": 11,
+   "engine_verdict": "APPROVED_DIVERGENCE",
+   "cases": 3,
+   "cases_run": 189,
+   "rulings_off": [
+    "APPROVED_CORRECTION",
+    "APPROVED_CORRECTION",
+    "APPROVED_CORRECTION"
+   ],
+   "rulings_on": [
+    "APPROVED_CORRECTION",
+    "APPROVED_CORRECTION",
+    "APPROVED_CORRECTION"
+   ],
+   "breached_rules": [
+    [],
+    [],
+    []
+   ],
+   "release_off": "APPROVE",
+   "release_on": "APPROVE",
+   "class": "unchanged",
+   "seconds": 34.4
+  },
+  {
+   "port": "FIX-MERGE_ON_HEADER",
+   "kind": "approved",
+   "equivalent": false,
+   "seed": 11,
+   "engine_verdict": "APPROVED_DIVERGENCE",
+   "cases": 3,
+   "cases_run": 189,
+   "rulings_off": [
+    "APPROVED_CORRECTION",
+    "APPROVED_CORRECTION",
+    "APPROVED_CORRECTION"
+   ],
+   "rulings_on": [
+    "APPROVED_CORRECTION",
+    "APPROVED_CORRECTION",
+    "APPROVED_CORRECTION"
+   ],
+   "breached_rules": [
+    [],
+    [],
+    []
+   ],
+   "release_off": "APPROVE",
+   "release_on": "APPROVE",
+   "class": "unchanged",
+   "seconds": 21.6
+  },
+  {
+   "port": "FIX-NUMVAL_LENIENT",
+   "kind": "approved",
+   "equivalent": false,
+   "seed": 11,
+   "engine_verdict": "APPROVED_DIVERGENCE",
+   "cases": 3,
+   "cases_run": 189,
+   "rulings_off": [
+    "APPROVED_CORRECTION",
+    "APPROVED_CORRECTION",
+    "APPROVED_CORRECTION"
+   ],
+   "rulings_on": [
+    "APPROVED_CORRECTION",
+    "APPROVED_CORRECTION",
+    "APPROVED_CORRECTION"
+   ],
+   "breached_rules": [
+    [],
+    [],
+    []
+   ],
+   "release_off": "APPROVE",
+   "release_on": "APPROVE",
+   "class": "unchanged",
+   "seconds": 37.7
+  },
+  {
+   "port": "FIX-PIC9_8V99_WRAP",
+   "kind": "approved",
+   "equivalent": false,
+   "seed": 11,
+   "engine_verdict": "APPROVED_DIVERGENCE",
+   "cases": 3,
+   "cases_run": 189,
+   "rulings_off": [
+    "APPROVED_CORRECTION",
+    "APPROVED_CORRECTION",
+    "APPROVED_CORRECTION"
+   ],
+   "rulings_on": [
+    "APPROVED_CORRECTION",
+    "APPROVED_CORRECTION",
+    "APPROVED_CORRECTION"
+   ],
+   "breached_rules": [
+    [],
+    [],
+    []
+   ],
+   "release_off": "APPROVE",
+   "release_on": "APPROVE",
+   "class": "unchanged",
+   "seconds": 52.9
+  },
+  {
+   "port": "FIX-STALE_FOOTER",
+   "kind": "approved",
+   "equivalent": false,
+   "seed": 11,
+   "engine_verdict": "APPROVED_DIVERGENCE",
+   "cases": 3,
+   "cases_run": 189,
+   "rulings_off": [
+    "APPROVED_CORRECTION",
+    "APPROVED_CORRECTION",
+    "APPROVED_CORRECTION"
+   ],
+   "rulings_on": [
+    "APPROVED_CORRECTION",
+    "APPROVED_CORRECTION",
+    "APPROVED_CORRECTION"
+   ],
+   "breached_rules": [
+    [],
+    [],
+    []
+   ],
+   "release_off": "APPROVE",
+   "release_on": "APPROVE",
+   "class": "unchanged",
+   "seconds": 43.3
+  }
+ ],
+ "summary": {
+  "cards_seeds": 81,
+  "newly_caught": [
+   "M21@seed2026"
+  ],
+  "false_alarms": [
+   "FIX-EDIT_7_DIGITS@seed2026",
+   "FIX-NUMVAL_LENIENT@seed2026",
+   "FIX-PIC9_8V99_WRAP@seed2026",
+   "FIX-STALE_FOOTER@seed2026"
+  ],
+  "unchanged": 76
+ }
+}

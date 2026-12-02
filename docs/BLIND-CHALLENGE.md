@@ -81,3 +81,21 @@ structural for M12; field sweep for M20.
 * The NUMVAL emulation is incomplete: for `'  12A4'` COBOL prints 000124 and the switch gives 0.
 * The engine was refined three times against seed 2026. Seed 7 was not used for any change.
 * Search budgets are bounded (about 190 cases per card). "Not distinguished" never means "correct".
+
+## K6: refusal-obligation experiment (2026-12-02)
+
+Rule tested (`engine/court.py`, flag `REFUSAL_OBLIGATION`, off): if a case's input triggers a REFUSE_INPUT rule and the port
+produced output instead of refusing, rule REGRESSION. Protocol: `docs/reviews/K6-protocol.md`. Evidence:
+`evidence/refusal-obligation-cobol-python-*.json`, `…-js-python-*.json`, and the summary
+`evidence/refusal-obligation-summary-20261202T120213Z.json` (an earlier summary without seed 11 is kept).
+Every card of both pairs, seeds 2026, 7 and 11, 60 s search budget per card, 129 card-runs.
+
+| Seed | Newly caught | False alarms (approved release ruled REGRESSION) |
+|---|---|---|
+| 2026 | M21, JM12 | FIX-EDIT_7_DIGITS, FIX-NUMVAL_LENIENT, FIX-PIC9_8V99_WRAP, FIX-STALE_FOOTER |
+| 7 | none (M21 is held, as without the rule) | none |
+| 11 | none | none |
+
+**Decision: the rule stays disabled** (decision rule: any false alarm keeps it off). The result also shows that the rule only changes
+a ruling when discovery happens to find a case on a refusal input, which depended on the seed. Not done: hold-out mutants written
+before the run, so nothing here says how the rule behaves on regressions it was not designed around.
