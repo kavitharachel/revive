@@ -60,6 +60,14 @@ def test_sections_without_evidence_say_not_run():
     assert r['repair']['status'] in ('not run', 'recorded')
 
 
+def test_repair_section_is_pair_level_recorded_evidence_with_the_real_tally():
+    r = assurance.build(M8_CASE)['repair']
+    assert r['status'] == 'recorded' and 'not on this case' in r['scope']
+    assert r['evidence_path'].startswith('evidence/repair-loop-cobol-python-')
+    assert r['tally']['REPAIRED_AWAITING_HUMAN_APPROVAL'] + r['tally']['NO_REPAIR_FOUND'] + r['tally']['REJECTED'] == r['cards']
+    assert 'human decision' in r['reason']
+
+
 def test_sealed_identity_is_never_copied():
     with open(os.path.join(ROOT, 'evidence', COBOL_RUN + '.json'), encoding='utf-8') as f:
         ports = {c['port'] for c in json.load(f)['cards']}

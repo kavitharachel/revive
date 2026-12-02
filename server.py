@@ -25,6 +25,7 @@ Safety:
 
 from __future__ import annotations
 
+import collections
 import glob
 import hashlib
 import json
@@ -115,6 +116,62 @@ def _rate_ok(client: str, kind: str, now: float | None = None) -> bool:
 _DEMO_LOCK = threading.Lock()
 _CASE_LOCK = threading.Lock()
 
+# Case files built on this page, kept in memory only (never written) so that Court, Copilot and the
+# assurance view can read the live result by id. Bounded; oldest entries are dropped first.
+MAX_SESSIONS = 16
+SESSION_RE = re.compile(r'^[0-9a-f]{12}$')
+_SESSIONS: 'collections.OrderedDict[str, dict]' = collections.OrderedDict()
+_SESSION_LOCK = threading.Lock()
+
+
+def remember_session(case_file: dict) -> str:
+    """Keep one live case file under a content-derived id and return the id."""
+    import hashlib
+    sid = hashlib.sha256(json.dumps(case_file, sort_keys=True, default=str).encode('utf-8')).hexdigest()[:12]
+    with _SESSION_LOCK:
+        _SESSIONS[sid] = case_file
+        _SESSIONS.move_to_end(sid)
+        while len(_SESSIONS) > MAX_SESSIONS:
+            _SESSIONS.popitem(last=False)
+    return sid
+
+
+def session_doc(sid) -> dict:
+    """The live case file for a session id. Raises ValueError (HTTP 400) for a bad or unknown id."""
+    if not isinstance(sid, str) or not SESSION_RE.match(sid):
+        raise ValueError('session id has an invalid form')
+    with _SESSION_LOCK:
+        doc = _SESSIONS.get(sid)
+    if doc is None:
+        raise ValueError('session id is unknown: build a case file on this page first')
+    return doc
+
+
+def _case_extras(cf: dict) -> dict:
+    """Flat fields that Copilot and the assurance report read, taken from one case file."""
+    cfact = cf.get('counterfactual') or {}
+    return {'proof': cfact.get('proof'), 'causal_rules': cfact.get('causal_rules') or [],
+            'approvals': cf.get('approvals') or []}
+
+
+def remember_casefile(cf: dict) -> str:
+    """Session id for ONE live case file (POST /api/casefile)."""
+    fin = cf.get('financial_impact') or {}
+    entry = {'case_file': cf, 'verdict': cf.get('verdict'), 'verdict_reason': cf.get('verdict_reason'),
+             'money': list(fin.get('fields') or []) if fin.get('observed') else [],
+             'ledger_rules_input': [r.get('rule') for r in cf.get('detected_rules') or []],
+             'minimal_records': list((cf.get('input') or {}).get('records') or []), **_case_extras(cf)}
+    return remember_session({'pair': cf.get('pair') or 'cobol-python', 'verdict': cf.get('verdict'), 'cases': [entry]})
+
+
+def remember_challenge(sealed: dict, pair_id: str) -> str:
+    """Session id for the sealed result of one finished challenge run (no card identity inside)."""
+    doc = {k: v for k, v in sealed.items() if k != 'cases'}
+    doc['pair'] = pair_id
+    doc['cases'] = [{**c, **_case_extras(c.get('case_file') or {})} for c in sealed.get('cases') or []]
+    return remember_session(doc)
+
+
 if ROOT not in sys.path:
     sys.path.insert(0, ROOT)
 
@@ -179,6 +236,7 @@ class ChallengeHost:
                     out = eng_run(get_pair(pair_id), card_id, deck[card_id], on_event=on_event)
                 run['result'], run['reveal'] = out['sealed'], out['reveal']
                 run['case_files'] = out['case_files']
+                run['session'] = remember_challenge(out['sealed'], pair_id)
                 run['state'] = 'done'
             except Exception as e:  # noqa: BLE001
                 run['error'] = f'{type(e).__name__}: {e}'
@@ -197,6 +255,7 @@ class ChallengeHost:
                 'next': len(ev), 'error': run['error']}
         if run['state'] == 'done':
             body['result'], body['seconds'] = run['result'], run.get('seconds')
+            body['session'] = run.get('session')
         return 200, body
 
     def reveal(self, run_id: str) -> tuple[int, dict]:
@@ -722,7 +781,23 @@ def read_only_report(path: str, q: dict) -> tuple[int, Any]:
                          'questions': cfb.QUESTIONS, 'runs': cfb.runs()}
         if path == '/api/copilot/answer':
             from engine import copilot_fallback as cfb
-            return 200, {'mode': 'REPLAY', **cfb.answer(one('q'), one('run'))}
+            qid = one('q') or cfb.match_question(one('text'))
+            if not qid:
+                return 200, {'mode': 'REPLAY', 'label': cfb.LABEL, 'ai_model_used': False, 'question_id': None,
+                             'answer': 'I can only answer five fixed questions from stored evidence: '
+                                       + '; '.join(f'{k} {v}' for k, v in cfb.QUESTIONS.items()),
+                             'suggestions': cfb.QUESTIONS, 'untrusted_data': {'typed': one('text')[:300]}}
+            run = one('run')
+            if run.startswith('session-'):
+                doc = session_doc(run[len('session-'):])
+                env = cfb.answer_doc(qid, doc, run, 'this page session (live engine result, not saved)')
+                return 200, {'mode': 'LIVE', **env}
+            return 200, {'mode': 'REPLAY', **cfb.answer(qid, run)}
+        if path == '/api/repair':
+            from engine import loop
+            return 200, {'mode': 'REPLAY', 'recorded_runs': loop.recorded_repairs(),
+                         'note': 'scripts/repair_all.py runs of every regression card; a repair is only a '
+                                 'proposal and release always needs a human decision.'}
         if path == '/api/copilot/transcript':
             # One fixed file, no argument: the recorded K1 Copilot session, shown as REPLAY text.
             src = os.path.join(ROOT, 'docs', 'reviews', 'K1-transcript.md')
@@ -734,6 +809,12 @@ def read_only_report(path: str, q: dict) -> tuple[int, Any]:
                          'text': text[:20000]}
         if path == '/api/court':
             from engine import court
+            if one('run'):
+                doc = session_doc(one('run'))
+                recs = [court.from_case_file(c['case_file']) for c in doc.get('cases') or [] if c.get('case_file')]
+                return 200, {'mode': 'LIVE', 'run': one('run'), 'cases': recs,
+                             'release_ruling': court.release_ruling([r['ruling'] for r in recs]) if recs else 'CLEAR',
+                             'wording': court.CLEAR_WORDING if not recs else None}
             if one('case'):
                 return 200, court.stored_case(one('case'))
             return 200, {'mode': 'REPLAY', 'recorded_runs': court.recorded_runs(), 'case_files': court.case_files(),
@@ -741,10 +822,12 @@ def read_only_report(path: str, q: dict) -> tuple[int, Any]:
                                  'scripts/court_all.py re-runs of every card.'}
         if path == '/api/assurance':
             from engine import assurance
-            rep = assurance.build(one('run'))
+            run = one('run')
+            rep = (assurance.build(run, session_doc(run[len('session-'):])) if run.startswith('session-')
+                   else assurance.build(run))
             if one('format') == 'html':
                 return 200, assurance.render_html(rep)
-            return 200, {'mode': 'REPLAY', **rep}
+            return 200, rep
     except (ValueError, KeyError) as e:   # BadRequest / AssuranceError / court id errors are ValueErrors
         return 400, {'error': str(e)}
     except Exception as e:  # noqa: BLE001 - never leak a traceback or a path to the client
@@ -753,7 +836,7 @@ def read_only_report(path: str, q: dict) -> tuple[int, Any]:
 
 
 READ_ONLY_REPORTS = ('/api/copilot/runs', '/api/copilot/answer', '/api/copilot/transcript', '/api/court',
-                     '/api/assurance')
+                     '/api/assurance', '/api/repair')
 _SAFE_NAME = re.compile(r'[^A-Za-z0-9._-]+')
 
 
@@ -1001,7 +1084,9 @@ class SeanceHandler(BaseHTTPRequestHandler):
                 return
             try:
                 from fuzz.casefile import build_case_file
-                self._send_json(200, build_case_file(records, port, label))
+                cf = build_case_file(records, port, label)
+                cf['session'] = remember_casefile(cf)      # id for Court, Copilot and Assurance; not stored on disk
+                self._send_json(200, cf)
             except Exception as e:  # noqa: BLE001
                 self._send_json(500, {'error': f'case file failed: {type(e).__name__}: {e}'})
             finally:

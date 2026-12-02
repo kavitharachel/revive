@@ -92,13 +92,42 @@ def _load(run_id) -> tuple[str, dict]:
         return idx[run_id], json.load(f)
 
 
+INTENTS = [   # (question id, keywords) - fixed keyword rules, checked in order; no model, no learning
+    ('Q5', ('reproduce', 'rerun', 're-run', 'command', 'replay', 'again', 'how do i run', 'steps')),
+    ('Q4', ('unresolved', 'held', 'hold', 'pending', 'unknown', 'uncertain', 'open', 'review')),
+    ('Q3', ('money', 'impact', 'amount', 'cost', 'total', 'financial', 'dollar', 'business', 'loss', 'price')),
+    ('Q2', ('approved', 'approve', 'correction', 'declared', 'allowed', 'accepted', 'why is it ok', 'divergence')),
+    ('Q1', ('block', 'blocked', 'fail', 'defect', 'regression', 'wrong', 'broken', 'bug', 'why', 'safe', 'release')),
+]
+
+
+def match_question(text) -> str | None:
+    """Map a typed question to one of Q1-Q5 with fixed keyword rules (deterministic, no AI)."""
+    if not isinstance(text, str):
+        return None
+    t = ' ' + ' '.join(text.lower().split())[:300] + ' '
+    if t.strip() in {q.lower() for q in QUESTIONS}:
+        return t.strip().upper()
+    for qid, words in INTENTS:
+        if any(w in t for w in words):
+            return qid
+    return None
+
+
 def answer(qid, run_id) -> dict:
     if qid not in QUESTIONS:
         raise BadRequest('question must be one of: ' + ', '.join(QUESTIONS))
     path, doc = _load(run_id)
+    return answer_doc(qid, doc, run_id, _rel(path))
+
+
+def answer_doc(qid, doc: dict, run_id: str, evidence_path: str) -> dict:
+    """Answer one fixed question from one already-loaded evidence document."""
+    if qid not in QUESTIONS:
+        raise BadRequest('question must be one of: ' + ', '.join(QUESTIONS))
     cases = _cases(doc, run_id)
     env = {'label': LABEL, 'ai_model_used': False, 'question_id': qid, 'question': QUESTIONS[qid],
-           'run_id': run_id, 'evidence_path': _rel(path), 'based_on_cases': len(cases),
+           'run_id': run_id, 'evidence_path': evidence_path, 'based_on_cases': len(cases),
            'untrusted_data': {}}
     if not cases:
         env['answer'] = NOT_VERIFIED + ' (aggregate or empty evidence file)'

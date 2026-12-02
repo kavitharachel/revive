@@ -113,12 +113,23 @@ def _contract(pair_id: str | None):
             'rules': rules}
 
 
-def build(run_id) -> dict:
-    """Assurance report for one evidence run (a run id from the evidence index)."""
-    try:
-        path, doc = cf._load(run_id)
-    except cf.BadRequest as e:
-        raise AssuranceError(str(e))
+LIVE_SOURCE = 'this page session (live engine result, not saved)'
+
+
+def build(run_id, doc=None) -> dict:
+    """Assurance report for one evidence run (a run id from the evidence index).
+
+    `doc` is for a LIVE session result held in server memory: the report is then labelled LIVE and its
+    evidence path says it was not saved. A doc is never read from a path."""
+    if doc is not None:
+        if not isinstance(run_id, str) or not run_id.startswith('session-') or not isinstance(doc, dict):
+            raise AssuranceError('a live document needs a session run id')
+        path = None
+    else:
+        try:
+            path, doc = cf._load(run_id)
+        except cf.BadRequest as e:
+            raise AssuranceError(str(e))
     cases = _flatten(doc)
     pair_id = _pair_id(doc)
     hashes = doc.get('hashes') if isinstance(doc.get('hashes'), dict) else None
@@ -155,7 +166,17 @@ def build(run_id) -> dict:
     risks = {'status': 'recorded', 'unresolved_cases': [c['ref'] for c in unresolved],
              'ledger_rules_without_an_exercising_case_in_this_run': untested if ledger['rules'] else NOT_RUN,
              'blind_spot_classes': LIMITATIONS[-1]}
-    repair = {'status': NOT_RUN, 'reason': 'automatic repair is not part of this build'}
+    repair = {'status': NOT_RUN, 'reason': 'no recorded repair run for this migration pair'}
+    if pair_id:
+        from engine import loop
+        rr = next((r for r in loop.recorded_repairs() if r['pair'] == pair_id), None)
+        if rr:
+            repair = {'status': 'recorded', 'scope': 'pair level: the recorded run on every regression card of the pair, '
+                                                     'not on this case',
+                      'run_id': rr['run_id'], 'evidence_path': rr['evidence_path'], 'cards': len(rr['results']),
+                      'tally': rr['tally'], 'reverify_seed': rr['reverify_seed'],
+                      'reason': 'A repair is only a proposal checked by an independent reverifier; release always '
+                                'needs a human decision.'}
     reproduce = doc.get('reproduce') or doc.get('command')
     if not reproduce:
         if isinstance(doc.get('input'), dict):
@@ -164,8 +185,8 @@ def build(run_id) -> dict:
             reproduce = 'python scripts\\challenge_all.py --pair %s' % (pair_id or '<pair>')
     release = court.release_ruling(rulings) if cases else NOT_RUN
     body = {
-        'schema': SCHEMA, 'run_id': run_id, 'evidence_path': cf._rel(path), 'pair': pair_id,
-        'mode': 'REPLAY', 'release_ruling': release,
+        'schema': SCHEMA, 'run_id': run_id, 'evidence_path': cf._rel(path) if path else LIVE_SOURCE, 'pair': pair_id,
+        'mode': 'REPLAY' if path else 'LIVE', 'release_ruling': release,
         'release_wording': (court.CLEAR_WORDING if release == 'CLEAR' else
                             'Release is never approved automatically; a human decides.'),
         'identity': {'sha256': hashes if hashes else NOT_RUN,
@@ -192,7 +213,7 @@ def render_html(r: dict) -> str:
              '<style>body{font:15px/1.5 system-ui,sans-serif;max-width:60rem;margin:2rem auto;color:#111}'
              'th{text-align:left;padding-right:1rem;vertical-align:top}pre{background:#f4f4f4;padding:.5rem;'
              'overflow:auto}h2{border-bottom:1px solid #999}</style>',
-             f'<h1>Migration assurance report</h1><p>Run <code>{e(r["run_id"])}</code> (REPLAY of '
+             f'<h1>Migration assurance report</h1><p>Run <code>{e(r["run_id"])}</code> ({e(r["mode"])}: '
              f'<code>{e(r["evidence_path"])}</code>), pair <b>{e(str(r["pair"]))}</b>. Release ruling: '
              f'<b>{e(str(r["release_ruling"]))}</b>. {e(r["release_wording"])}</p>',
              '<h2>Identity</h2>' + _kv([('SHA-256', json.dumps(r['identity']['sha256'])),
@@ -219,7 +240,9 @@ def render_html(r: dict) -> str:
                  ''.join(f'<p>{e(x["ref"])}: rules {e(str(x["rules"]))}, replay proof {e(str(x["proof"]))}</p>'
                          for x in ac['cases']))
     parts.append('<h2>Unresolved risks</h2><pre>' + e(json.dumps(r['unresolved_risks'], indent=1)) + '</pre>')
-    parts.append('<h2>Repair</h2><p>' + e(r['repair']['status']) + ': ' + e(r['repair']['reason']) + '</p>')
+    parts.append('<h2>Repair</h2><p>' + e(r['repair']['status']) + ': ' + e(r['repair']['reason']) + '</p>'
+                 + ('<pre>' + e(json.dumps({k: v for k, v in r['repair'].items() if k not in ('status', 'reason')},
+                                           indent=1)) + '</pre>' if r['repair']['status'] == 'recorded' else ''))
     parts.append('<h2>Reproduce</h2><pre>' + e(r['reproduce']) + '</pre>')
     parts.append('<h2>Limitations</h2><ul>' + ''.join(f'<li>{e(x)}</li>' for x in r['limitations']) + '</ul>')
     parts.append(f'<p>Report SHA-256: <code>{e(r["report_sha256"])}</code></p>')
