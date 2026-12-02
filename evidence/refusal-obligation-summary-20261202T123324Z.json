@@ -1,0 +1,83 @@
+{
+ "schema": "revive.refusal-obligation-summary/1",
+ "observed": true,
+ "protocol": "docs/reviews/K6-protocol.md",
+ "utc": "20261202T123324Z",
+ "files": {
+  "cobol-python": "evidence/refusal-obligation-cobol-python-20261202T114121Z.json",
+  "js-python": "evidence/refusal-obligation-js-python-20261202T114027Z.json"
+ },
+ "complete": true,
+ "pairs": [
+  "cobol-python",
+  "js-python"
+ ],
+ "seeds": [
+  7,
+  11,
+  2026
+ ],
+ "catches": [
+  "M21@seed2026",
+  "JM12@seed2026"
+ ],
+ "misses": [
+  "M19@seed2026",
+  "M19@seed7",
+  "M21@seed7",
+  "M19@seed11",
+  "M21@seed11",
+  "JM3@seed2026",
+  "JM3@seed7",
+  "JM12@seed7",
+  "JM3@seed11",
+  "JM12@seed11"
+ ],
+ "false_alarm_count": 4,
+ "adopted": false,
+ "new_mutants": [
+  "HC1",
+  "HC2",
+  "HC3",
+  "HC4",
+  "HC5",
+  "HC6",
+  "HC7",
+  "HJ1",
+  "HJ2",
+  "HJ3",
+  "HJ4",
+  "HJ5",
+  "HJ6",
+  "HJ7",
+  "HJ8"
+ ],
+ "holdout": {
+  "summary_file": "evidence/k6-holdout-summary-20261202T123252Z.json",
+  "protocol": "docs/reviews/K6-holdout-protocol.md",
+  "complete": true,
+  "runs": 45,
+  "caught_without_rule": 28,
+  "caught_with_rule": 28,
+  "gained_by_rule": [],
+  "control_false_alarms": [],
+  "decision": "KEEP_DISABLED"
+ },
+ "new_mutants_note": "hold-out catalogue mutations/holdout.py, frozen before its run (docs/reviews/K6-holdout-protocol.md)",
+ "cards_seeds": 129,
+ "newly_caught": [
+  "M21@seed2026",
+  "JM12@seed2026"
+ ],
+ "false_alarms": [
+  "FIX-EDIT_7_DIGITS@seed2026",
+  "FIX-NUMVAL_LENIENT@seed2026",
+  "FIX-PIC9_8V99_WRAP@seed2026",
+  "FIX-STALE_FOOTER@seed2026"
+ ],
+ "unchanged": 123,
+ "decision": "KEEP_DISABLED",
+ "reason": "4 false alarm(s): FIX-EDIT_7_DIGITS@seed2026, FIX-NUMVAL_LENIENT@seed2026, FIX-PIC9_8V99_WRAP@seed2026, FIX-STALE_FOOTER@seed2026; hold-out gain 0",
+ "flag_in_code": false,
+ "note": "The flag in engine/court.py is changed by a person after reading this file; this script never edits code."
+}

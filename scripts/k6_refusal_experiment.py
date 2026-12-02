@@ -137,7 +137,10 @@ def summary() -> int:
         rows += docs[pid]['rows']
     complete = all(pid in docs and docs[pid].get('complete') for pid in PAIRS)
     s = summarize(rows)
-    enable = complete and not s['false_alarms']
+    ho_files = sorted(glob.glob(os.path.join(ROOT, 'evidence', 'k6-holdout-summary-2*.json')))
+    ho = json.load(open(ho_files[-1], encoding='utf-8')) if ho_files else None
+    ho_ok = bool(ho and ho.get('complete') and ho.get('gained_by_rule') and not ho.get('control_false_alarms'))
+    enable = complete and not s['false_alarms'] and ho_ok
     misses = [f"{r['port']}@seed{r['seed']}" for r in rows
               if r['kind'] == 'regression' and not r['equivalent'] and r['release_on'] != 'BLOCK']
     out = {'schema': 'revive.refusal-obligation-summary/1', 'observed': True, 'protocol': 'docs/reviews/K6-protocol.md',
@@ -145,13 +148,21 @@ def summary() -> int:
            'files': {pid: d['_file'] for pid, d in docs.items()}, 'complete': complete,
            'pairs': sorted(docs), 'seeds': sorted({x for d in docs.values() for x in d['seeds']}),
            'catches': s['newly_caught'], 'misses': misses, 'false_alarm_count': len(s['false_alarms']),
-           'adopted': False, 'new_mutants': [],
-           'new_mutants_note': 'hold-out mutants were not written: they would change the recorded decks (see protocol addendum)',
+           'adopted': False,
+           'new_mutants': ho['holdout_mutants'] if ho else [],
+           'holdout': ({'summary_file': os.path.relpath(ho_files[-1], ROOT).replace('\\', '/'), 'protocol': ho['protocol'],
+                        'complete': ho['complete'], 'runs': ho['holdout_runs'],
+                        'caught_without_rule': len(ho['caught_without_rule']), 'caught_with_rule': len(ho['caught_with_rule']),
+                        'gained_by_rule': ho['gained_by_rule'], 'control_false_alarms': ho['control_false_alarms'],
+                        'decision': ho['decision']} if ho else None),
+           'new_mutants_note': ('hold-out catalogue mutations/holdout.py, frozen before its run (docs/reviews/K6-holdout-protocol.md)'
+                                if ho else 'hold-out experiment not run'),
            **s,
            'decision': 'ENABLE' if enable else 'KEEP_DISABLED',
-           'reason': ('0 false alarms on every approved and equivalent card, both pairs, both seeds, complete run'
+           'reason': ('0 false alarms on every approved and equivalent card, a gain on the hold-out, controls clean'
                       if enable else ('experiment incomplete' if not complete else
-                                      f"{len(s['false_alarms'])} false alarm(s): {', '.join(s['false_alarms'])}")),
+                                      f"{len(s['false_alarms'])} false alarm(s): {', '.join(s['false_alarms'])}; "
+                                      f"hold-out gain {len((ho or {}).get('gained_by_rule', []))}")),
            'flag_in_code': court.REFUSAL_OBLIGATION,
            'note': 'The flag in engine/court.py is changed by a person after reading this file; this script never edits code.'}
     path = os.path.join(ROOT, 'evidence', 'refusal-obligation-summary-' + out['utc'] + '.json')
