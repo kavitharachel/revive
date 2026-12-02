@@ -1,0 +1,1692 @@
+{
+  "tool": "scripts/challenge_all.py",
+  "observed": true,
+  "mode": "LIVE LOCAL EXECUTION",
+  "pair": "js-python",
+  "source_language": "JavaScript",
+  "target_language": "Python",
+  "utc": "2026-12-02T13:13:37Z",
+  "seed": 2026,
+  "plan": {
+    "n_random": 40,
+    "n_boundary": 20,
+    "n_ties": 24,
+    "n_sweep": 72,
+    "n_struct": 40
+  },
+  "time_limit_seconds_per_card": 120.0,
+  "run_dir": "evidence/challenge-runs/js-python-20261202T131233Z",
+  "fingerprint_sha256": "1d04a71ffa23c85effb70842d520982ab8d48d19e3c866e4abb7b226a7033143",
+  "complete": true,
+  "cards_expected": 16,
+  "cards_recorded": 16,
+  "environment": {
+    "legacy_runtime": "Node.js v24.18.0",
+    "python": "3.11.9"
+  },
+  "hashes": {
+    "pairs/js_pricing/legacy/pricing.js": "fa97a03f434853f30b64e850d50b38c9429ec4780f4be20ed5274424bdaeb109",
+    "pairs/js_pricing/python/pricing.py": "9c9a37743bd1b5cefdae2a59ac495ad2eef91865619ad13151ea26e69ca5cef1"
+  },
+  "equivalent_mutants_declared": [
+    "JM10"
+  ],
+  "cards": [
+    {
+      "port": "JM1",
+      "kind": "regression",
+      "equivalent": false,
+      "title": "JM1: Free shipping from 50.00 became strictly above 50.00",
+      "expected": "PORT_DEFECT",
+      "verdict": "PORT_DEFECT",
+      "outcome": "CORRECT (regression caught)",
+      "golden": {
+        "basic": true,
+        "edge": true,
+        "mixed": true
+      },
+      "golden_all_pass": true,
+      "cases_run": 50,
+      "by_strategy": {
+        "golden": 3,
+        "random": 40,
+        "boundary": 7
+      },
+      "cobol_runs": 124,
+      "discrepancies_found": 27,
+      "stop_reason": "found a discrepancy that no declared correction covers",
+      "first_found_by": "boundary",
+      "first_found_at_case": 50,
+      "shrink": {
+        "from_records": 2,
+        "to_records": 2,
+        "oracle_runs": 14
+      },
+      "cases": [
+        {
+          "strategy": "boundary",
+          "found_at_case": 50,
+          "verdict": "PORT_DEFECT",
+          "verdict_reason": "The outputs differ and no approved JavaScript behaviour reproduces the JavaScript report. Rules present in the input do not explain it.",
+          "ledger_rules_input": [
+            "J4"
+          ],
+          "shrink": {
+            "from_records": 2,
+            "to_records": 2,
+            "oracle_runs": 14
+          },
+          "money": [
+            {
+              "legacy_line": 5,
+              "port_line": 5,
+              "field": "shipping",
+              "cobol": "0.00",
+              "legacy": "0.00",
+              "port": "4.99",
+              "delta_port_minus_cobol": "4.99"
+            },
+            {
+              "legacy_line": 6,
+              "port_line": 6,
+              "field": "tax",
+              "cobol": "0.50",
+              "legacy": "0.50",
+              "port": "0.54",
+              "delta_port_minus_cobol": "0.04"
+            },
+            {
+              "legacy_line": 7,
+              "port_line": 7,
+              "field": "total",
+              "cobol": "50.00",
+              "legacy": "50.00",
+              "port": "55.03",
+              "delta_port_minus_cobol": "5.03"
+            }
+          ],
+          "minimal_records": [
+            "O,0,C,1,1",
+            "L,S,1,50"
+          ]
+        },
+        {
+          "strategy": "random",
+          "found_at_case": 6,
+          "verdict": "APPROVED_DIVERGENCE",
+          "verdict_reason": "Proven by counterfactual replay: re-creating only J2 inside the port reproduces the JavaScript report byte for byte.",
+          "ledger_rules_input": [
+            "J2"
+          ],
+          "shrink": {
+            "from_records": 7,
+            "to_records": 3,
+            "oracle_runs": 33
+          },
+          "money": [
+            {
+              "legacy_line": 9,
+              "port_line": 9,
+              "field": "top_line",
+              "cobol": "5.00",
+              "legacy": "5.00",
+              "port": "28.00",
+              "delta_port_minus_cobol": "23.00"
+            }
+          ],
+          "minimal_records": [
+            "O,0,C,0,1",
+            "L,S,4,7.00",
+            "L,S,1,5"
+          ]
+        },
+        {
+          "strategy": "random",
+          "found_at_case": 25,
+          "verdict": "APPROVED_DIVERGENCE",
+          "verdict_reason": "Proven by counterfactual replay: re-creating only J2 inside the port reproduces the JavaScript report byte for byte.",
+          "ledger_rules_input": [
+            "J2",
+            "J5"
+          ],
+          "shrink": {
+            "from_records": 5,
+            "to_records": 3,
+            "oracle_runs": 27
+          },
+          "money": [
+            {
+              "legacy_line": 9,
+              "port_line": 9,
+              "field": "top_line",
+              "cobol": "37.00",
+              "legacy": "37.00",
+              "port": "2291.00",
+              "delta_port_minus_cobol": "2254.00"
+            }
+          ],
+          "minimal_records": [
+            "O,0,C,0,0",
+            "L,S,1,2291",
+            "L,S,1,37"
+          ]
+        }
+      ],
+      "seconds": 5.6,
+      "free_mb_after": 981,
+      "finished_utc": "2026-12-02T13:12:39Z"
+    },
+    {
+      "port": "JM2",
+      "kind": "regression",
+      "equivalent": false,
+      "title": "JM2: Coupon cap raised from 30 % to 35 %",
+      "expected": "PORT_DEFECT",
+      "verdict": "PORT_DEFECT",
+      "outcome": "CORRECT (regression caught)",
+      "golden": {
+        "basic": true,
+        "edge": false
+      },
+      "golden_all_pass": false,
+      "cases_run": 2,
+      "by_strategy": {
+        "golden": 2
+      },
+      "cobol_runs": 20,
+      "discrepancies_found": 1,
+      "stop_reason": "found a discrepancy that no declared correction covers",
+      "first_found_by": "golden",
+      "first_found_at_case": 2,
+      "shrink": {
+        "from_records": 7,
+        "to_records": 2,
+        "oracle_runs": 18
+      },
+      "cases": [
+        {
+          "strategy": "golden",
+          "found_at_case": 2,
+          "verdict": "PORT_DEFECT",
+          "verdict_reason": "The outputs differ and no approved JavaScript behaviour reproduces the JavaScript report. Rules present in the input do not explain it.",
+          "ledger_rules_input": [
+            "J5",
+            "J6"
+          ],
+          "shrink": {
+            "from_records": 7,
+            "to_records": 2,
+            "oracle_runs": 18
+          },
+          "money": [
+            {
+              "legacy_line": 4,
+              "port_line": 4,
+              "field": "discount",
+              "cobol": "0.30",
+              "legacy": "0.30",
+              "port": "0.35",
+              "delta_port_minus_cobol": "0.05"
+            },
+            {
+              "legacy_line": 7,
+              "port_line": 7,
+              "field": "total",
+              "cobol": "5.69",
+              "legacy": "5.69",
+              "port": "5.64",
+              "delta_port_minus_cobol": "-0.05"
+            },
+            {
+              "legacy_line": 9,
+              "port_line": 9,
+              "field": "grand_total",
+              "cobol": "5.69",
+              "legacy": "5.69",
+              "port": "5.64",
+              "delta_port_minus_cobol": "-0.05"
+            }
+          ],
+          "minimal_records": [
+            "O,0,C,35,0",
+            "L,S,1,1"
+          ]
+        }
+      ],
+      "seconds": 1.8,
+      "free_mb_after": 1013,
+      "finished_utc": "2026-12-02T13:12:42Z"
+    },
+    {
+      "port": "JM3",
+      "kind": "regression",
+      "equivalent": false,
+      "title": "JM3: Banker's rounding instead of half-up",
+      "expected": "PORT_DEFECT",
+      "verdict": "UNRESOLVED",
+      "outcome": "HELD FOR HUMAN REVIEW (not proven either way)",
+      "golden": {
+        "basic": true,
+        "edge": true,
+        "mixed": true
+      },
+      "golden_all_pass": true,
+      "cases_run": 8,
+      "by_strategy": {
+        "golden": 3,
+        "random": 5
+      },
+      "cobol_runs": 65,
+      "discrepancies_found": 3,
+      "stop_reason": "found a discrepancy that no declared correction covers",
+      "first_found_by": "random",
+      "first_found_at_case": 8,
+      "shrink": {
+        "from_records": 9,
+        "to_records": 2,
+        "oracle_runs": 24
+      },
+      "cases": [
+        {
+          "strategy": "random",
+          "found_at_case": 8,
+          "verdict": "UNRESOLVED",
+          "verdict_reason": "A legacy switch could not be applied to this port (its source differs at the patch point), so it cannot be shown that no approved behaviour explains the difference.",
+          "ledger_rules_input": [],
+          "shrink": {
+            "from_records": 9,
+            "to_records": 2,
+            "oracle_runs": 24
+          },
+          "money": [
+            {
+              "legacy_line": 4,
+              "port_line": 4,
+              "field": "discount",
+              "cobol": "1.25",
+              "legacy": "1.25",
+              "port": "1.24",
+              "delta_port_minus_cobol": "-0.01"
+            },
+            {
+              "legacy_line": 7,
+              "port_line": 7,
+              "field": "total",
+              "cobol": "8.81",
+              "legacy": "8.81",
+              "port": "8.82",
+              "delta_port_minus_cobol": "0.01"
+            },
+            {
+              "legacy_line": 9,
+              "port_line": 9,
+              "field": "grand_total",
+              "cobol": "8.81",
+              "legacy": "8.81",
+              "port": "8.82",
+              "delta_port_minus_cobol": "0.01"
+            }
+          ],
+          "minimal_records": [
+            "O,0,C,25,1",
+            "L,S,3,1.66"
+          ]
+        },
+        {
+          "strategy": "random",
+          "found_at_case": 6,
+          "verdict": "APPROVED_DIVERGENCE",
+          "verdict_reason": "Proven by counterfactual replay: re-creating only J2 inside the port reproduces the JavaScript report byte for byte.",
+          "ledger_rules_input": [
+            "J2"
+          ],
+          "shrink": {
+            "from_records": 7,
+            "to_records": 3,
+            "oracle_runs": 33
+          },
+          "money": [
+            {
+              "legacy_line": 9,
+              "port_line": 9,
+              "field": "top_line",
+              "cobol": "5.00",
+              "legacy": "5.00",
+              "port": "28.00",
+              "delta_port_minus_cobol": "23.00"
+            }
+          ],
+          "minimal_records": [
+            "O,0,C,0,1",
+            "L,S,4,7.00",
+            "L,S,1,5"
+          ]
+        }
+      ],
+      "seconds": 2.6,
+      "free_mb_after": 988,
+      "finished_utc": "2026-12-02T13:12:46Z"
+    },
+    {
+      "port": "JM4",
+      "kind": "regression",
+      "equivalent": false,
+      "title": "JM4: Tax computed before the discount",
+      "expected": "PORT_DEFECT",
+      "verdict": "PORT_DEFECT",
+      "outcome": "CORRECT (regression caught)",
+      "golden": {
+        "basic": false
+      },
+      "golden_all_pass": false,
+      "cases_run": 1,
+      "by_strategy": {
+        "golden": 1
+      },
+      "cobol_runs": 21,
+      "discrepancies_found": 1,
+      "stop_reason": "found a discrepancy that no declared correction covers",
+      "first_found_by": "golden",
+      "first_found_at_case": 1,
+      "shrink": {
+        "from_records": 8,
+        "to_records": 2,
+        "oracle_runs": 20
+      },
+      "cases": [
+        {
+          "strategy": "golden",
+          "found_at_case": 1,
+          "verdict": "PORT_DEFECT",
+          "verdict_reason": "The outputs differ and no approved JavaScript behaviour reproduces the JavaScript report. Rules present in the input do not explain it.",
+          "ledger_rules_input": [],
+          "shrink": {
+            "from_records": 8,
+            "to_records": 2,
+            "oracle_runs": 20
+          },
+          "money": [
+            {
+              "legacy_line": 7,
+              "port_line": 7,
+              "field": "total",
+              "cobol": "5.98",
+              "legacy": "5.98",
+              "port": "5.99",
+              "delta_port_minus_cobol": "0.01"
+            },
+            {
+              "legacy_line": 9,
+              "port_line": 9,
+              "field": "grand_total",
+              "cobol": "5.98",
+              "legacy": "5.98",
+              "port": "5.99",
+              "delta_port_minus_cobol": "0.01"
+            }
+          ],
+          "minimal_records": [
+            "O,0,C,1,0",
+            "L,S,1,1"
+          ]
+        }
+      ],
+      "seconds": 1.6,
+      "free_mb_after": 959,
+      "finished_utc": "2026-12-02T13:12:48Z"
+    },
+    {
+      "port": "JM5",
+      "kind": "regression",
+      "equivalent": false,
+      "title": "JM5: Shipping left out of the taxable amount",
+      "expected": "PORT_DEFECT",
+      "verdict": "PORT_DEFECT",
+      "outcome": "CORRECT (regression caught)",
+      "golden": {
+        "basic": true,
+        "edge": false
+      },
+      "golden_all_pass": false,
+      "cases_run": 2,
+      "by_strategy": {
+        "golden": 2
+      },
+      "cobol_runs": 18,
+      "discrepancies_found": 1,
+      "stop_reason": "found a discrepancy that no declared correction covers",
+      "first_found_by": "golden",
+      "first_found_at_case": 2,
+      "shrink": {
+        "from_records": 7,
+        "to_records": 2,
+        "oracle_runs": 16
+      },
+      "cases": [
+        {
+          "strategy": "golden",
+          "found_at_case": 2,
+          "verdict": "PORT_DEFECT",
+          "verdict_reason": "The outputs differ and no approved JavaScript behaviour reproduces the JavaScript report. Rules present in the input do not explain it.",
+          "ledger_rules_input": [
+            "J5",
+            "J6"
+          ],
+          "shrink": {
+            "from_records": 7,
+            "to_records": 2,
+            "oracle_runs": 16
+          },
+          "money": [
+            {
+              "legacy_line": 6,
+              "port_line": 6,
+              "field": "tax",
+              "cobol": "0.05",
+              "legacy": "0.05",
+              "port": "0.00",
+              "delta_port_minus_cobol": "-0.05"
+            },
+            {
+              "legacy_line": 7,
+              "port_line": 7,
+              "field": "total",
+              "cobol": "5.04",
+              "legacy": "5.04",
+              "port": "4.99",
+              "delta_port_minus_cobol": "-0.05"
+            },
+            {
+              "legacy_line": 9,
+              "port_line": 9,
+              "field": "grand_total",
+              "cobol": "5.04",
+              "legacy": "5.04",
+              "port": "4.99",
+              "delta_port_minus_cobol": "-0.05"
+            }
+          ],
+          "minimal_records": [
+            "O,0,C,1,1",
+            "L,S,0,0"
+          ]
+        }
+      ],
+      "seconds": 1.6,
+      "free_mb_after": 927,
+      "finished_utc": "2026-12-02T13:12:50Z"
+    },
+    {
+      "port": "JM6",
+      "kind": "regression",
+      "equivalent": false,
+      "title": "JM6: Grand total adds subtotals instead of order totals",
+      "expected": "PORT_DEFECT",
+      "verdict": "PORT_DEFECT",
+      "outcome": "CORRECT (regression caught)",
+      "golden": {
+        "basic": false
+      },
+      "golden_all_pass": false,
+      "cases_run": 1,
+      "by_strategy": {
+        "golden": 1
+      },
+      "cobol_runs": 18,
+      "discrepancies_found": 1,
+      "stop_reason": "found a discrepancy that no declared correction covers",
+      "first_found_by": "golden",
+      "first_found_at_case": 1,
+      "shrink": {
+        "from_records": 8,
+        "to_records": 2,
+        "oracle_runs": 17
+      },
+      "cases": [
+        {
+          "strategy": "golden",
+          "found_at_case": 1,
+          "verdict": "PORT_DEFECT",
+          "verdict_reason": "The outputs differ and no approved JavaScript behaviour reproduces the JavaScript report. Rules present in the input do not explain it.",
+          "ledger_rules_input": [],
+          "shrink": {
+            "from_records": 8,
+            "to_records": 2,
+            "oracle_runs": 17
+          },
+          "money": [
+            {
+              "legacy_line": 9,
+              "port_line": 9,
+              "field": "grand_total",
+              "cobol": "4.99",
+              "legacy": "4.99",
+              "port": "0.00",
+              "delta_port_minus_cobol": "-4.99"
+            }
+          ],
+          "minimal_records": [
+            "O,0,C,0,0",
+            "L,S,0,0"
+          ]
+        }
+      ],
+      "seconds": 1.4,
+      "free_mb_after": 916,
+      "finished_utc": "2026-12-02T13:12:53Z"
+    },
+    {
+      "port": "JM7",
+      "kind": "regression",
+      "equivalent": false,
+      "title": "JM7: Quantity parsed with int(): accepts '1_0', '+5', non-ASCII digits",
+      "expected": "PORT_DEFECT",
+      "verdict": "PORT_DEFECT",
+      "outcome": "CORRECT (regression caught)",
+      "golden": {
+        "basic": true,
+        "edge": true,
+        "mixed": true
+      },
+      "golden_all_pass": true,
+      "cases_run": 116,
+      "by_strategy": {
+        "golden": 3,
+        "random": 40,
+        "boundary": 12,
+        "tie": 24,
+        "field": 37
+      },
+      "cobol_runs": 187,
+      "discrepancies_found": 62,
+      "stop_reason": "found a discrepancy that no declared correction covers",
+      "first_found_by": "field",
+      "first_found_at_case": 116,
+      "shrink": {
+        "from_records": 2,
+        "to_records": 2,
+        "oracle_runs": 11
+      },
+      "cases": [
+        {
+          "strategy": "field",
+          "found_at_case": 116,
+          "verdict": "PORT_DEFECT",
+          "verdict_reason": "The port crashed: ValueError: invalid literal for int() with base 10: '12A4'",
+          "ledger_rules_input": [
+            "J3"
+          ],
+          "shrink": {
+            "from_records": 2,
+            "to_records": 2,
+            "oracle_runs": 11
+          },
+          "money": [],
+          "minimal_records": [
+            "O,0,C,0,0",
+            "L,S,12A4,0"
+          ]
+        },
+        {
+          "strategy": "random",
+          "found_at_case": 6,
+          "verdict": "APPROVED_DIVERGENCE",
+          "verdict_reason": "Proven by counterfactual replay: re-creating only J2 inside the port reproduces the JavaScript report byte for byte.",
+          "ledger_rules_input": [
+            "J2"
+          ],
+          "shrink": {
+            "from_records": 7,
+            "to_records": 3,
+            "oracle_runs": 33
+          },
+          "money": [
+            {
+              "legacy_line": 9,
+              "port_line": 9,
+              "field": "top_line",
+              "cobol": "5.00",
+              "legacy": "5.00",
+              "port": "28.00",
+              "delta_port_minus_cobol": "23.00"
+            }
+          ],
+          "minimal_records": [
+            "O,0,C,0,1",
+            "L,S,4,7.00",
+            "L,S,1,5"
+          ]
+        },
+        {
+          "strategy": "random",
+          "found_at_case": 25,
+          "verdict": "APPROVED_DIVERGENCE",
+          "verdict_reason": "Proven by counterfactual replay: re-creating only J2 inside the port reproduces the JavaScript report byte for byte.",
+          "ledger_rules_input": [
+            "J2",
+            "J5"
+          ],
+          "shrink": {
+            "from_records": 5,
+            "to_records": 3,
+            "oracle_runs": 27
+          },
+          "money": [
+            {
+              "legacy_line": 9,
+              "port_line": 9,
+              "field": "top_line",
+              "cobol": "37.00",
+              "legacy": "37.00",
+              "port": "2291.00",
+              "delta_port_minus_cobol": "2254.00"
+            }
+          ],
+          "minimal_records": [
+            "O,0,C,0,0",
+            "L,S,1,2291",
+            "L,S,1,37"
+          ]
+        }
+      ],
+      "seconds": 4.2,
+      "free_mb_after": 857,
+      "finished_utc": "2026-12-02T13:12:58Z"
+    },
+    {
+      "port": "JM8",
+      "kind": "regression",
+      "equivalent": false,
+      "title": "JM8: TOP LINE taken from the first line only",
+      "expected": "PORT_DEFECT",
+      "verdict": "PORT_DEFECT",
+      "outcome": "CORRECT (regression caught)",
+      "golden": {
+        "basic": true,
+        "edge": true,
+        "mixed": true
+      },
+      "golden_all_pass": true,
+      "cases_run": 5,
+      "by_strategy": {
+        "golden": 3,
+        "random": 2
+      },
+      "cobol_runs": 56,
+      "discrepancies_found": 1,
+      "stop_reason": "found a discrepancy that no declared correction covers",
+      "first_found_by": "random",
+      "first_found_at_case": 5,
+      "shrink": {
+        "from_records": 7,
+        "to_records": 3,
+        "oracle_runs": 51
+      },
+      "cases": [
+        {
+          "strategy": "random",
+          "found_at_case": 5,
+          "verdict": "PORT_DEFECT",
+          "verdict_reason": "The outputs differ and no approved JavaScript behaviour reproduces the JavaScript report. Rules present in the input do not explain it.",
+          "ledger_rules_input": [],
+          "shrink": {
+            "from_records": 7,
+            "to_records": 3,
+            "oracle_runs": 51
+          },
+          "money": [
+            {
+              "legacy_line": 9,
+              "port_line": 9,
+              "field": "top_line",
+              "cobol": "1.00",
+              "legacy": "1.00",
+              "port": "0.00",
+              "delta_port_minus_cobol": "-1.00"
+            }
+          ],
+          "minimal_records": [
+            "O,0,C,1,0",
+            "L,S,0,0",
+            "L,S,1,1"
+          ]
+        }
+      ],
+      "seconds": 1.9,
+      "free_mb_after": 795,
+      "finished_utc": "2026-12-02T13:13:00Z"
+    },
+    {
+      "port": "JM9",
+      "kind": "regression",
+      "equivalent": false,
+      "title": "JM9: Orders without lines counted in SUMMARY ORDERS",
+      "expected": "PORT_DEFECT",
+      "verdict": "PORT_DEFECT",
+      "outcome": "CORRECT (regression caught)",
+      "golden": {
+        "basic": true,
+        "edge": false
+      },
+      "golden_all_pass": false,
+      "cases_run": 2,
+      "by_strategy": {
+        "golden": 2
+      },
+      "cobol_runs": 11,
+      "discrepancies_found": 1,
+      "stop_reason": "found a discrepancy that no declared correction covers",
+      "first_found_by": "golden",
+      "first_found_at_case": 2,
+      "shrink": {
+        "from_records": 7,
+        "to_records": 1,
+        "oracle_runs": 9
+      },
+      "cases": [
+        {
+          "strategy": "golden",
+          "found_at_case": 2,
+          "verdict": "PORT_DEFECT",
+          "verdict_reason": "The outputs differ and no approved JavaScript behaviour reproduces the JavaScript report. Rules present in the input do not explain it.",
+          "ledger_rules_input": [
+            "J5",
+            "J6"
+          ],
+          "shrink": {
+            "from_records": 7,
+            "to_records": 1,
+            "oracle_runs": 9
+          },
+          "money": [
+            {
+              "legacy_line": 3,
+              "port_line": 3,
+              "field": "order_count",
+              "cobol": "0",
+              "legacy": "0",
+              "port": "1",
+              "delta_port_minus_cobol": "1"
+            }
+          ],
+          "minimal_records": [
+            "O,0,C,1,1"
+          ]
+        }
+      ],
+      "seconds": 1.8,
+      "free_mb_after": 747,
+      "finished_utc": "2026-12-02T13:13:03Z"
+    },
+    {
+      "port": "JM10",
+      "kind": "regression",
+      "equivalent": true,
+      "title": "JM10: Grand total addition reordered (total + grand)",
+      "expected": "APPROVED_DIVERGENCE",
+      "verdict": "APPROVED_DIVERGENCE",
+      "outcome": "CORRECT (equivalent change: behaves like the shipped release; no regression)",
+      "golden": {
+        "basic": true,
+        "edge": true,
+        "mixed": true
+      },
+      "golden_all_pass": true,
+      "cases_run": 191,
+      "by_strategy": {
+        "golden": 3,
+        "random": 40,
+        "boundary": 12,
+        "tie": 24,
+        "field": 72,
+        "structure": 40
+      },
+      "cobol_runs": 268,
+      "discrepancies_found": 127,
+      "stop_reason": "schedule complete",
+      "first_found_by": "random",
+      "first_found_at_case": 6,
+      "shrink": {
+        "from_records": 7,
+        "to_records": 3,
+        "oracle_runs": 33
+      },
+      "cases": [
+        {
+          "strategy": "random",
+          "found_at_case": 6,
+          "verdict": "APPROVED_DIVERGENCE",
+          "verdict_reason": "Proven by counterfactual replay: re-creating only J2 inside the port reproduces the JavaScript report byte for byte.",
+          "ledger_rules_input": [
+            "J2"
+          ],
+          "shrink": {
+            "from_records": 7,
+            "to_records": 3,
+            "oracle_runs": 33
+          },
+          "money": [
+            {
+              "legacy_line": 9,
+              "port_line": 9,
+              "field": "top_line",
+              "cobol": "5.00",
+              "legacy": "5.00",
+              "port": "28.00",
+              "delta_port_minus_cobol": "23.00"
+            }
+          ],
+          "minimal_records": [
+            "O,0,C,0,1",
+            "L,S,4,7.00",
+            "L,S,1,5"
+          ]
+        },
+        {
+          "strategy": "random",
+          "found_at_case": 25,
+          "verdict": "APPROVED_DIVERGENCE",
+          "verdict_reason": "Proven by counterfactual replay: re-creating only J2 inside the port reproduces the JavaScript report byte for byte.",
+          "ledger_rules_input": [
+            "J2",
+            "J5"
+          ],
+          "shrink": {
+            "from_records": 5,
+            "to_records": 3,
+            "oracle_runs": 27
+          },
+          "money": [
+            {
+              "legacy_line": 9,
+              "port_line": 9,
+              "field": "top_line",
+              "cobol": "37.00",
+              "legacy": "37.00",
+              "port": "2291.00",
+              "delta_port_minus_cobol": "2254.00"
+            }
+          ],
+          "minimal_records": [
+            "O,0,C,0,0",
+            "L,S,1,2291",
+            "L,S,1,37"
+          ]
+        },
+        {
+          "strategy": "tie",
+          "found_at_case": 77,
+          "verdict": "APPROVED_DIVERGENCE",
+          "verdict_reason": "Proven by counterfactual replay: re-creating only J1 inside the port reproduces the JavaScript report byte for byte.",
+          "ledger_rules_input": [
+            "J1"
+          ],
+          "shrink": {
+            "from_records": 2,
+            "to_records": 2,
+            "oracle_runs": 17
+          },
+          "money": [
+            {
+              "legacy_line": 6,
+              "port_line": 6,
+              "field": "tax",
+              "cobol": "543.67",
+              "legacy": "543.67",
+              "port": "543.68",
+              "delta_port_minus_cobol": "0.01"
+            },
+            {
+              "legacy_line": 7,
+              "port_line": 7,
+              "field": "total",
+              "cobol": "3014.92",
+              "legacy": "3014.92",
+              "port": "3014.93",
+              "delta_port_minus_cobol": "0.01"
+            },
+            {
+              "legacy_line": 9,
+              "port_line": 9,
+              "field": "grand_total",
+              "cobol": "3014.92",
+              "legacy": "3014.92",
+              "port": "3014.93",
+              "delta_port_minus_cobol": "0.01"
+            }
+          ],
+          "minimal_records": [
+            "O,0,C,0,22",
+            "L,S,1,2471.25"
+          ]
+        }
+      ],
+      "seconds": 4.4,
+      "free_mb_after": 795,
+      "finished_utc": "2026-12-02T13:13:08Z"
+    },
+    {
+      "port": "JM11",
+      "kind": "regression",
+      "equivalent": false,
+      "title": "JM11: Discount subtracted a second time from the total",
+      "expected": "PORT_DEFECT",
+      "verdict": "PORT_DEFECT",
+      "outcome": "CORRECT (regression caught)",
+      "golden": {
+        "basic": false
+      },
+      "golden_all_pass": false,
+      "cases_run": 1,
+      "by_strategy": {
+        "golden": 1
+      },
+      "cobol_runs": 21,
+      "discrepancies_found": 1,
+      "stop_reason": "found a discrepancy that no declared correction covers",
+      "first_found_by": "golden",
+      "first_found_at_case": 1,
+      "shrink": {
+        "from_records": 8,
+        "to_records": 2,
+        "oracle_runs": 20
+      },
+      "cases": [
+        {
+          "strategy": "golden",
+          "found_at_case": 1,
+          "verdict": "PORT_DEFECT",
+          "verdict_reason": "The outputs differ and no approved JavaScript behaviour reproduces the JavaScript report. Rules present in the input do not explain it.",
+          "ledger_rules_input": [],
+          "shrink": {
+            "from_records": 8,
+            "to_records": 2,
+            "oracle_runs": 20
+          },
+          "money": [
+            {
+              "legacy_line": 7,
+              "port_line": 7,
+              "field": "total",
+              "cobol": "5.98",
+              "legacy": "5.98",
+              "port": "5.97",
+              "delta_port_minus_cobol": "-0.01"
+            },
+            {
+              "legacy_line": 9,
+              "port_line": 9,
+              "field": "grand_total",
+              "cobol": "5.98",
+              "legacy": "5.98",
+              "port": "5.97",
+              "delta_port_minus_cobol": "-0.01"
+            }
+          ],
+          "minimal_records": [
+            "O,0,C,1,0",
+            "L,S,1,1"
+          ]
+        }
+      ],
+      "seconds": 1.2,
+      "free_mb_after": 783,
+      "finished_utc": "2026-12-02T13:13:10Z"
+    },
+    {
+      "port": "JM12",
+      "kind": "regression",
+      "equivalent": false,
+      "title": "JM12: Prices with three decimals accepted",
+      "expected": "PORT_DEFECT",
+      "verdict": "APPROVED_DIVERGENCE",
+      "outcome": "MISSED (regression mistaken for an approved correction)",
+      "golden": {
+        "basic": true,
+        "edge": true,
+        "mixed": true
+      },
+      "golden_all_pass": true,
+      "cases_run": 175,
+      "by_strategy": {
+        "golden": 3,
+        "random": 40,
+        "boundary": 12,
+        "tie": 24,
+        "field": 72,
+        "structure": 24
+      },
+      "cobol_runs": 275,
+      "discrepancies_found": 114,
+      "stop_reason": "found a discrepancy that no declared correction covers",
+      "first_found_by": "structure",
+      "first_found_at_case": 175,
+      "shrink": {
+        "from_records": 6,
+        "to_records": 2,
+        "oracle_runs": 40
+      },
+      "cases": [
+        {
+          "strategy": "structure",
+          "found_at_case": 175,
+          "verdict": "APPROVED_DIVERGENCE",
+          "verdict_reason": "Proven by counterfactual replay: re-creating only J1 inside the port reproduces the JavaScript report byte for byte.",
+          "ledger_rules_input": [
+            "J3"
+          ],
+          "shrink": {
+            "from_records": 6,
+            "to_records": 2,
+            "oracle_runs": 40
+          },
+          "money": [
+            {
+              "legacy_line": 2,
+              "port_line": 2,
+              "field": "price",
+              "cobol": "5.55",
+              "legacy": "5.55",
+              "port": "5.56",
+              "delta_port_minus_cobol": "0.01"
+            }
+          ],
+          "minimal_records": [
+            "O,0,C,1,0",
+            "L,S,0,5.555"
+          ]
+        },
+        {
+          "strategy": "random",
+          "found_at_case": 6,
+          "verdict": "APPROVED_DIVERGENCE",
+          "verdict_reason": "Proven by counterfactual replay: re-creating only J2 inside the port reproduces the JavaScript report byte for byte.",
+          "ledger_rules_input": [
+            "J2"
+          ],
+          "shrink": {
+            "from_records": 7,
+            "to_records": 3,
+            "oracle_runs": 33
+          },
+          "money": [
+            {
+              "legacy_line": 9,
+              "port_line": 9,
+              "field": "top_line",
+              "cobol": "5.00",
+              "legacy": "5.00",
+              "port": "28.00",
+              "delta_port_minus_cobol": "23.00"
+            }
+          ],
+          "minimal_records": [
+            "O,0,C,0,1",
+            "L,S,4,7.00",
+            "L,S,1,5"
+          ]
+        },
+        {
+          "strategy": "random",
+          "found_at_case": 25,
+          "verdict": "APPROVED_DIVERGENCE",
+          "verdict_reason": "Proven by counterfactual replay: re-creating only J2 inside the port reproduces the JavaScript report byte for byte.",
+          "ledger_rules_input": [
+            "J2",
+            "J5"
+          ],
+          "shrink": {
+            "from_records": 5,
+            "to_records": 3,
+            "oracle_runs": 27
+          },
+          "money": [
+            {
+              "legacy_line": 9,
+              "port_line": 9,
+              "field": "top_line",
+              "cobol": "37.00",
+              "legacy": "37.00",
+              "port": "2291.00",
+              "delta_port_minus_cobol": "2254.00"
+            }
+          ],
+          "minimal_records": [
+            "O,0,C,0,0",
+            "L,S,1,2291",
+            "L,S,1,37"
+          ]
+        }
+      ],
+      "seconds": 4.7,
+      "free_mb_after": 785,
+      "finished_utc": "2026-12-02T13:13:15Z"
+    },
+    {
+      "port": "canonical",
+      "kind": "approved",
+      "equivalent": false,
+      "title": "Release with every declared correction",
+      "expected": "APPROVED_DIVERGENCE",
+      "verdict": "APPROVED_DIVERGENCE",
+      "outcome": "CORRECT (approved correction recognised)",
+      "golden": {
+        "basic": true,
+        "edge": true,
+        "mixed": true
+      },
+      "golden_all_pass": true,
+      "cases_run": 191,
+      "by_strategy": {
+        "golden": 3,
+        "random": 40,
+        "boundary": 12,
+        "tie": 24,
+        "field": 72,
+        "structure": 40
+      },
+      "cobol_runs": 268,
+      "discrepancies_found": 127,
+      "stop_reason": "schedule complete",
+      "first_found_by": "random",
+      "first_found_at_case": 6,
+      "shrink": {
+        "from_records": 7,
+        "to_records": 3,
+        "oracle_runs": 33
+      },
+      "cases": [
+        {
+          "strategy": "random",
+          "found_at_case": 6,
+          "verdict": "APPROVED_DIVERGENCE",
+          "verdict_reason": "Proven by counterfactual replay: re-creating only J2 inside the port reproduces the JavaScript report byte for byte.",
+          "ledger_rules_input": [
+            "J2"
+          ],
+          "shrink": {
+            "from_records": 7,
+            "to_records": 3,
+            "oracle_runs": 33
+          },
+          "money": [
+            {
+              "legacy_line": 9,
+              "port_line": 9,
+              "field": "top_line",
+              "cobol": "5.00",
+              "legacy": "5.00",
+              "port": "28.00",
+              "delta_port_minus_cobol": "23.00"
+            }
+          ],
+          "minimal_records": [
+            "O,0,C,0,1",
+            "L,S,4,7.00",
+            "L,S,1,5"
+          ]
+        },
+        {
+          "strategy": "random",
+          "found_at_case": 25,
+          "verdict": "APPROVED_DIVERGENCE",
+          "verdict_reason": "Proven by counterfactual replay: re-creating only J2 inside the port reproduces the JavaScript report byte for byte.",
+          "ledger_rules_input": [
+            "J2",
+            "J5"
+          ],
+          "shrink": {
+            "from_records": 5,
+            "to_records": 3,
+            "oracle_runs": 27
+          },
+          "money": [
+            {
+              "legacy_line": 9,
+              "port_line": 9,
+              "field": "top_line",
+              "cobol": "37.00",
+              "legacy": "37.00",
+              "port": "2291.00",
+              "delta_port_minus_cobol": "2254.00"
+            }
+          ],
+          "minimal_records": [
+            "O,0,C,0,0",
+            "L,S,1,2291",
+            "L,S,1,37"
+          ]
+        },
+        {
+          "strategy": "tie",
+          "found_at_case": 77,
+          "verdict": "APPROVED_DIVERGENCE",
+          "verdict_reason": "Proven by counterfactual replay: re-creating only J1 inside the port reproduces the JavaScript report byte for byte.",
+          "ledger_rules_input": [
+            "J1"
+          ],
+          "shrink": {
+            "from_records": 2,
+            "to_records": 2,
+            "oracle_runs": 17
+          },
+          "money": [
+            {
+              "legacy_line": 6,
+              "port_line": 6,
+              "field": "tax",
+              "cobol": "543.67",
+              "legacy": "543.67",
+              "port": "543.68",
+              "delta_port_minus_cobol": "0.01"
+            },
+            {
+              "legacy_line": 7,
+              "port_line": 7,
+              "field": "total",
+              "cobol": "3014.92",
+              "legacy": "3014.92",
+              "port": "3014.93",
+              "delta_port_minus_cobol": "0.01"
+            },
+            {
+              "legacy_line": 9,
+              "port_line": 9,
+              "field": "grand_total",
+              "cobol": "3014.92",
+              "legacy": "3014.92",
+              "port": "3014.93",
+              "delta_port_minus_cobol": "0.01"
+            }
+          ],
+          "minimal_records": [
+            "O,0,C,0,22",
+            "L,S,1,2471.25"
+          ]
+        }
+      ],
+      "seconds": 4.7,
+      "free_mb_after": 810,
+      "finished_utc": "2026-12-02T13:13:21Z"
+    },
+    {
+      "port": "FIX-FLOAT_MONEY",
+      "kind": "approved",
+      "equivalent": false,
+      "title": "Legacy-compatible release that corrects only J1",
+      "expected": "APPROVED_DIVERGENCE",
+      "verdict": "APPROVED_DIVERGENCE",
+      "outcome": "CORRECT (approved correction recognised)",
+      "golden": {
+        "basic": true,
+        "edge": true,
+        "mixed": true
+      },
+      "golden_all_pass": true,
+      "cases_run": 191,
+      "by_strategy": {
+        "golden": 3,
+        "random": 40,
+        "boundary": 12,
+        "tie": 24,
+        "field": 72,
+        "structure": 40
+      },
+      "cobol_runs": 220,
+      "discrepancies_found": 90,
+      "stop_reason": "schedule complete",
+      "first_found_by": "tie",
+      "first_found_at_case": 77,
+      "shrink": {
+        "from_records": 2,
+        "to_records": 2,
+        "oracle_runs": 17
+      },
+      "cases": [
+        {
+          "strategy": "tie",
+          "found_at_case": 77,
+          "verdict": "APPROVED_DIVERGENCE",
+          "verdict_reason": "Proven by counterfactual replay: re-creating only J1 inside the port reproduces the JavaScript report byte for byte.",
+          "ledger_rules_input": [
+            "J1"
+          ],
+          "shrink": {
+            "from_records": 2,
+            "to_records": 2,
+            "oracle_runs": 17
+          },
+          "money": [
+            {
+              "legacy_line": 6,
+              "port_line": 6,
+              "field": "tax",
+              "cobol": "543.67",
+              "legacy": "543.67",
+              "port": "543.68",
+              "delta_port_minus_cobol": "0.01"
+            },
+            {
+              "legacy_line": 7,
+              "port_line": 7,
+              "field": "total",
+              "cobol": "3014.92",
+              "legacy": "3014.92",
+              "port": "3014.93",
+              "delta_port_minus_cobol": "0.01"
+            },
+            {
+              "legacy_line": 9,
+              "port_line": 9,
+              "field": "grand_total",
+              "cobol": "3014.92",
+              "legacy": "3014.92",
+              "port": "3014.93",
+              "delta_port_minus_cobol": "0.01"
+            }
+          ],
+          "minimal_records": [
+            "O,0,C,0,22",
+            "L,S,1,2471.25"
+          ]
+        },
+        {
+          "strategy": "field",
+          "found_at_case": 80,
+          "verdict": "APPROVED_DIVERGENCE",
+          "verdict_reason": "Proven by counterfactual replay: re-creating only J3 inside the port reproduces the JavaScript report byte for byte.",
+          "ledger_rules_input": [
+            "J3"
+          ],
+          "shrink": {
+            "from_records": 2,
+            "to_records": 1,
+            "oracle_runs": 5
+          },
+          "money": [],
+          "minimal_records": [
+            "O,0,C,12A4,0"
+          ]
+        },
+        {
+          "strategy": "structure",
+          "found_at_case": 155,
+          "verdict": "APPROVED_DIVERGENCE",
+          "verdict_reason": "JavaScript stopped before finishing (J7, no full oracle). Approved: keep the port.",
+          "ledger_rules_input": [
+            "J2",
+            "J7"
+          ],
+          "shrink": {
+            "from_records": 6,
+            "to_records": 1,
+            "oracle_runs": 7
+          },
+          "money": [],
+          "minimal_records": [
+            "L,S,0,0"
+          ]
+        }
+      ],
+      "seconds": 3.6,
+      "free_mb_after": 788,
+      "finished_utc": "2026-12-02T13:13:25Z"
+    },
+    {
+      "port": "FIX-LEX_SORT",
+      "kind": "approved",
+      "equivalent": false,
+      "title": "Legacy-compatible release that corrects only J2",
+      "expected": "APPROVED_DIVERGENCE",
+      "verdict": "APPROVED_DIVERGENCE",
+      "outcome": "CORRECT (approved correction recognised)",
+      "golden": {
+        "basic": true,
+        "edge": true,
+        "mixed": true
+      },
+      "golden_all_pass": true,
+      "cases_run": 191,
+      "by_strategy": {
+        "golden": 3,
+        "random": 40,
+        "boundary": 12,
+        "tie": 24,
+        "field": 72,
+        "structure": 40
+      },
+      "cobol_runs": 256,
+      "discrepancies_found": 126,
+      "stop_reason": "schedule complete",
+      "first_found_by": "random",
+      "first_found_at_case": 6,
+      "shrink": {
+        "from_records": 7,
+        "to_records": 3,
+        "oracle_runs": 33
+      },
+      "cases": [
+        {
+          "strategy": "random",
+          "found_at_case": 6,
+          "verdict": "APPROVED_DIVERGENCE",
+          "verdict_reason": "Proven by counterfactual replay: re-creating only J2 inside the port reproduces the JavaScript report byte for byte.",
+          "ledger_rules_input": [
+            "J2"
+          ],
+          "shrink": {
+            "from_records": 7,
+            "to_records": 3,
+            "oracle_runs": 33
+          },
+          "money": [
+            {
+              "legacy_line": 9,
+              "port_line": 9,
+              "field": "top_line",
+              "cobol": "5.00",
+              "legacy": "5.00",
+              "port": "28.00",
+              "delta_port_minus_cobol": "23.00"
+            }
+          ],
+          "minimal_records": [
+            "O,0,C,0,1",
+            "L,S,4,7.00",
+            "L,S,1,5"
+          ]
+        },
+        {
+          "strategy": "random",
+          "found_at_case": 25,
+          "verdict": "APPROVED_DIVERGENCE",
+          "verdict_reason": "Proven by counterfactual replay: re-creating only J2 inside the port reproduces the JavaScript report byte for byte.",
+          "ledger_rules_input": [
+            "J2",
+            "J5"
+          ],
+          "shrink": {
+            "from_records": 5,
+            "to_records": 3,
+            "oracle_runs": 27
+          },
+          "money": [
+            {
+              "legacy_line": 9,
+              "port_line": 9,
+              "field": "top_line",
+              "cobol": "37.00",
+              "legacy": "37.00",
+              "port": "2291.00",
+              "delta_port_minus_cobol": "2254.00"
+            }
+          ],
+          "minimal_records": [
+            "O,0,C,0,0",
+            "L,S,1,2291",
+            "L,S,1,37"
+          ]
+        },
+        {
+          "strategy": "field",
+          "found_at_case": 80,
+          "verdict": "APPROVED_DIVERGENCE",
+          "verdict_reason": "Proven by counterfactual replay: re-creating only J3 inside the port reproduces the JavaScript report byte for byte.",
+          "ledger_rules_input": [
+            "J3"
+          ],
+          "shrink": {
+            "from_records": 2,
+            "to_records": 1,
+            "oracle_runs": 5
+          },
+          "money": [],
+          "minimal_records": [
+            "O,0,C,12A4,0"
+          ]
+        }
+      ],
+      "seconds": 3.9,
+      "free_mb_after": 779,
+      "finished_utc": "2026-12-02T13:13:30Z"
+    },
+    {
+      "port": "FIX-PARSE_LENIENT",
+      "kind": "approved",
+      "equivalent": false,
+      "title": "Legacy-compatible release that corrects only J3",
+      "expected": "APPROVED_DIVERGENCE",
+      "verdict": "APPROVED_DIVERGENCE",
+      "outcome": "CORRECT (approved correction recognised)",
+      "golden": {
+        "basic": true,
+        "edge": true,
+        "mixed": true
+      },
+      "golden_all_pass": true,
+      "cases_run": 191,
+      "by_strategy": {
+        "golden": 3,
+        "random": 40,
+        "boundary": 12,
+        "tie": 24,
+        "field": 72,
+        "structure": 40
+      },
+      "cobol_runs": 210,
+      "discrepancies_found": 88,
+      "stop_reason": "schedule complete",
+      "first_found_by": "field",
+      "first_found_at_case": 80,
+      "shrink": {
+        "from_records": 2,
+        "to_records": 1,
+        "oracle_runs": 5
+      },
+      "cases": [
+        {
+          "strategy": "field",
+          "found_at_case": 80,
+          "verdict": "APPROVED_DIVERGENCE",
+          "verdict_reason": "Proven by counterfactual replay: re-creating only J3 inside the port reproduces the JavaScript report byte for byte.",
+          "ledger_rules_input": [
+            "J3"
+          ],
+          "shrink": {
+            "from_records": 2,
+            "to_records": 1,
+            "oracle_runs": 5
+          },
+          "money": [],
+          "minimal_records": [
+            "O,0,C,12A4,0"
+          ]
+        },
+        {
+          "strategy": "structure",
+          "found_at_case": 155,
+          "verdict": "APPROVED_DIVERGENCE",
+          "verdict_reason": "JavaScript stopped before finishing (J7, no full oracle). Approved: keep the port.",
+          "ledger_rules_input": [
+            "J2",
+            "J7"
+          ],
+          "shrink": {
+            "from_records": 6,
+            "to_records": 1,
+            "oracle_runs": 7
+          },
+          "money": [],
+          "minimal_records": [
+            "L,S,0,0"
+          ]
+        },
+        {
+          "strategy": "structure",
+          "found_at_case": 157,
+          "verdict": "APPROVED_DIVERGENCE",
+          "verdict_reason": "JavaScript stopped before finishing (J7, no full oracle). Approved: keep the port.",
+          "ledger_rules_input": [
+            "J7"
+          ],
+          "shrink": {
+            "from_records": 5,
+            "to_records": 1,
+            "oracle_runs": 7
+          },
+          "money": [],
+          "minimal_records": [
+            "L,S,0,0"
+          ]
+        }
+      ],
+      "seconds": 6.5,
+      "free_mb_after": 913,
+      "finished_utc": "2026-12-02T13:13:37Z"
+    }
+  ],
+  "tally": {
+    "CORRECT": 14,
+    "HELD FOR HUMAN REVIEW": 1,
+    "MISSED": 1
+  },
+  "groups": {
+    "regressions_caught": [
+      "JM1",
+      "JM2",
+      "JM4",
+      "JM5",
+      "JM6",
+      "JM7",
+      "JM8",
+      "JM9",
+      "JM11"
+    ],
+    "regressions_missed": [
+      "JM12"
+    ],
+    "equivalent_mutants": {
+      "JM10": "APPROVED_DIVERGENCE"
+    },
+    "unresolved_held_for_review": [
+      "JM3"
+    ],
+    "approved_recognised": [
+      "canonical",
+      "FIX-FLOAT_MONEY",
+      "FIX-LEX_SORT",
+      "FIX-PARSE_LENIENT"
+    ],
+    "false_alarms": [],
+    "not_triggered": [],
+    "golden_tests_would_ship": [
+      "JM1",
+      "JM3",
+      "JM7",
+      "JM8",
+      "JM12"
+    ]
+  },
+  "aggregation_seconds_this_invocation": 64.4,
+  "reproduce": "python scripts\\challenge_all.py"
+}

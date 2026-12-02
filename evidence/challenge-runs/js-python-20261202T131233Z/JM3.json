@@ -1,0 +1,110 @@
+{
+  "port": "JM3",
+  "kind": "regression",
+  "equivalent": false,
+  "title": "JM3: Banker's rounding instead of half-up",
+  "expected": "PORT_DEFECT",
+  "verdict": "UNRESOLVED",
+  "outcome": "HELD FOR HUMAN REVIEW (not proven either way)",
+  "golden": {
+    "basic": true,
+    "edge": true,
+    "mixed": true
+  },
+  "golden_all_pass": true,
+  "cases_run": 8,
+  "by_strategy": {
+    "golden": 3,
+    "random": 5
+  },
+  "cobol_runs": 65,
+  "discrepancies_found": 3,
+  "stop_reason": "found a discrepancy that no declared correction covers",
+  "first_found_by": "random",
+  "first_found_at_case": 8,
+  "shrink": {
+    "from_records": 9,
+    "to_records": 2,
+    "oracle_runs": 24
+  },
+  "cases": [
+    {
+      "strategy": "random",
+      "found_at_case": 8,
+      "verdict": "UNRESOLVED",
+      "verdict_reason": "A legacy switch could not be applied to this port (its source differs at the patch point), so it cannot be shown that no approved behaviour explains the difference.",
+      "ledger_rules_input": [],
+      "shrink": {
+        "from_records": 9,
+        "to_records": 2,
+        "oracle_runs": 24
+      },
+      "money": [
+        {
+          "legacy_line": 4,
+          "port_line": 4,
+          "field": "discount",
+          "cobol": "1.25",
+          "legacy": "1.25",
+          "port": "1.24",
+          "delta_port_minus_cobol": "-0.01"
+        },
+        {
+          "legacy_line": 7,
+          "port_line": 7,
+          "field": "total",
+          "cobol": "8.81",
+          "legacy": "8.81",
+          "port": "8.82",
+          "delta_port_minus_cobol": "0.01"
+        },
+        {
+          "legacy_line": 9,
+          "port_line": 9,
+          "field": "grand_total",
+          "cobol": "8.81",
+          "legacy": "8.81",
+          "port": "8.82",
+          "delta_port_minus_cobol": "0.01"
+        }
+      ],
+      "minimal_records": [
+        "O,0,C,25,1",
+        "L,S,3,1.66"
+      ]
+    },
+    {
+      "strategy": "random",
+      "found_at_case": 6,
+      "verdict": "APPROVED_DIVERGENCE",
+      "verdict_reason": "Proven by counterfactual replay: re-creating only J2 inside the port reproduces the JavaScript report byte for byte.",
+      "ledger_rules_input": [
+        "J2"
+      ],
+      "shrink": {
+        "from_records": 7,
+        "to_records": 3,
+        "oracle_runs": 33
+      },
+      "money": [
+        {
+          "legacy_line": 9,
+          "port_line": 9,
+          "field": "top_line",
+          "cobol": "5.00",
+          "legacy": "5.00",
+          "port": "28.00",
+          "delta_port_minus_cobol": "23.00"
+        }
+      ],
+      "minimal_records": [
+        "O,0,C,0,1",
+        "L,S,4,7.00",
+        "L,S,1,5"
+      ]
+    }
+  ],
+  "seconds": 2.6,
+  "free_mb_after": 988,
+  "finished_utc": "2026-12-02T13:12:46Z"
+}

@@ -1,0 +1,81 @@
+{
+  "tool": "revive_mcp.run_card",
+  "observed": true,
+  "generated_at": "2026-12-02T13:12:07Z",
+  "pair": "cobol-python",
+  "card_id": "card-15",
+  "seed": 2026,
+  "deck_seed": 1202,
+  "code_fingerprint": "89afda16964736aaf9e17bc7ec979c16c20a527eab6010647388999f33800cee",
+  "command": "python scripts/challenge_all.py --card <sealed build> --seed 2026 --pair cobol-python",
+  "reveal": {
+    "port": "M8",
+    "title": "M8: Overflow guard > changed to >=",
+    "kind": "regression",
+    "expected": "PORT_DEFECT",
+    "outcome": "CORRECT (regression caught)",
+    "equivalent": false
+  },
+  "verdict": "PORT_DEFECT",
+  "golden": {
+    "basic": true,
+    "edge": true,
+    "invalid": true,
+    "rounding": true
+  },
+  "golden_all_pass": true,
+  "cases_run": 5,
+  "by_strategy": {
+    "golden": 4,
+    "random": 1
+  },
+  "cobol_runs": 24,
+  "discrepancies_found": 1,
+  "stop_reason": "found a discrepancy that no declared correction covers",
+  "first_found_by": "random",
+  "first_found_at_case": 5,
+  "shrink": {
+    "from_records": 6,
+    "to_records": 2,
+    "oracle_runs": 19
+  },
+  "cases": [
+    {
+      "strategy": "random",
+      "found_at_case": 5,
+      "verdict": "PORT_DEFECT",
+      "verdict_reason": "The outputs differ and no approved COBOL behaviour reproduces the COBOL report. Rules present in the input do not explain it.",
+      "ledger_rules_input": [],
+      "shrink": {
+        "from_records": 6,
+        "to_records": 2,
+        "oracle_runs": 19
+      },
+      "money": [
+        {
+          "cobol_line": 17,
+          "port_line": 13,
+          "field": "grand_total",
+          "cobol": " 999999.99",
+          "port": "      0.00",
+          "delta_port_minus_cobol": "-999999.99"
+        },
+        {
+          "cobol_line": 17,
+          "port_line": 13,
+          "field": "invoice_count",
+          "cobol": "   1",
+          "port": "   0",
+          "delta_port_minus_cobol": "-1"
+        }
+      ],
+      "minimal_records": [
+        "H204072CUSTOMER                      0100000000                                 ",
+        "IITEM                000333333333                                               "
+      ]
+    }
+  ],
+  "seconds": 7.0,
+  "free_mb_after": 892,
+  "finished_utc": "2026-12-02T13:12:07Z"
+}

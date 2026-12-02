@@ -221,7 +221,20 @@ KAS backend; no session id is available".
 | K7c Command Center | yes (`ui/seance.html`, section `#command-center`) | five screenshots `docs/screenshots/app-k7c-*.png` taken with headless Edge on a server started from this tree on port 7990; acceptance S4 passes | Keyboard path and 360 px layout were not checked in a browser; only the shareable-URL views were captured, no clicks |
 | Live sessions (`session-<id>` in Court, Copilot, Assurance) | yes (`server.py`) | `tests/test_copilot_fallback.py` | — |
 | Repair and reverification tests | yes | `tests/test_repair.py` (21 tests) | The repair runs themselves (`evidence/repair-loop-*.json`) came from the Kiro IDE session, not from this chat |
-| K6 refusal-obligation experiment | yes, run here | `evidence/refusal-obligation-*.json`, `docs/reviews/K6-protocol.md`, `tests/test_k6_experiment.py` | Protocol was committed after the 2026 and 7 runs; hold-out mutants not written |
+| K6 refusal-obligation experiment | yes, run here | `evidence/refusal-obligation-*.json`, `docs/reviews/K6-protocol.md`, `tests/test_k6_experiment.py` | Protocol was committed after the 2026 and 7 runs (hold-out mutants were written later, frozen first: see the final-gate section below) |
 
 Other Kiro-IDE work (K3 court records, K4 assurance, K5 Copilot fallback, the hook firing recorded above, the repair engine
 files) is described by the commits and sections above. It was **not** re-run or re-attributed in this chat.
+
+
+## 2026-12-02 (evening) final gate: hold-out experiment, repair audit, guard fixture, real-browser check (Kiro Crew chat)
+
+Same limits as the section above: written in a Kiro Crew chat with the KAS backend running; no session id available; commits carry no
+`Implemented-by` trailer. New in this gate:
+
+| Item | Result | What is NOT proven |
+|---|---|---|
+| Native Kiro MCP invocation | **Not verified.** This chat's tool list has no `revive` tools; `kirocrew` has no `mcp` command; `~/.kiro/settings/mcp.json` does not exist. The server was driven by `scripts/mcp_probe.py` and by pytest (29 protocol tests; the heavy acceptance test passed 14/14). | That a Kiro agent called the tools |
+| Guard hook | `.kiro/hooks/revive-guard.json` added in the documented v1 schema (trigger `PreToolUse`, command exits 2 to block). Script behaviour verified on a disposable fixture (`tests/test_guard_fixture.py`) using payload shapes from a public reference. | That the IDE fires the hook or blocks a write; no payload was captured here (13 acceptance tests stay skipped) |
+| Hook firing (earlier) | The `fileEdited` + `askAgent` firing recorded above (IDE log, 2026-12-02 10:02 IST) is unchanged. | — |
+| Real-browser check | Edge headless via DevTools protocol (not a Kiro feature) | Other browsers, screen readers |

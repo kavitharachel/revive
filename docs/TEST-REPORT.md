@@ -239,3 +239,21 @@ Command: `python fuzz\demo.py` → `evidence/demo-signature-s2026.json`
 - 5,000-case runs were not attempted (memory headroom ~0.6–0.9 GB).
 - Kiro hook execution not observed (Kiro IDE not installed).
 - Browser rendering not visually verified by the agent.
+
+
+## 9. 2026-12-02 final gate (Command Center, repair audit, K6 hold-out, real browser)
+
+Machine: Windows, Python 3.11.9, GnuCOBOL 3.2, Node, Microsoft Edge. One heavy process at a time. Full table: `docs/FINAL-GATE-2026-12-02.md`.
+
+| Command | Result | Evidence |
+|---|---|---|
+| `python -m pytest -q tests --ignore=tests/test_differential.py` | **557 passed, 14 skipped, 0 failed** (138.9 s) | terminal log; skips explained in the gate doc |
+| `python scripts\verify_all.py` (scratch copy, original files incl. `test_differential.py`) | 230 passed, 0 failed, protected files unchanged | `evidence/test-results-20261202T131930Z.json` |
+| `python scripts\e2e_check.py` | 26 of 26 | `evidence/e2e-20261202T132015Z.json` |
+| `REVIVE_ACCEPT_HEAVY=1 pytest tests/acceptance/test_s2_copilot_mcp.py` | 14 passed (real card 15, PORT_DEFECT) | `evidence/challenge-results-mcp-20261202T131159Z-card-15-s2026-cobol-python.json` |
+| `python scripts\browser_check.py --live` | 33 of 33 (Edge via DevTools protocol, real clicks and keys, 360 px, offline and slow network, one live card) | `evidence/browser-check-20261202T132312Z.json` |
+| `python scripts\k6_holdout_experiment.py` (both pairs, seeds 2026, 7, 11) | 45 hold-out runs, 28 caught with and without the rule, 0 gained, 0 control false alarms | `evidence/k6-holdout-summary-20261202T123252Z.json` |
+| `python scripts\repair_audit.py` (new seed 13) | 12 of 12 reproducible and reverified; 9 identical, 2 text-only variants, 1 behaves differently | `evidence/repair-audit-20261202T124207Z.json` |
+| `python scripts\challenge_all.py --pair js-python` | same outcome as the 2026-11-28 run: 14 correct, 1 held (JM3), 1 missed (JM12) | `evidence/challenge-results-js-python-20261202T131337Z.json` |
+
+New test files in this gate: `test_repair.py` (21), `test_repair_audit.py` (6), `test_k6_experiment.py`, `test_k6_holdout.py`, `test_guard_fixture.py`, `test_browser_check_evidence.py`, and additions to `test_copilot_fallback.py` and `test_assurance.py`.

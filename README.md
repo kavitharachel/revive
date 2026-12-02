@@ -74,11 +74,19 @@ banner with the money headline, the Court docket (prosecution, defence, bench), 
 * Shareable view: `http://127.0.0.1:7878/#command-center?run=<evidence id>&tab=money&q=Q3`.
 
 Recorded repair numbers (`evidence/repair-loop-*.json`, held-out seed 7): COBOL 8 of 17 regression cards got a repair
-proposal that passed independent reverification (7 identical to the shipped code, 1 different), 8 had none found, 1 was
-rejected. JavaScript: 4 of 9 (2 identical, 2 different), 5 none found. A proposal still needs a human decision.
+proposal that passed independent reverification, 8 had none found, 1 was rejected. JavaScript: 4 of 9, 5 none found. A proposal
+still needs a human decision. An independent audit (`evidence/repair-audit-20261202T124207Z.json`, new seed 13) rebuilt all
+12 proposals from the sealed port plus one edit and reverified all 12: **9 are identical to the shipped code, 2 differ in text
+only, 1 behaves differently** (JavaScript: TOP LINE limited to the first 10 lines) and still passed. Passing the reverifier is
+not proof of correctness; the Repair tab shows this.
 
-Refusal-obligation experiment (K6, `evidence/refusal-obligation-*.json`): the rule would newly catch M21 and JM12 on
-seed 2026 but also flags four approved COBOL releases on that seed, so it **stays disabled**. No hold-out mutants were written.
+Refusal-obligation experiment (K6, `evidence/refusal-obligation-*.json`, `evidence/k6-holdout-*.json`): the rule newly catches
+M21 and JM12 on seed 2026 but flags four approved COBOL releases on that seed, and on 15 hold-out mutants written and frozen
+before their run (`mutations/holdout.py`, `docs/reviews/K6-holdout-protocol.md`) it gains nothing. It **stays disabled**.
+
+Real-browser check: `python scripts\browser_check.py --live` drives Edge through the DevTools protocol (real clicks and keys,
+360 px, offline and slow network, one live card). 33 of 33 passed, `evidence/browser-check-20261202T132312Z.json`, screenshots
+`docs/screenshots/final-*.png`. Final gate and open items: `docs/FINAL-GATE-2026-12-02.md`. Three-minute demo: `docs/DEMO-3MIN-FINAL.md`.
 
 ## Install and run
 

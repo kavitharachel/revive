@@ -1,0 +1,63 @@
+{
+  "port": "JM8",
+  "kind": "regression",
+  "equivalent": false,
+  "title": "JM8: TOP LINE taken from the first line only",
+  "expected": "PORT_DEFECT",
+  "verdict": "PORT_DEFECT",
+  "outcome": "CORRECT (regression caught)",
+  "golden": {
+    "basic": true,
+    "edge": true,
+    "mixed": true
+  },
+  "golden_all_pass": true,
+  "cases_run": 5,
+  "by_strategy": {
+    "golden": 3,
+    "random": 2
+  },
+  "cobol_runs": 56,
+  "discrepancies_found": 1,
+  "stop_reason": "found a discrepancy that no declared correction covers",
+  "first_found_by": "random",
+  "first_found_at_case": 5,
+  "shrink": {
+    "from_records": 7,
+    "to_records": 3,
+    "oracle_runs": 51
+  },
+  "cases": [
+    {
+      "strategy": "random",
+      "found_at_case": 5,
+      "verdict": "PORT_DEFECT",
+      "verdict_reason": "The outputs differ and no approved JavaScript behaviour reproduces the JavaScript report. Rules present in the input do not explain it.",
+      "ledger_rules_input": [],
+      "shrink": {
+        "from_records": 7,
+        "to_records": 3,
+        "oracle_runs": 51
+      },
+      "money": [
+        {
+          "legacy_line": 9,
+          "port_line": 9,
+          "field": "top_line",
+          "cobol": "1.00",
+          "legacy": "1.00",
+          "port": "0.00",
+          "delta_port_minus_cobol": "-1.00"
+        }
+      ],
+      "minimal_records": [
+        "O,0,C,1,0",
+        "L,S,0,0",
+        "L,S,1,1"
+      ]
+    }
+  ],
+  "seconds": 1.9,
+  "free_mb_after": 795,
+  "finished_utc": "2026-12-02T13:13:00Z"
+}

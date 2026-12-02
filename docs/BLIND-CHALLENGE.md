@@ -97,5 +97,17 @@ Every card of both pairs, seeds 2026, 7 and 11, 60 s search budget per card, 129
 | 11 | none | none |
 
 **Decision: the rule stays disabled** (decision rule: any false alarm keeps it off). The result also shows that the rule only changes
-a ruling when discovery happens to find a case on a refusal input, which depended on the seed. Not done: hold-out mutants written
-before the run, so nothing here says how the rule behaves on regressions it was not designed around.
+a ruling when discovery happens to find a case on a refusal input, which depended on the seed. (The hold-out mutants that were missing here were written, frozen and run afterwards: see the K6 hold-out section below.)
+
+### K6 hold-out run (2026-12-02, frozen before the run)
+
+Protocol and catalogue: `docs/reviews/K6-holdout-protocol.md`, `mutations/holdout.py` (SHA-256 recorded in the protocol; 7 COBOL and 8 JavaScript
+mutants, none in a deck). Seeds 2026, 7, 11; 60 s search per run; controls = the shipped ports. Summary: `evidence/k6-holdout-summary-20261202T123252Z.json`.
+
+| | Runs | Blocked without the rule | Blocked with the rule | Gained | Control false alarms |
+|---|---|---|---|---|---|
+| COBOL pair (HC1-HC7) | 21 | 17 | 17 | 0 | 0 |
+| JavaScript pair (HJ1-HJ8) | 24 | 11 | 11 | 0 | 0 |
+
+Not blocked by either variant: HC3 (seed 2026), HC7 (all seeds, ruled approved), HJ1, HJ2, HJ7 (held), HJ5 (ruled approved), HJ3 (seed 11). Two of these (HC7, HJ5)
+are the same kind as M21 and JM12 (input-contract weakening), and the refusal rule does not catch them. The flag stays off.
