@@ -1,0 +1,362 @@
+{
+ "schema": "revive.repair-audit/1",
+ "tool": "scripts/repair_audit.py",
+ "observed": true,
+ "utc": "20261202T123625Z",
+ "reverify_seed": 13,
+ "reverify_seconds": 30.0,
+ "note": "A proposal is evidence-backed when it is the recorded single edit applied to the sealed port, it passed the independent reverifier on a seed the repairer never saw, and a person approves it. Nothing is released.",
+ "pairs": [
+  {
+   "pair": "cobol-python",
+   "recorded_run": "evidence/repair-loop-cobol-python-20261202T075040Z.json",
+   "proposals": 8,
+   "identical_to_shipped": 7,
+   "novel": 1,
+   "not_reproducible": 0,
+   "reverified_on_new_seed": 8,
+   "flags_agree": true,
+   "rows": [
+    {
+     "card_no": 1,
+     "op": "ROUNDING_SWAP",
+     "line": 68,
+     "old": "ROUND_HALF_EVEN",
+     "new": "ROUND_HALF_UP",
+     "sbfl_rank": 5,
+     "candidate_sha256": "b7c34a9dcdfc3049502bc4431655080f18d7823a4f18bf9f49e9d87c4f876ab6",
+     "rebuilt_from_sealed_port_plus_one_edit": true,
+     "recorded_exact_restore": true,
+     "recorded_alternative": false,
+     "identical_to_shipped_port": true,
+     "classification": "IDENTICAL_TO_SHIPPED",
+     "agrees_with_recorded_flag": true,
+     "reverification_new_seed": {
+      "seed": 13,
+      "status": "REVERIFIED",
+      "clauses": {
+       "e_interface": true,
+       "a_golden": true,
+       "b_blind_search": true,
+       "d_corrections_preserved": true
+      },
+      "cases_run": 188,
+      "sealed_sha256": "d490f154d2124937cf85f01cd9b0db017a69fe7c25c84efe31e0d9a399f48095"
+     }
+    },
+    {
+     "card_no": 2,
+     "op": "DROP_OPERAND",
+     "line": 205,
+     "old": "subtotal - disc_amount - disc_amount",
+     "new": "subtotal - disc_amount",
+     "sbfl_rank": 53,
+     "candidate_sha256": "b7c34a9dcdfc3049502bc4431655080f18d7823a4f18bf9f49e9d87c4f876ab6",
+     "rebuilt_from_sealed_port_plus_one_edit": true,
+     "recorded_exact_restore": true,
+     "recorded_alternative": false,
+     "identical_to_shipped_port": true,
+     "classification": "IDENTICAL_TO_SHIPPED",
+     "agrees_with_recorded_flag": true,
+     "reverification_new_seed": {
+      "seed": 13,
+      "status": "REVERIFIED",
+      "clauses": {
+       "e_interface": true,
+       "a_golden": true,
+       "b_blind_search": true,
+       "d_corrections_preserved": true
+      },
+      "cases_run": 188,
+      "sealed_sha256": "d490f154d2124937cf85f01cd9b0db017a69fe7c25c84efe31e0d9a399f48095"
+     }
+    },
+    {
+     "card_no": 3,
+     "op": "NAME_SWAP",
+     "line": 207,
+     "old": "subtotal",
+     "new": "disc_subtotal",
+     "sbfl_rank": 54,
+     "candidate_sha256": "b7c34a9dcdfc3049502bc4431655080f18d7823a4f18bf9f49e9d87c4f876ab6",
+     "rebuilt_from_sealed_port_plus_one_edit": true,
+     "recorded_exact_restore": true,
+     "recorded_alternative": false,
+     "identical_to_shipped_port": true,
+     "classification": "IDENTICAL_TO_SHIPPED",
+     "agrees_with_recorded_flag": true,
+     "reverification_new_seed": {
+      "seed": 13,
+      "status": "REVERIFIED",
+      "clauses": {
+       "e_interface": true,
+       "a_golden": true,
+       "b_blind_search": true,
+       "d_corrections_preserved": true
+      },
+      "cases_run": 188,
+      "sealed_sha256": "d490f154d2124937cf85f01cd9b0db017a69fe7c25c84efe31e0d9a399f48095"
+     }
+    },
+    {
+     "card_no": 6,
+     "op": "ROUNDING_SWAP",
+     "line": 68,
+     "old": "ROUND_DOWN",
+     "new": "ROUND_HALF_UP",
+     "sbfl_rank": 5,
+     "candidate_sha256": "b7c34a9dcdfc3049502bc4431655080f18d7823a4f18bf9f49e9d87c4f876ab6",
+     "rebuilt_from_sealed_port_plus_one_edit": true,
+     "recorded_exact_restore": true,
+     "recorded_alternative": false,
+     "identical_to_shipped_port": true,
+     "classification": "IDENTICAL_TO_SHIPPED",
+     "agrees_with_recorded_flag": true,
+     "reverification_new_seed": {
+      "seed": 13,
+      "status": "REVERIFIED",
+      "clauses": {
+       "e_interface": true,
+       "a_golden": true,
+       "b_blind_search": true,
+       "d_corrections_preserved": true
+      },
+      "cases_run": 188,
+      "sealed_sha256": "d490f154d2124937cf85f01cd9b0db017a69fe7c25c84efe31e0d9a399f48095"
+     }
+    },
+    {
+     "card_no": 8,
+     "op": "CMP_SWAP",
+     "line": 343,
+     "old": ">=",
+     "new": ">",
+     "sbfl_rank": 108,
+     "candidate_sha256": "b7c34a9dcdfc3049502bc4431655080f18d7823a4f18bf9f49e9d87c4f876ab6",
+     "rebuilt_from_sealed_port_plus_one_edit": true,
+     "recorded_exact_restore": true,
+     "recorded_alternative": false,
+     "identical_to_shipped_port": true,
+     "classification": "IDENTICAL_TO_SHIPPED",
+     "agrees_with_recorded_flag": true,
+     "reverification_new_seed": {
+      "seed": 13,
+      "status": "REVERIFIED",
+      "clauses": {
+       "e_interface": true,
+       "a_golden": true,
+       "b_blind_search": true,
+       "d_corrections_preserved": true
+      },
+      "cases_run": 188,
+      "sealed_sha256": "d490f154d2124937cf85f01cd9b0db017a69fe7c25c84efe31e0d9a399f48095"
+     }
+    },
+    {
+     "card_no": 13,
+     "op": "KW_SWAP",
+     "line": 302,
+     "old": "break",
+     "new": "continue",
+     "sbfl_rank": 7,
+     "candidate_sha256": "b7c34a9dcdfc3049502bc4431655080f18d7823a4f18bf9f49e9d87c4f876ab6",
+     "rebuilt_from_sealed_port_plus_one_edit": true,
+     "recorded_exact_restore": true,
+     "recorded_alternative": false,
+     "identical_to_shipped_port": true,
+     "classification": "IDENTICAL_TO_SHIPPED",
+     "agrees_with_recorded_flag": true,
+     "reverification_new_seed": {
+      "seed": 13,
+      "status": "REVERIFIED",
+      "clauses": {
+       "e_interface": true,
+       "a_golden": true,
+       "b_blind_search": true,
+       "d_corrections_preserved": true
+      },
+      "cases_run": 188,
+      "sealed_sha256": "d490f154d2124937cf85f01cd9b0db017a69fe7c25c84efe31e0d9a399f48095"
+     }
+    },
+    {
+     "card_no": 15,
+     "op": "WRAP_CALL",
+     "line": 203,
+     "old": "subtotal * disc_rate / Decimal(100)",
+     "new": "_round(subtotal * disc_rate / Decimal(100))",
+     "sbfl_rank": 52,
+     "candidate_sha256": "c17843a5a33c00047c46415b8bd9c3b3859d622ec1b3a1daf7465dec94611a15",
+     "rebuilt_from_sealed_port_plus_one_edit": true,
+     "recorded_exact_restore": false,
+     "recorded_alternative": true,
+     "identical_to_shipped_port": false,
+     "classification": "NOVEL_PROPOSAL",
+     "agrees_with_recorded_flag": true,
+     "diff_vs_shipped_port": "--- shipped port\n+++ repair proposal\n@@ -28,3 +28,3 @@\n import os\n-from decimal import Decimal, ROUND_HALF_UP, InvalidOperation\n+from decimal import Decimal, ROUND_HALF_UP, ROUND_HALF_EVEN, ROUND_DOWN, InvalidOperation\n \n@@ -202,3 +202,3 @@\n     # COMPUTE WS-DISC-AMOUNT ROUNDED = WS-INV-SUBTOTAL * WS-DISC-RATE / 100\n-    disc_amount   = _round(subtotal * disc_rate / Decimal(100))\n+    disc_amount   = (_round(subtotal * disc_rate / Decimal(100)))\n     # COMPUTE WS-DISC-SUBTOTAL ROUNDED = WS-INV-SUBTOTAL - WS-DISC-AMOUNT\n",
+     "reverification_new_seed": {
+      "seed": 13,
+      "status": "REVERIFIED",
+      "clauses": {
+       "e_interface": true,
+       "a_golden": true,
+       "b_blind_search": true,
+       "d_corrections_preserved": true
+      },
+      "cases_run": 188,
+      "sealed_sha256": "fcd8af271ac33fbe798d9c61997ad49ee971b257daf3ae98f86ba30c835da435"
+     }
+    },
+    {
+     "card_no": 16,
+     "op": "CONST_TWEAK",
+     "line": 158,
+     "old": "10",
+     "new": "100",
+     "sbfl_rank": 36,
+     "candidate_sha256": "b7c34a9dcdfc3049502bc4431655080f18d7823a4f18bf9f49e9d87c4f876ab6",
+     "rebuilt_from_sealed_port_plus_one_edit": true,
+     "recorded_exact_restore": true,
+     "recorded_alternative": false,
+     "identical_to_shipped_port": true,
+     "classification": "IDENTICAL_TO_SHIPPED",
+     "agrees_with_recorded_flag": true,
+     "reverification_new_seed": {
+      "seed": 13,
+      "status": "REVERIFIED",
+      "clauses": {
+       "e_interface": true,
+       "a_golden": true,
+       "b_blind_search": true,
+       "d_corrections_preserved": true
+      },
+      "cases_run": 188,
+      "sealed_sha256": "d490f154d2124937cf85f01cd9b0db017a69fe7c25c84efe31e0d9a399f48095"
+     }
+    }
+   ]
+  },
+  {
+   "pair": "js-python",
+   "recorded_run": "evidence/repair-loop-js-python-20261202T075827Z.json",
+   "proposals": 4,
+   "identical_to_shipped": 2,
+   "novel": 2,
+   "not_reproducible": 0,
+   "reverified_on_new_seed": 4,
+   "flags_agree": true,
+   "rows": [
+    {
+     "card_no": 1,
+     "op": "CMP_SWAP",
+     "line": 87,
+     "old": ">",
+     "new": ">=",
+     "sbfl_rank": 23,
+     "candidate_sha256": "9c9a37743bd1b5cefdae2a59ac495ad2eef91865619ad13151ea26e69ca5cef1",
+     "rebuilt_from_sealed_port_plus_one_edit": true,
+     "recorded_exact_restore": true,
+     "recorded_alternative": false,
+     "identical_to_shipped_port": true,
+     "classification": "IDENTICAL_TO_SHIPPED",
+     "agrees_with_recorded_flag": true,
+     "reverification_new_seed": {
+      "seed": 13,
+      "status": "REVERIFIED",
+      "clauses": {
+       "e_interface": true,
+       "a_golden": true,
+       "b_blind_search": true,
+       "d_corrections_preserved": true
+      },
+      "cases_run": 191,
+      "sealed_sha256": "2907d195b1e3c5342e0ad03f8ed5e3ae7f3662ff5a8e15b3b32134739a26a1ff"
+     }
+    },
+    {
+     "card_no": 7,
+     "op": "CONST_TWEAK",
+     "line": 96,
+     "old": "1",
+     "new": "10",
+     "sbfl_rank": 32,
+     "candidate_sha256": "0e0fdff536d5c296f31440a916a8d123345c1ea08a56f35cdb9874f1dd95e66f",
+     "rebuilt_from_sealed_port_plus_one_edit": true,
+     "recorded_exact_restore": false,
+     "recorded_alternative": true,
+     "identical_to_shipped_port": false,
+     "classification": "NOVEL_PROPOSAL",
+     "agrees_with_recorded_flag": true,
+     "diff_vs_shipped_port": "--- shipped port\n+++ repair proposal\n@@ -95,3 +95,3 @@\n         out.append(\"  TOTAL \" + _fmt(total))\n-        out.append(\"  TOP LINE \" + _top(order[\"items\"]))\n+        out.append(\"  TOP LINE \" + _top(order[\"items\"][:10]))\n         count += 1\n",
+     "reverification_new_seed": {
+      "seed": 13,
+      "status": "REVERIFIED",
+      "clauses": {
+       "e_interface": true,
+       "a_golden": true,
+       "b_blind_search": true,
+       "d_corrections_preserved": true
+      },
+      "cases_run": 191,
+      "sealed_sha256": "9bc667c470530952049d0570d3cde155ebacfc597053b3d6feeea17109a2a9f9"
+     }
+    },
+    {
+     "card_no": 8,
+     "op": "CONST_TWEAK",
+     "line": 82,
+     "old": "1",
+     "new": "0",
+     "sbfl_rank": 2,
+     "candidate_sha256": "944de6b05a2d0d0676c74a3cbe8c584f59c214a10fb510904480cb69ebae2c3e",
+     "rebuilt_from_sealed_port_plus_one_edit": true,
+     "recorded_exact_restore": false,
+     "recorded_alternative": true,
+     "identical_to_shipped_port": false,
+     "classification": "NOVEL_PROPOSAL",
+     "agrees_with_recorded_flag": true,
+     "diff_vs_shipped_port": "--- shipped port\n+++ repair proposal\n@@ -81,2 +81,3 @@\n             out.append(\"  NO ITEMS\")\n+            count += 0\n             order = None\n",
+     "reverification_new_seed": {
+      "seed": 13,
+      "status": "REVERIFIED",
+      "clauses": {
+       "e_interface": true,
+       "a_golden": true,
+       "b_blind_search": true,
+       "d_corrections_preserved": true
+      },
+      "cases_run": 191,
+      "sealed_sha256": "364109da894f57df3c4cef3c23a55e6f0ccbc7a80a1c86428dd85ee4e5ac2e9e"
+     }
+    },
+    {
+     "card_no": 9,
+     "op": "DROP_OPERAND",
+     "line": 90,
+     "old": "taxable + tax - disc",
+     "new": "taxable + tax",
+     "sbfl_rank": 26,
+     "candidate_sha256": "9c9a37743bd1b5cefdae2a59ac495ad2eef91865619ad13151ea26e69ca5cef1",
+     "rebuilt_from_sealed_port_plus_one_edit": true,
+     "recorded_exact_restore": true,
+     "recorded_alternative": false,
+     "identical_to_shipped_port": true,
+     "classification": "IDENTICAL_TO_SHIPPED",
+     "agrees_with_recorded_flag": true,
+     "reverification_new_seed": {
+      "seed": 13,
+      "status": "REVERIFIED",
+      "clauses": {
+       "e_interface": true,
+       "a_golden": true,
+       "b_blind_search": true,
+       "d_corrections_preserved": true
+      },
+      "cases_run": 191,
+      "sealed_sha256": "2907d195b1e3c5342e0ad03f8ed5e3ae7f3662ff5a8e15b3b32134739a26a1ff"
+     }
+    }
+   ]
+  }
+ ]
+}
