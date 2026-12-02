@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "revive": {
+      "command": "python",
+      "args": ["-E", "-s", "-m", "revive_mcp.server"],
+      "cwd": "."
+    }
+  }
+}
