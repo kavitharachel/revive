@@ -769,6 +769,29 @@ def load_counterexample(name: str) -> tuple[dict | None, str | None]:
                                       'Use "Re-run live" to execute it again now.'}, None
 
 
+def repair_audit() -> dict | None:
+    """Summary of the newest evidence/repair-audit-*.json (scripts/repair_audit.py): per card whether the proposal is the shipped
+    code, a text-only variant, or behaves differently, and whether it passed the reverifier on a new seed. Ports stay hidden."""
+    files = sorted(glob.glob(os.path.join(ROOT, 'evidence', 'repair-audit-2*.json')))
+    if not files:
+        return None
+    try:
+        with open(files[-1], encoding='utf-8') as f:
+            d = json.load(f)
+        return {'run_id': os.path.splitext(os.path.basename(files[-1]))[0],
+                'evidence_path': os.path.relpath(files[-1], ROOT).replace('\\', '/'),
+                'reverify_seed': d['reverify_seed'], 'note': d['note'],
+                'pairs': [{'pair': p['pair'], 'proposals': p['proposals'], 'identical_to_shipped': p['identical_to_shipped'],
+                           'equivalent_variant': p['equivalent_variant'], 'behaviour_differs': p['behaviour_differs'],
+                           'reverified_on_new_seed': p['reverified_on_new_seed'],
+                           'cards': [{'card_no': r['card_no'], 'classification': r['classification'],
+                                      'inputs_where_output_differs': (r.get('behaviour_vs_shipped_port') or {}).get('inputs_where_output_differs'),
+                                      'reverified_new_seed': (r.get('reverification_new_seed') or {}).get('status')}
+                                     for r in p['rows']]} for p in d['pairs']]}
+    except (OSError, ValueError, KeyError):
+        return None
+
+
 def read_only_report(path: str, q: dict) -> tuple[int, Any]:
     """Court, Copilot and Assurance reads (spec: migration-court R1.7, R4, R6). Reads stored evidence only:
     nothing is executed here, no argument is a path, and every id is checked against an evidence index.
@@ -795,7 +818,7 @@ def read_only_report(path: str, q: dict) -> tuple[int, Any]:
             return 200, {'mode': 'REPLAY', **cfb.answer(qid, run)}
         if path == '/api/repair':
             from engine import loop
-            return 200, {'mode': 'REPLAY', 'recorded_runs': loop.recorded_repairs(),
+            return 200, {'mode': 'REPLAY', 'recorded_runs': loop.recorded_repairs(), 'audit': repair_audit(),
                          'note': 'scripts/repair_all.py runs of every regression card; a repair is only a '
                                  'proposal and release always needs a human decision.'}
         if path == '/api/copilot/transcript':

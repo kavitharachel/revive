@@ -421,7 +421,8 @@
   .cc { padding:1.1rem; }
   .cc-grid { display:grid; grid-template-columns:230px minmax(0,1fr) 340px; gap:1rem; align-items:start; }
   @media (max-width: 1100px) { .cc-grid { grid-template-columns:200px minmax(0,1fr); } .cc-copilot { grid-column:1 / -1; } }
-  @media (max-width: 720px)  { .cc-grid { grid-template-columns:1fr; } }
+  @media (max-width: 720px)  { .cc-grid { grid-template-columns:minmax(0,1fr); } }
+  .cc-side, .cc-main, .cc-copilot { min-width:0; }
   .cc h3, .cc h4 { font-family:var(--font-serif); font-weight:600; letter-spacing:.02em; }
   .cc-side h4, .cc-copilot h4 { font-size:.7rem; letter-spacing:.18em; text-transform:uppercase; color:var(--muted); margin:.2rem 0 .5rem; }
   .cc-list { display:flex; flex-direction:column; gap:.4rem; max-height:560px; overflow:auto; padding-right:.2rem; }
@@ -489,6 +490,24 @@
   .cc-activity summary { cursor:pointer; color:var(--muted); letter-spacing:.08em; }
   .cc-activity ol { margin:.4rem 0 0 1.1rem; max-height:130px; overflow:auto; }
   .cc-empty { color:var(--muted); padding:1.5rem .5rem; text-align:center; }
+  /* small screens: declared last so they win over the base rules above */
+  @media (max-width: 720px) {
+    .container { padding:1rem .6rem; }
+    .cc { padding:.7rem; }
+    .cc-decision { grid-template-columns:minmax(0,1fr); }
+    .cc-decision .big { font-size:1.15rem; }
+    .cc-money { text-align:left; min-width:0; }
+    .cc-list { max-height:220px; }
+    .cc-pane { overflow-x:auto; }
+    .cc-t td, .cc-t th { padding:.3rem .25rem; }
+    .container table { display:block; max-width:100%; overflow-x:auto; }
+    .container code, .container pre { word-break:break-all; white-space:pre-wrap; }
+    .cc-tab { padding:.45rem .6rem; }
+    .item-row { grid-template-columns:minmax(0,1fr) 64px 84px 28px; gap:.3rem; }
+    .stat-grid { grid-template-columns:minmax(0,1fr); }
+    .stat, .panel, .container > * { min-width:0; max-width:100%; }
+    .stat .muted, .stat div { word-break:break-word; overflow-wrap:anywhere; }
+  }
   @media print { .app-nav, .cc-side, .cc-copilot, .cc-tabs, .bg-glow { display:none !important; } .cc-grid { display:block; } body { background:#fff; color:#000; } }
 </style>
 </head>
@@ -830,12 +849,16 @@ async function ccInit() {   // eslint-disable-line
   document.getElementById('cc-list').addEventListener('click', ev => { const b = ev.target.closest('[data-id]'); if (b) ccSelect(b.dataset.id); });
   document.querySelector('#command-center details.bc-code').addEventListener('toggle', ccTranscript);
   ccList();
-  // Shareable view: #command-center?run=<evidence id>&tab=money&q=Q3 (ids are checked by the server)
+  ccChatHello();
+  await ccApplyHash();
+  window.addEventListener('hashchange', () => { if (location.hash.startsWith('#command-center?')) ccApplyHash(); });
+}
+// Shareable view: #command-center?run=<evidence id>&tab=money&q=Q3 (ids are checked against the loaded evidence list)
+async function ccApplyHash() {
   const want = new URLSearchParams((location.hash.split('?')[1] || ''));
   const byHash = cc.items.find(i => i.id === want.get('run'));
   if (CC_TABS.some(t => t[0] === want.get('tab'))) cc.tab = want.get('tab');
   const first = byHash || cc.items.find(i => i.verdict === 'PORT_DEFECT') || cc.items[0];
-  ccChatHello();
   if (first) await ccSelect(first.id);
   if (cc.questions[want.get('q')]) ccAsk({q: want.get('q'), label: cc.questions[want.get('q')]});
 }
@@ -990,7 +1013,14 @@ async function ccPaneRepair(d, el) {
   el.innerHTML = '<div class="cc-empty">Loading recorded repair runs…</div>';
   try { cc.repair = cc.repair || await ccGet('/api/repair'); } catch (e) { el.innerHTML = `<div class="cc-empty">${esc(e.message)}</div>`; return; }
   if (cc.tab !== 'repair') return;
-  el.innerHTML = `<p class="cc-note">${ccTag('REPLAY')} <b>Recorded</b> runs of <code>scripts/repair_all.py</code> on every regression card. A repair is only a proposal. It is checked by an independent reverifier on held-out inputs and the shipped declared corrections, then a person decides. Numbers are published as recorded, including failures. Cards are numbered, ports hidden.</p>` +
+  const au = cc.repair.audit, auditBy = {};
+  if (au) au.pairs.forEach(p => p.cards.forEach(c => auditBy[p.pair + '#' + c.card_no] = c));
+  const AUD = {IDENTICAL_TO_SHIPPED: ['ok', 'identical to the shipped code'], EQUIVALENT_VARIANT: ['ok', 'text differs, output identical on probe inputs'],
+               BEHAVIOUR_DIFFERS: ['bad', 'BEHAVES DIFFERENTLY from the shipped code']};
+  const auditNote = au ? `<div class="cc-card" style="margin-bottom:.8rem"><h4>Independent audit ${ccTag('REPLAY')}</h4><div class="cc-note">Every proposal was rebuilt from the sealed port plus its one recorded edit, then reverified on a new held-out seed (${esc(au.reverify_seed)}) and compared with the shipped code.
+      ${au.pairs.map(p => `<b>${esc(p.pair)}</b>: ${esc(p.proposals)} proposals, ${esc(p.identical_to_shipped)} identical, ${esc(p.equivalent_variant)} text-only variants, <b>${esc(p.behaviour_differs)} behave differently</b>, ${esc(p.reverified_on_new_seed)} reverified.`).join(' ')}
+      A proposal that passes the reverifier can still be wrong: passing is not proof. A person reviews every one. <code>${esc(au.evidence_path)}</code></div></div>` : '';
+  el.innerHTML = auditNote + `<p class="cc-note">${ccTag('REPLAY')} <b>Recorded</b> runs of <code>scripts/repair_all.py</code> on every regression card. A repair is only a proposal. It is checked by an independent reverifier on held-out inputs and the shipped declared corrections, then a person decides. Numbers are published as recorded, including failures. Cards are numbered, ports hidden.</p>` +
     cc.repair.recorded_runs.map(r => {
       const t = r.tally || {};
       return `<div class="cc-card" style="margin-bottom:.8rem"><h4>${esc(r.pair)} · ${esc(r.results.length)} regression cards · seed ${esc(r.reverify_seed)} · ${esc(r.utc)}${r.complete ? '' : ' · INCOMPLETE'}</h4>
@@ -998,7 +1028,9 @@ async function ccPaneRepair(d, el) {
           no repair found: <b>${esc(t.NO_REPAIR_FOUND || 0)}</b> · rejected: <b>${esc(t.REJECTED || 0)}</b> · held: <b>${esc(t.HELD_FOR_REVIEW || 0)}</b> · errors: <b>${esc(t.ERROR || 0)}</b></div>
         <table class="cc-t"><tr><th>Card</th><th>Outcome</th><th>Compared with shipped release</th><th>Seconds</th></tr>${r.results.map(x => {
           const m = CC_REPAIR[x.status] || ['na', String(x.status)], rv = x.reveal || {};
-          return `<tr><td>${esc(x.card_no)}</td><td><span class="cc-badge ${m[0]}">${esc(m[1])}</span></td><td>${rv.exact_restore ? 'identical code' : rv.alternative_repair ? 'different code, passes checks' : '—'}</td><td class="num">${esc(x.seconds ?? '')}</td></tr>`; }).join('')}</table></div>`;
+          const a = auditBy[r.pair + '#' + x.card_no], am = a && AUD[a.classification];
+          const cmp = am ? `<span class="cc-badge ${am[0]}">${esc(am[1])}</span>` : (rv.exact_restore ? 'identical code' : rv.alternative_repair ? 'different code (not audited)' : '—');
+          return `<tr><td>${esc(x.card_no)}</td><td><span class="cc-badge ${m[0]}">${esc(m[1])}</span></td><td>${cmp}</td><td class="num">${esc(x.seconds ?? '')}</td></tr>`; }).join('')}</table></div>`;
     }).join('');
 }
 

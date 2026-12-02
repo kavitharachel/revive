@@ -248,3 +248,17 @@ def test_repair_route_lists_recorded_runs_without_port_identity(base):
     assert code == 200 and d['mode'] == 'REPLAY' and d['recorded_runs']
     blob = json.dumps(d)
     assert '"card_port"' not in blob and '"port": "M' not in blob and '"port": "JM' not in blob
+
+
+def test_repair_route_carries_the_independent_audit_without_port_identity(base):
+    d = json.loads(_get(base + '/api/repair')[2])
+    au = d['audit']
+    assert au and au['reverify_seed'] not in (2026, 7) and au['evidence_path'].startswith('evidence/repair-audit-')
+    by = {p['pair']: p for p in au['pairs']}
+    assert by['cobol-python']['proposals'] == 8 and by['js-python']['proposals'] == 4
+    assert sum(p['behaviour_differs'] for p in au['pairs']) >= 1            # the overfit proposal is shown, not hidden
+    for p in au['pairs']:
+        assert p['identical_to_shipped'] + p['equivalent_variant'] + p['behaviour_differs'] == p['proposals']
+        assert p['reverified_on_new_seed'] == p['proposals']
+        assert all(set(c) == {'card_no', 'classification', 'inputs_where_output_differs', 'reverified_new_seed'} for c in p['cards'])
+    assert '"port"' not in json.dumps(au)
