@@ -58,7 +58,9 @@ assumptions with results from the real binary. The agent followed them (for exam
 | `revive-verify.kiro.hook` (v2) | `fileEdited` on `python/*.py`, `fuzz/*.py`, `mutations/*.py`, `server.py` → `askAgent` runs `python scripts\hook_verify.py --trigger kiro-hook --file <file>` |
 | `auto-verify.json` | Disabled. Superseded. Moved 2026-11-29 to `.kiro/hooks-archive/auto-verify.json.disabled` because Kiro Crew's KAS engine loads every `.kiro/hooks/*.json` and its command would rewrite `cobol/input.dat` |
 
-**Firing evidence: none from Kiro.** The Kiro IDE is not installed, so the hook could not fire here.
+**(Superseded 2026-12-02: the hook now has Kiro IDE firing evidence, see the last section of this file.)**
+
+**Firing evidence at the time of writing (2026-11-22): none from Kiro.** The Kiro IDE was not installed, so the hook could not fire here.
 `scripts/hook_verify.py` itself was run by the agent (records in `evidence/hook-runs/`, trigger labels
 `manual-agent-check` and `manual-agent-final`). Those records prove the check works. They do **not** prove
 the hook fires. To get that proof: install the Kiro IDE, open the project, edit `python/invoice.py`, and
@@ -140,3 +142,62 @@ the demo rehearsal evidence, and the updated K1/K7a prompts, storyboard and Devp
 built), `docs/KIRO-MASTER-PROMPT.md`, the demo rehearsal (screenshots + timings) and the Devpost
 fields are **Claude Code** work. Fixed the MCP launch args in the spec/prompt (`-I` cannot import
 the package). No reserved Kiro feature was implemented.
+
+## 2026-12-02 — first observed Kiro IDE hook firing (read from the IDE's own log)
+
+Environment: Kiro IDE (data folder `%APPDATA%\Kiro`; log session `20261202T091825`). This supersedes the
+statements above that the Kiro IDE was not installed and that no hook firing had been seen.
+
+**What happened, in order** (local time, IST; source: `Kiro Logs.log` of the Kiro agent extension):
+
+| Time | Log line (shortened) | Meaning |
+|---|---|---|
+| 10:02:13.578 | `server.py` last-write time | the edit that triggered the hook (adds the `/api/copilot/*`, `/api/court`, `/api/assurance` route) |
+| 10:02:13.581 | `[Hooks] Hook running, starting trigger handler … revive-verify.kiro.hook … "event":"fileEdited"` | the IDE matched the `fileEdited` pattern `server.py` |
+| 10:02:13.581 | `[Hooks] Executing hook via ACP` | the IDE started the hook's `askAgent` action |
+| 10:02:14.489 | `[Hooks] Created ACP session for hook … sessionId sess_d5b3ad00-f01e-4a1c-be41-7c5098333594` | the IDE opened a new agent session for the hook; no person typed the prompt |
+| 10:02:29 and 10:02:34 | `[Terminal] Executing command python scripts\hook_verify.py --trigger kiro-hook --file …\server.py` (twice) | the hook session's agent ran the command from the hook prompt; the first run's terminal output was empty, so the agent ran it again |
+| 10:03:14.457 | `[Hooks] Hook: '…revive-verify.kiro.hook' completed successfully` | the IDE closed the hook run |
+
+**Result:** one native trigger, two evidence records.
+
+* `evidence/hook-runs/hook-20261202T043231Z-kiro-hook.json` (10:02:31 IST) and
+  `evidence/hook-runs/hook-20261202T043236Z-kiro-hook.json` (10:02:36 IST) are both genuine outputs of
+  `scripts/hook_verify.py` (6/6 checks passed in each). The first came from the agent's first command and the
+  second from its retry, both inside the single hook-created session. The hook fired once. The duplicated hook
+  prompt that appeared in the session was one event shown twice, not two firings (the log has one `Hook running`
+  line for this edit).
+* Earlier `Considering event` lines (09:38, 09:39, 09:59) are the IDE checking other edited files against the
+  pattern; none is followed by `Hook running`, so none fired the hook.
+* The trigger label `kiro-hook` is a command-line argument written in the hook's prompt. It proves nothing by
+  itself; the IDE log lines above show that the IDE, not a person or a script, started the run.
+* Both files are kept as written. They were not edited.
+
+**Limits.** This shows `fileEdited` + `askAgent` firing in the Kiro IDE. It does not show the `PreToolUse` guard
+(`revive-guard.kiro.hook`) blocking a write; that needs its own recorded attempt. The hook session ran on the
+"Auto" model selection; credits were not read.
+
+### Baseline commits `2fbb263` and `c000633` (checked 2026-12-02, nothing historical modified)
+
+| Fact | Evidence |
+|---|---|
+| `2fbb263` is not an object in the current repository | `git cat-file -t 2fbb263` → "Not a valid object name"; `git fsck --unreachable` lists nothing |
+| `2fbb263` still exists in the backup `~/.kiro/crew/backups/revive-20261128T080446/revive-history.bundle` | read by cloning that bundle into a throwaway folder under `%TEMP%` (not into the project): `main` = `2fbb263b49889058e591af0de2074c7541b045fe`, 201 files |
+| Both commits have the same tree | `94dc9bf2f2acd4b0aee2af92ccd507f2f7a0d3a9` in both; same 201 files; same author/committer time (`1794726407 +0530`); same message and trailer |
+| They differ only in author/committer email | `2fbb263`: a personal address. `c000633`: the GitHub noreply address |
+| The rewrite was planned | `WINNER-READINESS.md` line 194 ("amend the author to the GitHub noreply address before the first push") and `docs/READINESS.md` line 20 |
+| Code that uses the new name | `scripts/hook_verify.py` ("commit c000633, formerly 2fbb263"); `evidence/hook-runs/hook-20261128T123950Z-manual.json` is the first record that names `c000633` |
+
+So `c000633` is `2fbb263` with the author email replaced. Because the tree hash is identical, the protected COBOL
+and golden files are byte-identical in both. Older hook records (2026-11-22, 11-24, 11-28T043025) say
+"baseline 2fbb263" and are left unchanged; they refer to the same content.
+
+**Resolved 2026-12-02 (forward only).** The prompt in `.kiro/hooks/revive-verify.kiro.hook` (now version 3) says
+"baseline c000633 (the same tree as the former 2fbb263)", matching `scripts/hook_verify.py`. No evidence record was
+edited. The prompt also tells the hook agent to run the check once and, if the terminal output is empty or
+garbled, to read the newest `evidence/hook-runs/hook-*-kiro-hook.json` instead of re-running.
+
+Why that line was added: the second hook firing (server.py edit at 10:40 IST) produced three records,
+`hook-20261202T051043Z`, `hook-20261202T051236Z` and `hook-20261202T051357Z` (all `-kiro-hook`, 6/6 passed each).
+The Kiro IDE terminal echoed the command instead of its output, so the agent retried twice before reading the
+evidence file. All three files are kept as written; they are one trigger, not three.

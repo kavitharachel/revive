@@ -710,6 +710,59 @@ def load_counterexample(name: str) -> tuple[dict | None, str | None]:
                                       'Use "Re-run live" to execute it again now.'}, None
 
 
+def read_only_report(path: str, q: dict) -> tuple[int, Any]:
+    """Court, Copilot and Assurance reads (spec: migration-court R1.7, R4, R6). Reads stored evidence only:
+    nothing is executed here, no argument is a path, and every id is checked against an evidence index.
+    Returns (status, dict) or (status, html_text) for ?format=html."""
+    one = lambda k: (q.get(k) or [''])[0]  # noqa: E731
+    try:
+        if path == '/api/copilot/runs':
+            from engine import copilot_fallback as cfb
+            return 200, {'mode': 'REPLAY', 'label': cfb.LABEL, 'ai_model_used': False,
+                         'questions': cfb.QUESTIONS, 'runs': cfb.runs()}
+        if path == '/api/copilot/answer':
+            from engine import copilot_fallback as cfb
+            return 200, {'mode': 'REPLAY', **cfb.answer(one('q'), one('run'))}
+        if path == '/api/copilot/transcript':
+            # One fixed file, no argument: the recorded K1 Copilot session, shown as REPLAY text.
+            src = os.path.join(ROOT, 'docs', 'reviews', 'K1-transcript.md')
+            if not os.path.isfile(src):
+                return 404, {'error': 'no recorded Copilot session'}
+            with open(src, encoding='utf-8') as f:
+                text = f.read()
+            return 200, {'mode': 'REPLAY', 'source': 'docs/reviews/K1-transcript.md', 'ai_model_used_now': False,
+                         'text': text[:20000]}
+        if path == '/api/court':
+            from engine import court
+            if one('case'):
+                return 200, court.stored_case(one('case'))
+            return 200, {'mode': 'REPLAY', 'recorded_runs': court.recorded_runs(), 'case_files': court.case_files(),
+                         'note': 'Rulings are re-computed from stored case files; recorded runs are '
+                                 'scripts/court_all.py re-runs of every card.'}
+        if path == '/api/assurance':
+            from engine import assurance
+            rep = assurance.build(one('run'))
+            if one('format') == 'html':
+                return 200, assurance.render_html(rep)
+            return 200, {'mode': 'REPLAY', **rep}
+    except (ValueError, KeyError) as e:   # BadRequest / AssuranceError / court id errors are ValueErrors
+        return 400, {'error': str(e)}
+    except Exception as e:  # noqa: BLE001 - never leak a traceback or a path to the client
+        return 500, {'error': f'report could not be built ({type(e).__name__})'}
+    return 404, {'error': 'not found'}
+
+
+READ_ONLY_REPORTS = ('/api/copilot/runs', '/api/copilot/answer', '/api/copilot/transcript', '/api/court',
+                     '/api/assurance')
+_SAFE_NAME = re.compile(r'[^A-Za-z0-9._-]+')
+
+
+def _report_name(q: dict, ext: str) -> str:
+    """Download file name for a report: built from the run id with every unsafe character replaced."""
+    run = _SAFE_NAME.sub('_', (q.get('run') or q.get('case') or ['report'])[0])[:100] or 'report'
+    return f'revive-assurance-{run}.{ext}'
+
+
 # ── HTTP handler ──────────────────────────────────────────────────────────────
 
 class SeanceHandler(BaseHTTPRequestHandler):
@@ -734,6 +787,22 @@ class SeanceHandler(BaseHTTPRequestHandler):
         self.send_response(code)
         self.send_header('Content-Type', 'application/json')
         self.send_header('Content-Length', str(len(data)))
+        self._cors()
+        self.end_headers()
+        self.wfile.write(data)
+
+    def _send_text(self, code: int, text: str, ctype: str, attachment: str | None = None) -> None:
+        """Generated report text. HTML reports may contain untrusted case data (escaped); the CSP forbids
+        any script or remote load in them anyway."""
+        data = text.encode('utf-8')
+        self.send_response(code)
+        self.send_header('Content-Type', ctype)
+        self.send_header('Content-Length', str(len(data)))
+        self.send_header('X-Content-Type-Options', 'nosniff')
+        if ctype.startswith('text/html'):
+            self.send_header('Content-Security-Policy', "default-src 'none'; style-src 'unsafe-inline'")
+        if attachment:
+            self.send_header('Content-Disposition', f'attachment; filename="{attachment}"')
         self._cors()
         self.end_headers()
         self.wfile.write(data)
@@ -835,6 +904,18 @@ class SeanceHandler(BaseHTTPRequestHandler):
             name = (parse_qs(url.query).get('file') or [''])[0]
             body, err = load_counterexample(name)
             self._send_json(200 if body else 404, body or {'error': err})
+        elif url.path in READ_ONLY_REPORTS:
+            q = parse_qs(url.query)
+            code, body = read_only_report(url.path, q)
+            download = (q.get('download') or [''])[0] == '1'
+            if isinstance(body, str):
+                self._send_text(code, body, 'text/html; charset=utf-8',
+                                attachment=_report_name(q, 'html') if download else None)
+            elif download and code == 200 and url.path == '/api/assurance':
+                self._send_text(code, json.dumps(body, indent=2, ensure_ascii=False), 'application/json; charset=utf-8',
+                                attachment=_report_name(q, 'json'))
+            else:
+                self._send_json(code, body)
         else:
             self._send_json(404, {'error': 'not found'})
 

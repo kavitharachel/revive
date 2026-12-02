@@ -1,0 +1,47 @@
+{
+  "tool": "scripts/hook_verify.py",
+  "observed": true,
+  "utc": "20261202T043236Z",
+  "trigger": "kiro-hook",
+  "trigger_file": "c:\\Users\\kavit\\.kiro\\crew\\workspace\\revive\\server.py",
+  "duration_seconds": 1.2,
+  "invoice_py_sha256": "8d8dc3322861697b025ca68b5f1b8b913f8084b6b781a43f490a82bc4abf39a3",
+  "checks": [
+    {
+      "check": "protected COBOL + golden files match baseline c000633 (rebuilt binary pinned)",
+      "pass": true,
+      "detail": "10/10"
+    },
+    {
+      "check": "port reproduces 4 golden reports",
+      "pass": true,
+      "detail": {
+        "basic": true,
+        "edge": true,
+        "invalid": true,
+        "rounding": true
+      }
+    },
+    {
+      "check": "case file input_basic.dat [canonical] -> FAITHFUL",
+      "pass": true,
+      "detail": "FAITHFUL / NONE_NEEDED / -"
+    },
+    {
+      "check": "case file manual-d4-line-total-wraps.dat [canonical] -> APPROVED_DIVERGENCE",
+      "pass": true,
+      "detail": "APPROVED_DIVERGENCE / PROVEN / D4"
+    },
+    {
+      "check": "case file manual-d5-overflow-stale-footer.dat [canonical] -> APPROVED_DIVERGENCE",
+      "pass": true,
+      "detail": "APPROVED_DIVERGENCE / PROVEN / D5"
+    },
+    {
+      "check": "case file mut-M8-s2026.dat [M8] -> PORT_DEFECT",
+      "pass": true,
+      "detail": "PORT_DEFECT / NOT_REPRODUCED / -"
+    }
+  ],
+  "all_passed": true
+}
