@@ -1,0 +1,15 @@
+{
+  "enabled": true,
+  "name": "REVIVE: block writes to protected legacy and evidence files",
+  "description": "Before any write tool runs, scripts/guard_scope.py refuses (exit code 2) edits to the COBOL source, golden files, signed-off ledgers and existing evidence. STATUS: prepared by hand, never observed firing. The payload parser is a guess until docs/reviews/K2-payload-sample.json is captured in the Kiro IDE.",
+  "version": "1",
+  "when": {
+    "type": "preToolUse",
+    "toolTypes": ["write"]
+  },
+  "then": {
+    "type": "runCommand",
+    "command": "python scripts/guard_scope.py",
+    "timeout": 10
+  }
+}
