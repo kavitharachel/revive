@@ -1,0 +1,27 @@
+{
+  "tool": "scripts/court_all.py",
+  "observed": true,
+  "schema": "revive.court-run/1",
+  "pair": "js-python",
+  "generated_utc": "2026-12-02T04:10:06Z",
+  "recorded_run": "evidence/challenge-results-js-python-20261128T133102Z.json",
+  "cards_tried": 1,
+  "agree": 1,
+  "disagree": [],
+  "results": [
+    {
+      "port": "JM4",
+      "recorded_verdict": "PORT_DEFECT",
+      "court_release_ruling": "BLOCK",
+      "court_equivalent_verdict": "PORT_DEFECT",
+      "agrees": true,
+      "case_rulings": [
+        "REGRESSION"
+      ],
+      "record_sha256": [
+        "abf1de1d20629713d64e05e3776cbf0089b0ee48e3e99b267eae541f1ec3a8dd"
+      ]
+    }
+  ],
+  "reproduce": "python scripts\\court_all.py --pair js-python"
+}
