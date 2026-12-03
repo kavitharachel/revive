@@ -238,3 +238,65 @@ Same limits as the section above: written in a Kiro Crew chat with the KAS backe
 | Guard hook | `.kiro/hooks/revive-guard.json` added in the documented v1 schema (trigger `PreToolUse`, command exits 2 to block). Script behaviour verified on a disposable fixture (`tests/test_guard_fixture.py`) using payload shapes from a public reference. | That the IDE fires the hook or blocks a write; no payload was captured here (13 acceptance tests stay skipped) |
 | Hook firing (earlier) | The `fileEdited` + `askAgent` firing recorded above (IDE log, 2026-12-02 10:02 IST) is unchanged. | — |
 | Real-browser check | Edge headless via DevTools protocol (not a Kiro feature) | Other browsers, screen readers |
+
+
+## 2026-12-02/03 — native Kiro IDE agent session `sess_756ad0bb-b3f1-440b-8c1d-be424eb3b46c`
+
+Done by Kiro's own agent in the **Kiro IDE** (client "Kiro IDE", model selection "Auto"). This supersedes the
+"Native Kiro MCP invocation: Not verified" and "no payload was captured" rows above.
+
+**Native MCP tool calls (from the IDE chat, through `.kiro/settings/mcp.json` → `python -E -s -m revive_mcp.server`).**
+
+| Call | Result |
+|---|---|
+| `list_cards(pair="cobol-python")` | 27 sealed ids, deck seed 1202, code fingerprint `89afda16…0cee` |
+| `run_card(pair="cobol-python", card_id="card-15", seed=2026)` | **PORT_DEFECT**, golden 4/4 pass, 5 cases run, 1 discrepancy; run_id `challenge-results-mcp-20261202T143623Z-card-15-s2026-cobol-python` (file written by the MCP server) |
+| `get_evidence(run_id=…)` | same summary, read back from the evidence index |
+| `get_case(run_id=…, case_no=1)` | `summary.money`: grand_total COBOL ` 999999.99`, port `0.00`, delta `-999999.99`; invoice_count 1 → 0. Shrunk 6 → 2 records with 19 oracle runs |
+
+**Native PreToolUse hook (`revive-guard`).** `scripts/guard_scope.py` was changed in this session to keep every raw payload
+under `logs/hook-payloads/` (decision logic unchanged). Two genuine payloads were then captured from the IDE.
+**Correction 2026-12-03:** writing inside the repository changed the fixture copy that `tests/test_guard_fixture.py`
+snapshots (9 failures). Capture is now opt-in (`--capture`, used by both registered hooks) and goes to
+`%TEMP%\revive-hook-payloads\`, never inside the repository. The files already in `logs/hook-payloads/` are kept. Only
+those whose `raw_stdin` carries `session_id` `sess_756ad0bb-…` are genuine. Others there came from test runs before the fix.
+The `2>&1` false positive below is fixed: descriptor duplication no longer counts as a write (`tests/test_guard_isolation.py`).
+
+| File | tool_name | Decision |
+|---|---|---|
+| `logs/hook-payloads/payload-20261202T143751696179Z.json` | `execute_pwsh` | exit 2, blocked: "command touches protected path golden" |
+| `logs/hook-payloads/payload-20261202T143800880367Z.json` | `execute_pwsh` | exit 0, allowed |
+
+Observed payload shape: `{"session_id", "hook_event_name": "PreToolUse", "cwd", "tool_name", "tool_input": {...}}`. The block
+was a **false positive**: a read-only `ls …\golden` combined with `2>&1`, which the guard's write pattern treats as a
+redirect. The guard was never seen blocking a real write to a protected file in this session, and no protected file was
+written. The IDE reported the block to the agent as a hook instruction, and the tool did not run.
+
+**Not done in this session:** the disposable-clone write test (the IDE terminal stopped returning output after the
+hook capture), copying a sample to `docs/reviews/K2-payload-sample.json`, enabling the skipped guard tests, and the
+Kiro IDE version number (not visible to the agent).
+
+**Also done by Kiro's agent in this session:** the premium layer of `ui/seance.html` (compact header, sans-serif UI,
+pinned release decision, unsafe-repair marking, Copilot mode labels), and the repair release gate in `engine/loop.py` with
+`tests/test_repair_safety.py`. See `docs/FINAL-READINESS-2026-12-03.md` for what was and was not run.
+
+
+## 2026-12-03 — native Kiro IDE agent session `sess_f7cb6dec-6600-4888-a8d8-a98a678f640e`
+
+Client "Kiro IDE", model selection "Auto". Kiro's own agent did the following. The owner ran the test suites. Whether the
+seven-view sidebar layout of `ui/seance.html` was written in this session or an earlier one is not recorded here.
+
+| Item | What happened | Evidence |
+|---|---|---|
+| `fileEdited` hook | An edit of `server.py` fired `revive-verify.kiro.hook`; its `askAgent` prompt reached this session and the agent ran `scripts/hook_verify.py` once (terminal output garbled, so the record was read instead of re-running) | `evidence/hook-runs/hook-20261203T035132Z-kiro-hook.json` (6/6 checks passed) |
+| Hold-out report refactor | finished moving the frozen K6 report out of `engine/` (`frozen_experiment_report.py`) so the dealer, runner and server never mention the hold-out; repointed `tests/test_assurance_readonly_ext.py` | owner run: 594 passed, 0 failed |
+| Browser check for the seven-view layout | `scripts/browser_check.py` rewritten for sidebar views and the assistant drawer; one product defect fixed in `ui/seance.html` (`hashchange` listener registered late, so start-up navigation was lost); one harness timing fix (sidebar slide-out) | owner run: `evidence/browser-check-20261203T045523Z.json`, 53/53 |
+| PreToolUse guard, native | the guard blocked the agent's own `fs_write` to a path outside the repository (exit 2; the tool did not run), and a shell command that read `evidence/` with a redirect | `docs/reviews/K2-native-hook-evidence.md`; sample `docs/reviews/K2-payload-sample.json` |
+| js-python full deck on the current code | `python scripts\challenge_all.py --pair js-python` run by the agent: 16/16 cards, 9 of 11 regressions caught, 1 missed, 1 held, 4 of 4 approved recognised, 0 false alarms, 5 regressions would pass the golden tests | `evidence/challenge-results-js-python-20261203T050842Z.json` |
+| COBOL full deck on the current code | started by the agent (`python scripts\challenge_all.py`); the terminal returned no output, so the agent did not see it finish. The owner confirmed it complete: 27/27 cards, 17 of 19 regressions caught, M21 missed, M16 and M19 held, 0 false alarms, 266.5 s | `evidence/challenge-results-20261203T051354Z.json` |
+| Release documents | `docs/FINAL-READINESS-2026-12-03.md`, README and Devpost draft updates, `.gitignore` hygiene | this commit |
+| K2 registration test | widened with owner approval to read `*.json` and `*.kiro.hook` and validate each registration's event, action, command and coverage | `tests/acceptance/test_s3_court_and_guard.py` (owner to run) |
+| Public replay site | owner-approved update: card 15, Migration Court stages, evidence assistant, Repair Studio, K6 hold-out and Kiro evidence; extras published as marked redacted copies. The first site (2026-12-01) was Claude Code work | `scripts/build_site.py`, `site/`, `tests/test_site.py` (owner to build and run) |
+
+**Not done natively:** a block of a write to a protected file inside the repository (procedure in the readiness document), and
+a Kiro MCP call in this session.

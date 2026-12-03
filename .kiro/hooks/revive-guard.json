@@ -7,7 +7,7 @@
       "matcher": "^(fs_write|fs_append|str_replace|execute_pwsh|execute_bash)$",
       "action": {
         "type": "command",
-        "command": "python scripts/guard_scope.py"
+        "command": "python scripts/guard_scope.py --capture"
       }
     }
   ]

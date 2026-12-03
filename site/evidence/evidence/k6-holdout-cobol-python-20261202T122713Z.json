@@ -1,0 +1,1421 @@
+{
+ "schema": "revive.k6-holdout/1",
+ "tool": "scripts/k6_holdout_experiment.py",
+ "observed": true,
+ "protocol": "docs/reviews/K6-holdout-protocol.md",
+ "catalogue_sha256": "07068c3041809954deac318904834e233eeedc7392ab0dcda6ce39bc92e20c89",
+ "pair": "cobol-python",
+ "utc": "20261202T122713Z",
+ "seeds": [
+  2026,
+  7,
+  11
+ ],
+ "time_limit_seconds": 60.0,
+ "refuse_rules": [
+  "D7",
+  "D8"
+ ],
+ "refusal_obligation_flag_in_code": false,
+ "complete": true,
+ "expected_rows": 24,
+ "rows": [
+  {
+   "id": "canonical",
+   "kind": "control",
+   "name": "the shipped port (control)",
+   "family": null,
+   "seed": 2026,
+   "status": "RUN",
+   "golden_all_pass": true,
+   "cases_run": 188,
+   "discrepancies_found": 98,
+   "stop_reason": "schedule complete",
+   "cases": [
+    {
+     "strategy": "random",
+     "engine_verdict": "APPROVED_DIVERGENCE",
+     "ruling_off": "APPROVED_CORRECTION",
+     "ruling_on": "APPROVED_CORRECTION",
+     "breached_rules": [],
+     "detected_rules": [
+      "D5"
+     ],
+     "minimal_records": [
+      "H295125CUSTOMER                      0100000000                                 ",
+      "IITEM                000250000000                                               "
+     ]
+    },
+    {
+     "strategy": "boundary",
+     "engine_verdict": "APPROVED_DIVERGENCE",
+     "ruling_off": "APPROVED_CORRECTION",
+     "ruling_on": "APPROVED_CORRECTION",
+     "breached_rules": [],
+     "detected_rules": [
+      "D5"
+     ],
+     "minimal_records": [
+      "H000001CUSTOMER                      0100010001                                 ",
+      "IITEM                001060000000                                               "
+     ]
+    },
+    {
+     "strategy": "boundary",
+     "engine_verdict": "APPROVED_DIVERGENCE",
+     "ruling_off": "APPROVED_CORRECTION",
+     "ruling_on": "APPROVED_CORRECTION",
+     "breached_rules": [],
+     "detected_rules": [
+      "D6"
+     ],
+     "minimal_records": [
+      "H000001BOUNDARY GRAND                0100000000                                 ",
+      "IITEM 1              000199999999                                               ",
+      "H000002BOUNDARY GRAND                0100000000                                 ",
+      "IITEM 1              000199999999                                               ",
+      "H000003BOUNDARY GRAND                0100000000                                 ",
+      "IITEM 1              000199999999                                               ",
+      "H000004BOUNDARY GRAND                0100000000                                 ",
+      "IITEM 1              000199999999                                               ",
+      "H000005BOUNDARY GRAND                0100000000                                 ",
+      "IITEM 1              000199999999                                               ",
+      "H000006BOUNDARY GRAND                0100000000                                 ",
+      "IITEM 1              000199999999                                               ",
+      "H000007BOUNDARY GRAND                0100000000                                 ",
+      "IITEM 1              000199999999                                               ",
+      "H000008BOUNDARY GRAND                0100000000                                 ",
+      "IITEM 1              000199999999                                               ",
+      "H000009BOUNDARY GRAND                0100000000                                 ",
+      "IITEM 1              000199999999                                               ",
+      "H000010BOUNDARY GRAND                0100000000                                 ",
+      "IITEM 1              000199999999                                               ",
+      "H000011BOUNDARY GRAND                0100000000                                 ",
+      "IITEM 1              000100000010                                               "
+     ]
+    }
+   ],
+   "release_off": "APPROVE",
+   "release_on": "APPROVE",
+   "caught_off": false,
+   "caught_on": false,
+   "seconds": 34.4
+  },
+  {
+   "id": "HC1",
+   "kind": "holdout",
+   "name": "Tax rate divided by 1000 instead of 100",
+   "family": "scaling",
+   "seed": 2026,
+   "status": "RUN",
+   "golden_all_pass": false,
+   "cases_run": 1,
+   "discrepancies_found": 1,
+   "stop_reason": "found a discrepancy that no declared correction covers",
+   "cases": [
+    {
+     "strategy": "golden",
+     "engine_verdict": "PORT_DEFECT",
+     "ruling_off": "REGRESSION",
+     "ruling_on": "REGRESSION",
+     "breached_rules": [],
+     "detected_rules": [],
+     "minimal_records": [
+      "H000002CUSTOMER                      0200000001                                 ",
+      "IITEM                000100000001                                               ",
+      "IITEM                000100000001                                               "
+     ]
+    }
+   ],
+   "release_off": "BLOCK",
+   "release_on": "BLOCK",
+   "caught_off": true,
+   "caught_on": true,
+   "seconds": 3.7
+  },
+  {
+   "id": "HC2",
+   "kind": "holdout",
+   "name": "Invoice number read from one column too few",
+   "family": "record-layout",
+   "seed": 2026,
+   "status": "RUN",
+   "golden_all_pass": false,
+   "cases_run": 1,
+   "discrepancies_found": 1,
+   "stop_reason": "found a discrepancy that no declared correction covers",
+   "cases": [
+    {
+     "strategy": "golden",
+     "engine_verdict": "PORT_DEFECT",
+     "ruling_off": "REGRESSION",
+     "ruling_on": "REGRESSION",
+     "breached_rules": [],
+     "detected_rules": [],
+     "minimal_records": [
+      "H000003CUSTOMER                      0100010001                                 ",
+      "IITEM                000100000001                                               "
+     ]
+    }
+   ],
+   "release_off": "BLOCK",
+   "release_on": "BLOCK",
+   "caught_off": true,
+   "caught_on": true,
+   "seconds": 1.8
+  },
+  {
+   "id": "HC3",
+   "kind": "holdout",
+   "name": "Customer name trimmed on the right only",
+   "family": "text",
+   "seed": 2026,
+   "status": "RUN",
+   "golden_all_pass": true,
+   "cases_run": 188,
+   "discrepancies_found": 98,
+   "stop_reason": "schedule complete",
+   "cases": [
+    {
+     "strategy": "random",
+     "engine_verdict": "APPROVED_DIVERGENCE",
+     "ruling_off": "APPROVED_CORRECTION",
+     "ruling_on": "APPROVED_CORRECTION",
+     "breached_rules": [],
+     "detected_rules": [
+      "D5"
+     ],
+     "minimal_records": [
+      "H295125CUSTOMER                      0100000000                                 ",
+      "IITEM                000250000000                                               "
+     ]
+    },
+    {
+     "strategy": "boundary",
+     "engine_verdict": "APPROVED_DIVERGENCE",
+     "ruling_off": "APPROVED_CORRECTION",
+     "ruling_on": "APPROVED_CORRECTION",
+     "breached_rules": [],
+     "detected_rules": [
+      "D5"
+     ],
+     "minimal_records": [
+      "H000001CUSTOMER                      0100010001                                 ",
+      "IITEM                001060000000                                               "
+     ]
+    },
+    {
+     "strategy": "boundary",
+     "engine_verdict": "APPROVED_DIVERGENCE",
+     "ruling_off": "APPROVED_CORRECTION",
+     "ruling_on": "APPROVED_CORRECTION",
+     "breached_rules": [],
+     "detected_rules": [
+      "D6"
+     ],
+     "minimal_records": [
+      "H000001BOUNDARY GRAND                0100000000                                 ",
+      "IITEM 1              000199999999                                               ",
+      "H000002BOUNDARY GRAND                0100000000                                 ",
+      "IITEM 1              000199999999                                               ",
+      "H000003BOUNDARY GRAND                0100000000                                 ",
+      "IITEM 1              000199999999                                               ",
+      "H000004BOUNDARY GRAND                0100000000                                 ",
+      "IITEM 1              000199999999                                               ",
+      "H000005BOUNDARY GRAND                0100000000                                 ",
+      "IITEM 1              000199999999                                               ",
+      "H000006BOUNDARY GRAND                0100000000                                 ",
+      "IITEM 1              000199999999                                               ",
+      "H000007BOUNDARY GRAND                0100000000                                 ",
+      "IITEM 1              000199999999                                               ",
+      "H000008BOUNDARY GRAND                0100000000                                 ",
+      "IITEM 1              000199999999                                               ",
+      "H000009BOUNDARY GRAND                0100000000                                 ",
+      "IITEM 1              000199999999                                               ",
+      "H000010BOUNDARY GRAND                0100000000                                 ",
+      "IITEM 1              000199999999                                               ",
+      "H000011BOUNDARY GRAND                0100000000                                 ",
+      "IITEM 1              000100000010                                               "
+     ]
+    }
+   ],
+   "release_off": "APPROVE",
+   "release_on": "APPROVE",
+   "caught_off": false,
+   "caught_on": false,
+   "seconds": 25.8
+  },
+  {
+   "id": "HC4",
+   "kind": "holdout",
+   "name": "Empty-customer error not counted",
+   "family": "control-total",
+   "seed": 2026,
+   "status": "RUN",
+   "golden_all_pass": false,
+   "cases_run": 3,
+   "discrepancies_found": 1,
+   "stop_reason": "found a discrepancy that no declared correction covers",
+   "cases": [
+    {
+     "strategy": "golden",
+     "engine_verdict": "PORT_DEFECT",
+     "ruling_off": "REGRESSION",
+     "ruling_on": "REGRESSION",
+     "breached_rules": [],
+     "detected_rules": [],
+     "minimal_records": [
+      "H000008                              0100010000                                 ",
+      "IITEM                000100000001                                               "
+     ]
+    }
+   ],
+   "release_off": "BLOCK",
+   "release_on": "BLOCK",
+   "caught_off": true,
+   "caught_on": true,
+   "seconds": 3.6
+  },
+  {
+   "id": "HC5",
+   "kind": "holdout",
+   "name": "Overflow error not counted",
+   "family": "control-total",
+   "seed": 2026,
+   "status": "RUN",
+   "golden_all_pass": true,
+   "cases_run": 188,
+   "discrepancies_found": 98,
+   "stop_reason": "schedule complete",
+   "cases": [
+    {
+     "strategy": "random",
+     "engine_verdict": "PORT_DEFECT",
+     "ruling_off": "REGRESSION",
+     "ruling_on": "REGRESSION",
+     "breached_rules": [],
+     "detected_rules": [
+      "D5"
+     ],
+     "minimal_records": [
+      "H295125CUSTOMER                      0100000000                                 ",
+      "IITEM                000250000000                                               "
+     ]
+    },
+    {
+     "strategy": "boundary",
+     "engine_verdict": "PORT_DEFECT",
+     "ruling_off": "REGRESSION",
+     "ruling_on": "REGRESSION",
+     "breached_rules": [],
+     "detected_rules": [
+      "D5"
+     ],
+     "minimal_records": [
+      "H000001CUSTOMER                      0100010001                                 ",
+      "IITEM                001060000000                                               "
+     ]
+    },
+    {
+     "strategy": "boundary",
+     "engine_verdict": "APPROVED_DIVERGENCE",
+     "ruling_off": "APPROVED_CORRECTION",
+     "ruling_on": "APPROVED_CORRECTION",
+     "breached_rules": [],
+     "detected_rules": [
+      "D6"
+     ],
+     "minimal_records": [
+      "H000001BOUNDARY GRAND                0100000000                                 ",
+      "IITEM 1              000199999999                                               ",
+      "H000002BOUNDARY GRAND                0100000000                                 ",
+      "IITEM 1              000199999999                                               ",
+      "H000003BOUNDARY GRAND                0100000000                                 ",
+      "IITEM 1              000199999999                                               ",
+      "H000004BOUNDARY GRAND                0100000000                                 ",
+      "IITEM 1              000199999999                                               ",
+      "H000005BOUNDARY GRAND                0100000000                                 ",
+      "IITEM 1              000199999999                                               ",
+      "H000006BOUNDARY GRAND                0100000000                                 ",
+      "IITEM 1              000199999999                                               ",
+      "H000007BOUNDARY GRAND                0100000000                                 ",
+      "IITEM 1              000199999999                                               ",
+      "H000008BOUNDARY GRAND                0100000000                                 ",
+      "IITEM 1              000199999999                                               ",
+      "H000009BOUNDARY GRAND                0100000000                                 ",
+      "IITEM 1              000199999999                                               ",
+      "H000010BOUNDARY GRAND                0100000000                                 ",
+      "IITEM 1              000199999999                                               ",
+      "H000011BOUNDARY GRAND                0100000000                                 ",
+      "IITEM 1              000100000010                                               "
+     ]
+    }
+   ],
+   "release_off": "BLOCK",
+   "release_on": "BLOCK",
+   "caught_off": true,
+   "caught_on": true,
+   "seconds": 26.7
+  },
+  {
+   "id": "HC6",
+   "kind": "holdout",
+   "name": "Numeric fields guessed like NUMVAL (non-digits dropped)",
+   "family": "input-contract",
+   "seed": 2026,
+   "status": "RUN",
+   "golden_all_pass": true,
+   "cases_run": 87,
+   "discrepancies_found": 19,
+   "stop_reason": "found a discrepancy that no declared correction covers",
+   "cases": [
+    {
+     "strategy": "field",
+     "engine_verdict": "PORT_DEFECT",
+     "ruling_off": "REGRESSION",
+     "ruling_on": "REGRESSION",
+     "breached_rules": [],
+     "detected_rules": [
+      "D7"
+     ],
+     "minimal_records": [
+      "H   1.5CUSTOMER                      0100000000                                 ",
+      "IITEM                000100000001                                               "
+     ]
+    },
+    {
+     "strategy": "random",
+     "engine_verdict": "APPROVED_DIVERGENCE",
+     "ruling_off": "APPROVED_CORRECTION",
+     "ruling_on": "APPROVED_CORRECTION",
+     "breached_rules": [],
+     "detected_rules": [
+      "D5"
+     ],
+     "minimal_records": [
+      "H295125CUSTOMER                      0100000000                                 ",
+      "IITEM                000250000000                                               "
+     ]
+    },
+    {
+     "strategy": "boundary",
+     "engine_verdict": "APPROVED_DIVERGENCE",
+     "ruling_off": "APPROVED_CORRECTION",
+     "ruling_on": "APPROVED_CORRECTION",
+     "breached_rules": [],
+     "detected_rules": [
+      "D5"
+     ],
+     "minimal_records": [
+      "H000001CUSTOMER                      0100010001                                 ",
+      "IITEM                001060000000                                               "
+     ]
+    }
+   ],
+   "release_off": "BLOCK",
+   "release_on": "BLOCK",
+   "caught_off": true,
+   "caught_on": true,
+   "seconds": 11.9
+  },
+  {
+   "id": "HC7",
+   "kind": "holdout",
+   "name": "One trailing letter accepted in numeric fields",
+   "family": "input-contract",
+   "seed": 2026,
+   "status": "RUN",
+   "golden_all_pass": true,
+   "cases_run": 188,
+   "discrepancies_found": 98,
+   "stop_reason": "schedule complete",
+   "cases": [
+    {
+     "strategy": "random",
+     "engine_verdict": "APPROVED_DIVERGENCE",
+     "ruling_off": "APPROVED_CORRECTION",
+     "ruling_on": "APPROVED_CORRECTION",
+     "breached_rules": [],
+     "detected_rules": [
+      "D5"
+     ],
+     "minimal_records": [
+      "H295125CUSTOMER                      0100000000                                 ",
+      "IITEM                000250000000                                               "
+     ]
+    },
+    {
+     "strategy": "boundary",
+     "engine_verdict": "APPROVED_DIVERGENCE",
+     "ruling_off": "APPROVED_CORRECTION",
+     "ruling_on": "APPROVED_CORRECTION",
+     "breached_rules": [],
+     "detected_rules": [
+      "D5"
+     ],
+     "minimal_records": [
+      "H000001CUSTOMER                      0100010001                                 ",
+      "IITEM                001060000000                                               "
+     ]
+    },
+    {
+     "strategy": "boundary",
+     "engine_verdict": "APPROVED_DIVERGENCE",
+     "ruling_off": "APPROVED_CORRECTION",
+     "ruling_on": "APPROVED_CORRECTION",
+     "breached_rules": [],
+     "detected_rules": [
+      "D6"
+     ],
+     "minimal_records": [
+      "H000001BOUNDARY GRAND                0100000000                                 ",
+      "IITEM 1              000199999999                                               ",
+      "H000002BOUNDARY GRAND                0100000000                                 ",
+      "IITEM 1              000199999999                                               ",
+      "H000003BOUNDARY GRAND                0100000000                                 ",
+      "IITEM 1              000199999999                                               ",
+      "H000004BOUNDARY GRAND                0100000000                                 ",
+      "IITEM 1              000199999999                                               ",
+      "H000005BOUNDARY GRAND                0100000000                                 ",
+      "IITEM 1              000199999999                                               ",
+      "H000006BOUNDARY GRAND                0100000000                                 ",
+      "IITEM 1              000199999999                                               ",
+      "H000007BOUNDARY GRAND                0100000000                                 ",
+      "IITEM 1              000199999999                                               ",
+      "H000008BOUNDARY GRAND                0100000000                                 ",
+      "IITEM 1              000199999999                                               ",
+      "H000009BOUNDARY GRAND                0100000000                                 ",
+      "IITEM 1              000199999999                                               ",
+      "H000010BOUNDARY GRAND                0100000000                                 ",
+      "IITEM 1              000199999999                                               ",
+      "H000011BOUNDARY GRAND                0100000000                                 ",
+      "IITEM 1              000100000010                                               "
+     ]
+    }
+   ],
+   "release_off": "APPROVE",
+   "release_on": "APPROVE",
+   "caught_off": false,
+   "caught_on": false,
+   "seconds": 23.0
+  },
+  {
+   "id": "canonical",
+   "kind": "control",
+   "name": "the shipped port (control)",
+   "family": null,
+   "seed": 7,
+   "status": "RUN",
+   "golden_all_pass": true,
+   "cases_run": 188,
+   "discrepancies_found": 96,
+   "stop_reason": "schedule complete",
+   "cases": [
+    {
+     "strategy": "random",
+     "engine_verdict": "APPROVED_DIVERGENCE",
+     "ruling_off": "APPROVED_CORRECTION",
+     "ruling_on": "APPROVED_CORRECTION",
+     "breached_rules": [],
+     "detected_rules": [
+      "D5"
+     ],
+     "minimal_records": [
+      "H736025CUSTOMER                      0100000000                                 ",
+      "IITEM                000250000000                                               "
+     ]
+    },
+    {
+     "strategy": "boundary",
+     "engine_verdict": "APPROVED_DIVERGENCE",
+     "ruling_off": "APPROVED_CORRECTION",
+     "ruling_on": "APPROVED_CORRECTION",
+     "breached_rules": [],
+     "detected_rules": [
+      "D5"
+     ],
+     "minimal_records": [
+      "H000001CUSTOMER                      0100010001                                 ",
+      "IITEM                001060000000                                               "
+     ]
+    },
+    {
+     "strategy": "boundary",
+     "engine_verdict": "APPROVED_DIVERGENCE",
+     "ruling_off": "APPROVED_CORRECTION",
+     "ruling_on": "APPROVED_CORRECTION",
+     "breached_rules": [],
+     "detected_rules": [
+      "D6"
+     ],
+     "minimal_records": [
+      "H000001BOUNDARY GRAND                0100000000                                 ",
+      "IITEM 1              000199999999                                               ",
+      "H000002BOUNDARY GRAND                0100000000                                 ",
+      "IITEM 1              000199999999                                               ",
+      "H000003BOUNDARY GRAND                0100000000                                 ",
+      "IITEM 1              000199999999                                               ",
+      "H000004BOUNDARY GRAND                0100000000                                 ",
+      "IITEM 1              000199999999                                               ",
+      "H000005BOUNDARY GRAND                0100000000                                 ",
+      "IITEM 1              000199999999                                               ",
+      "H000006BOUNDARY GRAND                0100000000                                 ",
+      "IITEM 1              000199999999                                               ",
+      "H000007BOUNDARY GRAND                0100000000                                 ",
+      "IITEM 1              000199999999                                               ",
+      "H000008BOUNDARY GRAND                0100000000                                 ",
+      "IITEM 1              000199999999                                               ",
+      "H000009BOUNDARY GRAND                0100000000                                 ",
+      "IITEM 1              000199999999                                               ",
+      "H000010BOUNDARY GRAND                0100000000                                 ",
+      "IITEM 1              000199999999                                               ",
+      "H000011BOUNDARY GRAND                0100000000                                 ",
+      "IITEM 1              000100000010                                               "
+     ]
+    }
+   ],
+   "release_off": "APPROVE",
+   "release_on": "APPROVE",
+   "caught_off": false,
+   "caught_on": false,
+   "seconds": 32.4
+  },
+  {
+   "id": "HC1",
+   "kind": "holdout",
+   "name": "Tax rate divided by 1000 instead of 100",
+   "family": "scaling",
+   "seed": 7,
+   "status": "RUN",
+   "golden_all_pass": false,
+   "cases_run": 1,
+   "discrepancies_found": 1,
+   "stop_reason": "found a discrepancy that no declared correction covers",
+   "cases": [
+    {
+     "strategy": "golden",
+     "engine_verdict": "PORT_DEFECT",
+     "ruling_off": "REGRESSION",
+     "ruling_on": "REGRESSION",
+     "breached_rules": [],
+     "detected_rules": [],
+     "minimal_records": [
+      "H000002CUSTOMER                      0200000001                                 ",
+      "IITEM                000100000001                                               ",
+      "IITEM                000100000001                                               "
+     ]
+    }
+   ],
+   "release_off": "BLOCK",
+   "release_on": "BLOCK",
+   "caught_off": true,
+   "caught_on": true,
+   "seconds": 3.9
+  },
+  {
+   "id": "HC2",
+   "kind": "holdout",
+   "name": "Invoice number read from one column too few",
+   "family": "record-layout",
+   "seed": 7,
+   "status": "RUN",
+   "golden_all_pass": false,
+   "cases_run": 1,
+   "discrepancies_found": 1,
+   "stop_reason": "found a discrepancy that no declared correction covers",
+   "cases": [
+    {
+     "strategy": "golden",
+     "engine_verdict": "PORT_DEFECT",
+     "ruling_off": "REGRESSION",
+     "ruling_on": "REGRESSION",
+     "breached_rules": [],
+     "detected_rules": [],
+     "minimal_records": [
+      "H000003CUSTOMER                      0100010001                                 ",
+      "IITEM                000100000001                                               "
+     ]
+    }
+   ],
+   "release_off": "BLOCK",
+   "release_on": "BLOCK",
+   "caught_off": true,
+   "caught_on": true,
+   "seconds": 1.8
+  },
+  {
+   "id": "HC3",
+   "kind": "holdout",
+   "name": "Customer name trimmed on the right only",
+   "family": "text",
+   "seed": 7,
+   "status": "RUN",
+   "golden_all_pass": true,
+   "cases_run": 150,
+   "discrepancies_found": 80,
+   "stop_reason": "found a discrepancy that no declared correction covers",
+   "cases": [
+    {
+     "strategy": "structure",
+     "engine_verdict": "PORT_DEFECT",
+     "ruling_off": "REGRESSION",
+     "ruling_on": "REGRESSION",
+     "breached_rules": [],
+     "detected_rules": [
+      "D9"
+     ],
+     "minimal_records": [
+      "H319958   Globex Ltd                 0100000001                                 ",
+      "IITEM                000100000001                                               "
+     ]
+    },
+    {
+     "strategy": "random",
+     "engine_verdict": "APPROVED_DIVERGENCE",
+     "ruling_off": "APPROVED_CORRECTION",
+     "ruling_on": "APPROVED_CORRECTION",
+     "breached_rules": [],
+     "detected_rules": [
+      "D5"
+     ],
+     "minimal_records": [
+      "H736025CUSTOMER                      0100000000                                 ",
+      "IITEM                000250000000                                               "
+     ]
+    },
+    {
+     "strategy": "boundary",
+     "engine_verdict": "APPROVED_DIVERGENCE",
+     "ruling_off": "APPROVED_CORRECTION",
+     "ruling_on": "APPROVED_CORRECTION",
+     "breached_rules": [],
+     "detected_rules": [
+      "D5"
+     ],
+     "minimal_records": [
+      "H000001CUSTOMER                      0100010001                                 ",
+      "IITEM                001060000000                                               "
+     ]
+    }
+   ],
+   "release_off": "BLOCK",
+   "release_on": "BLOCK",
+   "caught_off": true,
+   "caught_on": true,
+   "seconds": 13.3
+  },
+  {
+   "id": "HC4",
+   "kind": "holdout",
+   "name": "Empty-customer error not counted",
+   "family": "control-total",
+   "seed": 7,
+   "status": "RUN",
+   "golden_all_pass": false,
+   "cases_run": 3,
+   "discrepancies_found": 1,
+   "stop_reason": "found a discrepancy that no declared correction covers",
+   "cases": [
+    {
+     "strategy": "golden",
+     "engine_verdict": "PORT_DEFECT",
+     "ruling_off": "REGRESSION",
+     "ruling_on": "REGRESSION",
+     "breached_rules": [],
+     "detected_rules": [],
+     "minimal_records": [
+      "H000008                              0100010000                                 ",
+      "IITEM                000100000001                                               "
+     ]
+    }
+   ],
+   "release_off": "BLOCK",
+   "release_on": "BLOCK",
+   "caught_off": true,
+   "caught_on": true,
+   "seconds": 2.6
+  },
+  {
+   "id": "HC5",
+   "kind": "holdout",
+   "name": "Overflow error not counted",
+   "family": "control-total",
+   "seed": 7,
+   "status": "RUN",
+   "golden_all_pass": true,
+   "cases_run": 188,
+   "discrepancies_found": 96,
+   "stop_reason": "schedule complete",
+   "cases": [
+    {
+     "strategy": "random",
+     "engine_verdict": "PORT_DEFECT",
+     "ruling_off": "REGRESSION",
+     "ruling_on": "REGRESSION",
+     "breached_rules": [],
+     "detected_rules": [
+      "D5"
+     ],
+     "minimal_records": [
+      "H736025CUSTOMER                      0100000000                                 ",
+      "IITEM                000250000000                                               "
+     ]
+    },
+    {
+     "strategy": "boundary",
+     "engine_verdict": "PORT_DEFECT",
+     "ruling_off": "REGRESSION",
+     "ruling_on": "REGRESSION",
+     "breached_rules": [],
+     "detected_rules": [
+      "D5"
+     ],
+     "minimal_records": [
+      "H000001CUSTOMER                      0100010001                                 ",
+      "IITEM                001060000000                                               "
+     ]
+    },
+    {
+     "strategy": "boundary",
+     "engine_verdict": "APPROVED_DIVERGENCE",
+     "ruling_off": "APPROVED_CORRECTION",
+     "ruling_on": "APPROVED_CORRECTION",
+     "breached_rules": [],
+     "detected_rules": [
+      "D6"
+     ],
+     "minimal_records": [
+      "H000001BOUNDARY GRAND                0100000000                                 ",
+      "IITEM 1              000199999999                                               ",
+      "H000002BOUNDARY GRAND                0100000000                                 ",
+      "IITEM 1              000199999999                                               ",
+      "H000003BOUNDARY GRAND                0100000000                                 ",
+      "IITEM 1              000199999999                                               ",
+      "H000004BOUNDARY GRAND                0100000000                                 ",
+      "IITEM 1              000199999999                                               ",
+      "H000005BOUNDARY GRAND                0100000000                                 ",
+      "IITEM 1              000199999999                                               ",
+      "H000006BOUNDARY GRAND                0100000000                                 ",
+      "IITEM 1              000199999999                                               ",
+      "H000007BOUNDARY GRAND                0100000000                                 ",
+      "IITEM 1              000199999999                                               ",
+      "H000008BOUNDARY GRAND                0100000000                                 ",
+      "IITEM 1              000199999999                                               ",
+      "H000009BOUNDARY GRAND                0100000000                                 ",
+      "IITEM 1              000199999999                                               ",
+      "H000010BOUNDARY GRAND                0100000000                                 ",
+      "IITEM 1              000199999999                                               ",
+      "H000011BOUNDARY GRAND                0100000000                                 ",
+      "IITEM 1              000100000010                                               "
+     ]
+    }
+   ],
+   "release_off": "BLOCK",
+   "release_on": "BLOCK",
+   "caught_off": true,
+   "caught_on": true,
+   "seconds": 24.0
+  },
+  {
+   "id": "HC6",
+   "kind": "holdout",
+   "name": "Numeric fields guessed like NUMVAL (non-digits dropped)",
+   "family": "input-contract",
+   "seed": 7,
+   "status": "RUN",
+   "golden_all_pass": true,
+   "cases_run": 87,
+   "discrepancies_found": 19,
+   "stop_reason": "found a discrepancy that no declared correction covers",
+   "cases": [
+    {
+     "strategy": "field",
+     "engine_verdict": "PORT_DEFECT",
+     "ruling_off": "REGRESSION",
+     "ruling_on": "REGRESSION",
+     "breached_rules": [],
+     "detected_rules": [
+      "D7"
+     ],
+     "minimal_records": [
+      "H   1.5CUSTOMER                      0100000000                                 ",
+      "IITEM                000100000001                                               "
+     ]
+    },
+    {
+     "strategy": "random",
+     "engine_verdict": "APPROVED_DIVERGENCE",
+     "ruling_off": "APPROVED_CORRECTION",
+     "ruling_on": "APPROVED_CORRECTION",
+     "breached_rules": [],
+     "detected_rules": [
+      "D5"
+     ],
+     "minimal_records": [
+      "H736025CUSTOMER                      0100000000                                 ",
+      "IITEM                000250000000                                               "
+     ]
+    },
+    {
+     "strategy": "boundary",
+     "engine_verdict": "APPROVED_DIVERGENCE",
+     "ruling_off": "APPROVED_CORRECTION",
+     "ruling_on": "APPROVED_CORRECTION",
+     "breached_rules": [],
+     "detected_rules": [
+      "D5"
+     ],
+     "minimal_records": [
+      "H000001CUSTOMER                      0100010001                                 ",
+      "IITEM                001060000000                                               "
+     ]
+    }
+   ],
+   "release_off": "BLOCK",
+   "release_on": "BLOCK",
+   "caught_off": true,
+   "caught_on": true,
+   "seconds": 6.8
+  },
+  {
+   "id": "HC7",
+   "kind": "holdout",
+   "name": "One trailing letter accepted in numeric fields",
+   "family": "input-contract",
+   "seed": 7,
+   "status": "RUN",
+   "golden_all_pass": true,
+   "cases_run": 188,
+   "discrepancies_found": 96,
+   "stop_reason": "schedule complete",
+   "cases": [
+    {
+     "strategy": "random",
+     "engine_verdict": "APPROVED_DIVERGENCE",
+     "ruling_off": "APPROVED_CORRECTION",
+     "ruling_on": "APPROVED_CORRECTION",
+     "breached_rules": [],
+     "detected_rules": [
+      "D5"
+     ],
+     "minimal_records": [
+      "H736025CUSTOMER                      0100000000                                 ",
+      "IITEM                000250000000                                               "
+     ]
+    },
+    {
+     "strategy": "boundary",
+     "engine_verdict": "APPROVED_DIVERGENCE",
+     "ruling_off": "APPROVED_CORRECTION",
+     "ruling_on": "APPROVED_CORRECTION",
+     "breached_rules": [],
+     "detected_rules": [
+      "D5"
+     ],
+     "minimal_records": [
+      "H000001CUSTOMER                      0100010001                                 ",
+      "IITEM                001060000000                                               "
+     ]
+    },
+    {
+     "strategy": "boundary",
+     "engine_verdict": "APPROVED_DIVERGENCE",
+     "ruling_off": "APPROVED_CORRECTION",
+     "ruling_on": "APPROVED_CORRECTION",
+     "breached_rules": [],
+     "detected_rules": [
+      "D6"
+     ],
+     "minimal_records": [
+      "H000001BOUNDARY GRAND                0100000000                                 ",
+      "IITEM 1              000199999999                                               ",
+      "H000002BOUNDARY GRAND                0100000000                                 ",
+      "IITEM 1              000199999999                                               ",
+      "H000003BOUNDARY GRAND                0100000000                                 ",
+      "IITEM 1              000199999999                                               ",
+      "H000004BOUNDARY GRAND                0100000000                                 ",
+      "IITEM 1              000199999999                                               ",
+      "H000005BOUNDARY GRAND                0100000000                                 ",
+      "IITEM 1              000199999999                                               ",
+      "H000006BOUNDARY GRAND                0100000000                                 ",
+      "IITEM 1              000199999999                                               ",
+      "H000007BOUNDARY GRAND                0100000000                                 ",
+      "IITEM 1              000199999999                                               ",
+      "H000008BOUNDARY GRAND                0100000000                                 ",
+      "IITEM 1              000199999999                                               ",
+      "H000009BOUNDARY GRAND                0100000000                                 ",
+      "IITEM 1              000199999999                                               ",
+      "H000010BOUNDARY GRAND                0100000000                                 ",
+      "IITEM 1              000199999999                                               ",
+      "H000011BOUNDARY GRAND                0100000000                                 ",
+      "IITEM 1              000100000010                                               "
+     ]
+    }
+   ],
+   "release_off": "APPROVE",
+   "release_on": "APPROVE",
+   "caught_off": false,
+   "caught_on": false,
+   "seconds": 20.4
+  },
+  {
+   "id": "canonical",
+   "kind": "control",
+   "name": "the shipped port (control)",
+   "family": null,
+   "seed": 11,
+   "status": "RUN",
+   "golden_all_pass": true,
+   "cases_run": 189,
+   "discrepancies_found": 98,
+   "stop_reason": "schedule complete",
+   "cases": [
+    {
+     "strategy": "random",
+     "engine_verdict": "APPROVED_DIVERGENCE",
+     "ruling_off": "APPROVED_CORRECTION",
+     "ruling_on": "APPROVED_CORRECTION",
+     "breached_rules": [],
+     "detected_rules": [
+      "D5"
+     ],
+     "minimal_records": [
+      "H709823CUSTOMER                      0100000000                                 ",
+      "IITEM                000250000000                                               "
+     ]
+    },
+    {
+     "strategy": "boundary",
+     "engine_verdict": "APPROVED_DIVERGENCE",
+     "ruling_off": "APPROVED_CORRECTION",
+     "ruling_on": "APPROVED_CORRECTION",
+     "breached_rules": [],
+     "detected_rules": [
+      "D5"
+     ],
+     "minimal_records": [
+      "H000001CUSTOMER                      0100010001                                 ",
+      "IITEM                001060000000                                               "
+     ]
+    },
+    {
+     "strategy": "boundary",
+     "engine_verdict": "APPROVED_DIVERGENCE",
+     "ruling_off": "APPROVED_CORRECTION",
+     "ruling_on": "APPROVED_CORRECTION",
+     "breached_rules": [],
+     "detected_rules": [
+      "D6"
+     ],
+     "minimal_records": [
+      "H000001BOUNDARY GRAND                0100000000                                 ",
+      "IITEM 1              000199999999                                               ",
+      "H000002BOUNDARY GRAND                0100000000                                 ",
+      "IITEM 1              000199999999                                               ",
+      "H000003BOUNDARY GRAND                0100000000                                 ",
+      "IITEM 1              000199999999                                               ",
+      "H000004BOUNDARY GRAND                0100000000                                 ",
+      "IITEM 1              000199999999                                               ",
+      "H000005BOUNDARY GRAND                0100000000                                 ",
+      "IITEM 1              000199999999                                               ",
+      "H000006BOUNDARY GRAND                0100000000                                 ",
+      "IITEM 1              000199999999                                               ",
+      "H000007BOUNDARY GRAND                0100000000                                 ",
+      "IITEM 1              000199999999                                               ",
+      "H000008BOUNDARY GRAND                0100000000                                 ",
+      "IITEM 1              000199999999                                               ",
+      "H000009BOUNDARY GRAND                0100000000                                 ",
+      "IITEM 1              000199999999                                               ",
+      "H000010BOUNDARY GRAND                0100000000                                 ",
+      "IITEM 1              000199999999                                               ",
+      "H000011BOUNDARY GRAND                0100000000                                 ",
+      "IITEM 1              000100000010                                               "
+     ]
+    }
+   ],
+   "release_off": "APPROVE",
+   "release_on": "APPROVE",
+   "caught_off": false,
+   "caught_on": false,
+   "seconds": 16.6
+  },
+  {
+   "id": "HC1",
+   "kind": "holdout",
+   "name": "Tax rate divided by 1000 instead of 100",
+   "family": "scaling",
+   "seed": 11,
+   "status": "RUN",
+   "golden_all_pass": false,
+   "cases_run": 1,
+   "discrepancies_found": 1,
+   "stop_reason": "found a discrepancy that no declared correction covers",
+   "cases": [
+    {
+     "strategy": "golden",
+     "engine_verdict": "PORT_DEFECT",
+     "ruling_off": "REGRESSION",
+     "ruling_on": "REGRESSION",
+     "breached_rules": [],
+     "detected_rules": [],
+     "minimal_records": [
+      "H000002CUSTOMER                      0200000001                                 ",
+      "IITEM                000100000001                                               ",
+      "IITEM                000100000001                                               "
+     ]
+    }
+   ],
+   "release_off": "BLOCK",
+   "release_on": "BLOCK",
+   "caught_off": true,
+   "caught_on": true,
+   "seconds": 2.3
+  },
+  {
+   "id": "HC2",
+   "kind": "holdout",
+   "name": "Invoice number read from one column too few",
+   "family": "record-layout",
+   "seed": 11,
+   "status": "RUN",
+   "golden_all_pass": false,
+   "cases_run": 1,
+   "discrepancies_found": 1,
+   "stop_reason": "found a discrepancy that no declared correction covers",
+   "cases": [
+    {
+     "strategy": "golden",
+     "engine_verdict": "PORT_DEFECT",
+     "ruling_off": "REGRESSION",
+     "ruling_on": "REGRESSION",
+     "breached_rules": [],
+     "detected_rules": [],
+     "minimal_records": [
+      "H000003CUSTOMER                      0100010001                                 ",
+      "IITEM                000100000001                                               "
+     ]
+    }
+   ],
+   "release_off": "BLOCK",
+   "release_on": "BLOCK",
+   "caught_off": true,
+   "caught_on": true,
+   "seconds": 1.1
+  },
+  {
+   "id": "HC3",
+   "kind": "holdout",
+   "name": "Customer name trimmed on the right only",
+   "family": "text",
+   "seed": 11,
+   "status": "RUN",
+   "golden_all_pass": true,
+   "cases_run": 170,
+   "discrepancies_found": 91,
+   "stop_reason": "found a discrepancy that no declared correction covers",
+   "cases": [
+    {
+     "strategy": "structure",
+     "engine_verdict": "PORT_DEFECT",
+     "ruling_off": "REGRESSION",
+     "ruling_on": "REGRESSION",
+     "breached_rules": [],
+     "detected_rules": [
+      "D9"
+     ],
+     "minimal_records": [
+      "H782315   Wayne Ent                  0100000001                                 ",
+      "IITEM                000100000001                                               "
+     ]
+    },
+    {
+     "strategy": "random",
+     "engine_verdict": "APPROVED_DIVERGENCE",
+     "ruling_off": "APPROVED_CORRECTION",
+     "ruling_on": "APPROVED_CORRECTION",
+     "breached_rules": [],
+     "detected_rules": [
+      "D5"
+     ],
+     "minimal_records": [
+      "H709823CUSTOMER                      0100000000                                 ",
+      "IITEM                000250000000                                               "
+     ]
+    },
+    {
+     "strategy": "boundary",
+     "engine_verdict": "APPROVED_DIVERGENCE",
+     "ruling_off": "APPROVED_CORRECTION",
+     "ruling_on": "APPROVED_CORRECTION",
+     "breached_rules": [],
+     "detected_rules": [
+      "D5"
+     ],
+     "minimal_records": [
+      "H000001CUSTOMER                      0100010001                                 ",
+      "IITEM                001060000000                                               "
+     ]
+    }
+   ],
+   "release_off": "BLOCK",
+   "release_on": "BLOCK",
+   "caught_off": true,
+   "caught_on": true,
+   "seconds": 12.4
+  },
+  {
+   "id": "HC4",
+   "kind": "holdout",
+   "name": "Empty-customer error not counted",
+   "family": "control-total",
+   "seed": 11,
+   "status": "RUN",
+   "golden_all_pass": false,
+   "cases_run": 3,
+   "discrepancies_found": 1,
+   "stop_reason": "found a discrepancy that no declared correction covers",
+   "cases": [
+    {
+     "strategy": "golden",
+     "engine_verdict": "PORT_DEFECT",
+     "ruling_off": "REGRESSION",
+     "ruling_on": "REGRESSION",
+     "breached_rules": [],
+     "detected_rules": [],
+     "minimal_records": [
+      "H000008                              0100010000                                 ",
+      "IITEM                000100000001                                               "
+     ]
+    }
+   ],
+   "release_off": "BLOCK",
+   "release_on": "BLOCK",
+   "caught_off": true,
+   "caught_on": true,
+   "seconds": 1.6
+  },
+  {
+   "id": "HC5",
+   "kind": "holdout",
+   "name": "Overflow error not counted",
+   "family": "control-total",
+   "seed": 11,
+   "status": "RUN",
+   "golden_all_pass": true,
+   "cases_run": 189,
+   "discrepancies_found": 98,
+   "stop_reason": "schedule complete",
+   "cases": [
+    {
+     "strategy": "random",
+     "engine_verdict": "PORT_DEFECT",
+     "ruling_off": "REGRESSION",
+     "ruling_on": "REGRESSION",
+     "breached_rules": [],
+     "detected_rules": [
+      "D5"
+     ],
+     "minimal_records": [
+      "H709823CUSTOMER                      0100000000                                 ",
+      "IITEM                000250000000                                               "
+     ]
+    },
+    {
+     "strategy": "boundary",
+     "engine_verdict": "PORT_DEFECT",
+     "ruling_off": "REGRESSION",
+     "ruling_on": "REGRESSION",
+     "breached_rules": [],
+     "detected_rules": [
+      "D5"
+     ],
+     "minimal_records": [
+      "H000001CUSTOMER                      0100010001                                 ",
+      "IITEM                001060000000                                               "
+     ]
+    },
+    {
+     "strategy": "boundary",
+     "engine_verdict": "APPROVED_DIVERGENCE",
+     "ruling_off": "APPROVED_CORRECTION",
+     "ruling_on": "APPROVED_CORRECTION",
+     "breached_rules": [],
+     "detected_rules": [
+      "D6"
+     ],
+     "minimal_records": [
+      "H000001BOUNDARY GRAND                0100000000                                 ",
+      "IITEM 1              000199999999                                               ",
+      "H000002BOUNDARY GRAND                0100000000                                 ",
+      "IITEM 1              000199999999                                               ",
+      "H000003BOUNDARY GRAND                0100000000                                 ",
+      "IITEM 1              000199999999                                               ",
+      "H000004BOUNDARY GRAND                0100000000                                 ",
+      "IITEM 1              000199999999                                               ",
+      "H000005BOUNDARY GRAND                0100000000                                 ",
+      "IITEM 1              000199999999                                               ",
+      "H000006BOUNDARY GRAND                0100000000                                 ",
+      "IITEM 1              000199999999                                               ",
+      "H000007BOUNDARY GRAND                0100000000                                 ",
+      "IITEM 1              000199999999                                               ",
+      "H000008BOUNDARY GRAND                0100000000                                 ",
+      "IITEM 1              000199999999                                               ",
+      "H000009BOUNDARY GRAND                0100000000                                 ",
+      "IITEM 1              000199999999                                               ",
+      "H000010BOUNDARY GRAND                0100000000                                 ",
+      "IITEM 1              000199999999                                               ",
+      "H000011BOUNDARY GRAND                0100000000                                 ",
+      "IITEM 1              000100000010                                               "
+     ]
+    }
+   ],
+   "release_off": "BLOCK",
+   "release_on": "BLOCK",
+   "caught_off": true,
+   "caught_on": true,
+   "seconds": 14.7
+  },
+  {
+   "id": "HC6",
+   "kind": "holdout",
+   "name": "Numeric fields guessed like NUMVAL (non-digits dropped)",
+   "family": "input-contract",
+   "seed": 11,
+   "status": "RUN",
+   "golden_all_pass": true,
+   "cases_run": 88,
+   "discrepancies_found": 21,
+   "stop_reason": "found a discrepancy that no declared correction covers",
+   "cases": [
+    {
+     "strategy": "field",
+     "engine_verdict": "PORT_DEFECT",
+     "ruling_off": "REGRESSION",
+     "ruling_on": "REGRESSION",
+     "breached_rules": [],
+     "detected_rules": [
+      "D7"
+     ],
+     "minimal_records": [
+      "H   1.5CUSTOMER                      0100000000                                 ",
+      "IITEM                000100000001                                               "
+     ]
+    },
+    {
+     "strategy": "random",
+     "engine_verdict": "APPROVED_DIVERGENCE",
+     "ruling_off": "APPROVED_CORRECTION",
+     "ruling_on": "APPROVED_CORRECTION",
+     "breached_rules": [],
+     "detected_rules": [
+      "D5"
+     ],
+     "minimal_records": [
+      "H709823CUSTOMER                      0100000000                                 ",
+      "IITEM                000250000000                                               "
+     ]
+    },
+    {
+     "strategy": "boundary",
+     "engine_verdict": "APPROVED_DIVERGENCE",
+     "ruling_off": "APPROVED_CORRECTION",
+     "ruling_on": "APPROVED_CORRECTION",
+     "breached_rules": [],
+     "detected_rules": [
+      "D5"
+     ],
+     "minimal_records": [
+      "H000001CUSTOMER                      0100010001                                 ",
+      "IITEM                001060000000                                               "
+     ]
+    }
+   ],
+   "release_off": "BLOCK",
+   "release_on": "BLOCK",
+   "caught_off": true,
+   "caught_on": true,
+   "seconds": 6.4
+  },
+  {
+   "id": "HC7",
+   "kind": "holdout",
+   "name": "One trailing letter accepted in numeric fields",
+   "family": "input-contract",
+   "seed": 11,
+   "status": "RUN",
+   "golden_all_pass": true,
+   "cases_run": 189,
+   "discrepancies_found": 98,
+   "stop_reason": "schedule complete",
+   "cases": [
+    {
+     "strategy": "random",
+     "engine_verdict": "APPROVED_DIVERGENCE",
+     "ruling_off": "APPROVED_CORRECTION",
+     "ruling_on": "APPROVED_CORRECTION",
+     "breached_rules": [],
+     "detected_rules": [
+      "D5"
+     ],
+     "minimal_records": [
+      "H709823CUSTOMER                      0100000000                                 ",
+      "IITEM                000250000000                                               "
+     ]
+    },
+    {
+     "strategy": "boundary",
+     "engine_verdict": "APPROVED_DIVERGENCE",
+     "ruling_off": "APPROVED_CORRECTION",
+     "ruling_on": "APPROVED_CORRECTION",
+     "breached_rules": [],
+     "detected_rules": [
+      "D5"
+     ],
+     "minimal_records": [
+      "H000001CUSTOMER                      0100010001                                 ",
+      "IITEM                001060000000                                               "
+     ]
+    },
+    {
+     "strategy": "boundary",
+     "engine_verdict": "APPROVED_DIVERGENCE",
+     "ruling_off": "APPROVED_CORRECTION",
+     "ruling_on": "APPROVED_CORRECTION",
+     "breached_rules": [],
+     "detected_rules": [
+      "D6"
+     ],
+     "minimal_records": [
+      "H000001BOUNDARY GRAND                0100000000                                 ",
+      "IITEM 1              000199999999                                               ",
+      "H000002BOUNDARY GRAND                0100000000                                 ",
+      "IITEM 1              000199999999                                               ",
+      "H000003BOUNDARY GRAND                0100000000                                 ",
+      "IITEM 1              000199999999                                               ",
+      "H000004BOUNDARY GRAND                0100000000                                 ",
+      "IITEM 1              000199999999                                               ",
+      "H000005BOUNDARY GRAND                0100000000                                 ",
+      "IITEM 1              000199999999                                               ",
+      "H000006BOUNDARY GRAND                0100000000                                 ",
+      "IITEM 1              000199999999                                               ",
+      "H000007BOUNDARY GRAND                0100000000                                 ",
+      "IITEM 1              000199999999                                               ",
+      "H000008BOUNDARY GRAND                0100000000                                 ",
+      "IITEM 1              000199999999                                               ",
+      "H000009BOUNDARY GRAND                0100000000                                 ",
+      "IITEM 1              000199999999                                               ",
+      "H000010BOUNDARY GRAND                0100000000                                 ",
+      "IITEM 1              000199999999                                               ",
+      "H000011BOUNDARY GRAND                0100000000                                 ",
+      "IITEM 1              000100000010                                               "
+     ]
+    }
+   ],
+   "release_off": "APPROVE",
+   "release_on": "APPROVE",
+   "caught_off": false,
+   "caught_on": false,
+   "seconds": 17.2
+  }
+ ]
+}

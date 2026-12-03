@@ -1,0 +1,296 @@
+{
+ "schema": "revive.browser-check/1",
+ "tool": "scripts/browser_check.py",
+ "observed": true,
+ "utc": "20261203T045523Z",
+ "browser": "Microsoft Edge headless via Chrome DevTools Protocol (real clicks and key events)",
+ "base": "http://127.0.0.1:7878",
+ "live_played": true,
+ "passed": 53,
+ "total": 53,
+ "all_passed": true,
+ "checks": [
+  {
+   "name": "desktop: page finished its first evidence load",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "desktop: decision banner shows RELEASE BLOCKED for the M8 case",
+   "pass": true,
+   "detail": "✕ RELEASE BLOCKEDA regression was proven: no declared legacy behaviour reproduces the legacy output.\n      REPLAY Case f"
+  },
+  {
+   "name": "desktop: the old #command-center link opens the Migration Court view",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "desktop: money headline is read from the report",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "desktop: human-decision line is visible",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "desktop: court shows the allegation, declared-correction and verdict stages",
+   "pass": true,
+   "detail": "{'n': 3, 'titles': ['Regression allegation', 'Declared correction verification', 'Final verdict'], 'outcomes': ['✕ The two outputs differ', '✕ No declared correction reproduces the legacy output', '✕ PORT DEFECT (regression)'], 'visible': True}"
+  },
+  {
+   "name": "desktop: no horizontal overflow",
+   "pass": true,
+   "detail": "1425 > 1440"
+  },
+  {
+   "name": "desktop: click tab \"evidence\" shows its content",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "desktop: click tab \"assurance\" shows its content",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "assurance tab: report link points at the server",
+   "pass": true,
+   "detail": "http://127.0.0.1:7878/api/assurance?run=case-mut-M8-s2026-M8-49aadef61c87&format=html"
+  },
+  {
+   "name": "desktop: click tab \"repair\" shows its content",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "repair tab: shows recorded tallies and says a person decides",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "desktop: click tab \"money\" shows its content",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "copilot: the assistant button opens the drawer and moves focus into it",
+   "pass": true,
+   "detail": "cc-chip"
+  },
+  {
+   "name": "copilot: chip Q3 answers with money rows, NO AI label and the run id",
+   "pass": true,
+   "detail": "You: What is the business impact of this case?NO AI REPLAY Money differences read from the two real outputs of the stored case(s); this is not an estimate for any population. Based on 1 stored case(s)"
+  },
+  {
+   "name": "copilot: typed question + Enter key is answered from evidence",
+   "pass": true,
+   "detail": "You: why was this blocked?NO AI REPLAY Blocked: case(s) [1] ruled PORT_DEFECT (REGRESSION): the port and the legacy program differ and no declared behaviour reproduces the legacy output. Based on 1 st"
+  },
+  {
+   "name": "copilot: an unmatched question is refused, not guessed",
+   "pass": true,
+   "detail": "You: sing me a songNO AI REPLAY I can only answer five fixed questions from stored evidence: Q1 Why was this release blocked?; Q2 Which differences are approved corrections and why?; Q3 What is the bu"
+  },
+  {
+   "name": "copilot: Escape closes the drawer and returns focus to the assistant button",
+   "pass": true,
+   "detail": "tb-assistant"
+  },
+  {
+   "name": "keyboard: ArrowRight moves to the next tab",
+   "pass": true,
+   "detail": "evidence"
+  },
+  {
+   "name": "keyboard: ArrowLeft moves back",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "keyboard: Enter on the assistant button opens the drawer with focus on the first question",
+   "pass": true,
+   "detail": "cc-chip"
+  },
+  {
+   "name": "keyboard: Tab reaches the Copilot question buttons and the input",
+   "pass": true,
+   "detail": "['cc-chip', 'cc-chip', 'cc-chip', 'cc-chip', 'cc-text', 'cc-send', 'BODY', 'skip-link', 'BUTTON', 'BUTTON', 'BUTTON', 'BUTTON']"
+  },
+  {
+   "name": "keyboard: tabs and buttons show a focus outline",
+   "pass": true,
+   "detail": "{'tab': {'el': 'cc-tab-evidence', 'focusVisible': True, 'style': 'solid', 'width': 2}, 'chip': {'el': 'cc-chip', 'focusVisible': True, 'style': 'solid', 'width': 2}}"
+  },
+  {
+   "name": "keyboard: Escape closes the drawer and focus returns to the assistant button",
+   "pass": true,
+   "detail": "tb-assistant"
+  },
+  {
+   "name": "deep link: run + tab + question restores the view and asks",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "deep link: a hostile or unknown link falls back to the default candidate",
+   "pass": true,
+   "detail": "✕ RELEASE BLOCKEDA regression was proven: no declared legacy behaviour reproduces the legacy output.\n      REPLAY Case f"
+  },
+  {
+   "name": "deep link: changing the hash of the open page switches tab without a reload",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "route: sidebar \"court\" opens its view without a reload",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "route: sidebar \"challenge\" opens its view without a reload",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "route: sidebar \"repair\" opens its view without a reload",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "route: sidebar \"vault\" opens its view without a reload",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "route: sidebar \"assurance\" opens its view without a reload",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "route: sidebar \"kiro\" opens its view without a reload",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "route: sidebar \"overview\" opens its view without a reload",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "route: browser Back returns to the previous view",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "route: pasted link #/assurance opens the assurance view",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "route: pasted link #blind-challenge opens the challenge view",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "route: pasted link #sec-trace opens the vault view",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "loading state: the banner says Loading while evidence is fetched on a slow connection",
+   "pass": true,
+   "detail": "Loading…"
+  },
+  {
+   "name": "error state: offline question shows a refusal message instead of hanging",
+   "pass": true,
+   "detail": "You: Why was this release blocked?refused Failed to fetch"
+  },
+  {
+   "name": "error state: the Ask button is usable again",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "assurance report page opens in the browser, printable HTML without scripts",
+   "pass": true,
+   "detail": "REVIVE assurance report - case-mut-M8-s2026-M8-49aadef61c87"
+  },
+  {
+   "name": "mobile 360: page has no horizontal scroll",
+   "pass": true,
+   "detail": "360"
+  },
+  {
+   "name": "mobile 360: nothing inside the Migration Court is wider than the screen (wide tables scroll inside their own box)",
+   "pass": true,
+   "detail": "[]"
+  },
+  {
+   "name": "mobile 360: the menu opens and navigates to the Migration Court",
+   "pass": true,
+   "detail": "{'menu_to_overview': True, 'overview_shown_menu_closed': True, 'menu_reopened': True, 'court_shown_menu_closed': True, 'hash': '#/court'}"
+  },
+  {
+   "name": "mobile 360: banner and the three court stages are visible on the Migration Court",
+   "pass": true,
+   "detail": "{'banner': True, 'stages': {'n': 3, 'titles': ['Regression allegation', 'Declared correction verification', 'Final verdict'], 'outcomes': ['✕ The two outputs differ', '✕ No declared correction reproduces the legacy output', '✕ PORT DEFECT (regression)'], 'visible': True}, 'stagesFit': True}"
+  },
+  {
+   "name": "mobile 360: the Copilot drawer fits the screen and shows the answer, NO AI label and run id",
+   "pass": true,
+   "detail": "{'drawer': {'left': 0, 'right': 360, 'input': True, 'chip': True, 'page': 360}, 'answer': 'You: Why was this release blocked?NO AI REPLAY Blocked: case(s) [1] ruled PORT_DEFECT (REGRESSION): the port and the leg'}"
+  },
+  {
+   "name": "mobile 360: Escape closes the drawer",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "mobile 360: repair tab usable",
+   "pass": true,
+   "detail": "360"
+  },
+  {
+   "name": "live: playing one card adds a LIVE result to the Migration Court list",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "live: the banner for the live result shows a ruling and the human-decision line",
+   "pass": true,
+   "detail": "✕ RELEASE BLOCKEDA regression was proven: no declared legacy behaviour reproduces the legacy output."
+  },
+  {
+   "name": "live: the Copilot answers from the live session",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "no uncaught JavaScript exception in the whole session",
+   "pass": true,
+   "detail": "[]"
+  }
+ ],
+ "screenshots": [
+  "docs/screenshots/final-desktop-command-center.png",
+  "docs/screenshots/final-desktop-evidence.png",
+  "docs/screenshots/final-desktop-assurance.png",
+  "docs/screenshots/final-desktop-repair.png",
+  "docs/screenshots/final-desktop-copilot.png",
+  "docs/screenshots/final-desktop-assurance-report.png",
+  "docs/screenshots/final-mobile-command-center.png",
+  "docs/screenshots/final-mobile-copilot.png",
+  "docs/screenshots/final-mobile-repair.png",
+  "docs/screenshots/final-desktop-live-result.png"
+ ],
+ "not_covered": [
+  "screen reader output",
+  "Firefox and Safari",
+  "a physical phone (360 px is emulated)"
+ ]
+}

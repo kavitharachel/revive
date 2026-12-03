@@ -16,11 +16,13 @@ Standard library only.
 from __future__ import annotations
 
 import datetime as dt
+import glob
 import hashlib
 import html
 import json
 import os
 import re
+from decimal import Decimal
 
 from engine import copilot_fallback as cf
 from engine import court
@@ -93,6 +95,20 @@ def _case(c: dict, ref: str, card_verdict=None) -> dict:
             'legacy_sha256': None, 'port_sha256': None}
 
 
+def _minimisation(doc: dict) -> list[dict]:
+    """Per stored case of a single-run file: records before and after minimisation and the legacy-oracle runs it
+    took, exactly as recorded. Aggregate (multi-card) files give []."""
+    if isinstance(doc.get('cards'), list) or not isinstance(doc.get('cases'), list):
+        return []
+    out = []
+    for j, c in enumerate(doc['cases'], 1):
+        s = c.get('shrink') if isinstance(c.get('shrink'), dict) else None
+        if s:
+            out.append({'ref': f'case {j}', 'from_records': s.get('from_records'), 'to_records': s.get('to_records'),
+                        'oracle_runs': s.get('oracle_runs')})
+    return out
+
+
 def _pair_id(doc: dict) -> str | None:
     if doc.get('pair'):
         return doc['pair']
@@ -149,6 +165,11 @@ def build(run_id, doc=None) -> dict:
                     'cards_recorded': doc.get('cards_recorded'), 'cases_run': doc.get('cases_run'),
                     'discrepancies_found': doc.get('discrepancies_found'), 'tally': doc.get('tally'),
                     'complete': doc.get('complete'),
+                    # read-only copies of what the run itself recorded (2026-12-03); None when the file has no such field
+                    'golden': doc.get('golden') if isinstance(doc.get('golden'), dict) else None,
+                    'golden_all_pass': doc.get('golden_all_pass'),
+                    'legacy_runs': doc.get('cobol_runs'), 'by_strategy': doc.get('by_strategy'),
+                    'minimisation': _minimisation(doc),
                     'wording': (f'{len(cases)} stored discrepancy case(s) from this run. '
                                 'Inputs on which nothing differed are not listed and prove nothing.')}
     counter = {'status': 'recorded' if cases else NOT_RUN,

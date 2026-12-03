@@ -1,14 +1,14 @@
 {
   "files": [
     {
-      "bytes": 94722,
-      "path": "evidence/challenge-results-20261129T014856Z.json",
-      "sha256": "e0cc3131ec733f594589becb7c30be5146d2bd6ba8df43836482dd3bb333ac03"
+      "bytes": 94717,
+      "path": "evidence/challenge-results-20261203T051354Z.json",
+      "sha256": "84cd765c6d0b11b0a69a425dcaf55470b5771bb6159c0ebaaace81a8a8774301"
     },
     {
-      "bytes": 49478,
-      "path": "evidence/challenge-results-js-python-20261128T133102Z.json",
-      "sha256": "30be6f594e92709a39548f84ecb2ff63d186b26013ec8ff6ab97cda9f1484d60"
+      "bytes": 49459,
+      "path": "evidence/challenge-results-js-python-20261203T050842Z.json",
+      "sha256": "5a9729cedc9a549bfb9b1ebe3fda51aeb15e0d7bf363736460b18f55f450bfc2"
     },
     {
       "bytes": 8421,
@@ -31,9 +31,9 @@
       "sha256": "4d08aa7c9a1b3247bcb7b26031b2dff8387d1847a0acb5fe07c22924010a6cbf"
     },
     {
-      "bytes": 3635,
-      "path": "evidence/e2e-20261129T015817Z.json",
-      "sha256": "47a1de2d667b341f422719d91e71a611aa68028f2e998b4724aa03063a927a63"
+      "bytes": 3576,
+      "path": "evidence/e2e-20261203T045916Z.json",
+      "sha256": "3d4fb0963fea60cb82d599df8a25543ca95d0de644398c3868c6d816399cbde5"
     },
     {
       "bytes": 8471,
@@ -94,8 +94,76 @@
       "bytes": 10991,
       "path": "evidence/casefiles/case-mut-M8-s2026-M8-49aadef61c87.json",
       "sha256": "96315a5ff1a940f434f6f8cb51618425e2e45de58720f72cc3faf785ad6ad073"
+    },
+    {
+      "bytes": 2328,
+      "path": "evidence/challenge-results-mcp-20261202T143623Z-card-15-s2026-cobol-python.json",
+      "sha256": "0432faf7b515af5d8673dc7e37917f90194c88cdc5d2ef37a85a2e932155777d"
+    },
+    {
+      "bytes": 13189,
+      "path": "evidence/court-cobol-python-20261202T040853Z.json",
+      "sha256": "7f038009e1507ffd48b53950cd881d3cb665b95ac5b4cdbc6c289bde99cc58e5"
+    },
+    {
+      "bytes": 13013,
+      "path": "evidence/repair-audit-20261202T124207Z.json",
+      "sha256": "f9038cedc8d80bc1c21f20108436e848b0795744de09bed7d9d46d550a66b0ac"
+    },
+    {
+      "bytes": 2761,
+      "path": "evidence/k6-holdout-summary-20261202T123252Z.json",
+      "sha256": "24cbd9f083615c3ab91004883d6c22d7aaf81f02e106d98c33a2a3b935b4b650"
+    },
+    {
+      "bytes": 1368,
+      "path": "evidence/hook-runs/hook-20261202T043231Z-kiro-hook.json",
+      "published_bytes": 1358,
+      "published_sha256": "33a4d9bfc08651e80c710e45f54ed2396f0f58039ebecc903f32bd379ea89ba8",
+      "redacted": true,
+      "redaction": "Redacted copy: absolute user-home paths replaced by <home>, AppData folders by <appdata>, the local user name by <user>. All other bytes unchanged. sha256 is of the original local file; published_sha256 is of this copy.",
+      "sha256": "68cb5571540d84af767797698bf733e6b310f29fb6313eb32499f67709661dcf"
+    },
+    {
+      "bytes": 1007,
+      "path": "docs/reviews/K2-payload-sample.json",
+      "published_bytes": 953,
+      "published_sha256": "0694def587d3ed212123819b60fbbfe417c8b29f19960dd1b7595d411cd76c6f",
+      "redacted": true,
+      "redaction": "Redacted copy: absolute user-home paths replaced by <home>, AppData folders by <appdata>, the local user name by <user>. All other bytes unchanged. sha256 is of the original local file; published_sha256 is of this copy.",
+      "sha256": "17ff690204861aad6e818eba8ac2c89cdcf58c60b4bdeabd5dc9f3d0dd969f9e"
+    },
+    {
+      "bytes": 1128,
+      "path": "docs/reviews/K2-native-block-record.json",
+      "published_bytes": 1124,
+      "published_sha256": "13568b947e4ed3ce19822559bd64117385cd3326c2abb99af5ad92578355ea40",
+      "redacted": true,
+      "redaction": "Redacted copy: absolute user-home paths replaced by <home>, AppData folders by <appdata>, the local user name by <user>. All other bytes unchanged. sha256 is of the original local file; published_sha256 is of this copy.",
+      "sha256": "4b8879a62ecf2a209264665ed986d20b2c4b73376649613a7856e3cec5844bc5"
+    },
+    {
+      "bytes": 87528,
+      "path": "evidence/repair-loop-cobol-python-20261202T075040Z.json",
+      "sha256": "0c353848d381e890c377f94f9aaf71a4ca9c88cf6f406912af5871c03f906e9d"
+    },
+    {
+      "bytes": 34514,
+      "path": "evidence/repair-loop-js-python-20261202T075827Z.json",
+      "sha256": "37abcfa1e3b8956b5b59874cb4b52927e5be61ec540cd93c306432f8edbd141d"
+    },
+    {
+      "bytes": 53095,
+      "path": "evidence/k6-holdout-cobol-python-20261202T122713Z.json",
+      "sha256": "ac161c4d81fae280ed47adfa7c5a55b5f78ca2a3b455b78453e4df1e78ce2faa"
+    },
+    {
+      "bytes": 29322,
+      "path": "evidence/k6-holdout-js-python-20261202T122615Z.json",
+      "sha256": "c841f41471a6a22956161792565680bbee50902a2e4e519eaafdf3e9b88c115a"
     }
   ],
   "how_to_verify": "sha256sum each file and compare; re-run with: python scripts/challenge_all.py (COBOL pair) and python scripts/challenge_all.py --pair js-python",
+  "redacted_files": "Entries with \"redacted\": true are published as redacted copies: compare published_sha256 with the copy in this bundle; sha256 refers to the original local file. Redacted copy: absolute user-home paths replaced by <home>, AppData folders by <appdata>, the local user name by <user>. All other bytes unchanged. sha256 is of the original local file; published_sha256 is of this copy.",
   "schema": "revive.evidence-manifest/1"
 }

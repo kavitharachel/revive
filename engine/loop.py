@@ -46,11 +46,66 @@ def correction_inputs(pair_id: str, limit: int = 6) -> list[list[str]]:
     return uniq[:limit]
 
 
+AUDIT_SIZES = (11, 12, 15)   # line counts past the 10-line cap seen in JS repair card 7 (2026-12-02 audit)
+
+
+def audit_inputs(inputs: list[list[str]], sizes=AUDIT_SIZES) -> list[list[str]]:
+    """Long variants of known inputs: the first record (header) followed by the input's line records
+    (same record type as the second record) repeated up to n lines. Used only to compare a candidate
+    with the shipped release AFTER sealing; never given to the Repairer or the Reverifier."""
+    out = []
+    for recs in inputs:
+        if len(recs) < 2:
+            continue
+        kind = str(recs[1])[:1]
+        body = [r for r in recs[1:] if str(r)[:1] == kind]
+        for n in sizes:
+            out.append([recs[0]] + [body[i % len(body)] for i in range(n)])
+    return list({json.dumps(r): r for r in out}.values())
+
+
+def behaviour_audit(pair, candidate_source: str, inputs: list[list[str]]) -> dict:
+    """Run the candidate and the SHIPPED release on the same inputs and count output differences."""
+    cand = sr.load(candidate_source)
+    ship = sr.load(pair.port_source('canonical'))
+    diffs = []
+    for recs in inputs:
+        if sr.run(cand, recs) != sr.run(ship, recs):
+            diffs.append({'records': recs, 'line_records': len(recs) - 1})
+    return {'inputs': len(inputs), 'differences': len(diffs), 'first_difference': diffs[0] if diffs else None,
+            'compared_with': 'shipped release (canonical), after sealing'}
+
+
+def release_gate(r: dict) -> dict:
+    """Safety class of a loop result. Nothing is ever releasable or auto-approvable here: the best
+    outcome is a proposal a person reviews. Applies to new results and to recorded evidence (read-only)."""
+    rv = r.get('reveal') or {}
+    au = r.get('behaviour_audit')
+    if r.get('status') == 'UNSAFE_PROPOSAL' or (au and au.get('differences')):
+        safety = 'UNSAFE_PROPOSAL'
+    elif r.get('status') != 'REPAIRED_AWAITING_HUMAN_APPROVAL':
+        safety = 'NO_PROPOSAL'
+    elif rv.get('exact_restore'):
+        safety = 'RESTORES_KNOWN_BEHAVIOUR'
+    elif au:
+        safety = 'PROBE_EQUIVALENT'
+    else:
+        safety = 'UNAUDITED_ALTERNATIVE'
+    notes = {'UNSAFE_PROPOSAL': 'behaves differently from the shipped release on audit inputs; must not be applied',
+             'UNAUDITED_ALTERNATIVE': 'different code from the shipped release and no behaviour audit recorded; treat as unsafe',
+             'PROBE_EQUIVALENT': 'same output as the shipped release on the audit inputs only; not a proof of equivalence',
+             'RESTORES_KNOWN_BEHAVIOUR': 'identical to the shipped release apart from import lines (restores known behaviour, not a new repair)',
+             'NO_PROPOSAL': 'no repair proposed'}
+    return {'safety': safety, 'releasable': False, 'auto_approvable': False, 'human_review_required': True,
+            'note': notes[safety]}
+
+
 def public_result(r: dict, card_no: int | None = None) -> dict:
     """A loop result without the port identity (cards are numbered), for the UI."""
     out = {k: v for k, v in r.items() if k not in ('card_port', 'reveal')}
     rv = r.get('reveal') or {}
     out['reveal'] = {k: v for k, v in rv.items() if k != 'port'}
+    out['release_gate'] = release_gate(r)
     if card_no is not None:
         out['card_no'] = card_no
     return out
@@ -153,6 +208,14 @@ def run_card(pair, port_id: str, cases: list[dict], *, reverify_seed: int = 7, r
         exact = bool(accepted) and code_lines_equal(accepted[1], canonical)
         out['reveal'] = {'port': port_id, 'exact_restore': exact, 'alternative_repair': bool(accepted) and not exact,
                          'note': 'compared with the shipped release after sealing; import lines are ignored'}
+        if accepted and not exact:
+            # an alternative repair can pass reverification and still be wrong (JS card 7 capped orders
+            # at ten lines): compare its behaviour with the shipped release on long inputs
+            base = cx + correction_inputs(pair.id) + [recs for _, recs in sr.golden_inputs(pair)]
+            out['behaviour_audit'] = behaviour_audit(pair, accepted[1], audit_inputs(base))
+            if out['behaviour_audit']['differences']:
+                out['status'] = 'UNSAFE_PROPOSAL'
+        out['release_gate'] = release_gate(out)
     finally:
         shutil.rmtree(tmp, ignore_errors=True)
     out['seconds'] = round(time.time() - t0, 1)

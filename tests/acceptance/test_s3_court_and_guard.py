@@ -67,11 +67,67 @@ def test_guard_fails_closed(stdin):
     assert _guard(stdin) == 2
 
 
+def _hook_registrations():
+    """Every hook registration in .kiro/hooks, in the two formats Kiro reads (widened 2026-12-03 with owner approval;
+    the original test read *.json only, but the verify hook that fired natively is a *.kiro.hook file):
+      *.json       v1 file {"version", "hooks": [{"name", "trigger", "matcher", "action": {"type", "command"}}]}
+      *.kiro.hook  IDE file, one hook: {"enabled", "name", "when": {"type", ...}, "then": {"type", "command"|"prompt"}}"""
+    hooks = os.path.join(ROOT, '.kiro', 'hooks')
+    regs = []
+    for f in sorted(os.listdir(hooks)):
+        p = os.path.join(hooks, f)
+        if f.endswith('.kiro.hook'):
+            with open(p, encoding='utf-8') as fh:
+                d = json.load(fh)
+            assert isinstance(d.get('when'), dict) and isinstance(d.get('then'), dict), f
+            regs.append({'file': f, 'enabled': d.get('enabled', True) is True, 'event': d['when'].get('type'),
+                         'tool_types': d['when'].get('toolTypes') or [], 'patterns': d['when'].get('patterns') or [],
+                         'matcher': None, 'action': d['then'].get('type'),
+                         'text': d['then'].get('command') or d['then'].get('prompt') or ''})
+        elif f.endswith('.json'):
+            with open(p, encoding='utf-8') as fh:
+                d = json.load(fh)
+            assert isinstance(d.get('hooks'), list) and d['hooks'], f
+            for h in d['hooks']:
+                assert isinstance(h.get('action'), dict), (f, h.get('name'))
+                regs.append({'file': f, 'enabled': h.get('enabled', True) is True, 'event': h.get('trigger'),
+                             'tool_types': [], 'patterns': [], 'matcher': h.get('matcher'),
+                             'action': h['action'].get('type'), 'text': h['action'].get('command') or ''})
+    return regs
+
+
 @guard_ready
 def test_kiro_hooks_are_registered_and_evidence_exists():
-    hooks = os.path.join(ROOT, '.kiro', 'hooks')
-    text = ''.join(open(os.path.join(hooks, f), encoding='utf-8').read() for f in os.listdir(hooks) if f.endswith('.json'))
+    import fnmatch
+    import re
+    regs = _hook_registrations()
+    text = ''.join(r['text'] for r in regs)
     assert 'guard_scope.py' in text and 'hook_verify.py' in text
+
+    # the guard: enabled, runs before a tool, as a command that runs scripts/guard_scope.py, and covers write tools
+    guard = [r for r in regs if r['enabled'] and 'guard_scope.py' in r['text']]
+    assert guard, 'no enabled registration runs scripts/guard_scope.py'
+    for r in guard:
+        assert r['event'] in ('preToolUse', 'PreToolUse'), r
+        assert r['action'] in ('runCommand', 'command'), r
+        assert re.search(r'\bpython3?\b.*scripts[\\/]guard_scope\.py', r['text']), r
+        if r['matcher'] is not None:
+            assert all(re.search(r['matcher'], t) for t in ('fs_write', 'str_replace')), r
+        else:
+            assert 'write' in r['tool_types'], r
+    assert os.path.isfile(GUARD)
+
+    # the re-verification hook: enabled, on file edits of the port and the server, runs scripts/hook_verify.py
+    verify = [r for r in regs if r['enabled'] and 'hook_verify.py' in r['text']]
+    assert verify, 'no enabled registration runs scripts/hook_verify.py'
+    for r in verify:
+        assert r['event'] in ('fileEdited', 'PostFileSave'), r
+        assert r['action'] in ('askAgent', 'runCommand', 'command'), r
+        assert re.search(r'\bpython3?\b.*scripts[\\/]hook_verify\.py', r['text']), r
+        for target in ('python/invoice.py', 'server.py'):
+            assert any(fnmatch.fnmatch(target, pat) for pat in r['patterns']), (r['file'], target)
+    assert os.path.isfile(os.path.join(ROOT, 'scripts', 'hook_verify.py'))
+
     runs = os.path.join(ROOT, 'evidence', 'hook-runs')
     assert any(f.endswith('-kiro-hook.json') for f in os.listdir(runs)), 'no Kiro-triggered hook run recorded'
 

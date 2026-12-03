@@ -1,0 +1,417 @@
+{
+  "tool": "scripts/court_all.py",
+  "observed": true,
+  "schema": "revive.court-run/1",
+  "pair": "cobol-python",
+  "generated_utc": "2026-12-02T04:08:53Z",
+  "recorded_run": "evidence/challenge-results-20261129T014856Z.json",
+  "cards_tried": 27,
+  "agree": 27,
+  "disagree": [],
+  "results": [
+    {
+      "port": "M1",
+      "recorded_verdict": "PORT_DEFECT",
+      "court_release_ruling": "BLOCK",
+      "court_equivalent_verdict": "PORT_DEFECT",
+      "agrees": true,
+      "case_rulings": [
+        "REGRESSION"
+      ],
+      "record_sha256": [
+        "71535e83377bc16fb73b64a2f8446d927ec68fa88434e3c9d229438c85bdb442"
+      ]
+    },
+    {
+      "port": "M2",
+      "recorded_verdict": "PORT_DEFECT",
+      "court_release_ruling": "BLOCK",
+      "court_equivalent_verdict": "PORT_DEFECT",
+      "agrees": true,
+      "case_rulings": [
+        "REGRESSION"
+      ],
+      "record_sha256": [
+        "80aec2ea7422a40336b60b25339d2da20b01c592885840c257eaf84557af89ff"
+      ]
+    },
+    {
+      "port": "M3",
+      "recorded_verdict": "PORT_DEFECT",
+      "court_release_ruling": "BLOCK",
+      "court_equivalent_verdict": "PORT_DEFECT",
+      "agrees": true,
+      "case_rulings": [
+        "REGRESSION"
+      ],
+      "record_sha256": [
+        "8f3d797c3bf317aa94c11c93d85d1863c1cfaad280c7f360e5d7e98fdddc5e22"
+      ]
+    },
+    {
+      "port": "M4",
+      "recorded_verdict": "PORT_DEFECT",
+      "court_release_ruling": "BLOCK",
+      "court_equivalent_verdict": "PORT_DEFECT",
+      "agrees": true,
+      "case_rulings": [
+        "REGRESSION"
+      ],
+      "record_sha256": [
+        "d5310b4e4a0560001ea7a86a484c6ca27f36b25f0f9a390960205864bc55fd23"
+      ]
+    },
+    {
+      "port": "M5",
+      "recorded_verdict": "PORT_DEFECT",
+      "court_release_ruling": "BLOCK",
+      "court_equivalent_verdict": "PORT_DEFECT",
+      "agrees": true,
+      "case_rulings": [
+        "REGRESSION"
+      ],
+      "record_sha256": [
+        "41bb88feb1c194efc651cd3bc4e324b37f02132dd8844a35d96abb0a95469918"
+      ]
+    },
+    {
+      "port": "M6",
+      "recorded_verdict": "PORT_DEFECT",
+      "court_release_ruling": "BLOCK",
+      "court_equivalent_verdict": "PORT_DEFECT",
+      "agrees": true,
+      "case_rulings": [
+        "REGRESSION"
+      ],
+      "record_sha256": [
+        "d68a8996705d6ae1710aa6b2fee802235619da9b56ab2bb01e0f8ea5c7af4187"
+      ]
+    },
+    {
+      "port": "M7",
+      "recorded_verdict": "PORT_DEFECT",
+      "court_release_ruling": "BLOCK",
+      "court_equivalent_verdict": "PORT_DEFECT",
+      "agrees": true,
+      "case_rulings": [
+        "REGRESSION",
+        "REGRESSION",
+        "APPROVED_CORRECTION"
+      ],
+      "record_sha256": [
+        "7995598c941e34c5b467d63d709456e7b93200753787439ee715b3715e78a091",
+        "6a14d6181e9cd6344356d24f65ffe418a2d0047e1dd284981fbbebf75502cdbb",
+        "577572be026165c4d93575da174a53940e19f3c77d33d4104c4c36216f2b4e8c"
+      ]
+    },
+    {
+      "port": "M8",
+      "recorded_verdict": "PORT_DEFECT",
+      "court_release_ruling": "BLOCK",
+      "court_equivalent_verdict": "PORT_DEFECT",
+      "agrees": true,
+      "case_rulings": [
+        "REGRESSION"
+      ],
+      "record_sha256": [
+        "61b960ea840ef9bb64b1afd337b991201e9822742d3888b8a6ce19e21153773c"
+      ]
+    },
+    {
+      "port": "M9",
+      "recorded_verdict": "PORT_DEFECT",
+      "court_release_ruling": "BLOCK",
+      "court_equivalent_verdict": "PORT_DEFECT",
+      "agrees": true,
+      "case_rulings": [
+        "REGRESSION"
+      ],
+      "record_sha256": [
+        "5c6a8df25f26dbea03e1f6528e60d57b7ee3e3c66d493438a2f26979d23b9f65"
+      ]
+    },
+    {
+      "port": "M10",
+      "recorded_verdict": "PORT_DEFECT",
+      "court_release_ruling": "BLOCK",
+      "court_equivalent_verdict": "PORT_DEFECT",
+      "agrees": true,
+      "case_rulings": [
+        "REGRESSION"
+      ],
+      "record_sha256": [
+        "4d3f90cbd06fdd1b4b1d59732d53ce6fbe68c7d1587e836806d9d98e1df736f8"
+      ]
+    },
+    {
+      "port": "M11",
+      "recorded_verdict": "PORT_DEFECT",
+      "court_release_ruling": "BLOCK",
+      "court_equivalent_verdict": "PORT_DEFECT",
+      "agrees": true,
+      "case_rulings": [
+        "REGRESSION"
+      ],
+      "record_sha256": [
+        "52c193752d8452dbd2275c0925de3b9995ac39615c9c782eb22841e1ad732cb0"
+      ]
+    },
+    {
+      "port": "M12",
+      "recorded_verdict": "PORT_DEFECT",
+      "court_release_ruling": "BLOCK",
+      "court_equivalent_verdict": "PORT_DEFECT",
+      "agrees": true,
+      "case_rulings": [
+        "REGRESSION",
+        "APPROVED_CORRECTION",
+        "APPROVED_CORRECTION"
+      ],
+      "record_sha256": [
+        "bef93c7dca2cb2ed2348d0728e28b829707e7125cb7c309ab56bed11e1dca197",
+        "1b46a8d549e1108773dff0c53d10f8c2a106545f5e7ed19f9e70fab6f19ca4b8",
+        "33c14ed8fad32487250607b5bf039405daf8a315de297ca4b3b5f3008f76470e"
+      ]
+    },
+    {
+      "port": "M13",
+      "recorded_verdict": "PORT_DEFECT",
+      "court_release_ruling": "BLOCK",
+      "court_equivalent_verdict": "PORT_DEFECT",
+      "agrees": true,
+      "case_rulings": [
+        "REGRESSION"
+      ],
+      "record_sha256": [
+        "e1c146e092f96d818dd869d70ff7c68f29037d815de3d6b7c751e288954ad32e"
+      ]
+    },
+    {
+      "port": "M14",
+      "recorded_verdict": "PORT_DEFECT",
+      "court_release_ruling": "BLOCK",
+      "court_equivalent_verdict": "PORT_DEFECT",
+      "agrees": true,
+      "case_rulings": [
+        "REGRESSION"
+      ],
+      "record_sha256": [
+        "d6cc7a259686bc478f7e2dfb75034df7f06311304521052aa5498a3ecdbf156d"
+      ]
+    },
+    {
+      "port": "M15",
+      "recorded_verdict": "PORT_DEFECT",
+      "court_release_ruling": "BLOCK",
+      "court_equivalent_verdict": "PORT_DEFECT",
+      "agrees": true,
+      "case_rulings": [
+        "REGRESSION"
+      ],
+      "record_sha256": [
+        "1774945c1ce035512d7de1571e823cfdf47a2712b182641b31c4be9cb5d49fc4"
+      ]
+    },
+    {
+      "port": "M16",
+      "recorded_verdict": "UNRESOLVED",
+      "court_release_ruling": "HOLD",
+      "court_equivalent_verdict": "UNRESOLVED",
+      "agrees": true,
+      "case_rulings": [
+        "APPROVED_CORRECTION",
+        "APPROVED_CORRECTION",
+        "UNRESOLVED"
+      ],
+      "record_sha256": [
+        "19dff028d6646e31c0ed86f8a60dcbb0667ac26741f10871f6f288d32f33d7f7",
+        "db42a29852b045fe773fcad79ee92e95064499112908f03112ae21fe3e39ab18",
+        "c4150fb8f188b5eaaaa0eed3432988a16d7a2fdf93a0dfd67cfcce1e27a272e0"
+      ]
+    },
+    {
+      "port": "M17",
+      "recorded_verdict": "PORT_DEFECT",
+      "court_release_ruling": "BLOCK",
+      "court_equivalent_verdict": "PORT_DEFECT",
+      "agrees": true,
+      "case_rulings": [
+        "REGRESSION"
+      ],
+      "record_sha256": [
+        "6b808027012a9c068b477ed721e758638bc03486bfbe94ac93e3ea6e75f4004c"
+      ]
+    },
+    {
+      "port": "M18",
+      "recorded_verdict": "APPROVED_DIVERGENCE",
+      "court_release_ruling": "APPROVE",
+      "court_equivalent_verdict": "APPROVED_DIVERGENCE",
+      "agrees": true,
+      "case_rulings": [
+        "APPROVED_CORRECTION",
+        "APPROVED_CORRECTION",
+        "APPROVED_CORRECTION"
+      ],
+      "record_sha256": [
+        "5094e3db6236052edc05e03fffcc52caa1d84ef3b1fc5d863a38d9d03a8bb53a",
+        "95ac090e350a2fe2a9420440dc8a2047181992e0ce1b96a62f08321413503ac1",
+        "e5e06f7f07f4c1f074feca79d9fbee47973fa5f83d67ac1ce8671edb61b42e60"
+      ]
+    },
+    {
+      "port": "M19",
+      "recorded_verdict": "UNRESOLVED",
+      "court_release_ruling": "HOLD",
+      "court_equivalent_verdict": "UNRESOLVED",
+      "agrees": true,
+      "case_rulings": [
+        "UNRESOLVED",
+        "UNRESOLVED",
+        "UNRESOLVED"
+      ],
+      "record_sha256": [
+        "68801984dc2b144d146318e909456cfb4ad0911a877dbac8366cec98378109be",
+        "aeee631b1d09d492aa66cc9d309a0a99234270668a0ebd5ceef06725154861f5",
+        "f71bd8623cf3aa8af308cca46b69cc144f047e3a5986490944dde169d1acf6f7"
+      ]
+    },
+    {
+      "port": "M20",
+      "recorded_verdict": "PORT_DEFECT",
+      "court_release_ruling": "BLOCK",
+      "court_equivalent_verdict": "PORT_DEFECT",
+      "agrees": true,
+      "case_rulings": [
+        "REGRESSION",
+        "APPROVED_CORRECTION",
+        "APPROVED_CORRECTION"
+      ],
+      "record_sha256": [
+        "c3f774fc4fa59d45b455525a824c1f8b972878372ae0b51fd41b08884db7a6d4",
+        "e9df84f4939e8dbd4b07252422c6cc1d96357543c702e43511113bd393313b6d",
+        "4ca3b298afbfd712a4654fa6d35a8a8dd2c36bd362664dbedc58276da73dbe73"
+      ]
+    },
+    {
+      "port": "M21",
+      "recorded_verdict": "APPROVED_DIVERGENCE",
+      "court_release_ruling": "APPROVE",
+      "court_equivalent_verdict": "APPROVED_DIVERGENCE",
+      "agrees": true,
+      "case_rulings": [
+        "APPROVED_CORRECTION",
+        "APPROVED_CORRECTION",
+        "APPROVED_CORRECTION"
+      ],
+      "record_sha256": [
+        "a688590768bddb746978e057515f69ddd4712300e1aa002739fba9872d74d416",
+        "0b387ebbb73201b84969fc02989e60ba619143f7411862a26ebe1920bd4ed9bf",
+        "5bcf0d6b30cba3c08f167671f893f340ebc1029a730a2baf6e329b45193cf25d"
+      ]
+    },
+    {
+      "port": "canonical",
+      "recorded_verdict": "APPROVED_DIVERGENCE",
+      "court_release_ruling": "APPROVE",
+      "court_equivalent_verdict": "APPROVED_DIVERGENCE",
+      "agrees": true,
+      "case_rulings": [
+        "APPROVED_CORRECTION",
+        "APPROVED_CORRECTION",
+        "APPROVED_CORRECTION"
+      ],
+      "record_sha256": [
+        "5848747d08500836cdfccf5196d4fe9b1d72612b1464993a613357727ce62046",
+        "fcc611d532e7b8df74501337cefaf701fb741a025bef38ecd46c6ed749c6af03",
+        "d539c78f18f391925045ede9891071fb28a3e0131de061ed49e000e36f07be8f"
+      ]
+    },
+    {
+      "port": "FIX-EDIT_7_DIGITS",
+      "recorded_verdict": "APPROVED_DIVERGENCE",
+      "court_release_ruling": "APPROVE",
+      "court_equivalent_verdict": "APPROVED_DIVERGENCE",
+      "agrees": true,
+      "case_rulings": [
+        "APPROVED_CORRECTION",
+        "APPROVED_CORRECTION",
+        "APPROVED_CORRECTION"
+      ],
+      "record_sha256": [
+        "43ec93b6bf839f9bea4299afc57237ac7722dd8717a2c5a37f755dcd1a04dcb9",
+        "340e649908beb81eee6987cfa08dd23e9feb63da6c6483636a43894f2037282a",
+        "f0f8a373e1015040e982e7ddb4a7d7d0b4e36cdaabfad930b80786844ff40a7c"
+      ]
+    },
+    {
+      "port": "FIX-MERGE_ON_HEADER",
+      "recorded_verdict": "APPROVED_DIVERGENCE",
+      "court_release_ruling": "APPROVE",
+      "court_equivalent_verdict": "APPROVED_DIVERGENCE",
+      "agrees": true,
+      "case_rulings": [
+        "APPROVED_CORRECTION",
+        "APPROVED_CORRECTION",
+        "APPROVED_CORRECTION"
+      ],
+      "record_sha256": [
+        "f0213c06811932d5a4c852dfe3ad357255278eba001ad5ba9684c45c738d20a8",
+        "16078bfaa49b8672bee275f19e779ff584e30dd7d774a2ef64480c3e019f6806",
+        "cd9dae1cb71a0f00f05af5499f7495f753bc5907a0bfea3ba2dd5022f433bd44"
+      ]
+    },
+    {
+      "port": "FIX-NUMVAL_LENIENT",
+      "recorded_verdict": "APPROVED_DIVERGENCE",
+      "court_release_ruling": "APPROVE",
+      "court_equivalent_verdict": "APPROVED_DIVERGENCE",
+      "agrees": true,
+      "case_rulings": [
+        "APPROVED_CORRECTION",
+        "APPROVED_CORRECTION",
+        "APPROVED_CORRECTION"
+      ],
+      "record_sha256": [
+        "f0ff66e7295c3012eb0c6a6042a6331c74115838b8bbf7bcbd0b9b68ae989540",
+        "de5cd00a3882246f144128b94e767af105b07de54bf558d5212e548befae4b6d",
+        "e0dc23a39303d2ee7078f0c2542d5c223e8842ab552959b5a79b02eb4ab1fd33"
+      ]
+    },
+    {
+      "port": "FIX-PIC9_8V99_WRAP",
+      "recorded_verdict": "APPROVED_DIVERGENCE",
+      "court_release_ruling": "APPROVE",
+      "court_equivalent_verdict": "APPROVED_DIVERGENCE",
+      "agrees": true,
+      "case_rulings": [
+        "APPROVED_CORRECTION",
+        "APPROVED_CORRECTION",
+        "APPROVED_CORRECTION"
+      ],
+      "record_sha256": [
+        "32d4ef06fbf313d71f19e82b674dd315fd4742b75bd05e8113da87d90b422e77",
+        "7819b65376b7c66e1cd16c77199745e2ce3156a1d27786f4f54934c50d1fa064",
+        "598e1ffb3b318f295e4585b7b1603c3d84fb0e6b2abace695a90459bea311992"
+      ]
+    },
+    {
+      "port": "FIX-STALE_FOOTER",
+      "recorded_verdict": "APPROVED_DIVERGENCE",
+      "court_release_ruling": "APPROVE",
+      "court_equivalent_verdict": "APPROVED_DIVERGENCE",
+      "agrees": true,
+      "case_rulings": [
+        "APPROVED_CORRECTION",
+        "APPROVED_CORRECTION",
+        "APPROVED_CORRECTION"
+      ],
+      "record_sha256": [
+        "d4b2fe4f8ac52bd307bb1f8a5f2ce93cac0afd2ebf6664d6cdef120bff077382",
+        "d09d18e0d9527904c9c3804671459ddf5a61939d840906cbab0dbd507d313a78",
+        "8fa55cbe7d8a2e9acc65f9451786d7e632da28eeafdc6e1330f479fa624ef849"
+      ]
+    }
+  ],
+  "reproduce": "python scripts\\court_all.py --pair cobol-python"
+}

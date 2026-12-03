@@ -1,0 +1,184 @@
+{
+ "schema": "revive.browser-check/1",
+ "tool": "scripts/browser_check.py",
+ "observed": true,
+ "utc": "20261203T043315Z",
+ "browser": "Microsoft Edge headless via Chrome DevTools Protocol (real clicks and key events)",
+ "base": "http://127.0.0.1:7878",
+ "live_played": true,
+ "passed": 20,
+ "total": 31,
+ "all_passed": false,
+ "checks": [
+  {
+   "name": "desktop: decision banner shows RELEASE BLOCKED for the M8 case",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "desktop: money headline is read from the report",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "desktop: human-decision line is visible",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "desktop: court docket shows prosecution, defence and bench",
+   "pass": false,
+   "detail": ""
+  },
+  {
+   "name": "desktop: no horizontal overflow",
+   "pass": true,
+   "detail": "1425 > 1440"
+  },
+  {
+   "name": "desktop: click tab \"evidence\" shows its content",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "desktop: click tab \"assurance\" shows its content",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "assurance tab: report link points at the server",
+   "pass": true,
+   "detail": "http://127.0.0.1:7878/api/assurance?run=case-mut-M8-s2026-M8-49aadef61c87&format=html"
+  },
+  {
+   "name": "desktop: click tab \"repair\" shows its content",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "repair tab: shows recorded tallies and says a person decides",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "desktop: click tab \"money\" shows its content",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "copilot: chip Q3 answers with money rows, NO AI label and the run id",
+   "pass": false,
+   "detail": ""
+  },
+  {
+   "name": "copilot: typed question + Enter key is answered from evidence",
+   "pass": false,
+   "detail": ""
+  },
+  {
+   "name": "copilot: an unmatched question is refused, not guessed",
+   "pass": false,
+   "detail": ""
+  },
+  {
+   "name": "keyboard: ArrowRight moves to the next tab",
+   "pass": true,
+   "detail": "evidence"
+  },
+  {
+   "name": "keyboard: ArrowLeft moves back",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "keyboard: Tab reaches the Copilot question buttons and the input",
+   "pass": false,
+   "detail": "['cc-pane', 'SUMMARY', 'BODY', 'skip-link', 'BUTTON', 'BUTTON', 'BUTTON', 'BUTTON', 'BUTTON', 'BUTTON', 'BUTTON', 'tb-assistant']"
+  },
+  {
+   "name": "keyboard: tabs and buttons show a focus outline",
+   "pass": false,
+   "detail": ""
+  },
+  {
+   "name": "deep link: run + tab + question restores the view and asks",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "deep link: a hostile or unknown link falls back to the default candidate",
+   "pass": true,
+   "detail": "✕ RELEASE BLOCKEDA regression was proven: no declared legacy behaviour reproduces the legacy output.\n      REPLAY Case f"
+  },
+  {
+   "name": "deep link: changing the hash of the open page switches tab without a reload",
+   "pass": false,
+   "detail": ""
+  },
+  {
+   "name": "loading state: the banner says Loading while evidence is fetched on a slow connection",
+   "pass": true,
+   "detail": "Loading…"
+  },
+  {
+   "name": "error state: offline question shows a refusal message instead of hanging",
+   "pass": false,
+   "detail": ""
+  },
+  {
+   "name": "error state: the Ask button is usable again",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "assurance report page opens in the browser, printable HTML without scripts",
+   "pass": true,
+   "detail": "REVIVE assurance report - case-mut-M8-s2026-M8-49aadef61c87"
+  },
+  {
+   "name": "mobile 360: page has no horizontal scroll",
+   "pass": true,
+   "detail": "360"
+  },
+  {
+   "name": "mobile 360: nothing inside the Command Center is wider than the screen",
+   "pass": false,
+   "detail": "['TBODY:451', 'TR:451', 'TH:451', 'TR:451', 'TD:451']"
+  },
+  {
+   "name": "mobile 360: banner, court and copilot are all present",
+   "pass": false,
+   "detail": ""
+  },
+  {
+   "name": "mobile 360: repair tab usable",
+   "pass": true,
+   "detail": "360"
+  },
+  {
+   "name": "live: playing one card adds a LIVE result to the Command Center",
+   "pass": false,
+   "detail": ""
+  },
+  {
+   "name": "no uncaught JavaScript exception in the whole session",
+   "pass": true,
+   "detail": "[]"
+  }
+ ],
+ "screenshots": [
+  "docs/screenshots/final-desktop-command-center.png",
+  "docs/screenshots/final-desktop-evidence.png",
+  "docs/screenshots/final-desktop-assurance.png",
+  "docs/screenshots/final-desktop-repair.png",
+  "docs/screenshots/final-desktop-copilot.png",
+  "docs/screenshots/final-desktop-assurance-report.png",
+  "docs/screenshots/final-mobile-command-center.png",
+  "docs/screenshots/final-mobile-repair.png"
+ ],
+ "not_covered": [
+  "screen reader output",
+  "Firefox and Safari",
+  "a physical phone (360 px is emulated)"
+ ]
+}

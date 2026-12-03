@@ -4,584 +4,544 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>REVIVE: The Séance Engine — Kiroween 2026</title>
-<style>
-  /* ── Base ────────────────────────────────────────────────────── */
-  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+<style id="app-style">
+/* REVIVE product UI (2026-12-03). One stylesheet. Sans-serif for the interface; monospace only for hashes,
+   code, identifiers and program output. No external fonts, libraries or CDNs. */
+:root {
+  --bg:#080D18; --sidebar:#101827; --panel:#111B2B; --raised:#16233A; --border:#334460; --line:#253247;
+  --text:#F1F5F9; --muted:#94A3B8; --faint:#8292A8;
+  --teal:#2DD4BF; --crimson:#FB7185; --green:#4ADE80; --amber:#F59E0B; --gold:#D4AF37;
+  --ink:#020408; --navy:#070B14; --teal-strong:#14B8A6; --crimson-strong:#F43F5E;
+  --accent:var(--teal); --warn:var(--crimson); --ghost:#5EEAD4; --python:#93C5FD; --candle:var(--amber);
+  --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-mono: ui-monospace, "Cascadia Code", "SF Mono", Consolas, "Liberation Mono", monospace;
+  --font-serif: var(--font-sans);
+  --r:12px; --r-sm:8px; --sb:248px; --tb:56px;
+}
+*, *::before, *::after { box-sizing:border-box; margin:0; padding:0; }
+html { scroll-padding-top:calc(var(--tb) + 16px); }
+body { background:var(--bg); color:var(--text); font:15px/1.55 var(--font-sans); -webkit-font-smoothing:antialiased; min-height:100vh; overflow-x:hidden; }
+a { color:var(--teal); }
+code, pre, kbd, samp, textarea, .mono { font-family:var(--font-mono); }
+code { font-size:.86em; overflow-wrap:anywhere; }
+:focus-visible { outline:2px solid var(--teal); outline-offset:2px; border-radius:4px; }
+.skip-link { position:absolute; left:-9999px; top:8px; z-index:100; background:var(--teal); color:var(--ink); padding:10px 14px; border-radius:8px; font-weight:600; }
+.skip-link:focus { left:8px; }
+.sr-only { position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; }
+.muted { color:var(--muted); } .faint { color:var(--faint); }
+.ok-txt { color:var(--green); } .bad-txt { color:var(--crimson); }
+h1, h2, h3, h4 { font-weight:650; letter-spacing:-.01em; line-height:1.25; }
 
-  :root {
-    /* K7c identity: obsidian + navy, teal for proof, gold for money, crimson for blocked (GUI-REVIEW G4) */
-    --bg:        #020408;
-    --panel:     #070B14;
-    --border:    #2f4666;
-    --accent:    #14B8A6;
-    --ghost:     #5eead4;
-    --python:    #7eb8d4;
-    --gold:      #D4AF37;
-    --warn:      #F43F5E;
-    --text:      #e2e8f0;
-    --muted:     #9fb0c8;
-    --candle:    #f0c75e;
-    --font-mono: 'Courier New', Courier, monospace;
-    --font-serif:'Georgia', serif;
-  }
+/* ── App shell ──────────────────────────────────────────────── */
+.app { display:grid; grid-template-columns:var(--sb) minmax(0,1fr); min-height:100vh; }
+.sidebar { position:sticky; top:0; height:100vh; background:var(--sidebar); border-right:1px solid var(--line);
+           display:flex; flex-direction:column; gap:18px; padding:20px 14px; overflow-y:auto; z-index:30; }
+.brand { padding:4px 10px 10px; }
+.brand-name { font-size:18px; font-weight:750; letter-spacing:.06em; }
+.brand-name b { color:var(--teal); }
+.brand-sub { font-size:12.5px; color:var(--muted); margin-top:2px; }
+.nav { display:flex; flex-direction:column; gap:2px; }
+.nav-label { font-size:11px; font-weight:600; letter-spacing:.08em; text-transform:uppercase; color:var(--faint); padding:10px 10px 6px; }
+.nav button { display:flex; align-items:center; gap:10px; width:100%; min-height:40px; padding:8px 10px; border-radius:var(--r-sm);
+              background:none; border:1px solid transparent; color:var(--muted); font:500 14px var(--font-sans); text-align:left; cursor:pointer; }
+.nav button .ico { width:18px; text-align:center; opacity:.9; }
+.nav button:hover { color:var(--text); background:rgba(148,163,184,.08); }
+.nav button[aria-current="page"] { color:var(--text); background:var(--raised); border-color:var(--line); }
+.nav button[aria-current="page"] .ico { color:var(--teal); }
+.sidebar-foot { margin-top:auto; font-size:12px; color:var(--faint); padding:10px; border-top:1px solid var(--line); line-height:1.5; }
+.workspace { min-width:0; display:flex; flex-direction:column; }
+.topbar { position:sticky; top:0; z-index:25; height:var(--tb); display:flex; align-items:center; gap:12px; padding:0 28px;
+          background:rgba(8,13,24,.92); backdrop-filter:blur(10px); border-bottom:1px solid var(--line); }
+.tb-menu { display:none; }
+.tb-crumb { font-size:13.5px; color:var(--muted); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; min-width:0; }
+.tb-crumb b { color:var(--text); font-weight:600; }
+.tb-spacer { flex:1; }
+.tb-chip { display:inline-flex; align-items:center; gap:6px; height:28px; padding:0 10px; border-radius:999px; border:1px solid var(--line);
+           font-size:12.5px; color:var(--muted); white-space:nowrap; background:var(--panel); }
+.tb-chip .dot { width:8px; height:8px; border-radius:50%; background:var(--faint); }
+.tb-chip.on .dot { background:var(--green); box-shadow:0 0 0 3px rgba(74,222,128,.18); }
+.tb-chip.off .dot { background:var(--crimson); }
+.tb-btn { display:inline-flex; align-items:center; gap:8px; min-height:36px; padding:0 14px; border-radius:var(--r-sm); border:1px solid var(--border);
+          background:var(--panel); color:var(--text); font:600 13.5px var(--font-sans); cursor:pointer; }
+.tb-btn:hover { border-color:var(--teal); }
+main { width:100%; max-width:1440px; padding:28px 32px 48px; }
+.view[hidden] { display:none !important; }
+.view-head { display:flex; align-items:flex-end; justify-content:space-between; gap:16px; flex-wrap:wrap; margin-bottom:20px; }
+.view-head h2 { font-size:22px; }
+.view-head p { color:var(--muted); font-size:14px; margin-top:4px; max-width:68ch; }
+.stack { display:grid; gap:20px; }
 
-  body {
-    background: var(--bg);
-    color: var(--text);
-    font-family: var(--font-mono);
-    min-height: 100vh;
-    overflow-x: hidden;
-  }
+/* ── Surfaces ───────────────────────────────────────────────── */
+.panel { background:var(--panel); border:1px solid var(--line); border-radius:var(--r); padding:22px; margin-bottom:20px; min-width:0; }
+.panel-title { font-size:16px; font-weight:650; color:var(--text); margin-bottom:14px; display:flex; align-items:center; gap:8px; flex-wrap:wrap; }
+.panel > p.muted, .bc-intro { font-size:14px; line-height:1.6; margin-bottom:14px; }
+.bc-intro b { color:var(--text); }
+details > summary { cursor:pointer; color:var(--muted); font-size:13.5px; padding:6px 0; }
+details > summary:hover { color:var(--text); }
+.tag, .mode-tag, .cc-mode { display:inline-flex; align-items:center; gap:4px; height:22px; padding:0 8px; border-radius:6px; border:1px solid currentColor;
+       font:700 11px/1 var(--font-sans); letter-spacing:.06em; white-space:nowrap; vertical-align:middle; }
+.mode-tag.live, .cc-mode.live { color:var(--green); background:rgba(74,222,128,.08); }
+.mode-tag.replay, .cc-mode.replay { color:var(--amber); background:rgba(245,158,11,.08); }
+.mode-tag.sim { color:var(--python); }
+.cc-mode.noai { color:var(--muted); }
+.tag.synthetic { color:var(--muted); border-style:dashed; }
 
-  /* ── Animated background candles ─────────────────────────────── */
-  .bg-glow {
-    position: fixed; inset: 0; pointer-events: none; z-index: 0;
-    background:
-      radial-gradient(ellipse 600px 400px at 10% 80%, rgba(45,212,191,0.06) 0%, transparent 70%),
-      radial-gradient(ellipse 400px 300px at 90% 20%, rgba(224,184,74,0.05) 0%, transparent 70%),
-      radial-gradient(ellipse 800px 600px at 50% 110%, rgba(45,212,191,0.04) 0%, transparent 60%);
-    animation: breathe 8s ease-in-out infinite alternate;
-  }
-  @media (prefers-reduced-motion: reduce) { .bg-glow { animation: none; } }
-  @keyframes breathe {
-    from { opacity: 0.7; }
-    to   { opacity: 1.0; }
-  }
+/* ── Forms and buttons ──────────────────────────────────────── */
+.form-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:14px; }
+.field { display:flex; flex-direction:column; gap:6px; min-width:0; }
+label { font-size:12.5px; font-weight:500; color:var(--muted); }
+input, select, textarea { background:var(--bg); border:1px solid var(--border); color:var(--text); font:14px var(--font-sans);
+       padding:9px 11px; border-radius:var(--r-sm); width:100%; min-height:40px; }
+input:focus, select:focus, textarea:focus { outline:none; border-color:var(--teal); box-shadow:0 0 0 3px rgba(45,212,191,.18); }
+input.error { border-color:var(--crimson); }
+textarea.records { min-height:150px; font:12.5px/1.5 var(--font-mono); white-space:pre; overflow-x:auto; resize:vertical; }
+.ruler { font:11px/1.4 var(--font-mono); color:var(--faint); white-space:pre; overflow-x:auto; padding:0 12px; }
+.items-section { margin-top:16px; }
+.item-row { display:grid; grid-template-columns:2fr 90px 120px 40px; gap:8px; align-items:end; margin-bottom:8px; }
+.item-row .remove-btn { height:40px; width:40px; border-radius:var(--r-sm); background:none; border:1px solid var(--border); color:var(--muted); cursor:pointer; }
+.item-row .remove-btn:hover { color:var(--crimson); border-color:var(--crimson); }
+.btn-row { display:flex; gap:10px; flex-wrap:wrap; margin-top:16px; }
+.btn { display:inline-flex; align-items:center; justify-content:center; gap:8px; min-height:40px; padding:0 16px; border-radius:var(--r-sm);
+       font:600 14px var(--font-sans); cursor:pointer; border:1px solid var(--border); background:var(--raised); color:var(--text); text-decoration:none; }
+.btn:hover { border-color:var(--muted); }
+.btn:disabled { opacity:.5; cursor:not-allowed; }
+.btn-primary { background:var(--teal); border-color:var(--teal); color:var(--ink); }
+.btn-primary:hover { background:#5EEAD4; border-color:#5EEAD4; }
+.btn-ghost { background:transparent; color:var(--teal); border-color:rgba(45,212,191,.45); }
+.btn-muted { background:transparent; color:var(--muted); }
+.btn-danger { background:transparent; color:var(--crimson); border-color:rgba(251,113,133,.5); }
 
-  /* ── Layout ───────────────────────────────────────────────────── */
-  .container {
-    position: relative; z-index: 1;
-    max-width: 1240px; margin: 0 auto; padding: 2rem 1.5rem;
-  }
+/* ── Overview ───────────────────────────────────────────────── */
+.ov-hero { display:grid; grid-template-columns:minmax(0,1.35fr) minmax(0,1fr); gap:20px; margin-bottom:20px; }
+.ov-card { background:var(--panel); border:1px solid var(--line); border-radius:16px; padding:26px; min-width:0; }
+.ov-verdict { position:relative; overflow:hidden; }
+.ov-verdict.block { border-color:rgba(251,113,133,.45); background:linear-gradient(135deg,rgba(251,113,133,.14),var(--panel) 52%); }
+.ov-verdict.clear { border-color:rgba(74,222,128,.4); }
+.ov-q { font-size:13px; font-weight:600; letter-spacing:.04em; text-transform:uppercase; color:var(--muted); }
+.ov-decision { display:flex; align-items:center; gap:12px; margin:10px 0 4px; font-size:30px; font-weight:750; letter-spacing:.01em; }
+.ov-verdict.block .ov-decision { color:var(--crimson); }
+.ov-verdict.clear .ov-decision { color:var(--green); }
+.ov-decision .ico { display:inline-grid; place-items:center; width:40px; height:40px; border-radius:10px; font-size:22px; background:rgba(251,113,133,.16); }
+.ov-impact { margin:18px 0 6px; font:750 clamp(40px,5.2vw,68px)/1.05 var(--font-sans); letter-spacing:-.02em; font-variant-numeric:tabular-nums; color:var(--text); }
+.ov-impact.neg { color:var(--crimson); }
+.ov-impact-l { font-size:14px; color:var(--muted); display:flex; gap:8px; align-items:center; flex-wrap:wrap; }
+.ov-compare { display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-top:20px; }
+.ov-side { background:rgba(8,13,24,.55); border:1px solid var(--line); border-radius:10px; padding:14px 16px; min-width:0; }
+.ov-side .l { font-size:12.5px; color:var(--muted); }
+.ov-side .v { font:650 22px/1.3 var(--font-sans); font-variant-numeric:tabular-nums; margin-top:2px; }
+.ov-side.port .v { color:var(--crimson); }
+.ov-actions { display:flex; gap:10px; flex-wrap:wrap; margin-top:22px; }
+.ov-facts { display:grid; grid-template-columns:1fr 1fr; gap:12px; align-content:start; }
+.fact { background:var(--panel); border:1px solid var(--line); border-radius:12px; padding:16px; min-width:0; }
+.fact .v { font:700 24px/1.2 var(--font-sans); font-variant-numeric:tabular-nums; }
+.fact .v.ok { color:var(--green); } .fact .v.bad { color:var(--crimson); } .fact .v.na { color:var(--faint); font-size:16px; font-weight:600; }
+.fact .l { font-size:13px; color:var(--muted); margin-top:4px; }
+.fact.wide { grid-column:1 / -1; }
+.ov-source { font-size:12.5px; color:var(--faint); margin-top:14px; line-height:1.55; }
+.ov-source code { color:var(--muted); }
+.ov-strip { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:14px; }
+.ov-step { background:var(--panel); border:1px solid var(--line); border-radius:12px; padding:16px; }
+.ov-step h3 { font-size:14.5px; margin-bottom:4px; } .ov-step p { font-size:13.5px; color:var(--muted); }
+.ov-step .n { font:700 12px var(--font-sans); color:var(--teal); letter-spacing:.06em; }
 
-  /* ── Header ───────────────────────────────────────────────────── */
-  .header {
-    text-align: center; padding: 2.5rem 1rem 2rem;
-    border-bottom: 1px solid var(--border);
-    margin-bottom: 2rem;
-  }
-  .header .eyebrow {
-    font-size: 0.7rem; letter-spacing: 0.3em;
-    color: var(--muted); text-transform: uppercase; margin-bottom: 0.5rem;
-  }
-  .header h1 {
-    font-family: var(--font-serif);
-    font-size: clamp(1.6rem, 4vw, 2.8rem);
-    color: var(--gold);
-    text-shadow: 0 0 30px rgba(232,201,109,0.4);
-    margin-bottom: 0.4rem;
-    letter-spacing: 0.05em;
-  }
-  .header .subtitle {
-    font-size: 0.8rem; color: var(--muted); letter-spacing: 0.15em;
-  }
-  .header .h1-sub { display:block; font-size:.42em; letter-spacing:.32em; text-transform:uppercase;
-                    color:var(--text, #e8dccb); text-shadow:none; margin-top:.35rem; font-family:inherit; }
-  .header-lede { max-width:46rem; margin:.9rem auto 0; font-size:.8rem; line-height:1.6; color:var(--text, #e8dccb); }
-  .header-lede b { color:var(--gold); }
-  .app-nav { position:sticky; top:0; z-index:5; display:flex; flex-wrap:wrap; justify-content:center; gap:.25rem .9rem;
-             margin:-1.2rem 0 1.6rem; padding:.55rem .8rem; font-size:.72rem; letter-spacing:.06em;
-             background:rgba(10,8,14,.86); backdrop-filter:blur(6px); border-bottom:1px solid var(--border); }
-  .app-nav a { color:var(--muted); text-decoration:none; padding:.15rem 0; }
-  .app-nav a:hover, .app-nav a:focus-visible { color:var(--gold); }
-  .bc-pair .rec { display:block; margin-top:.3rem; font-size:.66rem; color:var(--muted); }
-  .bc-pair .rec i { font-style:normal; color:var(--gold); }
-  .bc-release { border:1px solid var(--border); border-left-width:4px; border-radius:8px; padding:.8rem 1rem; margin:.2rem 0 .9rem;
-                display:grid; grid-template-columns:auto 1fr; gap:.2rem 1rem; align-items:center; }
-  .bc-release .dec { font-size:1.05rem; font-weight:700; letter-spacing:.08em; }
-  .bc-release .why { font-size:.74rem; line-height:1.5; }
-  .bc-release .vs { grid-column:1 / -1; font-size:.7rem; color:var(--muted); margin-top:.3rem; }
-  .bc-release .vs b { color:var(--text, #e8dccb); }
-  .bc-release.block { border-color:var(--warn); background:rgba(212,107,79,.10); } .bc-release.block .dec { color:var(--warn); }
-  .bc-release.approve { border-color:#74c99e; background:rgba(116,201,158,.08); } .bc-release.approve .dec { color:#74c99e; }
-  .bc-release.hold { border-color:var(--gold); background:rgba(232,201,109,.08); } .bc-release.hold .dec { color:var(--gold); }
-  .bc-release.clear { border-color:var(--accent); background:rgba(255,255,255,.03); } .bc-release.clear .dec { color:var(--accent); }
-  @media (max-width: 700px) { .bc-release { grid-template-columns:1fr; } }
-  .candle-row {
-    display: flex; justify-content: center; gap: 2rem;
-    margin: 1.2rem 0 0;
-  }
-  .candle { font-size: 1.4rem; animation: flicker 3s ease-in-out infinite; }
-  .candle:nth-child(2) { animation-delay: 1.1s; }
-  .candle:nth-child(3) { animation-delay: 2.2s; }
-  @media (prefers-reduced-motion: reduce) { .candle { animation: none; } }
-  @keyframes flicker {
-    0%,100% { opacity: 1;   transform: scale(1)   rotate(-1deg); }
-    33%      { opacity: 0.85; transform: scale(1.05) rotate(1deg); }
-    66%      { opacity: 0.95; transform: scale(0.98) rotate(0deg); }
-  }
+/* ── Release decision bar (Court) ───────────────────────────── */
+.cc-decision { position:sticky; top:calc(var(--tb) + 12px); z-index:10; display:grid; grid-template-columns:minmax(0,1fr) auto; gap:6px 24px; align-items:center;
+               background:var(--raised); border:1px solid var(--line); border-left:5px solid var(--teal); border-radius:var(--r); padding:16px 20px; margin-bottom:20px;
+               box-shadow:0 10px 30px rgba(2,4,8,.55); }
+.cc-decision .big { font-size:20px; font-weight:750; letter-spacing:.01em; }
+.cc-decision .sub { font-size:13.5px; color:var(--muted); margin-top:2px; display:flex; gap:8px; flex-wrap:wrap; align-items:center; }
+.cc-decision .human { grid-column:1 / -1; font-size:12.5px; color:var(--faint); border-top:1px solid var(--line); padding-top:8px; margin-top:4px; }
+.cc-decision.block { border-left-color:var(--crimson); background:linear-gradient(90deg,rgba(251,113,133,.13),var(--raised) 45%); }
+.cc-decision.block .big { color:var(--crimson); }
+.cc-decision.hold { border-left-color:var(--amber); } .cc-decision.hold .big { color:var(--amber); }
+.cc-decision.approve { border-left-color:var(--gold); } .cc-decision.approve .big { color:var(--gold); }
+.cc-decision.clear { border-left-color:var(--green); } .cc-decision.clear .big { color:var(--green); }
+.cc-money { text-align:right; min-width:0; }
+.cc-money .n { font:750 26px/1.15 var(--font-sans); font-variant-numeric:tabular-nums; }
+.cc-money .n.neg { color:var(--crimson); } .cc-money .n.pos { color:var(--amber); } .cc-money .n.zero { color:var(--green); }
+.cc-money .l { font-size:12px; color:var(--muted); }
 
-  /* ── Panels ───────────────────────────────────────────────────── */
-  .panel {
-    background: var(--panel);
-    border: 1px solid var(--border);
-    border-radius: 6px;
-    padding: 1.5rem;
-    margin-bottom: 1.5rem;
-  }
-  .panel-title {
-    font-size: 0.65rem; letter-spacing: 0.25em;
-    text-transform: uppercase; color: var(--accent);
-    margin-bottom: 1rem; display: flex; align-items: center; gap: 0.5rem;
-  }
-  .panel-title::after {
-    content: ''; flex: 1; height: 1px; background: var(--border);
-  }
+/* ── Migration Court ────────────────────────────────────────── */
+.court-layout { display:grid; grid-template-columns:280px minmax(0,1fr); gap:20px; align-items:start; }
+.cc-side { position:sticky; top:calc(var(--tb) + 12px); min-width:0; }
+.cc-side > summary { list-style:none; font-size:12px; font-weight:600; letter-spacing:.08em; text-transform:uppercase; color:var(--faint); padding:0 4px 8px; }
+.cc-side > summary::-webkit-details-marker { display:none; }
+.cc-list { display:flex; flex-direction:column; gap:6px; max-height:calc(100vh - var(--tb) - 120px); overflow-y:auto; padding:2px; }
+.cc-item { text-align:left; background:var(--panel); border:1px solid var(--line); border-radius:10px; color:var(--text);
+           font:14px var(--font-sans); padding:10px 12px; cursor:pointer; min-height:44px; }
+.cc-item:hover { border-color:var(--border); }
+.cc-item[aria-current="true"] { border-color:var(--teal); background:rgba(45,212,191,.07); }
+.cc-item .t { display:block; font-weight:600; font-size:13.5px; overflow-wrap:anywhere; }
+.cc-item .s { display:flex; gap:6px; align-items:center; flex-wrap:wrap; color:var(--muted); font-size:12px; margin-top:4px; }
+.cc-main { min-width:0; }
+.cc-note { color:var(--muted); font-size:13px; line-height:1.55; margin:8px 0; }
+.cc-empty { color:var(--muted); padding:28px 12px; text-align:center; font-size:14px; }
+.journey { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:14px; margin-bottom:16px; }
+.stage { background:var(--panel); border:1px solid var(--line); border-radius:var(--r); padding:18px; min-width:0; position:relative; }
+.stage .n { font:700 12px var(--font-sans); letter-spacing:.06em; color:var(--faint); text-transform:uppercase; }
+.stage h3 { font-size:15.5px; margin:4px 0 10px; }
+.stage .out { display:flex; align-items:center; gap:8px; font-weight:650; font-size:14.5px; margin-bottom:10px; }
+.stage.bad { border-top:3px solid var(--crimson); } .stage.bad .out { color:var(--crimson); }
+.stage.ok { border-top:3px solid var(--green); } .stage.ok .out { color:var(--green); }
+.stage.gold { border-top:3px solid var(--gold); } .stage.gold .out { color:var(--gold); }
+.stage.hold { border-top:3px solid var(--amber); } .stage.hold .out { color:var(--amber); }
+.kv { display:grid; grid-template-columns:auto minmax(0,1fr); gap:6px 12px; font-size:13.5px; }
+.kv dt { color:var(--muted); } .kv dd { margin:0; font-weight:600; overflow-wrap:anywhere; }
+.cc-tabs { display:flex; gap:4px; border-bottom:1px solid var(--line); margin:4px 0 16px; overflow-x:auto; }
+.cc-tab { background:none; border:0; border-bottom:2px solid transparent; color:var(--muted); font:600 14px var(--font-sans); padding:10px 14px; min-height:44px; cursor:pointer; white-space:nowrap; }
+.cc-tab:hover { color:var(--text); }
+.cc-tab[aria-selected="true"] { color:var(--text); border-bottom-color:var(--teal); }
+.cc-pane { font-size:14px; line-height:1.55; min-width:0; }
+.cc-pane:focus-visible { outline-offset:6px; }
+.cc-cols { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px; }
+.cc-card { background:var(--panel); border:1px solid var(--line); border-radius:var(--r); padding:16px 18px; min-width:0; }
+.cc-card h4 { font-size:14px; font-weight:650; margin-bottom:10px; display:flex; gap:8px; align-items:center; flex-wrap:wrap; }
+.cc-card ul { margin:4px 0 0 18px; } .cc-card li { margin:4px 0; }
+.cc-ruling { display:inline-flex; align-items:center; gap:6px; font-weight:700; font-size:13px; padding:3px 10px; border-radius:6px; border:1px solid currentColor; }
+.cc-ruling.block { color:var(--crimson); } .cc-ruling.approve { color:var(--gold); } .cc-ruling.hold { color:var(--amber); } .cc-ruling.clear { color:var(--green); }
+.cc-badge { display:inline-flex; align-items:center; gap:4px; font-size:12px; font-weight:700; padding:3px 8px; border-radius:6px; border:1px solid currentColor; }
+.cc-badge.ok { color:var(--green); } .cc-badge.warn { color:var(--amber); } .cc-badge.bad { color:var(--crimson); } .cc-badge.na { color:var(--muted); }
+.cc-badge.unsafe { color:#fff; background:#9F1239; border-color:var(--crimson); }
+.cc-links { display:flex; flex-wrap:wrap; gap:8px; margin:12px 0; }
+.cc-links a { display:inline-flex; align-items:center; min-height:40px; padding:0 14px; color:var(--teal); border:1px solid var(--border); border-radius:var(--r-sm); text-decoration:none; font-size:14px; font-weight:600; }
+.cc-links a:hover { border-color:var(--teal); }
+.cc-pre { font:12.5px/1.55 var(--font-mono); white-space:pre-wrap; overflow-wrap:anywhere; background:var(--bg); border:1px solid var(--line); border-radius:var(--r-sm); padding:12px; max-height:320px; overflow:auto; }
+.cc-courtbox { margin-bottom:8px; }
+.cc-activity { margin-top:20px; font-size:13px; }
+.cc-activity ol { margin:6px 0 0 20px; color:var(--muted); }
+.cc-unsafe-banner { border:1px solid var(--crimson); border-left:6px solid var(--crimson); border-radius:var(--r); padding:16px 18px; margin-bottom:16px;
+                    background:rgba(251,113,133,.12); color:#FFE4E6; font-size:14.5px; line-height:1.55; }
+.cc-unsafe-banner b { color:#fff; }
+tr.cc-unsafe td { background:rgba(251,113,133,.10); }
+tr.cc-unsafe td:first-child { box-shadow:inset 4px 0 0 var(--crimson); }
 
-  /* ── Form ─────────────────────────────────────────────────────── */
-  .form-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-    gap: 1rem;
-  }
-  .field { display: flex; flex-direction: column; gap: 0.4rem; }
-  label {
-    font-size: 0.65rem; letter-spacing: 0.15em;
-    text-transform: uppercase; color: var(--muted);
-  }
-  input, select {
-    background: #1a1015; border: 1px solid var(--border);
-    color: var(--text); font-family: var(--font-mono);
-    font-size: 0.85rem; padding: 0.5rem 0.7rem;
-    border-radius: 3px; width: 100%;
-    transition: border-color 0.2s;
-  }
-  input:focus, select:focus {
-    outline: none; border-color: var(--accent);
-    box-shadow: 0 0 0 2px rgba(196,120,59,0.15);
-  }
-  input.error { border-color: var(--warn); }
+/* ── Tables ─────────────────────────────────────────────────── */
+table.t, table.cc-t, .bc-money { width:100%; border-collapse:collapse; font-size:13.5px; }
+.t th, .cc-t th, .bc-money th { text-align:left; font-size:12px; font-weight:600; color:var(--muted); padding:8px 10px; border-bottom:1px solid var(--border); white-space:nowrap; }
+.t td, .cc-t td, .bc-money td { padding:9px 10px; border-bottom:1px solid var(--line); vertical-align:top; overflow-wrap:anywhere; }
+td.num, .cc-t td.num { text-align:right; font-family:var(--font-mono); font-variant-numeric:tabular-nums; white-space:pre; }
+.cc-t td.neg, .bc-money .neg, td.bad { color:var(--crimson); font-weight:650; }
+.cc-t td.pos, .bc-money .pos { color:var(--amber); font-weight:650; }
+td.c { color:var(--ghost); } td.p { color:var(--python); }
+.bc-money th, .bc-money td { text-align:right; font-family:var(--font-mono); }
+.bc-money th:first-child, .bc-money td:first-child { text-align:left; font-family:var(--font-sans); }
+.table-wrap { overflow-x:auto; }
 
-  /* ── Item rows ────────────────────────────────────────────────── */
-  .items-section { margin-top: 1.2rem; }
-  .item-row {
-    display: grid;
-    grid-template-columns: 2fr 80px 110px 28px;
-    gap: 0.5rem; align-items: end; margin-bottom: 0.5rem;
-  }
-  .item-row .remove-btn {
-    background: none; border: 1px solid var(--border);
-    color: var(--muted); cursor: pointer; border-radius: 3px;
-    font-size: 0.9rem; height: 34px; width: 28px;
-    display: flex; align-items: center; justify-content: center;
-    transition: color 0.2s, border-color 0.2s;
-  }
-  .item-row .remove-btn:hover { color: var(--warn); border-color: var(--warn); }
+/* ── Verdict labels (icon + text + colour everywhere) ───────── */
+.verdict { display:inline-flex; align-items:center; gap:4px; padding:2px 8px; border-radius:6px; font:700 12px/1.6 var(--font-sans); letter-spacing:.03em; border:1px solid currentColor; }
+.verdict.MATCH, .verdict.FAITHFUL { color:var(--green); }
+.verdict.TEXT, .verdict.STATUS, .verdict.PY_REJECT, .verdict.APPROVED_DIVERGENCE { color:var(--gold); }
+.verdict.STRUCTURE, .verdict.FINANCIAL, .verdict.PY_CRASH, .verdict.COBOL_FAIL, .verdict.PORT_DEFECT { color:var(--crimson); }
+.verdict.UNRESOLVED { color:var(--amber); }
+.verdict.FAITHFUL::before { content:"✓"; } .verdict.APPROVED_DIVERGENCE::before { content:"◆"; }
+.verdict.PORT_DEFECT::before { content:"✕"; } .verdict.UNRESOLVED::before { content:"?"; }
+.case-banner { border:1px solid var(--line); border-radius:var(--r-sm); padding:12px 14px; margin:10px 0; font-size:14px; }
 
-  /* ── Buttons ──────────────────────────────────────────────────── */
-  .btn-row { display: flex; gap: 0.75rem; flex-wrap: wrap; margin-top: 1.2rem; }
-  .btn {
-    padding: 0.55rem 1.2rem; border-radius: 3px;
-    font-family: var(--font-mono); font-size: 0.8rem;
-    letter-spacing: 0.1em; cursor: pointer;
-    border: 1px solid; transition: all 0.2s;
-  }
-  .btn-primary {
-    background: var(--accent); color: #04070d;
-    border-color: var(--accent); font-weight: bold;
-  }
-  .btn-primary:hover { background: #d98f4e; border-color: #d98f4e; }
-  .btn-ghost {
-    background: transparent; color: var(--ghost);
-    border-color: var(--ghost);
-  }
-  .btn-ghost:hover { background: rgba(107,158,138,0.08); }
-  .btn-muted {
-    background: transparent; color: var(--muted);
-    border-color: var(--border);
-  }
-  .btn-muted:hover { color: var(--text); border-color: var(--muted); }
+/* ── Program output, trace, case file ───────────────────────── */
+.output-grid { display:grid; grid-template-columns:1fr 1fr; gap:16px; margin:14px 0; }
+.output-panel { background:var(--bg); border:1px solid var(--line); border-radius:var(--r-sm); overflow:hidden; min-width:0; }
+.output-header { padding:8px 12px; font-size:12.5px; font-weight:600; display:flex; align-items:center; gap:8px; border-bottom:1px solid var(--line); }
+.output-header.cobol { color:var(--ghost); } .output-header.python { color:var(--python); }
+.output-pre { padding:12px; font:12px/1.6 var(--font-mono); white-space:pre; overflow:auto; min-height:120px; max-height:480px; }
+.output-pre.ghost-text { color:var(--ghost); } .output-pre.python-text { color:var(--python); }
+.line-diff { background:rgba(251,113,133,.14); color:var(--crimson); } .line-add { background:rgba(147,197,253,.1); color:var(--python); }
+.badge-strip { display:flex; gap:8px; flex-wrap:wrap; margin-bottom:16px; }
+.badge { display:inline-flex; align-items:center; gap:6px; padding:5px 10px; border-radius:999px; font-size:12.5px; border:1px solid var(--line); background:var(--panel); color:var(--muted); }
+.badge.pass { color:var(--green); border-color:rgba(74,222,128,.35); } .badge.fail { color:var(--crimson); border-color:rgba(251,113,133,.4); }
+.badge.info { color:var(--muted); }
+.diff-summary { display:none; padding:16px; border-radius:var(--r-sm); background:var(--bg); border:1px solid var(--line); margin-bottom:16px; font-size:14px; }
+.diff-summary.visible { display:block; }
+.diff-summary h3 { font-size:14px; margin-bottom:8px; }
+.diff-summary .ok { color:var(--green); } .diff-summary .mismatch { color:var(--crimson); }
+.ritual-bar { display:none; text-align:center; padding:12px; border:1px solid var(--line); border-radius:var(--r-sm); margin-bottom:16px; background:var(--panel); }
+.ritual-bar.visible { display:block; }
+.ritual-text { font-size:14px; color:var(--teal); }
+.raw-toggle { background:none; border:0; color:var(--muted); text-decoration:underline; cursor:pointer; font:13px var(--font-sans); min-height:36px; }
+.raw-pre { display:none; } .raw-pre.visible { display:block; }
+.rule-card { border:1px solid var(--line); border-left:3px solid var(--teal); border-radius:var(--r-sm); padding:12px 14px; margin:10px 0; font-size:14px; line-height:1.6; }
+.rule-card .rid { color:var(--gold); font-weight:700; } .rule-card .k { color:var(--muted); }
+.steps { list-style:none; counter-reset:s; }
+.steps li { counter-increment:s; border:1px solid var(--line); border-radius:var(--r-sm); padding:10px 12px; margin:8px 0; font-size:14px; line-height:1.6; overflow-wrap:anywhere; }
+.steps li::before { content:counter(s) ". "; color:var(--teal); font-weight:700; }
+.stat-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:12px; margin-bottom:16px; }
+.stat { background:var(--bg); border:1px solid var(--line); border-radius:var(--r-sm); padding:14px; min-width:0; }
+.stat .v { font:700 22px var(--font-sans); color:var(--text); font-variant-numeric:tabular-nums; }
+.stat .l { font-size:12.5px; color:var(--muted); margin-top:2px; }
+.stat .muted { font-size:12px !important; overflow-wrap:anywhere; }
 
-  /* ── Séance ritual bar ────────────────────────────────────────── */
-  .ritual-bar {
-    text-align: center; padding: 1rem;
-    border: 1px solid var(--border); border-radius: 6px;
-    margin-bottom: 1.5rem; display: none;
-    background: linear-gradient(135deg, #130d10 0%, #0f1a15 100%);
-  }
-  .ritual-bar.visible { display: block; }
-  .ritual-text {
-    font-size: 0.75rem; letter-spacing: 0.2em;
-    color: var(--ghost); animation: pulse 2s ease-in-out infinite;
-  }
-  @media (prefers-reduced-motion: reduce) { .ritual-text { animation: none; } }
-  @keyframes pulse {
-    0%,100% { opacity: 0.6; } 50% { opacity: 1; }
-  }
+/* ── Blind Challenge ────────────────────────────────────────── */
+.bc-pairs { display:flex; flex-wrap:wrap; gap:10px; margin-bottom:14px; }
+.bc-pair { flex:1 1 260px; text-align:left; background:var(--bg); border:1px solid var(--line); border-radius:var(--r); padding:12px 14px; color:var(--muted);
+           font:13px/1.5 var(--font-sans); cursor:pointer; min-height:44px; }
+.bc-pair b { display:block; font-size:15px; color:var(--text); }
+.bc-pair[aria-selected="true"] { border-color:var(--teal); box-shadow:inset 0 0 0 1px var(--teal); }
+.bc-pair:disabled { opacity:.45; cursor:not-allowed; }
+.bc-pair .rec { display:block; margin-top:6px; font-size:12px; color:var(--muted); }
+.bc-pair .rec i { font-style:normal; color:var(--text); font-weight:600; }
+.bc-declared { display:flex; flex-wrap:wrap; gap:6px; margin-bottom:12px; font-size:12.5px; }
+.bc-declared span { border:1px solid var(--line); border-radius:6px; padding:3px 8px; color:var(--muted); }
+.bc-declared span b { color:var(--gold); }
+.bc-code { margin-bottom:12px; font-size:13px; }
+.bc-code summary { color:var(--teal); }
+.bc-code-grid { display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-top:8px; }
+.bc-code-grid > div { min-width:0; }
+.bc-code-h { font-size:12px; color:var(--muted); margin-bottom:4px; }
+.bc-code-pre { max-height:340px; overflow:auto; padding:12px; background:var(--bg); border:1px solid var(--line); border-radius:var(--r-sm); font:11.5px/1.5 var(--font-mono); white-space:pre; }
+.bc-legend { display:grid; grid-template-columns:repeat(auto-fit,minmax(230px,1fr)); gap:10px 16px; margin:0 0 14px; font-size:13px; }
+.bc-legend div { display:flex; flex-direction:column; gap:4px; }
+.bc-legend dd { margin:0; color:var(--muted); }
+#bc-session { position:sticky; top:calc(var(--tb) + 12px); z-index:9; display:flex; flex-wrap:wrap; gap:6px 16px; align-items:baseline; margin-bottom:14px; padding:12px 16px; border:1px solid var(--line); border-left:5px solid var(--border); border-radius:var(--r); background:var(--raised); font-size:13.5px; }
+#bc-session .dec { font-weight:750; font-size:15px; letter-spacing:.02em; }
+#bc-session.block { border-left-color:var(--crimson); } #bc-session.block .dec { color:var(--crimson); }
+#bc-session.hold { border-left-color:var(--amber); } #bc-session.hold .dec { color:var(--amber); }
+#bc-session.clear { border-left-color:var(--green); } #bc-session.clear .dec { color:var(--green); }
+.bc-deck { display:grid; grid-template-columns:repeat(auto-fill,minmax(84px,1fr)); gap:10px; margin-bottom:16px; }
+.bc-card { aspect-ratio:3/3.6; min-height:72px; border:1px solid var(--line); border-radius:10px; cursor:pointer; background:var(--panel); color:var(--text);
+           display:flex; flex-direction:column; align-items:center; justify-content:center; gap:6px; padding:4px; font:12px var(--font-sans); transition:transform .15s, border-color .15s; }
+.bc-card:hover:not(:disabled), .bc-card:focus-visible { transform:translateY(-2px); border-color:var(--teal); }
+.bc-card:disabled { cursor:not-allowed; opacity:.45; }
+.bc-card .seal { width:30px; height:30px; border-radius:50%; display:grid; place-items:center; background:var(--raised); border:1px solid var(--border); color:var(--muted); font-size:14px; }
+.bc-card .num { font-size:11.5px; font-weight:600; letter-spacing:.06em; color:var(--muted); }
+.bc-card .vl { font-size:10.5px; font-weight:700; letter-spacing:.04em; }
+.bc-card.played .seal { color:var(--text); }
+.bc-card.played.v-PORT_DEFECT { border-color:var(--crimson); } .bc-card.played.v-PORT_DEFECT .seal { background:rgba(251,113,133,.2); color:var(--crimson); } .bc-card.played.v-PORT_DEFECT .vl { color:var(--crimson); }
+.bc-card.played.v-APPROVED_DIVERGENCE { border-color:var(--gold); } .bc-card.played.v-APPROVED_DIVERGENCE .seal { background:rgba(212,175,55,.2); color:var(--gold); } .bc-card.played.v-APPROVED_DIVERGENCE .vl { color:var(--gold); }
+.bc-card.played.v-UNRESOLVED { border-color:var(--amber); } .bc-card.played.v-UNRESOLVED .seal { background:rgba(245,158,11,.2); color:var(--amber); } .bc-card.played.v-UNRESOLVED .vl { color:var(--amber); }
+.bc-card.played.v-FAITHFUL { border-color:var(--green); } .bc-card.played.v-FAITHFUL .seal { background:rgba(74,222,128,.18); color:var(--green); } .bc-card.played.v-FAITHFUL .vl { color:var(--green); }
+.bc-card.active { border-color:var(--amber); box-shadow:0 0 0 1px var(--amber); }
+.bc-stage { display:grid; grid-template-columns:repeat(7,minmax(0,1fr)); gap:8px; margin:12px 0; }
+.bc-step { border:1px solid var(--line); border-radius:var(--r-sm); padding:8px 6px; font-size:12px; text-align:center; color:var(--muted); background:var(--bg); min-height:56px; display:flex; flex-direction:column; justify-content:center; gap:2px; }
+.bc-step .n { font-size:11px; font-weight:700; }
+.bc-step.run { color:var(--amber); border-color:var(--amber); } .bc-step.ok { color:var(--green); border-color:rgba(74,222,128,.5); }
+.bc-step.bad { color:var(--crimson); border-color:rgba(251,113,133,.6); } .bc-step.skip { opacity:.45; }
+.bc-meters { display:flex; flex-wrap:wrap; gap:8px 22px; font-size:13.5px; color:var(--muted); margin-bottom:10px; }
+.bc-meters b { color:var(--text); font:700 16px var(--font-sans); font-variant-numeric:tabular-nums; }
+.bc-log { font:12px/1.6 var(--font-mono); max-height:200px; overflow:auto; border:1px solid var(--line); border-radius:var(--r-sm); padding:10px 12px; background:var(--bg); }
+.bc-log .t { color:var(--faint); display:inline-block; min-width:4.2em; } .bc-log .hit { color:var(--crimson); }
+.bc-res { margin-top:16px; display:grid; gap:12px; }
+.bc-box { border:1px solid var(--line); border-radius:var(--r); padding:16px; background:var(--panel); min-width:0; }
+.bc-box h4 { font-size:14px; margin-bottom:8px; }
+.bc-gold { display:flex; gap:6px; flex-wrap:wrap; }
+.bc-chip { font-size:12px; font-weight:600; padding:3px 9px; border-radius:6px; border:1px solid currentColor; }
+.bc-chip.pass { color:var(--green); } .bc-chip.fail { color:var(--crimson); }
+.bc-recs { font:12px/1.5 var(--font-mono); white-space:pre; overflow:auto; background:var(--bg); padding:10px; border-radius:var(--r-sm); border:1px solid var(--line); }
+.bc-release { display:grid; grid-template-columns:auto minmax(0,1fr); gap:4px 16px; align-items:center; border:1px solid var(--line); border-left:5px solid var(--border); border-radius:var(--r); padding:14px 16px; background:var(--panel); }
+.bc-release .dec { font-weight:750; font-size:17px; } .bc-release .why { font-size:14px; }
+.bc-release .vs { grid-column:1 / -1; font-size:13px; color:var(--muted); }
+.bc-release .vs b { color:var(--text); }
+.bc-release.block { border-left-color:var(--crimson); } .bc-release.block .dec { color:var(--crimson); }
+.bc-release.approve { border-left-color:var(--gold); } .bc-release.approve .dec { color:var(--gold); }
+.bc-release.hold { border-left-color:var(--amber); } .bc-release.hold .dec { color:var(--amber); }
+.bc-release.clear { border-left-color:var(--green); } .bc-release.clear .dec { color:var(--green); }
+.bc-reveal { border:1px solid var(--amber); border-radius:var(--r); padding:16px; background:rgba(245,158,11,.06); margin-top:12px; }
+.bc-reveal .who { font-size:17px; font-weight:700; color:var(--text); margin-bottom:6px; }
+.bc-outcome { display:inline-block; font-weight:700; font-size:13.5px; padding:3px 10px; border-radius:6px; margin:6px 0; border:1px solid currentColor; }
+.bc-outcome.good { color:var(--green); } .bc-outcome.warn { color:var(--amber); } .bc-outcome.bad { color:var(--crimson); }
+.bc-patch { font:12.5px/1.6 var(--font-mono); white-space:pre-wrap; overflow-wrap:anywhere; }
+.bc-patch .old { color:var(--crimson); } .bc-patch .new { color:var(--green); }
 
-  /* ── Output area ──────────────────────────────────────────────── */
-  .output-grid {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 1.5rem;
-    margin-bottom: 1.5rem;
-  }
-  @media (max-width: 700px) { .output-grid { grid-template-columns: 1fr; } }
+/* ── Evidence Vault, Assurance, Kiro ────────────────────────── */
+.toolbar { display:flex; gap:10px; flex-wrap:wrap; align-items:center; margin-bottom:14px; }
+.toolbar input { max-width:320px; } .toolbar select { max-width:220px; }
+.seg { display:inline-flex; border:1px solid var(--border); border-radius:var(--r-sm); overflow:hidden; }
+.seg button { background:none; border:0; color:var(--muted); font:600 13px var(--font-sans); padding:0 14px; min-height:40px; cursor:pointer; }
+.seg button[aria-pressed="true"] { background:var(--raised); color:var(--text); }
+.ev-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(300px,1fr)); gap:12px; }
+.ev-card { background:var(--panel); border:1px solid var(--line); border-radius:var(--r); padding:16px; display:flex; flex-direction:column; gap:8px; min-width:0; }
+.ev-card h3 { font-size:14.5px; overflow-wrap:anywhere; }
+.ev-card .meta { display:flex; gap:6px; flex-wrap:wrap; align-items:center; font-size:12.5px; color:var(--muted); }
+.ev-card .path { font:11.5px var(--font-mono); color:var(--faint); overflow-wrap:anywhere; }
+.ev-card .acts { display:flex; gap:8px; flex-wrap:wrap; margin-top:auto; }
+.ev-card .acts .btn { min-height:36px; font-size:13px; padding:0 12px; }
+.metric-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:12px; }
+.metric { background:var(--panel); border:1px solid var(--line); border-radius:var(--r); padding:18px; min-width:0; }
+.metric .v { font:750 28px/1.15 var(--font-sans); font-variant-numeric:tabular-nums; }
+.metric .t { font-size:14px; font-weight:650; margin-top:6px; }
+.metric .scope { font-size:12.5px; color:var(--muted); margin-top:6px; line-height:1.5; }
+.metric .src { font:11.5px var(--font-mono); color:var(--faint); margin-top:8px; overflow-wrap:anywhere; }
+.kiro-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px; }
+.kiro-card { background:var(--panel); border:1px solid var(--line); border-radius:var(--r); padding:18px; min-width:0; }
+.kiro-card h3 { font-size:15px; margin-bottom:8px; display:flex; gap:8px; align-items:center; flex-wrap:wrap; }
+.kiro-card ul { margin:6px 0 0 18px; font-size:14px; } .kiro-card li { margin:5px 0; overflow-wrap:anywhere; }
+.status { display:inline-flex; align-items:center; gap:5px; font-size:12px; font-weight:700; padding:2px 8px; border-radius:6px; border:1px solid currentColor; }
+.status.ok { color:var(--green); } .status.no { color:var(--amber); }
 
-  .output-panel {
-    background: #0d0a0c; border-radius: 6px; overflow: hidden;
-  }
-  .output-header {
-    padding: 0.6rem 1rem; font-size: 0.6rem;
-    letter-spacing: 0.25em; text-transform: uppercase;
-    display: flex; align-items: center; gap: 0.5rem;
-  }
-  .output-header.cobol {
-    background: rgba(107,158,138,0.12); color: var(--ghost);
-    border-bottom: 1px solid rgba(107,158,138,0.2);
-  }
-  .output-header.python {
-    background: rgba(126,184,212,0.10); color: var(--python);
-    border-bottom: 1px solid rgba(126,184,212,0.2);
-  }
-  .output-pre {
-    padding: 1rem; margin: 0; overflow-x: auto;
-    font-size: 0.72rem; line-height: 1.6;
-    white-space: pre; min-height: 120px;
-    max-height: 480px; overflow-y: auto;
-  }
-  .output-pre.ghost-text { color: var(--ghost); opacity: 0.85; }
-  .output-pre.python-text { color: var(--python); }
-  .line-match  { }
-  .line-diff   { background: rgba(212,107,79,0.15); color: var(--warn); }
-  .line-add    { background: rgba(126,184,212,0.10); color: var(--python); }
+/* ── Evidence assistant drawer ──────────────────────────────── */
+.drawer-scrim { position:fixed; inset:0; background:rgba(2,4,8,.55); z-index:39; }
+.drawer-scrim[hidden] { display:none; }
+#copilot { position:fixed; top:0; right:0; bottom:0; width:min(440px,100vw); z-index:40; background:var(--sidebar); border-left:1px solid var(--line);
+           display:flex; flex-direction:column; box-shadow:-20px 0 40px rgba(2,4,8,.5); }
+#copilot[hidden] { display:none; }
+.drawer-head { display:flex; align-items:center; gap:10px; padding:14px 18px; border-bottom:1px solid var(--line); }
+.drawer-head h2 { font-size:16px; flex:1; }
+.drawer-close { width:44px; height:44px; border-radius:var(--r-sm); background:none; border:1px solid var(--line); color:var(--text); font-size:18px; cursor:pointer; }
+.drawer-modes { display:flex; gap:0; margin:12px 18px 0; border:1px solid var(--border); border-radius:var(--r-sm); overflow:hidden; }
+.drawer-modes button { flex:1; background:none; border:0; color:var(--muted); font:600 13px var(--font-sans); min-height:44px; cursor:pointer; padding:0 8px; }
+.drawer-modes button[aria-selected="true"] { background:var(--raised); color:var(--text); }
+.drawer-body { flex:1; min-height:0; overflow-y:auto; padding:14px 18px 18px; display:flex; flex-direction:column; gap:10px; }
+.drawer-body[hidden] { display:none; }
+.cc-chat { display:flex; flex-direction:column; gap:12px; font-size:14px; line-height:1.55; }
+.cc-msg .you { color:var(--text); font-weight:650; }
+.cc-msg .ans { border-left:2px solid var(--teal); padding-left:12px; margin-top:4px; overflow-wrap:anywhere; }
+.cc-msg .cite { font:11.5px/1.5 var(--font-mono); color:var(--faint); margin-top:6px; overflow-wrap:anywhere; }
+.cc-chips { display:flex; flex-direction:column; gap:6px; }
+.cc-chip { text-align:left; background:var(--panel); border:1px solid var(--line); border-radius:var(--r-sm); color:var(--text); font:13.5px var(--font-sans); padding:10px 12px; min-height:44px; cursor:pointer; }
+.cc-chip:hover { border-color:var(--teal); }
+.cc-ask { display:flex; gap:8px; padding:12px 18px 18px; border-top:1px solid var(--line); }
+.cc-ask input { flex:1; min-width:0; min-height:44px; }
+.cc-ask button { min-height:44px; padding:0 16px; border-radius:var(--r-sm); border:0; background:var(--teal); color:var(--ink); font:700 14px var(--font-sans); cursor:pointer; }
+.cc-ask button:disabled { opacity:.55; cursor:progress; }
+.cc-ask[hidden] { display:none; }
 
-  /* ── Verification badge strip ─────────────────────────────────── */
-  .badge-strip {
-    display: flex; gap: 0.75rem; flex-wrap: wrap;
-    margin-bottom: 1.5rem;
-  }
-  .badge {
-    padding: 0.35rem 0.8rem; border-radius: 20px;
-    font-size: 0.65rem; letter-spacing: 0.15em;
-    text-transform: uppercase; border: 1px solid;
-    display: flex; align-items: center; gap: 0.4rem;
-  }
-  .badge.pass  { color: #74c99e; border-color: rgba(116,201,158,0.4); background: rgba(116,201,158,0.08); }
-  .badge.fail  { color: var(--warn); border-color: rgba(212,107,79,0.4); background: rgba(212,107,79,0.08); }
-  .badge.info  { color: var(--gold); border-color: rgba(232,201,109,0.3); background: rgba(232,201,109,0.06); }
-
-  /* ── Diff summary ─────────────────────────────────────────────── */
-  .diff-summary {
-    padding: 1rem 1.2rem; border-radius: 6px;
-    font-size: 0.78rem; line-height: 1.7;
-    background: #0d0a0c; border: 1px solid var(--border);
-    margin-bottom: 1.5rem; display: none;
-  }
-  .diff-summary.visible { display: block; }
-  .diff-summary h3 { font-size: 0.7rem; letter-spacing: 0.2em; color: var(--accent); margin-bottom: 0.6rem; text-transform: uppercase; }
-  .diff-summary .ok    { color: #74c99e; }
-  .diff-summary .mismatch { color: var(--warn); }
-
-  /* ── Raw record view ──────────────────────────────────────────── */
-  .raw-toggle { font-size: 0.65rem; color: var(--muted); cursor: pointer; background: none; border: none; letter-spacing: 0.1em; text-decoration: underline; }
-  .raw-toggle:hover { color: var(--text); }
-  .raw-pre { display: none; }
-  .raw-pre.visible { display: block; }
-
-  /* ── Footer ───────────────────────────────────────────────────── */
-  .footer {
-    text-align: center; padding: 2rem 1rem;
-    font-size: 0.65rem; letter-spacing: 0.15em;
-    color: var(--muted); border-top: 1px solid var(--border);
-    margin-top: 1rem;
-  }
-  .footer span { color: var(--accent); }
-
-  /* ── Séance Trace 2.0 ─────────────────────────────────────────── */
-  .mode-tag { display:inline-block; padding:.1rem .5rem; border-radius:3px; font-size:.62rem;
-              letter-spacing:.15em; font-weight:bold; border:1px solid; vertical-align:middle; }
-  .mode-tag.live   { color:#74c99e; border-color:rgba(116,201,158,.5); background:rgba(116,201,158,.08); }
-  .mode-tag.replay { color:var(--python); border-color:rgba(126,184,212,.5); background:rgba(126,184,212,.08); }
-  .mode-tag.sim    { color:var(--gold); border-color:rgba(232,201,109,.5); background:rgba(232,201,109,.06); }
-  .verdict { display:inline-block; padding:.15rem .6rem; border-radius:3px; font-weight:bold; font-size:.72rem; }
-  .verdict.MATCH { color:#74c99e; background:rgba(116,201,158,.1); }
-  .verdict.TEXT, .verdict.STATUS, .verdict.PY_REJECT { color:var(--gold); background:rgba(232,201,109,.08); }
-  .verdict.STRUCTURE, .verdict.FINANCIAL, .verdict.PY_CRASH, .verdict.COBOL_FAIL { color:var(--warn); background:rgba(212,107,79,.12); }
-  .verdict.FAITHFUL { color:#74c99e; background:rgba(116,201,158,.1); }
-  .verdict.APPROVED_DIVERGENCE { color:var(--gold); background:rgba(232,201,109,.08); }
-  .verdict.PORT_DEFECT { color:var(--warn); background:rgba(212,107,79,.12); }
-  .verdict.UNRESOLVED { color:var(--muted); background:rgba(122,110,104,.12); }
-  .case-banner { border:1px solid var(--border); padding:.7rem .9rem; margin:.6rem 0; font-size:.8rem; }
-  .case-banner .verdict { font-size:.9rem; }
-  textarea.records { width:100%; min-height:150px; background:#1a1015; color:var(--text);
-                     border:1px solid var(--border); border-radius:3px; font-family:var(--font-mono);
-                     font-size:.72rem; padding:.6rem; white-space:pre; overflow-x:auto; resize:vertical; }
-  .ruler { font-size:.62rem; color:var(--muted); white-space:pre; overflow-x:auto; padding:0 .6rem; }
-  table.t { width:100%; border-collapse:collapse; font-size:.72rem; }
-  table.t th { text-align:left; color:var(--muted); font-weight:normal; letter-spacing:.1em;
-               border-bottom:1px solid var(--border); padding:.35rem .5rem; text-transform:uppercase; font-size:.6rem; }
-  table.t td { border-bottom:1px solid rgba(58,31,42,.6); padding:.35rem .5rem; vertical-align:top; }
-  table.t td.num { text-align:right; font-variant-numeric:tabular-nums; }
-  td.c { color:var(--ghost); } td.p { color:var(--python); } td.bad { color:var(--warn); }
-  .rule-card { border:1px solid var(--border); border-left:3px solid var(--accent); border-radius:4px;
-               padding:.7rem .9rem; margin:.6rem 0; font-size:.74rem; line-height:1.6; }
-  .rule-card .rid { color:var(--gold); font-weight:bold; }
-  .rule-card .k { color:var(--muted); }
-  .steps { list-style:none; counter-reset:s; }
-  .steps li { counter-increment:s; border:1px solid var(--border); border-radius:4px; padding:.6rem .8rem;
-              margin:.5rem 0; font-size:.74rem; line-height:1.6; }
-  .steps li::before { content:counter(s) ". "; color:var(--accent); font-weight:bold; }
-  .ok-txt { color:#74c99e; } .bad-txt { color:var(--warn); } .muted { color:var(--muted); }
-  .stat-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(170px,1fr)); gap:.8rem; margin-bottom:1rem; }
-  .stat { border:1px solid var(--border); border-radius:4px; padding:.7rem; }
-  .stat .v { font-size:1.3rem; color:var(--gold); } .stat .l { font-size:.6rem; color:var(--muted); letter-spacing:.12em; text-transform:uppercase; }
-  details summary { cursor:pointer; color:var(--muted); font-size:.7rem; margin:.4rem 0; }
-
-  /* ── Blind Challenge (spec: .kiro/specs/blind-defect-challenge) ── */
-  .bc-intro { font-size:.78rem; line-height:1.55; margin-bottom:.9rem; }
-  .bc-intro b { color:var(--gold); }
-  .bc-pairs { display:flex; flex-wrap:wrap; gap:.5rem; margin:.2rem 0 .8rem; }
-  .bc-pair { background:transparent; border:1px solid var(--border); border-radius:8px; padding:.55rem .8rem; color:var(--muted);
-             font:inherit; font-size:.74rem; cursor:pointer; text-align:left; min-width:190px; }
-  .bc-pair b { display:block; font-size:.86rem; color:var(--text, #e8dccb); letter-spacing:.02em; }
-  .bc-pair[aria-selected="true"] { border-color:var(--accent); box-shadow:0 0 0 1px var(--accent) inset; color:var(--gold); }
-  .bc-pair:disabled { opacity:.45; cursor:not-allowed; }
-  .bc-declared { display:flex; flex-wrap:wrap; gap:.35rem; margin:-.3rem 0 .7rem; font-size:.66rem; }
-  .bc-declared span { border:1px solid var(--border); border-radius:4px; padding:.12rem .4rem; color:var(--muted); }
-  .bc-declared span b { color:var(--gold); font-weight:600; }
-  .bc-code { margin:0 0 .8rem; font-size:.72rem; }
-  .bc-code summary { cursor:pointer; color:var(--accent); }
-  .bc-code-grid { display:grid; grid-template-columns:1fr 1fr; gap:.6rem; margin-top:.5rem; }
-  .bc-code-grid > div { min-width:0; }
-  .bc-code-h { font-size:.64rem; letter-spacing:.1em; text-transform:uppercase; color:var(--muted); margin-bottom:.2rem; }
-  .bc-code-pre { max-height:320px; overflow:auto; margin:0; padding:.6rem; background:rgba(0,0,0,.35);
-                 border:1px solid var(--border); border-radius:6px; font-size:.64rem; line-height:1.45; white-space:pre; }
-  @media (max-width: 700px) { .bc-code-grid { grid-template-columns:1fr; } .bc-pair { min-width:0; flex:1; } }
-  .bc-deck { display:grid; grid-template-columns:repeat(auto-fill,minmax(74px,1fr)); gap:.55rem; margin:.4rem 0 1rem; }
-  .bc-card { position:relative; aspect-ratio:3/4.2; border:1px solid var(--border); border-radius:7px; cursor:pointer;
-    background:radial-gradient(circle at 50% 38%, rgba(196,120,59,.22), transparent 60%), linear-gradient(160deg,#1d1116,#0d0709);
-    color:var(--text); font-family:var(--font-mono); display:flex; flex-direction:column; align-items:center;
-    justify-content:center; gap:.35rem; transition:transform .15s, border-color .15s, box-shadow .15s; padding:0; }
-  .bc-card:hover:not(:disabled), .bc-card:focus-visible { transform:translateY(-3px); border-color:var(--accent);
-    box-shadow:0 6px 18px rgba(196,120,59,.25); outline:none; }
-  .bc-card:disabled { cursor:not-allowed; opacity:.45; }
-  .bc-legend { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:.35rem .9rem; margin:0 0 .8rem; font-size:.7rem; }
-  .bc-legend div { display:flex; flex-direction:column; gap:.2rem; align-items:flex-start; }
-  .bc-legend dt { flex:none; } .bc-legend dd { margin:0; color:var(--muted); }
-  .bc-card .seal { width:30px; height:30px; border-radius:50%; background:radial-gradient(circle at 35% 35%,#b5462f,#5e1a12);
-    display:flex; align-items:center; justify-content:center; color:#f3d3a8; font-family:var(--font-serif); font-size:.95rem;
-    box-shadow:inset 0 0 0 2px rgba(0,0,0,.25); }
-  .bc-card .num { font-size:.62rem; letter-spacing:.12em; color:var(--muted); }
-  .bc-card.played .seal { background:radial-gradient(circle at 35% 35%,#5a5450,#2a2522); color:var(--muted); }
-  .bc-card.played.v-PORT_DEFECT { border-color:#ff8a70; } .bc-card.played.v-PORT_DEFECT .seal { background:#7a2414; color:#fff; }
-  .bc-card.played.v-APPROVED_DIVERGENCE { border-color:var(--gold); } .bc-card.played.v-APPROVED_DIVERGENCE .seal { background:#5c4a12; color:#fff; }
-  .bc-card.played.v-UNRESOLVED { border-color:#e0a030; } .bc-card.played.v-UNRESOLVED .seal { background:#6b4a08; color:#fff; }
-  .bc-card.played.v-FAITHFUL { border-color:#4cc0ae; } .bc-card.played.v-FAITHFUL .seal { background:#0f5a50; color:#fff; }
-  .bc-card .vl { font-size:.56rem; letter-spacing:.06em; margin-top:.15rem; color:var(--text); text-align:center; }
-  #bc-session { position:sticky; top:0; z-index:5; margin:.2rem 0 .8rem; padding:.55rem .8rem; border:1px solid var(--border);
-                border-left-width:4px; border-radius:8px; background:var(--panel); font-size:.74rem; display:flex; flex-wrap:wrap; gap:.3rem 1rem; align-items:baseline; }
-  #bc-session .dec { font-weight:700; letter-spacing:.08em; font-size:.9rem; }
-  #bc-session.block { border-left-color:#ff8a70; } #bc-session.hold { border-left-color:#e0a030; }
-  #bc-session.clear { border-left-color:#4cc0ae; }  .bc-card.active { border-color:var(--candle); box-shadow:0 0 0 1px var(--candle), 0 0 22px rgba(245,200,66,.25); }
-  .bc-stage { display:grid; grid-template-columns:repeat(7,1fr); gap:.35rem; margin:.6rem 0 .8rem; }
-  .bc-step { border:1px solid var(--border); border-radius:5px; padding:.45rem .4rem; font-size:.64rem; text-align:center;
-    color:var(--muted); background:rgba(0,0,0,.18); min-height:3.1rem; display:flex; flex-direction:column; gap:.2rem;
-    justify-content:center; }
-  .bc-step .n { font-size:.58rem; letter-spacing:.1em; }
-  .bc-step.run { color:var(--candle); border-color:var(--candle); }
-  .bc-step.ok { color:#74c99e; border-color:rgba(116,201,158,.5); }
-  .bc-step.bad { color:var(--warn); border-color:rgba(212,107,79,.6); }
-  .bc-step.skip { opacity:.45; }
-  .bc-meters { display:flex; flex-wrap:wrap; gap:.5rem 1.4rem; font-size:.72rem; margin-bottom:.5rem; }
-  .bc-meters b { color:var(--gold); font-size:.95rem; }
-  .bc-log { font-family:var(--font-mono); font-size:.66rem; max-height:11rem; overflow:auto; border:1px solid var(--border);
-    border-radius:4px; padding:.45rem .55rem; background:rgba(0,0,0,.25); line-height:1.5; }
-  .bc-log .t { color:var(--muted); display:inline-block; min-width:3.6rem; }
-  .bc-log .hit { color:var(--warn); }
-  .bc-res { margin-top:1rem; display:grid; gap:.8rem; }
-  .bc-box { border:1px solid var(--border); border-radius:5px; padding:.7rem .8rem; background:rgba(0,0,0,.15); }
-  .bc-box h4 { font-family:var(--font-mono); font-size:.66rem; letter-spacing:.12em; text-transform:uppercase;
-    color:var(--accent); margin:0 0 .45rem; font-weight:normal; }
-  .bc-verdict { font-size:1.05rem; }
-  .bc-verdict .verdict { font-size:1rem; padding:.25rem .8rem; }
-  .bc-gold { display:flex; gap:.4rem; flex-wrap:wrap; }
-  .bc-chip { font-size:.66rem; padding:.15rem .5rem; border-radius:3px; border:1px solid var(--border); }
-  .bc-chip.pass { color:#74c99e; } .bc-chip.fail { color:var(--warn); }
-  .bc-money { width:100%; border-collapse:collapse; font-size:.72rem; font-family:var(--font-mono); }
-  .bc-money th, .bc-money td { padding:.25rem .4rem; border-bottom:1px solid var(--border); text-align:right; }
-  .bc-money th:first-child, .bc-money td:first-child { text-align:left; }
-  .bc-money .neg { color:var(--warn); } .bc-money .pos { color:var(--python); }
-  .bc-recs { font-family:var(--font-mono); font-size:.64rem; white-space:pre; overflow:auto; background:rgba(0,0,0,.3);
-    padding:.45rem; border-radius:4px; }
-  .bc-reveal { border:1px solid var(--candle); border-radius:6px; padding:.9rem 1rem;
-    background:linear-gradient(160deg,rgba(245,200,66,.07),transparent); }
-  .bc-reveal .who { font-family:var(--font-serif); font-size:1.15rem; color:var(--gold); margin-bottom:.3rem; }
-  .bc-outcome { display:inline-block; font-weight:bold; font-size:.78rem; padding:.2rem .6rem; border-radius:3px; margin:.2rem 0 .5rem; }
-  .bc-outcome.good { color:#74c99e; background:rgba(116,201,158,.12); }
-  .bc-outcome.warn { color:var(--gold); background:rgba(232,201,109,.1); }
-  .bc-outcome.bad { color:var(--warn); background:rgba(212,107,79,.14); }
-  .bc-patch { font-family:var(--font-mono); font-size:.68rem; white-space:pre-wrap; }
-  .bc-patch .old { color:var(--warn); } .bc-patch .new { color:#74c99e; }
-  @media (max-width: 700px) { .bc-stage { grid-template-columns:repeat(4,1fr); } }
-  @media (prefers-reduced-motion: reduce) { .bc-card { transition:none; } }
-</style>
-<style id="cc-style">
-  /* ── Command Center (K7c) ───────────────────────────────────────── */
-  .cc { padding:1.1rem; }
-  .cc-grid { display:grid; grid-template-columns:230px minmax(0,1fr) 340px; gap:1rem; align-items:start; }
-  @media (max-width: 1100px) { .cc-grid { grid-template-columns:200px minmax(0,1fr); } .cc-copilot { grid-column:1 / -1; } }
-  @media (max-width: 720px)  { .cc-grid { grid-template-columns:minmax(0,1fr); } }
-  .cc-side, .cc-main, .cc-copilot { min-width:0; }
-  .cc h3, .cc h4 { font-family:var(--font-serif); font-weight:600; letter-spacing:.02em; }
-  .cc-side h4, .cc-copilot h4 { font-size:.7rem; letter-spacing:.18em; text-transform:uppercase; color:var(--muted); margin:.2rem 0 .5rem; }
-  .cc-list { display:flex; flex-direction:column; gap:.4rem; max-height:560px; overflow:auto; padding-right:.2rem; }
-  .cc-item { text-align:left; background:rgba(255,255,255,.02); border:1px solid var(--border); border-radius:8px; color:var(--text);
-             font:inherit; font-size:.72rem; padding:.5rem .6rem; cursor:pointer; line-height:1.35; }
-  .cc-item:hover, .cc-item:focus-visible { border-color:var(--accent); outline:none; }
-  .cc-item[aria-current="true"] { border-color:var(--accent); box-shadow:0 0 0 1px var(--accent) inset; background:rgba(45,212,191,.07); }
-  .cc-item .t { display:block; font-weight:700; word-break:break-word; }
-  .cc-item .s { display:block; color:var(--muted); font-size:.64rem; margin-top:.15rem; }
-  .cc-mode { display:inline-block; font-size:.58rem; letter-spacing:.12em; padding:.08rem .38rem; border-radius:4px; border:1px solid currentColor; font-weight:700; }
-  .cc-mode.live { color:#5eead4; } .cc-mode.replay { color:#e0b84a; } .cc-mode.noai { color:#9fb0c8; }
-  .cc-decision { border:1px solid var(--border); border-left-width:6px; border-radius:10px; padding:.9rem 1.1rem; margin-bottom:.9rem;
-                 background:linear-gradient(135deg,rgba(255,255,255,.035),rgba(255,255,255,0)); display:grid; grid-template-columns:1fr auto; gap:.4rem 1.2rem; align-items:center; }
-  .cc-decision .big { font-family:var(--font-serif); font-size:1.5rem; font-weight:700; letter-spacing:.05em; }
-  .cc-decision .sub { font-size:.74rem; line-height:1.5; color:var(--text); }
-  .cc-decision .human { grid-column:1 / -1; font-size:.68rem; color:var(--muted); border-top:1px dashed var(--border); padding-top:.45rem; margin-top:.2rem; }
-  .cc-decision.block { border-left-color:#ff7b72; } .cc-decision.block .big { color:#ff9a92; }
-  .cc-decision.hold { border-left-color:#f0b43c; } .cc-decision.hold .big { color:#f5c76b; }
-  .cc-decision.approve { border-left-color:#e0b84a; } .cc-decision.approve .big { color:#ecc967; }
-  .cc-decision.clear { border-left-color:#2dd4bf; } .cc-decision.clear .big { color:#5eead4; }
-  .cc-money { text-align:right; min-width:11rem; }
-  .cc-money .n { font-family:var(--font-serif); font-size:1.6rem; font-weight:700; }
-  .cc-money .n.neg { color:#ff9a92; } .cc-money .n.pos { color:#f5c76b; } .cc-money .n.zero { color:#5eead4; }
-  .cc-money .l { font-size:.62rem; letter-spacing:.1em; text-transform:uppercase; color:var(--muted); }
-  .cc-tabs { display:flex; flex-wrap:wrap; gap:.3rem; border-bottom:1px solid var(--border); margin-bottom:.8rem; }
-  .cc-tab { background:none; border:1px solid transparent; border-bottom:none; border-radius:8px 8px 0 0; color:var(--muted);
-            font:inherit; font-size:.76rem; padding:.45rem .85rem; cursor:pointer; }
-  .cc-tab:hover, .cc-tab:focus-visible { color:var(--text); outline:none; }
-  .cc-tab[aria-selected="true"] { color:var(--accent); border-color:var(--border); background:var(--panel); box-shadow:0 2px 0 var(--accent) inset; }
-  .cc-pane { min-height:260px; font-size:.76rem; line-height:1.55; }
-  .cc-cols { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:.7rem; }
-  @media (max-width: 900px) { .cc-cols { grid-template-columns:1fr; } }
-  .cc-card { border:1px solid var(--border); border-radius:8px; padding:.7rem .8rem; background:rgba(255,255,255,.02); min-width:0; }
-  .cc-card h4 { font-size:.68rem; letter-spacing:.16em; text-transform:uppercase; color:var(--accent); margin-bottom:.4rem; }
-  .cc-card ul { margin:.2rem 0 0 1rem; } .cc-card li { margin:.2rem 0; }
-  .cc-ruling { display:inline-block; font-weight:700; font-size:.78rem; padding:.2rem .6rem; border-radius:6px; border:1px solid currentColor; }
-  .cc-ruling.block { color:#ff9a92; } .cc-ruling.approve { color:#ecc967; } .cc-ruling.hold { color:#f5c76b; } .cc-ruling.clear { color:#5eead4; }
-  table.cc-t { width:100%; border-collapse:collapse; font-size:.72rem; }
-  .cc-t th { text-align:left; font-weight:600; color:var(--muted); font-size:.62rem; letter-spacing:.1em; text-transform:uppercase; padding:.3rem .5rem; border-bottom:1px solid var(--border); }
-  .cc-t td { padding:.35rem .5rem; border-bottom:1px solid rgba(47,70,102,.5); vertical-align:top; word-break:break-word; }
-  .cc-t td.num { text-align:right; font-variant-numeric:tabular-nums; white-space:pre; }
-  .cc-t td.neg { color:#ff9a92; font-weight:700; } .cc-t td.pos { color:#f5c76b; font-weight:700; }
-  .cc-pre { white-space:pre-wrap; word-break:break-all; background:rgba(0,0,0,.35); border:1px solid var(--border); border-radius:6px; padding:.5rem .6rem;
-            font-size:.68rem; max-height:240px; overflow:auto; }
-  .cc-note { color:var(--muted); font-size:.66rem; margin:.4rem 0; }
-  .cc-chat { border:1px solid var(--border); border-radius:8px; background:rgba(0,0,0,.25); height:340px; overflow:auto; padding:.6rem; font-size:.72rem; line-height:1.5; }
-  .cc-msg { margin-bottom:.7rem; } .cc-msg .you { color:var(--gold); font-weight:700; }
-  .cc-msg .ans { border-left:3px solid var(--accent); padding-left:.55rem; margin-top:.2rem; }
-  .cc-msg .cite { color:var(--muted); font-size:.62rem; margin-top:.25rem; word-break:break-all; }
-  .cc-chips { display:flex; flex-direction:column; gap:.3rem; margin:.5rem 0; }
-  .cc-chip { text-align:left; background:rgba(45,212,191,.06); border:1px solid var(--border); border-radius:6px; color:var(--text); font:inherit; font-size:.7rem; padding:.35rem .55rem; cursor:pointer; }
-  .cc-chip:hover, .cc-chip:focus-visible { border-color:var(--accent); outline:none; }
-  .cc-ask { display:flex; gap:.4rem; margin-top:.4rem; }
-  .cc-ask input { flex:1; min-width:0; background:var(--bg); border:1px solid var(--muted); border-radius:6px; color:var(--text); font:inherit; font-size:.74rem; padding:.45rem .55rem; }
-  .cc-ask input:focus-visible { outline:2px solid var(--accent); }
-  .cc-ask button { background:var(--accent); color:#04070d; border:none; border-radius:6px; font:inherit; font-weight:700; font-size:.74rem; padding:.45rem .8rem; cursor:pointer; }
-  .cc-ask button:disabled { opacity:.55; cursor:progress; }
-  .cc-badge { display:inline-block; font-size:.64rem; font-weight:700; padding:.12rem .45rem; border-radius:5px; border:1px solid currentColor; }
-  .cc-badge.ok { color:#5eead4; } .cc-badge.warn { color:#f5c76b; } .cc-badge.bad { color:#ff9a92; } .cc-badge.na { color:#9fb0c8; }
-  .cc-links { display:flex; flex-wrap:wrap; gap:.5rem; margin:.5rem 0; }
-  .cc-links a { color:var(--accent); border:1px solid var(--border); border-radius:6px; padding:.3rem .6rem; text-decoration:none; font-size:.72rem; }
-  .cc-links a:hover, .cc-links a:focus-visible { border-color:var(--accent); outline:none; }
-  .cc-courtbox { margin-bottom:.9rem; }
-  .cc-activity { margin-top:.9rem; font-size:.68rem; border:1px solid var(--border); border-radius:8px; padding:.4rem .7rem; }
-  .cc-activity summary { cursor:pointer; color:var(--muted); letter-spacing:.08em; }
-  .cc-activity ol { margin:.4rem 0 0 1.1rem; max-height:130px; overflow:auto; }
-  .cc-empty { color:var(--muted); padding:1.5rem .5rem; text-align:center; }
-  /* small screens: declared last so they win over the base rules above */
-  @media (max-width: 720px) {
-    .container { padding:1rem .6rem; }
-    .cc { padding:.7rem; }
-    .cc-decision { grid-template-columns:minmax(0,1fr); }
-    .cc-decision .big { font-size:1.15rem; }
-    .cc-money { text-align:left; min-width:0; }
-    .cc-list { max-height:220px; }
-    .cc-pane { overflow-x:auto; }
-    .cc-t td, .cc-t th { padding:.3rem .25rem; }
-    .container table { display:block; max-width:100%; overflow-x:auto; }
-    .container code, .container pre { word-break:break-all; white-space:pre-wrap; }
-    .cc-tab { padding:.45rem .6rem; }
-    .item-row { grid-template-columns:minmax(0,1fr) 64px 84px 28px; gap:.3rem; }
-    .stat-grid { grid-template-columns:minmax(0,1fr); }
-    .stat, .panel, .container > * { min-width:0; max-width:100%; }
-    .stat .muted, .stat div { word-break:break-word; overflow-wrap:anywhere; }
-  }
-  @media print { .app-nav, .cc-side, .cc-copilot, .cc-tabs, .bg-glow { display:none !important; } .cc-grid { display:block; } body { background:#fff; color:#000; } }
+/* ── Responsive ─────────────────────────────────────────────── */
+@media (max-width: 1100px) {
+  .ov-hero { grid-template-columns:minmax(0,1fr); }
+  .court-layout { grid-template-columns:minmax(0,1fr); }
+  .cc-side { position:static; }
+  .cc-list { max-height:none; display:grid; grid-template-columns:repeat(auto-fill,minmax(220px,1fr)); }
+  .journey { grid-template-columns:minmax(0,1fr); }
+  .kiro-grid { grid-template-columns:minmax(0,1fr); }
+  main { padding:24px 24px 40px; }
+}
+@media (max-width: 720px) {
+  :root { --tb:56px; }
+  body { font-size:14.5px; }
+  .app { grid-template-columns:minmax(0,1fr); }
+  .sidebar { position:fixed; left:0; top:0; bottom:0; width:min(280px,86vw); transform:translateX(-100%); transition:transform .2s; box-shadow:20px 0 40px rgba(2,4,8,.5); }
+  .sidebar.open { transform:none; }
+  .nav button { min-height:44px; }
+  .tb-menu { display:inline-flex; width:44px; height:44px; align-items:center; justify-content:center; border-radius:var(--r-sm); border:1px solid var(--line); background:var(--panel); color:var(--text); font-size:18px; cursor:pointer; }
+  .topbar { padding:0 12px; gap:8px; }
+  .tb-crumb .ctx, .tb-chip.pair { display:none; }
+  .tb-btn { min-height:44px; padding:0 12px; }
+  .tb-btn .lbl { display:none; }
+  main { padding:16px 14px 32px; }
+  .panel, .ov-card { padding:16px; }
+  .ov-decision { font-size:22px; }
+  .ov-compare, .ov-facts, .ov-strip, .cc-cols, .output-grid, .bc-code-grid { grid-template-columns:minmax(0,1fr); }
+  .cc-decision { grid-template-columns:minmax(0,1fr); position:static; }
+  .cc-money { text-align:left; }
+  #bc-session { position:static; }
+  .bc-stage { grid-template-columns:repeat(4,minmax(0,1fr)); }
+  .bc-release { grid-template-columns:minmax(0,1fr); }
+  .item-row { grid-template-columns:minmax(0,1fr) 64px 92px 44px; gap:6px; }
+  .btn, .cc-links a, .seg button { min-height:44px; }
+  .toolbar input, .toolbar select { max-width:none; }
+  table.t, table.cc-t, .bc-money { display:block; overflow-x:auto; }
+  .output-pre, .bc-recs, .bc-code-pre, .ruler, textarea.records { max-width:100%; }
+}
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation:none !important; transition:none !important; scroll-behavior:auto !important; } }
+@media print { .sidebar, .topbar, #copilot, .cc-tabs { display:none !important; } .app { display:block; } body { background:#fff; color:#000; } }
 </style>
 </head>
 <body data-layout="command-center">
-<div class="bg-glow" aria-hidden="true"></div>
+<a class="skip-link" href="#main">Skip to content</a>
+<div class="app">
 
-<div class="container">
+  <aside class="sidebar" id="sidebar" aria-label="Primary">
+    <div class="brand"><div class="brand-name">REVIVE<b>.</b></div><div class="brand-sub">Migration Truth Engine</div></div>
+    <nav class="nav" aria-label="Views">
+      <button type="button" data-view="overview"><span class="ico" aria-hidden="true">◎</span>Overview</button>
+      <button type="button" data-view="court"><span class="ico" aria-hidden="true">⚖</span>Migration Court</button>
+      <button type="button" data-view="challenge"><span class="ico" aria-hidden="true">▦</span>Blind Challenge</button>
+      <button type="button" data-view="repair"><span class="ico" aria-hidden="true">⚒</span>Repair Studio</button>
+      <button type="button" data-view="vault"><span class="ico" aria-hidden="true">▤</span>Evidence Vault</button>
+      <button type="button" data-view="assurance"><span class="ico" aria-hidden="true">✓</span>Assurance</button>
+      <button type="button" data-view="kiro"><span class="ico" aria-hidden="true">◇</span>Kiro Integration</button>
+    </nav>
+    <div class="sidebar-foot">Every number on these screens is read from a stored evidence file or from a run of the real legacy program on this machine. Nothing is typed in.</div>
+  </aside>
+
+  <div class="workspace">
+    <header class="topbar">
+      <button type="button" class="tb-menu" id="tb-menu" aria-controls="sidebar" aria-expanded="false" aria-label="Open navigation">☰</button>
+      <div class="tb-crumb"><span class="ctx">Local workspace · </span><b id="tb-view">Overview</b></div>
+      <span class="tb-spacer"></span>
+      <span class="tb-chip pair" id="tb-pair" title="Selected migration pair">COBOL → Python</span>
+      <span class="tb-chip" id="tb-status" role="status"><span class="dot"></span><span>Checking engine…</span></span>
+      <span id="tb-mode"></span>
+      <button type="button" class="tb-btn" id="tb-assistant" aria-controls="copilot" aria-expanded="false">✦ <span class="lbl">Ask the evidence</span></button>
+    </header>
+
+    <main id="main" tabindex="-1">
+
+    <!-- ── Overview: can this migration ship? ─────────────────────── -->
+    <section class="view" id="view-overview" data-view="overview" aria-labelledby="ov-title">
+      <div class="view-head"><div><h2 id="ov-title">Can this migration ship?</h2>
+        <p>The featured case is the newest card 15 run of the COBOL → Python pair that Kiro made through the REVIVE MCP tool. Values are read from its evidence file.</p></div>
+        <span id="ov-mode"></span></div>
+      <div class="ov-hero">
+        <div class="ov-card ov-verdict" id="ov-verdict" aria-live="polite">
+          <div class="ov-q">Release decision</div>
+          <div class="ov-decision" id="ov-decision"><span class="muted" style="font-size:18px;font-weight:500">Loading evidence…</span></div>
+          <div class="ov-impact" id="ov-impact" aria-describedby="ov-impact-l">—</div>
+          <div class="ov-impact-l" id="ov-impact-l">Financial impact: port minus legacy <span class="tag synthetic">synthetic demonstration data</span></div>
+          <div class="ov-compare">
+            <div class="ov-side"><div class="l">Legacy COBOL printed</div><div class="v" id="ov-legacy">—</div></div>
+            <div class="ov-side port"><div class="l">Migrated Python printed</div><div class="v" id="ov-port">—</div></div>
+          </div>
+          <div class="ov-actions">
+            <button type="button" class="btn btn-primary" id="ov-investigate">Investigate evidence</button>
+            <button type="button" class="btn" id="ov-run-live">Run this case live</button>
+            <button type="button" class="btn btn-ghost" data-go="challenge">Run blind challenge</button>
+            <button type="button" class="btn btn-ghost" data-go="repair">View repair assessment</button>
+          </div>
+        </div>
+        <div>
+          <div class="ov-facts" id="ov-facts">
+            <div class="fact"><div class="v na" id="ov-f-invoices">—</div><div class="l">Invoices counted differently</div></div>
+            <div class="fact"><div class="v na" id="ov-f-golden">—</div><div class="l">Golden tests passed</div></div>
+            <div class="fact"><div class="v na" id="ov-f-shrink">—</div><div class="l">Failing input minimised (records)</div></div>
+            <div class="fact"><div class="v na" id="ov-f-oracle">—</div><div class="l">Legacy oracle executions while minimising</div></div>
+            <div class="fact wide"><div class="v na" id="ov-f-cases">—</div><div class="l">Cases run in the search, discrepancies found</div></div>
+          </div>
+          <div class="ov-source" id="ov-source"></div>
+        </div>
+      </div>
+      <div class="ov-strip">
+        <div class="ov-step"><div class="n">1 · GOLDEN TESTS</div><h3>The existing tests pass</h3><p>A golden-test-only pipeline would ship this port.</p></div>
+        <div class="ov-step"><div class="n">2 · REAL LEGACY ORACLE</div><h3>REVIVE runs both programs</h3><p>It searches for an input where the real GnuCOBOL binary and the port disagree, then minimises it.</p></div>
+        <div class="ov-step"><div class="n">3 · COURT</div><h3>Correction or regression?</h3><p>Each declared legacy defect is re-created. Only a byte-for-byte match makes a difference an approved correction.</p></div>
+      </div>
+    </section>
+
+    <!-- ── Migration Court ─────────────────────────────────────────── -->
+    <section class="view" id="view-court" data-view="court" aria-labelledby="court-title" hidden>
+      <div class="view-head"><div><h2 id="court-title">Migration Court</h2>
+        <p>Pick a release candidate. The court shows the regression allegation, the attempt to explain it with a declared correction, and the verdict.</p></div></div>
 
   <!-- ── Header ──────────────────────────────────────────────────── -->
-  <header class="header">
-    <div class="eyebrow">Kiroween 2026 · Resurrection Category</div>
-    <h1>REVIVE <span class="h1-sub">Migration Truth Engine</span></h1>
-    <div class="subtitle">Migrate anything. Trust nothing. Prove everything.</div>
-    <p class="header-lede">Checks a migrated program against the <b>real</b> legacy program, finds where they differ,
-      proves which differences are declared corrections and which are regressions, and says so when it cannot tell.
-      <span class="muted">The séance: we do not rewrite the dead, we summon them and make them testify.</span></p>
-    <div class="candle-row" aria-hidden="true">
-      <span class="candle">🕯️</span>
-      <span class="candle">🕯️</span>
-      <span class="candle">🕯️</span>
-    </div>
-  </header>
-  <nav class="app-nav" aria-label="Sections">
-    <a href="#command-center">Command center</a>
-    <a href="#blind-challenge">Release check</a>
-    <a href="#sec-input">Run one input</a>
-    <a href="#sec-trace">Trace</a>
-    <a href="#sec-case">Case file</a>
-    <a href="#sec-demo">Golden-test gap</a>
-    <a href="#sec-evidence">Evidence</a>
-  </nav>
-
-  <!-- ── Verification badge strip ────────────────────────────────── -->
-  <div class="badge-strip" id="badge-strip" role="status" aria-label="Verification status">
-    <div class="badge info">Evidence not loaded — start <code>python server.py</code> and open http://127.0.0.1:7878/</div>
-  </div>
 
 
   <!-- ── Blind Challenge (spec: .kiro/specs/blind-defect-challenge) ──── -->
   <!-- ── Command Center (spec: copilot-court-repair; K7c) ───────────────── -->
-  <section class="panel cc" id="command-center" aria-labelledby="cc-title">
-    <div class="panel-title" id="cc-title">Command center — release decision, court, money, evidence, assurance</div>
-    <div class="cc-grid">
-      <aside class="cc-side" aria-label="Release candidates">
-        <h4>Release candidates</h4>
+  <div class="cc" id="command-center">
+    <h3 class="sr-only" id="cc-title">Release decision, court, money, evidence, assurance</h3>
+    <div class="court-layout">
+      <details class="cc-side" id="cc-side" open>
+        <summary>Release candidates</summary>
         <div class="cc-list" id="cc-list" role="list"><div class="cc-empty">Loading evidence…</div></div>
-        <p class="cc-note">LIVE items are results built on this page (kept in server memory, never saved). REPLAY items are stored evidence files.</p>
-      </aside>
+        <p class="cc-note">LIVE items were built on this page and are kept in server memory, never saved. REPLAY items are stored evidence files.</p>
+      </details>
       <div class="cc-main">
         <div class="cc-decision clear" id="release-decision" role="status" aria-live="polite"><div class="big">Select a release candidate</div></div>
-        <section id="court" class="cc-courtbox" aria-label="Court docket" aria-live="off"></section>
+        <section id="court" class="cc-courtbox" aria-label="Court record" aria-live="off"></section>
         <div class="cc-tabs" role="tablist" aria-label="Case views" id="cc-tabs"></div>
         <div class="cc-pane" id="cc-pane" role="tabpanel" tabindex="0"></div>
-        <details class="cc-activity" id="activity-box" open><summary>Activity (this page session)</summary>
-          <ol id="activity" class="cc-note" aria-label="Activity log"></ol></details>
+        <details class="cc-activity" id="activity-box"><summary>Activity on this page</summary>
+          <ol id="activity" aria-label="Activity log"></ol></details>
       </div>
-      <aside class="cc-copilot" id="copilot" aria-label="Copilot">
-        <h4>Copilot <span class="cc-mode noai">NO AI MODEL</span></h4>
-        <p class="cc-note">Deterministic evidence answers, no AI model: five fixed questions, answered from stored or live evidence. Every answer names its run and evidence file. Anything the evidence does not cover is “not verified”.</p>
-        <div class="cc-chat" id="cc-chat" aria-live="polite" aria-label="Copilot conversation"></div>
-        <div class="cc-chips" id="cc-chips"></div>
-        <form class="cc-ask" id="cc-ask" autocomplete="off">
-          <label for="cc-text" class="muted" style="position:absolute;left:-9999px">Ask the Copilot</label>
-          <input id="cc-text" type="text" maxlength="200" placeholder="e.g. why was this blocked?">
-          <button type="submit" id="cc-send">Ask</button>
-        </form>
-        <details class="bc-code" style="margin-top:.6rem"><summary>Recorded Kiro session: K1 Copilot (REPLAY)</summary>
-          <div class="cc-pre" id="cc-transcript" style="margin-top:.4rem">Open to load.</div></details>
-      </aside>
     </div>
-  </section>
+  </div>
+    </section>
+
+    <!-- ── Blind Challenge ─────────────────────────────────────────── -->
+    <section class="view" id="view-challenge" data-view="challenge" aria-labelledby="challenge-title" hidden>
+      <div class="view-head"><div><h2 id="challenge-title">Blind Challenge</h2>
+        <p>Pick a migration pair and a sealed card. REVIVE runs the real legacy program and the hidden port, then gives its verdict. The card is revealed only after that.</p></div></div>
 
   <section class="panel" aria-labelledby="bc-title" id="blind-challenge">
-    <div class="panel-title" id="bc-title">☽ Release check — the Blind Challenge</div>
+    <div class="panel-title" id="bc-title">Sealed release candidates <span class="mode-tag live">LIVE LOCAL EXECUTION</span></div>
     <div class="bc-pairs" id="bc-pairs" role="tablist" aria-label="Migration pair"></div>
     <p class="bc-intro muted">
       Each sealed card hides one version of the migrated program. Some carry an <b>unintended regression</b>; others are
@@ -623,9 +583,34 @@
     </div>
   </section>
 
+    </section>
+
+    <!-- ── Evidence Vault ──────────────────────────────────────────── -->
+    <section class="view" id="view-vault" data-view="vault" aria-labelledby="vault-title" hidden>
+      <div class="view-head"><div><h2 id="vault-title">Evidence Vault</h2>
+        <p>Stored evidence files you can open in the court, plus the tools that run the real legacy program on any input.</p></div></div>
+      <section class="panel" aria-labelledby="vault-runs-title">
+        <div class="panel-title" id="vault-runs-title">Evidence files <span class="mode-tag replay">REPLAY</span></div>
+        <div class="toolbar">
+          <label class="sr-only" for="vault-q">Filter evidence</label>
+          <input id="vault-q" type="search" placeholder="Filter by run id, card or case">
+          <div class="seg" role="group" aria-label="Verdict filter" id="vault-seg">
+            <button type="button" data-f="all" aria-pressed="true">All</button>
+            <button type="button" data-f="PORT_DEFECT" aria-pressed="false">✕ Defects</button>
+            <button type="button" data-f="APPROVED_DIVERGENCE" aria-pressed="false">◆ Approved</button>
+            <button type="button" data-f="other" aria-pressed="false">Other</button>
+          </div>
+          <span class="muted" id="vault-count" style="font-size:13px"></span>
+        </div>
+        <div class="ev-grid" id="vault-grid"><div class="cc-empty">Loading evidence…</div></div>
+      </section>
+      <div class="badge-strip" id="badge-strip" role="status" aria-label="Verification status">
+        <div class="badge info">Evidence not loaded. Start <code>python server.py</code> and open http://127.0.0.1:7878/</div>
+      </div>
+
   <!-- ── Invoice input ───────────────────────────────────────────── -->
   <section class="panel" aria-labelledby="input-title" id="sec-input">
-    <div class="panel-title" id="input-title">☽ Summon an Invoice</div>
+    <div class="panel-title" id="input-title">Run one invoice through both programs</div>
 
     <div class="form-grid">
       <div class="field">
@@ -704,7 +689,7 @@
 
   <!-- ── Séance Trace 2.0: record inspector + live trace + replay ─────── -->
   <section class="panel" aria-labelledby="trace-title" id="sec-trace">
-    <div class="panel-title" id="trace-title">☽ Séance Trace — inspect any input</div>
+    <div class="panel-title" id="trace-title">Séance Trace: inspect any input</div>
     <p class="muted" style="font-size:.72rem;margin-bottom:.7rem">
       Paste raw 80-column records (H = invoice header, I = item), or load a saved counterexample.
       <b>Run live</b> executes the real GnuCOBOL binary and invoice.py now. Loading a file first shows its
@@ -729,7 +714,7 @@
 
   <!-- ── Forensic Case File (spec: .kiro/specs/forensic-case-file) ────── -->
   <section class="panel" aria-labelledby="case-title" id="sec-case">
-    <div class="panel-title" id="case-title">☽ Forensic Case File — who is wrong, and can we prove it?</div>
+    <div class="panel-title" id="case-title">Forensic Case File: who is wrong, and can we prove it?</div>
     <p class="muted" style="font-size:.72rem;margin-bottom:.7rem">
       Runs the real GnuCOBOL binary and the port <b>now</b>, then <b>counterfactual replay</b>: each COBOL behaviour
       the port deliberately does not copy is re-created, one at a time, inside an isolated copy of the port.
@@ -756,7 +741,7 @@
 
   <!-- ── Signature demonstration ─────────────────────────────────────── -->
   <section class="panel" aria-labelledby="demo-title" id="sec-demo">
-    <div class="panel-title" id="demo-title">☽ Signature demonstration — the flaw golden tests miss</div>
+    <div class="panel-title" id="demo-title">Signature demonstration: the flaw golden tests miss</div>
     <p class="muted" style="font-size:.72rem;margin-bottom:.7rem">
       A deliberately flawed translation (one character: <code>&gt;</code> written as <code>&gt;=</code> in the
       overflow guard) is checked against the real COBOL binary. Every step below comes from an actual run.
@@ -771,17 +756,95 @@
 
   <!-- ── Evidence ────────────────────────────────────────────────────── -->
   <section class="panel" aria-labelledby="ev-title" id="sec-evidence">
-    <div class="panel-title" id="ev-title">☽ Evidence ledger <span class="mode-tag replay">REPLAY</span></div>
+    <div class="panel-title" id="ev-title">Verification ledger <span class="mode-tag replay">REPLAY</span></div>
+    <p class="muted">The mutation score below measures this repository's own test suite against seeded flaws. It is not the Blind Challenge detection rate, which is reported per pair in Assurance.</p>
     <div id="evidence-out" class="muted" style="font-size:.74rem">Start the server to read saved evidence.</div>
     <div class="btn-row"><button class="btn btn-muted" onclick="exportEvidence('evidence')">Export evidence JSON</button></div>
   </section>
 
-  <footer class="footer">
-    <p>REVIVE · <span>Kiroween 2026</span> · Resurrection Category</p>
-    <p style="margin-top:0.4rem">Test counts and scores are read from saved evidence files, never typed into this page.</p>
-  </footer>
+    </section>
 
-</div><!-- /container -->
+    <!-- ── Repair Studio ───────────────────────────────────────────── -->
+    <section class="view" id="view-repair" data-view="repair" aria-labelledby="repair-title" hidden>
+      <div class="view-head"><div><h2 id="repair-title">Repair Studio</h2>
+        <p>Recorded repair runs on every regression card. A repair is only a proposal. Nothing here can approve or release a build; a person decides.</p></div>
+        <span class="mode-tag replay">REPLAY</span></div>
+      <div class="metric-grid" style="margin-bottom:16px">
+        <div class="metric"><div class="v ok-txt">✓</div><div class="t">Exact restoration</div><div class="scope">Identical to the shipped release apart from import lines. Restores known behaviour; not a new repair.</div></div>
+        <div class="metric"><div class="v" style="color:var(--gold)">◆</div><div class="t">Tested alternative</div><div class="scope">Different code with the same output as the shipped release on the audit inputs only. Not proof of equivalence.</div></div>
+        <div class="metric"><div class="v bad-txt">✕</div><div class="t">Unsafe or unaudited alternative</div><div class="scope">Behaves differently from the shipped release (for example on orders over ten lines), or has no behaviour audit. Never releasable.</div></div>
+      </div>
+      <div id="repair-out"><div class="cc-empty">Loading recorded repair runs…</div></div>
+    </section>
+
+    <!-- ── Assurance ───────────────────────────────────────────────── -->
+    <section class="view" id="view-assurance" data-view="assurance" aria-labelledby="as-title" hidden>
+      <div class="view-head"><div><h2 id="as-title">Assurance</h2>
+        <p>Measured results with their scope, denominator, seed and evidence file, and the assurance report for one evidence run.</p></div></div>
+      <section class="panel" aria-labelledby="as-m-title">
+        <div class="panel-title" id="as-m-title">Measured results <span class="mode-tag replay">REPLAY</span></div>
+        <div class="metric-grid" id="as-metrics"><div class="cc-empty">Loading…</div></div>
+      </section>
+      <section class="panel" aria-labelledby="as-r-title">
+        <div class="panel-title" id="as-r-title">Assurance report for one run</div>
+        <div class="toolbar"><label for="as-run" class="sr-only">Evidence run</label><select id="as-run" style="max-width:520px"></select></div>
+        <div id="as-out"><div class="cc-empty">Pick an evidence run.</div></div>
+      </section>
+    </section>
+
+    <!-- ── Kiro Integration ────────────────────────────────────────── -->
+    <section class="view" id="view-kiro" data-view="kiro" aria-labelledby="kiro-title" hidden>
+      <div class="view-head"><div><h2 id="kiro-title">Kiro Integration</h2>
+        <p>What Kiro did in this project, with the file that shows it. Full record: <code>docs/KIRO_USAGE.md</code>.</p></div></div>
+      <div class="kiro-grid">
+        <div class="kiro-card"><h3>Native MCP tool calls <span class="status ok">✓ observed</span></h3>
+          <p class="muted" style="font-size:14px">Kiro IDE session <code>sess_756ad0bb-b3f1-440b-8c1d-be424eb3b46c</code> called the REVIVE MCP server (<code>.kiro/settings/mcp.json</code>): <code>list_cards</code>, <code>run_card</code>, <code>get_evidence</code> and <code>get_case</code>. <code>run_card</code> ran the real GnuCOBOL binary and wrote this evidence file:</p>
+          <ul id="kiro-mcp-runs"><li class="muted">Loading evidence index…</li></ul></div>
+        <div class="kiro-card"><h3>Hooks <span class="status ok">✓ observed</span> <span class="status no">? partial</span></h3>
+          <ul>
+            <li><code>revive-verify.kiro.hook</code> (fileEdited → askAgent) fired in the Kiro IDE; records in <code>evidence/hook-runs/*-kiro-hook.json</code>.</li>
+            <li><code>revive-guard</code> (PreToolUse) fired natively on shell calls; raw payloads kept in <code>logs/hook-payloads/</code>.</li>
+            <li><b>Not yet demonstrated natively:</b> the guard blocking a write to a protected file. The one native block seen was a false positive on a read-only command, since fixed.</li>
+          </ul></div>
+        <div class="kiro-card"><h3>Specs <span class="status ok">✓ in repo</span></h3>
+          <ul><li><code>.kiro/specs/blind-defect-challenge/</code></li><li><code>.kiro/specs/counterfactual-replay/</code></li><li><code>.kiro/specs/forensic-case-file/</code></li>
+            <li><code>.kiro/specs/migration-court/</code></li><li><code>.kiro/specs/copilot-court-repair/</code></li><li><code>.kiro/specs/universal-engine/</code></li><li><code>.kiro/specs/evidence-selection-fix/</code></li></ul>
+          <p class="cc-note">Not all specs were written by Kiro. <code>docs/KIRO_USAGE.md</code> records which tool wrote each one.</p></div>
+        <div class="kiro-card"><h3>Steering <span class="status ok">✓ in repo</span></h3>
+          <ul><li><code>.kiro/steering/project.md</code></li><li><code>.kiro/steering/cobol-rules.md</code>: verified COBOL behaviour and financial precision rules</li>
+            <li><code>.kiro/steering/verification.md</code>: verification layers and forensic verdicts</li><li><code>.kiro/steering/copilot.md</code>: evidence-only Copilot rules</li></ul></div>
+      </div>
+    </section>
+
+    </main>
+  </div><!-- /workspace -->
+
+  <!-- ── Evidence assistant drawer ───────────────────────────────── -->
+  <div class="drawer-scrim" id="drawer-scrim" hidden></div>
+  <aside class="cc-copilot" id="copilot" aria-label="Evidence assistant" aria-modal="false" hidden>
+    <div class="drawer-head"><h2>Evidence assistant</h2>
+      <button type="button" class="drawer-close" id="copilot-close" aria-label="Close the evidence assistant">✕</button></div>
+    <div class="drawer-modes" role="tablist" aria-label="Assistant mode">
+      <button type="button" role="tab" id="dm-qa" aria-selected="true" aria-controls="dm-qa-pane">Evidence Q&amp;A (no AI)</button>
+      <button type="button" role="tab" id="dm-k1" aria-selected="false" aria-controls="dm-k1-pane">Kiro session (REPLAY)</button>
+    </div>
+    <div class="drawer-body" id="dm-qa-pane" role="tabpanel" aria-labelledby="dm-qa">
+      <p class="cc-note"><span class="cc-mode noai">NO AI MODEL</span> Deterministic answers to five fixed questions, read from the selected evidence run. Every answer names its run and file. Anything the evidence does not cover is “not verified”.</p>
+      <div class="cc-chat" id="cc-chat" aria-live="polite" aria-label="Evidence answers"></div>
+      <div class="cc-chips" id="cc-chips"></div>
+    </div>
+    <div class="drawer-body" id="dm-k1-pane" role="tabpanel" aria-labelledby="dm-k1" hidden>
+      <p class="cc-note"><span class="cc-mode replay">REPLAY</span> A recorded transcript (<code>docs/reviews/K1-transcript.md</code>). Nothing here runs a model now and this is not a live conversation.</p>
+      <details class="bc-code"><summary>Show the recorded K1 transcript</summary>
+        <div class="cc-pre" id="cc-transcript" style="margin-top:8px;max-height:none">Open to load.</div></details>
+    </div>
+    <form class="cc-ask" id="cc-ask" autocomplete="off">
+      <label for="cc-text" class="sr-only">Ask the evidence</label>
+      <input id="cc-text" type="text" maxlength="200" placeholder="e.g. why was this blocked?">
+      <button type="submit" id="cc-send">Ask</button>
+    </form>
+  </aside>
+</div><!-- /app -->
 
 <script id="cc-script">
 // ── Command Center (K7c). Reads only the server's read-only report routes; no result is typed in here. ──
@@ -796,7 +859,11 @@ const CC_RULING = {REGRESSION: ['block', '✕ PORT DEFECT (regression)'], APPROV
 const CC_VERDICT_RULING = {PORT_DEFECT: 'REGRESSION', APPROVED_DIVERGENCE: 'APPROVED_CORRECTION', UNRESOLVED: 'UNRESOLVED', FAITHFUL: 'NO_DIFFERENCE'};
 const CC_REPAIR = {REPAIRED_AWAITING_HUMAN_APPROVAL: ['warn', 'Repair proposed, awaiting human approval'], NO_REPAIR_FOUND: ['na', 'No repair found'],
                    REJECTED: ['bad', 'Candidate rejected by independent reverification'], HELD_FOR_REVIEW: ['warn', 'Held for review'],
-                   NOT_A_REGRESSION: ['na', 'Not a regression'], ERROR: ['bad', 'Error']};
+                   NOT_A_REGRESSION: ['na', 'Not a regression'], ERROR: ['bad', 'Error'],
+                   UNSAFE_PROPOSAL: ['unsafe', '✕ UNSAFE proposal: behaves differently from the shipped release']};
+const CC_GATE = {RESTORES_KNOWN_BEHAVIOUR: ['ok', '✓ Restores known behaviour'], PROBE_EQUIVALENT: ['warn', '◆ Probe-equivalent only'],
+                 UNSAFE_PROPOSAL: ['unsafe', '✕ UNSAFE: not releasable'], UNAUDITED_ALTERNATIVE: ['unsafe', '? Unaudited alternative: treat as unsafe'],
+                 NO_PROPOSAL: ['na', 'No proposal']};
 const ccEnc = encodeURIComponent;
 const ccTag = m => `<span class="cc-mode ${m === 'LIVE' ? 'live' : 'replay'}">${esc(m)}</span>`;
 
@@ -831,9 +898,17 @@ async function ccInit() {   // eslint-disable-line
     cc.items = runs.runs.map(r => ({id: r.run_id, mode: 'REPLAY', verdict: verdicts[r.run_id] || null, cases: r.cases, path: r.evidence_path}));
     cc.items.sort((a, b) => (a.id.startsWith('case-') ? 0 : 1) - (b.id.startsWith('case-') ? 0 : 1) || a.id.localeCompare(b.id));
   } catch (e) {
-    document.getElementById('cc-list').innerHTML = `<div class="cc-empty">Could not load evidence (${esc(e.message)}). Start <code>python server.py</code>.</div>`;
+    const msg = `<div class="cc-empty">Could not load evidence (${esc(e.message)}). Start <code>python server.py</code>.</div>`;
+    document.getElementById('cc-list').innerHTML = msg;
+    document.getElementById('ov-decision').innerHTML = '<span class="muted" style="font-size:18px;font-weight:500">Not verified: the local engine is not reachable</span>';
+    document.getElementById('ov-source').innerHTML = 'Start <code>python server.py</code> and open http://127.0.0.1:7878/. No value is shown without evidence.';
+    ['vault-grid', 'repair-out', 'as-metrics'].forEach(id => document.getElementById(id).innerHTML = msg);
+    document.documentElement.dataset.ccReady = 'error';
     return;
   }
+  // Listen for hash changes as soon as the evidence list is known, not after the Overview has loaded:
+  // a back/forward or pasted link during start-up must not be lost.
+  window.addEventListener('hashchange', () => { if (location.hash.startsWith('#command-center?')) ccApplyHash(); });
   document.getElementById('cc-chips').innerHTML = Object.entries(cc.questions).map(([q, t]) =>
     `<button type="button" class="cc-chip" data-q="${esc(q)}">${esc(t)}</button>`).join('');
   document.getElementById('cc-chips').addEventListener('click', ev => { const b = ev.target.closest('[data-q]'); if (b) ccAsk({q: b.dataset.q, label: cc.questions[b.dataset.q]}); });
@@ -847,11 +922,14 @@ async function ccInit() {   // eslint-disable-line
     ev.preventDefault(); ccTab(ids[i]); document.getElementById('cc-tab-' + ids[i]).focus();
   });
   document.getElementById('cc-list').addEventListener('click', ev => { const b = ev.target.closest('[data-id]'); if (b) ccSelect(b.dataset.id); });
-  document.querySelector('#command-center details.bc-code').addEventListener('toggle', ccTranscript);
+  document.querySelector('#copilot details.bc-code').addEventListener('toggle', ccTranscript);
   ccList();
   ccChatHello();
+  const hashRun = new URLSearchParams((location.hash.split('?')[1] || '')).get('run');
   await ccApplyHash();
-  window.addEventListener('hashchange', () => { if (location.hash.startsWith('#command-center?')) ccApplyHash(); });
+  await ovInit(!hashRun);
+  vaultRender(); asFill(); kiroRender();
+  document.documentElement.dataset.ccReady = 'true';   // first load finished (read by scripts/browser_check.py)
 }
 // Shareable view: #command-center?run=<evidence id>&tab=money&q=Q3 (ids are checked against the loaded evidence list)
 async function ccApplyHash() {
@@ -904,7 +982,7 @@ async function ccSelect(id) {
   const d = await ccLoad(id);
   if (cc.sel !== id) return;
   cc.cur = d;
-  ccDecision(d); ccTab(cc.tab);
+  ccDecision(d); ccTab(cc.tab); tbMode();
   const court = document.getElementById('court');
   if (d.assurance) ccPaneCourt(d, court); else court.innerHTML = '';
   ccChatNote(id); ccActivity('Opened ' + ccName(id) + ' (' + (d.assurance ? d.assurance.mode : 'unavailable') + ')');
@@ -950,24 +1028,31 @@ function ccPaneCourt(d, el) {
     return;
   }
   el.innerHTML = recs.map((r, i) => {
-    const dk = r.docket, pr = r.prosecution, df = r.defence, bn = r.bench || {};
-    const att = (df.attempts || []);
-    return `<div class="cc-card" style="margin-bottom:.8rem"><h4>Docket ${esc(typeof dk === 'object' ? dk.docket_id : dk)} ${recs.length > 1 ? '· case ' + (i + 1) : ''} ${ccRulingBadge(r.ruling)}</h4>
-      <div class="cc-cols">
-        <div class="cc-card"><h4>Prosecution</h4><ul>
-          <li>Claim: <b>${esc(pr.claim)}</b></li><li>Outputs differ: <b>${pr.outputs_differ ? 'yes' : 'no'}</b></li>
-          <li>Replay attempts that did not reproduce legacy: <b>${esc(pr.replay_attempts_failed)}</b> of ${esc(pr.replay_attempts_total)}</li>
-          <li>Declared rule covers it: <b>${pr.covering_declared_rule ? 'yes' : 'no'}</b></li></ul></div>
-        <div class="cc-card"><h4>Defence</h4><ul>
-          <li>Admissible: <b>${df.admissible ? 'yes' : 'no'}</b> (proof: ${esc(String(df.proof))})</li>
-          <li>Declared rules causal: <b>${esc((df.causal_rules || []).join(', ') || 'none')}</b></li>
-          <li>Reproduces legacy byte for byte: <b>${esc((df.reproducing_switch_sets || []).join(', ') || 'no attempt did')}</b></li></ul>
-          <div class="cc-note">${esc(df.rule)}</div></div>
-        <div class="cc-card"><h4>Bench</h4><ul><li>Engine verdict: <b>${esc(String(bn.verdict))}</b></li><li>Ruling: ${ccRulingBadge(r.ruling)}</li>
-          <li>Port: <b>${esc(r.port)}</b> (sealed)</li></ul><div class="cc-note">${esc(bn.reason || '')}</div></div></div>
-      ${att.length ? `<details style="margin-top:.5rem"><summary class="muted">${att.length} counterfactual replay attempts</summary><table class="cc-t"><tr><th>Legacy behaviour re-created</th><th>Reproduces legacy output?</th></tr>${att.map(a =>
-        `<tr><td>${esc(a.switch_set)}</td><td>${a.reproduces_legacy_byte_for_byte ? '<span class="cc-badge ok">byte-exact</span>' : '<span class="cc-badge na">no</span>'}</td></tr>`).join('')}</table></details>` : ''}
-      <div class="cc-note">Record hash <code>${esc(r.record_sha256)}</code> · ${esc(r.standard || '')}</div></div>`;
+    const dk = r.docket, pr = r.prosecution || {}, df = r.defence || {}, bn = r.bench || {};
+    const att = (df.attempts || []), exact = att.filter(a => a.reproduces_legacy_byte_for_byte);
+    const causal = (df.causal_rules || []).join(', ');
+    const rm = CC_RULING[r.ruling] || ['hold', String(r.ruling)];
+    const s2 = df.admissible ? ['gold', `◆ Reproduced by declared correction ${esc(causal || (df.reproducing_switch_sets || []).join(', '))}`]
+      : pr.outputs_differ ? ['bad', `✕ No declared correction reproduces the legacy output`] : ['ok', '✓ Nothing to explain'];
+    return `<div style="margin-bottom:18px">${recs.length > 1 ? `<h3 style="font-size:15px;margin-bottom:10px">Case ${i + 1}</h3>` : ''}
+      <div class="journey">
+        <div class="stage ${pr.outputs_differ ? 'bad' : 'ok'}"><div class="n">Stage 1</div><h3>Regression allegation</h3>
+          <div class="out">${pr.outputs_differ ? '✕ The two outputs differ' : '✓ The outputs are identical'}</div>
+          <dl class="kv"><dt>Claim</dt><dd>${esc(pr.claim)}</dd><dt>Declared rule covers it</dt><dd>${pr.covering_declared_rule ? 'yes' : 'no'}</dd></dl></div>
+        <div class="stage ${s2[0]}"><div class="n">Stage 2</div><h3>Declared correction verification</h3>
+          <div class="out">${s2[1]}</div>
+          <dl class="kv"><dt>Replay attempts</dt><dd>${esc(att.length || pr.replay_attempts_total || 0)}</dd>
+            <dt>Byte-for-byte matches</dt><dd>${esc(exact.length)}</dd><dt>Causal rules</dt><dd>${esc(causal || 'none')}</dd></dl></div>
+        <div class="stage ${rm[0] === 'block' ? 'bad' : rm[0] === 'approve' ? 'gold' : rm[0] === 'hold' ? 'hold' : 'ok'}"><div class="n">Stage 3</div><h3>Final verdict</h3>
+          <div class="out">${ccRulingBadge(r.ruling)}</div>
+          <dl class="kv"><dt>Engine verdict</dt><dd>${esc(String(bn.verdict))}</dd><dt>Port</dt><dd>${esc(r.port)} (sealed)</dd></dl></div>
+      </div>
+      <details><summary>Technical details: ${esc(att.length)} counterfactual replay attempts, reasons, record hash</summary>
+        ${att.length ? `<div class="table-wrap"><table class="cc-t"><tr><th>Legacy behaviour re-created</th><th>Reproduces the legacy output byte for byte?</th></tr>${att.map(a =>
+          `<tr><td><code>${esc(a.switch_set)}</code></td><td>${a.reproduces_legacy_byte_for_byte ? '<span class="cc-badge ok">✓ byte-exact</span>' : '<span class="cc-badge na">no</span>'}</td></tr>`).join('')}</table></div>` : ''}
+        <p class="cc-note"><b>Why:</b> ${esc(bn.reason || '')}</p>
+        <p class="cc-note"><b>Rule applied:</b> ${esc(df.rule || '')} Proof: ${esc(String(df.proof))}.</p>
+        <p class="cc-note">Docket ${esc(typeof dk === 'object' && dk ? dk.docket_id : dk)} · record hash <code>${esc(r.record_sha256)}</code> · ${esc(r.standard || '')}</p></details></div>`;
   }).join('');
 }
 function ccPaneMoney(d, el) {
@@ -1012,15 +1097,22 @@ function ccPaneAssurance(d, el) {
 async function ccPaneRepair(d, el) {
   el.innerHTML = '<div class="cc-empty">Loading recorded repair runs…</div>';
   try { cc.repair = cc.repair || await ccGet('/api/repair'); } catch (e) { el.innerHTML = `<div class="cc-empty">${esc(e.message)}</div>`; return; }
-  if (cc.tab !== 'repair') return;
+  if (el.id === 'cc-pane' && cc.tab !== 'repair') return;
   const au = cc.repair.audit, auditBy = {};
   if (au) au.pairs.forEach(p => p.cards.forEach(c => auditBy[p.pair + '#' + c.card_no] = c));
-  const AUD = {IDENTICAL_TO_SHIPPED: ['ok', 'identical to the shipped code'], EQUIVALENT_VARIANT: ['ok', 'text differs, output identical on probe inputs'],
-               BEHAVIOUR_DIFFERS: ['bad', 'BEHAVES DIFFERENTLY from the shipped code']};
+  const AUD = {IDENTICAL_TO_SHIPPED: ['ok', '✓ Restores known behaviour (identical to the shipped code)'],
+               EQUIVALENT_VARIANT: ['warn', '◆ Probe-equivalent only (text differs; same output on probe inputs, not proven in general)'],
+               BEHAVIOUR_DIFFERS: ['unsafe', '✕ UNSAFE PROPOSAL: behaves differently from the shipped code. Do not apply.']};
+  const gateUnsafe = cc.repair.recorded_runs.reduce((n, r) => n + r.results.filter(x => x.release_gate &&
+    ['UNSAFE_PROPOSAL', 'UNAUDITED_ALTERNATIVE'].includes(x.release_gate.safety)).length, 0);
+  const unsafeN = Math.max(gateUnsafe, au ? au.pairs.reduce((n, p) => n + (Number(p.behaviour_differs) || 0), 0) : 0);
+  const unsafeBanner = unsafeN ? `<div class="cc-unsafe-banner" role="alert"><b>✕ ${esc(unsafeN)} unsafe repair proposal${unsafeN === 1 ? '' : 's'}.</b>
+      Passed reverification, but the code differs from the shipped release and either behaves differently on audit inputs (orders over ten lines) or has no behaviour audit.
+      Passing reverification is not proof. An unsafe proposal is never approved or released automatically; a person decides.</div>` : '';
   const auditNote = au ? `<div class="cc-card" style="margin-bottom:.8rem"><h4>Independent audit ${ccTag('REPLAY')}</h4><div class="cc-note">Every proposal was rebuilt from the sealed port plus its one recorded edit, then reverified on a new held-out seed (${esc(au.reverify_seed)}) and compared with the shipped code.
       ${au.pairs.map(p => `<b>${esc(p.pair)}</b>: ${esc(p.proposals)} proposals, ${esc(p.identical_to_shipped)} identical, ${esc(p.equivalent_variant)} text-only variants, <b>${esc(p.behaviour_differs)} behave differently</b>, ${esc(p.reverified_on_new_seed)} reverified.`).join(' ')}
       A proposal that passes the reverifier can still be wrong: passing is not proof. A person reviews every one. <code>${esc(au.evidence_path)}</code></div></div>` : '';
-  el.innerHTML = auditNote + `<p class="cc-note">${ccTag('REPLAY')} <b>Recorded</b> runs of <code>scripts/repair_all.py</code> on every regression card. A repair is only a proposal. It is checked by an independent reverifier on held-out inputs and the shipped declared corrections, then a person decides. Numbers are published as recorded, including failures. Cards are numbered, ports hidden.</p>` +
+  el.innerHTML = unsafeBanner + auditNote + `<p class="cc-note">${ccTag('REPLAY')} <b>Recorded</b> runs of <code>scripts/repair_all.py</code> on every regression card. A repair is only a proposal. It is checked by an independent reverifier on held-out inputs and the shipped declared corrections, then a person decides. Numbers are published as recorded, including failures. Cards are numbered, ports hidden.</p>` +
     cc.repair.recorded_runs.map(r => {
       const t = r.tally || {};
       return `<div class="cc-card" style="margin-bottom:.8rem"><h4>${esc(r.pair)} · ${esc(r.results.length)} regression cards · seed ${esc(r.reverify_seed)} · ${esc(r.utc)}${r.complete ? '' : ' · INCOMPLETE'}</h4>
@@ -1029,8 +1121,11 @@ async function ccPaneRepair(d, el) {
         <table class="cc-t"><tr><th>Card</th><th>Outcome</th><th>Compared with shipped release</th><th>Seconds</th></tr>${r.results.map(x => {
           const m = CC_REPAIR[x.status] || ['na', String(x.status)], rv = x.reveal || {};
           const a = auditBy[r.pair + '#' + x.card_no], am = a && AUD[a.classification];
-          const cmp = am ? `<span class="cc-badge ${am[0]}">${esc(am[1])}</span>` : (rv.exact_restore ? 'identical code' : rv.alternative_repair ? 'different code (not audited)' : '—');
-          return `<tr><td>${esc(x.card_no)}</td><td><span class="cc-badge ${m[0]}">${esc(m[1])}</span></td><td>${cmp}</td><td class="num">${esc(x.seconds ?? '')}</td></tr>`; }).join('')}</table></div>`;
+          const cmp = am ? `<span class="cc-badge ${am[0]}">${esc(am[1])}</span>` : (rv.exact_restore ? 'identical code' : rv.alternative_repair ? '<span class="cc-badge warn">? different code, not audited: treat as unsafe until reviewed</span>' : '—');
+          const g = x.release_gate || {}, gm = CC_GATE[g.safety];
+          const unsafe = (a && a.classification === 'BEHAVIOUR_DIFFERS') || g.safety === 'UNSAFE_PROPOSAL' || g.safety === 'UNAUDITED_ALTERNATIVE';
+          const outcome = `<span class="cc-badge ${m[0]}">${esc(m[1])}</span>` + (gm ? ` <span class="cc-badge ${gm[0]}" title="${esc(g.note || '')}">${esc(gm[1])}</span>` : '');
+          return `<tr${unsafe ? ' class="cc-unsafe"' : ''}><td>${esc(x.card_no)}</td><td>${outcome}</td><td>${cmp}</td><td class="num">${esc(x.seconds ?? '')}</td></tr>`; }).join('')}</table></div>`;
     }).join('');
 }
 
@@ -1066,7 +1161,301 @@ async function ccTranscript(ev) {
   const el = document.getElementById('cc-transcript');
   try { const t = await ccGet('/api/copilot/transcript'); el.textContent = t.text; } catch (e) { el.textContent = 'Not available: ' + e.message; }
 }
-window.addEventListener('load', () => { if (document.getElementById('command-center')) ccInit(); });
+// ── App shell: views, sidebar, top bar, assistant drawer (presentation only) ─────────────────
+const VIEWS = {overview: 'Overview', court: 'Migration Court', challenge: 'Blind Challenge', repair: 'Repair Studio',
+               vault: 'Evidence Vault', assurance: 'Assurance', kiro: 'Kiro Integration'};
+const KIRO_NATIVE_RUN = 'challenge-results-mcp-20261202T143623Z-card-15-s2026-cobol-python';   // docs/KIRO_USAGE.md
+const shell = {view: null};
+function viewFromHash(h) {
+  if (h.startsWith('#/')) { const v = h.slice(2).split('?')[0]; return VIEWS[v] ? v : 'overview'; }
+  if (h.startsWith('#command-center') || h === '#court' || h === '#release-decision') return 'court';
+  if (h === '#blind-challenge') return 'challenge';
+  if (/^#(sec-|output-section|badge-strip)/.test(h)) return 'vault';
+  return 'overview';
+}
+function showView(v, focus) {
+  if (!VIEWS[v]) v = 'overview';
+  shell.view = v;
+  document.querySelectorAll('main > .view').forEach(s => { s.hidden = s.dataset.view !== v; });
+  document.querySelectorAll('.nav button').forEach(b => b.toggleAttribute('aria-current', false) || (b.dataset.view === v && b.setAttribute('aria-current', 'page')));
+  document.getElementById('tb-view').textContent = VIEWS[v];
+  document.title = `${VIEWS[v]} · REVIVE Migration Truth Engine`;
+  sidebar(false);
+  tbMode();
+  if (v === 'repair') repairStudio();
+  if (v === 'assurance') asShow();
+  if (v === 'vault') vaultRender();
+  if (focus) { const h = document.querySelector(`#view-${v} h2`); if (h) { h.tabIndex = -1; h.focus({preventScroll: true}); } window.scrollTo(0, 0); }
+}
+function go(v) {
+  if (location.hash !== '#/' + v) history.pushState(null, '', '#/' + v);
+  showView(v, true);
+}
+function shellRoute() {
+  const h = location.hash, v = viewFromHash(h);
+  showView(v, false);
+  if (h && !h.startsWith('#/') && !h.startsWith('#command-center')) {
+    const el = document.getElementById(h.slice(1));
+    if (el) setTimeout(() => el.scrollIntoView({block: 'start'}), 0);
+  }
+}
+function sidebar(open) {
+  const sb = document.getElementById('sidebar'), b = document.getElementById('tb-menu');
+  sb.classList.toggle('open', !!open); b.setAttribute('aria-expanded', String(!!open));
+  if (open) { const f = sb.querySelector('[aria-current="page"]') || sb.querySelector('button'); if (f) f.focus(); }
+}
+function tbMode() {
+  const el = document.getElementById('tb-mode'), v = shell.view;
+  let m = null;
+  if (v === 'overview') m = ov.mode;
+  else if (v === 'court') m = cc.cur && cc.cur.assurance ? cc.cur.assurance.mode : null;
+  else if (v === 'challenge') m = 'LIVE';
+  else if (v === 'repair' || v === 'vault' || v === 'assurance') m = 'REPLAY';
+  el.innerHTML = m ? `<span class="cc-mode ${m === 'LIVE' ? 'live' : 'replay'}">${m === 'LIVE' ? 'LIVE LOCAL EXECUTION' : 'REPLAY'}</span>` : '';
+  const p = (typeof bc !== 'undefined' && bc.pairs || []).find(x => x.id === bc.pair);
+  document.getElementById('tb-pair').textContent = p ? `${p.source_lang} → ${p.target_lang}` : 'COBOL → Python';
+}
+async function tbHealth() {
+  const el = document.getElementById('tb-status');
+  try {
+    const r = await fetch(API + '/health', {signal: AbortSignal.timeout(5000)});
+    const h = await r.json();
+    const ok = r.ok && h.cobol && h.python;
+    el.className = 'tb-chip ' + (ok ? 'on' : 'off');
+    el.innerHTML = `<span class="dot"></span><span>${ok ? 'Local engine online' : 'Engine incomplete'}</span>`;
+  } catch (e) { el.className = 'tb-chip off'; el.innerHTML = '<span class="dot"></span><span>Engine offline</span>'; }
+}
+function drawer(open) {
+  const d = document.getElementById('copilot'), s = document.getElementById('drawer-scrim'), b = document.getElementById('tb-assistant');
+  d.hidden = !open; s.hidden = !open; b.setAttribute('aria-expanded', String(open));
+  if (open) { const f = document.querySelector('#cc-chips .cc-chip') || document.getElementById('cc-text'); if (f) f.focus(); }
+  else b.focus();
+}
+function drawerMode(k1) {
+  document.getElementById('dm-qa').setAttribute('aria-selected', String(!k1));
+  document.getElementById('dm-k1').setAttribute('aria-selected', String(k1));
+  document.getElementById('dm-qa-pane').hidden = k1; document.getElementById('dm-k1-pane').hidden = !k1;
+  document.getElementById('cc-ask').hidden = k1;
+}
+function shellInit() {
+  document.querySelector('.nav').addEventListener('click', ev => { const b = ev.target.closest('[data-view]'); if (b) go(b.dataset.view); });
+  document.addEventListener('click', ev => { const b = ev.target.closest('[data-go]'); if (b) go(b.dataset.go); });
+  document.getElementById('tb-menu').addEventListener('click', () => sidebar(!document.getElementById('sidebar').classList.contains('open')));
+  document.getElementById('tb-assistant').addEventListener('click', () => drawer(document.getElementById('copilot').hidden));
+  document.getElementById('copilot-close').addEventListener('click', () => drawer(false));
+  document.getElementById('drawer-scrim').addEventListener('click', () => drawer(false));
+  document.getElementById('dm-qa').addEventListener('click', () => drawerMode(false));
+  document.getElementById('dm-k1').addEventListener('click', () => drawerMode(true));
+  document.addEventListener('keydown', ev => {
+    if (ev.key !== 'Escape') return;
+    if (!document.getElementById('copilot').hidden) drawer(false);
+    else if (document.getElementById('sidebar').classList.contains('open')) { sidebar(false); document.getElementById('tb-menu').focus(); }
+  });
+  window.addEventListener('popstate', shellRoute);
+  window.addEventListener('hashchange', shellRoute);
+  document.getElementById('ov-investigate').addEventListener('click', () => { go('court'); if (ov.id) ccSelect(ov.id); });
+  document.getElementById('ov-run-live').addEventListener('click', ovRunLive);
+  document.getElementById('vault-q').addEventListener('input', vaultRender);
+  document.getElementById('vault-seg').addEventListener('click', ev => {
+    const b = ev.target.closest('[data-f]'); if (!b) return;
+    document.querySelectorAll('#vault-seg button').forEach(x => x.setAttribute('aria-pressed', String(x === b))); vaultRender();
+  });
+  document.getElementById('vault-grid').addEventListener('click', ev => {
+    const b = ev.target.closest('[data-open]'); if (b) { go('court'); ccSelect(b.dataset.open); }
+  });
+  document.getElementById('vault-grid').addEventListener('toggle', vaultRaw, true);
+  document.getElementById('as-run').addEventListener('change', ev => asRender(ev.target.value));
+  shellRoute();
+  tbHealth();
+  if (typeof bcSelectPair === 'function') {        // keep the top bar's pair label in step with the Blind Challenge
+    const orig = bcSelectPair;
+    window.bcSelectPair = function (id) { orig(id); tbMode(); };
+  }
+  if (typeof bcShowResult === 'function') {        // a live run of the featured card refreshes the Overview
+    const orig = bcShowResult;
+    window.bcShowResult = function (s, session) { orig(s, session); if (bc.pair === ov.pair && bc.card === ov.card) ovLive(s); };
+  }
+}
+
+// ── Overview: the featured case, read from evidence ──────────────────────────
+const ov = {id: null, card: null, pair: null, mode: null};
+function fmtMoney(v) {
+  const s = String(v ?? '').trim();
+  if (!/^[-+]?\d+(\.\d+)?$/.test(s)) return s || '—';
+  const neg = s.startsWith('-'), [i, f] = s.replace(/^[-+]/, '').split('.');
+  const int = (i.replace(/^0+(?=\d)/, '') || '0').replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+  return (neg && /[1-9]/.test(s) ? '−' : '') + '$' + int + (f !== undefined ? '.' + f : '');
+}
+function ovFact(id, text, cls) { const el = document.getElementById(id); el.textContent = text; el.className = 'v ' + (cls || ''); }
+function ovPaint(mode, verdictRelease, money, extra) {
+  ov.mode = mode; tbMode();
+  document.getElementById('ov-mode').innerHTML = mode === 'LIVE'
+    ? '<span class="cc-mode live">LIVE LOCAL EXECUTION</span>'
+    : '<span class="cc-mode replay">REPLAY · stored evidence</span>';
+  const meta = CC_RELEASE[verdictRelease] || ['hold', '? ' + String(verdictRelease), ''];
+  const card = document.getElementById('ov-verdict');
+  card.className = 'ov-card ov-verdict ' + (meta[0] === 'block' ? 'block' : meta[0] === 'clear' ? 'clear' : '');
+  const [ico, ...words] = meta[1].split(' ');
+  document.getElementById('ov-decision').innerHTML = `<span class="ico" aria-hidden="true">${esc(ico)}</span><span>${esc(words.join(' '))}</span>`;
+  const g = money.find(m => /grand/i.test(m.field || '')) || money[0];
+  const imp = document.getElementById('ov-impact');
+  if (g) {
+    imp.textContent = fmtMoney(g.delta); imp.className = 'ov-impact' + (/^-/.test(String(g.delta).trim()) ? ' neg' : '');
+    document.getElementById('ov-legacy').textContent = fmtMoney(g.legacy);
+    document.getElementById('ov-port').textContent = fmtMoney(g.port);
+    document.getElementById('ov-impact-l').innerHTML = `Financial impact on <code>${esc(g.field)}</code>: port minus legacy <span class="tag synthetic">synthetic demonstration data</span>`;
+  } else { imp.textContent = 'not compared'; imp.className = 'ov-impact'; }
+  const ic = money.find(m => /count/i.test(m.field || ''));
+  if (ic) {
+    const n = parseInt(String(ic.delta).trim(), 10);
+    ovFact('ov-f-invoices', n < 0 ? `${-n} missing` : n > 0 ? `${n} extra` : 'none', n ? 'bad' : 'ok');
+  } else ovFact('ov-f-invoices', 'not compared', 'na');
+  ovFact('ov-f-golden', extra.golden || 'not in the stored report', extra.golden ? (extra.goldenAll ? 'ok' : 'bad') : 'na');
+  ovFact('ov-f-shrink', extra.shrink || 'not in the stored report', extra.shrink ? '' : 'na');
+  ovFact('ov-f-oracle', extra.oracle || 'not in the stored report', extra.oracle ? '' : 'na');
+  ovFact('ov-f-cases', extra.cases || '—', extra.cases ? '' : 'na');
+}
+async function ovInit(selectInCourt) {
+  const mcp = cc.items.filter(i => /^challenge-results-mcp-.*card-\d+-s\d+-cobol-python$/.test(i.id)).sort((a, b) => b.id.localeCompare(a.id));
+  const pick = cc.items.find(i => i.id === KIRO_NATIVE_RUN) || mcp.find(i => /card-15-/.test(i.id)) || mcp[0]
+    || cc.items.find(i => i.verdict === 'PORT_DEFECT') || cc.items[0];
+  if (!pick) { document.getElementById('ov-decision').innerHTML = '<span class="muted">No evidence found.</span>'; return; }
+  ov.id = pick.id;
+  const cm = pick.id.match(/(card-\d+)-s\d+-(cobol-python|js-python)$/);
+  ov.card = cm ? cm[1] : null; ov.pair = cm ? cm[2] : null;
+  document.getElementById('ov-run-live').disabled = !ov.card;
+  const d = await ccLoad(pick.id);
+  const a = d.assurance;
+  if (!a) { document.getElementById('ov-decision').innerHTML = `<span class="muted">Not verified: ${esc(d.error || 'no report')}</span>`; return; }
+  const money = ccMoneyRows(d).map(m => ({field: m.field, legacy: m.legacy, port: m.port, delta: m.port_minus_legacy}));
+  const cx = (a.counterexamples.cases || [])[0], recs = cx && cx.untrusted_data ? (cx.untrusted_data.minimal_records || []).length : 0;
+  const v = a.verification || {};
+  const gv = Object.values(v.golden || {}), mn = (v.minimisation || [])[0];
+  ovPaint(a.mode, a.release_ruling, money, {
+    golden: gv.length ? `${gv.filter(Boolean).length}/${gv.length}` : null, goldenAll: gv.length && gv.every(Boolean),
+    shrink: mn ? `${mn.from_records} → ${mn.to_records}` : recs ? `${recs} records` : null,
+    oracle: mn && mn.oracle_runs != null ? String(mn.oracle_runs) : null,
+    cases: v.cases_run != null ? `${v.cases_run} cases · ${v.discrepancies_found} discrepanc${v.discrepancies_found === 1 ? 'y' : 'ies'}` : null});
+  document.getElementById('ov-source').innerHTML = `${a.mode === 'REPLAY' ? '<b>REPLAY</b> from stored evidence, even though the local engine may be online. ' : ''}
+    Source: <code>${esc(a.evidence_path)}</code> · run <code>${esc(a.run_id)}</code>${a.run_id === KIRO_NATIVE_RUN ? ' (written by the REVIVE MCP server when Kiro called <code>run_card</code>)' : ''}.
+    Golden-test, minimisation and oracle counts are copied from that file by <code>/api/assurance</code>. <b>Run this case live</b> repeats it on this machine.`;
+  if (selectInCourt) ccSelect(pick.id);
+}
+function ovRunLive() {
+  if (!ov.card || typeof bcStart !== 'function') return;
+  go('challenge');
+  if (bc.timer) return;
+  if (bc.pair !== ov.pair) bcSelectPair(ov.pair);
+  bcStart(ov.card);
+  document.getElementById('blind-challenge').scrollIntoView({block: 'start'});
+}
+function ovLive(s) {
+  const c = (s.cases || [])[0];
+  const money = c ? (c.money || []).map(m => ({field: m.field, legacy: m.cobol ?? m.legacy, port: m.port, delta: m.delta_port_minus_cobol ?? m.delta_port_minus_legacy})) : [];
+  const gv = Object.values(s.golden || {});
+  const rel = s.verdict === 'PORT_DEFECT' ? 'BLOCK' : s.verdict === 'UNRESOLVED' ? 'HOLD' : s.verdict === 'APPROVED_DIVERGENCE' ? 'APPROVE' : 'CLEAR';
+  ovPaint('LIVE', rel, money, {
+    golden: gv.length ? `${gv.filter(Boolean).length}/${gv.length}` : null, goldenAll: gv.length && gv.every(Boolean),
+    shrink: c && c.shrink ? `${c.shrink.from_records} → ${c.shrink.to_records}` : null,
+    oracle: c && c.shrink ? String(c.shrink.oracle_runs) : null,
+    cases: `${s.cases_run} cases · ${s.discrepancies_found} discrepanc${s.discrepancies_found === 1 ? 'y' : 'ies'}`});
+  document.getElementById('ov-source').innerHTML = `<b>LIVE LOCAL EXECUTION</b> of ${esc(ov.card)} (${esc(ov.pair)}) on this machine, just now. Not saved as evidence. The stored run is still listed in the Evidence Vault.`;
+}
+
+// ── Evidence Vault ───────────────────────────────────────────────────────────
+function vaultRender() {
+  const grid = document.getElementById('vault-grid');
+  if (!grid || !cc.items.length && !cc.live.length) return;
+  const q = document.getElementById('vault-q').value.trim().toLowerCase();
+  const f = (document.querySelector('#vault-seg [aria-pressed="true"]') || {}).dataset?.f || 'all';
+  const all = [...cc.live, ...cc.items].filter(i => (!q || i.id.toLowerCase().includes(q) || ccName(i.id).toLowerCase().includes(q))
+    && (f === 'all' || (f === 'other' ? !['PORT_DEFECT', 'APPROVED_DIVERGENCE'].includes(i.verdict) : i.verdict === f)));
+  document.getElementById('vault-count').textContent = `${all.length} of ${cc.items.length + cc.live.length} files`;
+  const VL = {PORT_DEFECT: '✕ PORT DEFECT', APPROVED_DIVERGENCE: '◆ APPROVED', UNRESOLVED: '? HELD', FAITHFUL: '✓ FAITHFUL'};
+  grid.innerHTML = all.slice(0, 120).map(i => `<article class="ev-card"><h3>${esc(ccName(i.id))}</h3>
+      <div class="meta">${ccTag(i.mode)}${i.verdict ? `<span class="verdict ${esc(i.verdict)}">${esc(VL[i.verdict] || i.verdict)}</span>` : '<span class="faint">verdict shown when opened</span>'}
+        ${i.cases != null ? `<span>${esc(i.cases)} stored case${i.cases === 1 ? '' : 's'}</span>` : ''}</div>
+      <div class="path">${esc(i.path || i.id)}</div>
+      <details data-raw="${esc(i.id)}"><summary>Raw assurance report (JSON, derived from this file)</summary><div class="cc-pre">Open to load.</div></details>
+      <div class="acts"><button type="button" class="btn btn-ghost" data-open="${esc(i.id)}">Open in Migration Court</button></div></article>`).join('')
+    || '<div class="cc-empty">No evidence file matches.</div>';
+}
+async function vaultRaw(ev) {
+  const dt = ev.target; if (!dt.matches || !dt.matches('details[data-raw]') || !dt.open) return;
+  const pre = dt.querySelector('.cc-pre');
+  try { const d = await ccLoad(dt.dataset.raw); pre.textContent = JSON.stringify(d.assurance || {error: d.error}, null, 2); }
+  catch (e) { pre.textContent = 'Not available: ' + e.message; }
+}
+
+// ── Assurance ────────────────────────────────────────────────────────────────
+function asFill() {
+  const sel = document.getElementById('as-run');
+  sel.innerHTML = [...cc.live, ...cc.items].map(i => `<option value="${esc(i.id)}">${esc(ccName(i.id))} · ${esc(i.mode)}</option>`).join('');
+  if (ov.id) sel.value = ov.id;
+}
+async function asRender(id) {
+  const el = document.getElementById('as-out');
+  if (!id) return;
+  el.innerHTML = '<div class="cc-empty">Loading report…</div>';
+  const d = await ccLoad(id);
+  if (!d.assurance) { el.innerHTML = `<div class="cc-empty">${esc(d.error || 'No report')}</div>`; return; }
+  ccPaneAssurance(d, el);
+}
+function asShow() {
+  const sel = document.getElementById('as-run');
+  if (!sel.options.length) asFill();
+  asRender(sel.value);
+  const m = document.getElementById('as-metrics'), out = [];
+  (bc.pairs || []).forEach(p => {
+    const r = p.recorded;
+    if (!r || r.error) { out.push(`<div class="metric"><div class="v faint">—</div><div class="t">${esc(p.source_lang)} → ${esc(p.target_lang)} blind challenge</div><div class="scope">No recorded full-deck run for this exact code yet.</div></div>`); return; }
+    out.push(`<div class="metric"><div class="v">${esc(r.caught)}/${esc(r.regressions)}</div><div class="t">${esc(p.source_lang)} → ${esc(p.target_lang)}: sealed regressions caught (blind)</div>
+      <div class="scope">Denominator: regression cards in the ${esc(p.cards)}-card deck. Approved corrections recognised ${esc(r.approved_recognised)}/${esc(r.approved_total)} · false alarms ${esc(r.false_alarms)} · missed ${esc(r.missed)} · held ${esc(r.held)} · seed ${esc(r.seed)}</div>
+      <div class="src">${esc(r.file)}</div></div>`);
+  });
+  const ev = typeof SAVED !== 'undefined' && SAVED.evidence, ms = ev && ev.mutations && ev.mutations.mutation_score;
+  if (ms) out.push(`<div class="metric"><div class="v">${esc(ms.killed)}/${esc(ms.non_equivalent_valid)}</div><div class="t">Mutation suite: seeded flaws killed by this repository's tests</div>
+      <div class="scope">Measures how sensitive the test suite is. It is <b>not</b> a blind detection rate and is not comparable with the Blind Challenge numbers.</div>
+      <div class="src">${esc(ev.mutations.file || '')}</div></div>`);
+  out.push('<div class="metric" id="as-holdout" style="grid-column:1 / -1"><div class="t">Held-out experiment (K6)</div><div class="scope">Loading…</div></div>');
+  const lim = cc.cur && cc.cur.assurance && cc.cur.assurance.limitations;
+  if (lim) out.push(`<div class="metric" style="grid-column:1 / -1"><div class="t">Limitations</div><ul class="scope" style="margin-left:18px">${lim.map(x => `<li>${esc(x)}</li>`).join('')}</ul></div>`);
+  m.innerHTML = out.join('');
+  asHoldout();
+}
+async function asHoldout() {
+  const el = document.getElementById('as-holdout');
+  let h;
+  try { h = await ccGet('/api/assurance?section=holdout'); } catch (e) { el.innerHTML = `<div class="t">Held-out experiment (K6)</div><div class="scope">Not available: ${esc(e.message)}</div>`; return; }
+  if (!el.isConnected) return;
+  const head = `<div class="t">Held-out experiment (K6) <span class="cc-mode replay">HELD-OUT · REPLAY</span></div><div class="scope">${esc(h.distinct_from)}</div>`;
+  if (h.status !== 'recorded') { el.innerHTML = head + `<div class="scope">Not run: ${esc(h.reason || '')}</div>`; return; }
+  const pct = x => x == null ? '—' : esc(x) + '%';
+  const rows = h.pairs.map(p => p.status !== 'recorded' ? `<tr><td>${esc(p.pair)}</td><td colspan="6">${esc(p.reason)}</td></tr>`
+    : `<tr><td>${esc(p.pair)}</td><td class="num">${esc(p.caught_without_rule)}/${esc(p.runs)}</td><td class="num">${pct(p.detection_rate_percent_without_rule)}</td>
+        <td class="num">${esc(p.caught_with_rule)}/${esc(p.runs)}</td><td class="num">${esc(p.control_false_alarms_with_rule)}/${esc(p.control_runs)}</td>
+        <td>${esc(p.mutants)} mutants · seeds ${esc((p.seeds || []).join(', '))}${p.complete ? '' : ' · <b>incomplete</b>'}</td><td><code>${esc(p.evidence_path)}</code></td></tr>`).join('');
+  const t = h.total;
+  el.innerHTML = head + `<div class="table-wrap" style="margin-top:10px"><table class="cc-t"><tr><th>Pair</th><th>Caught (rule off)</th><th>Rate</th><th>Caught (rule on)</th><th>Control false alarms (rule on)</th><th>Scope</th><th>Evidence</th></tr>${rows}
+      <tr><td><b>All</b></td><td class="num"><b>${esc(t.caught_without_rule)}/${esc(t.runs)}</b></td><td class="num"><b>${pct(t.detection_rate_percent_without_rule)}</b></td><td class="num">${esc(t.caught_with_rule)}/${esc(t.runs)}</td><td class="num">${esc(t.control_false_alarms_with_rule)}</td><td>seeds ${esc(h.seeds.join(', '))}</td><td><code>${esc(h.summary_path)}</code></td></tr></table></div>
+    <div class="scope">Denominator: hold-out runs (mutant × seed). Decision recorded: <b>${esc(h.decision)}</b> (${esc(h.decision_reason || '')}).
+      Frozen catalogue ${h.catalogue_unchanged ? '<span class="cc-badge ok">✓ unchanged since the run</span>' : '<span class="cc-badge bad">✕ changed since the run</span>'}.</div>
+    <ul class="scope" style="margin-left:18px">${h.limitations.map(x => `<li>${esc(x)}</li>`).join('')}</ul>`;
+}
+
+// ── Kiro Integration and Repair Studio ───────────────────────────────────────
+function kiroRender() {
+  const ul = document.getElementById('kiro-mcp-runs');
+  const native = cc.items.find(i => i.id === KIRO_NATIVE_RUN);
+  ul.innerHTML = native
+    ? `<li><code>${esc(native.path)}</code> <button type="button" class="btn btn-ghost" style="min-height:36px;margin-left:6px" data-open-court="${esc(native.id)}">Open in court</button></li>
+       <li class="muted">Other MCP-tool runs in the index were made by <code>scripts/mcp_probe.py</code> or by tests and are not claimed as Kiro usage.</li>`
+    : '<li class="muted">The native run file is not in this evidence index.</li>';
+  ul.addEventListener('click', ev => { const b = ev.target.closest('[data-open-court]'); if (b) { go('court'); ccSelect(b.dataset.openCourt); } });
+}
+function repairStudio() { const el = document.getElementById('repair-out'); if (el) ccPaneRepair(cc.cur || {}, el); }
+
+window.addEventListener('load', () => { shellInit(); if (document.getElementById('command-center')) ccInit(); });
 </script>
 
 <script>

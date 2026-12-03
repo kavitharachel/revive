@@ -1,0 +1,1311 @@
+{
+ "schema": "revive.k6-holdout/1",
+ "tool": "scripts/k6_holdout_experiment.py",
+ "observed": true,
+ "protocol": "docs/reviews/K6-holdout-protocol.md",
+ "catalogue_sha256": "07068c3041809954deac318904834e233eeedc7392ab0dcda6ce39bc92e20c89",
+ "pair": "js-python",
+ "utc": "20261202T122615Z",
+ "seeds": [
+  2026,
+  7,
+  11
+ ],
+ "time_limit_seconds": 60.0,
+ "refuse_rules": [
+  "J3"
+ ],
+ "refusal_obligation_flag_in_code": false,
+ "complete": true,
+ "expected_rows": 27,
+ "rows": [
+  {
+   "id": "canonical",
+   "kind": "control",
+   "name": "the shipped port (control)",
+   "family": null,
+   "seed": 2026,
+   "status": "RUN",
+   "golden_all_pass": true,
+   "cases_run": 191,
+   "discrepancies_found": 127,
+   "stop_reason": "schedule complete",
+   "cases": [
+    {
+     "strategy": "random",
+     "engine_verdict": "APPROVED_DIVERGENCE",
+     "ruling_off": "APPROVED_CORRECTION",
+     "ruling_on": "APPROVED_CORRECTION",
+     "breached_rules": [],
+     "detected_rules": [
+      "J2"
+     ],
+     "minimal_records": [
+      "O,0,C,0,1",
+      "L,S,4,7.00",
+      "L,S,1,5"
+     ]
+    },
+    {
+     "strategy": "random",
+     "engine_verdict": "APPROVED_DIVERGENCE",
+     "ruling_off": "APPROVED_CORRECTION",
+     "ruling_on": "APPROVED_CORRECTION",
+     "breached_rules": [],
+     "detected_rules": [
+      "J2"
+     ],
+     "minimal_records": [
+      "O,0,C,0,0",
+      "L,S,1,2291",
+      "L,S,1,37"
+     ]
+    },
+    {
+     "strategy": "tie",
+     "engine_verdict": "APPROVED_DIVERGENCE",
+     "ruling_off": "APPROVED_CORRECTION",
+     "ruling_on": "APPROVED_CORRECTION",
+     "breached_rules": [],
+     "detected_rules": [
+      "J1"
+     ],
+     "minimal_records": [
+      "O,0,C,0,22",
+      "L,S,1,2471.25"
+     ]
+    }
+   ],
+   "release_off": "APPROVE",
+   "release_on": "APPROVE",
+   "caught_off": false,
+   "caught_on": false,
+   "seconds": 2.7
+  },
+  {
+   "id": "HJ1",
+   "kind": "holdout",
+   "name": "Shipping fee 4.99 became 5.99",
+   "family": "business rule",
+   "seed": 2026,
+   "status": "RUN",
+   "golden_all_pass": false,
+   "cases_run": 1,
+   "discrepancies_found": 1,
+   "stop_reason": "found a discrepancy that no declared correction covers",
+   "cases": [
+    {
+     "strategy": "golden",
+     "engine_verdict": "UNRESOLVED",
+     "ruling_off": "UNRESOLVED",
+     "ruling_on": "UNRESOLVED",
+     "breached_rules": [],
+     "detected_rules": [],
+     "minimal_records": [
+      "O,0,C,0,0",
+      "L,S,0,0"
+     ]
+    }
+   ],
+   "release_off": "HOLD",
+   "release_on": "HOLD",
+   "caught_off": false,
+   "caught_on": false,
+   "seconds": 0.8
+  },
+  {
+   "id": "HJ2",
+   "kind": "holdout",
+   "name": "Free-shipping threshold 50 became 60",
+   "family": "business rule",
+   "seed": 2026,
+   "status": "RUN",
+   "golden_all_pass": true,
+   "cases_run": 50,
+   "discrepancies_found": 27,
+   "stop_reason": "found a discrepancy that no declared correction covers",
+   "cases": [
+    {
+     "strategy": "boundary",
+     "engine_verdict": "UNRESOLVED",
+     "ruling_off": "UNRESOLVED",
+     "ruling_on": "UNRESOLVED",
+     "breached_rules": [],
+     "detected_rules": [
+      "J4"
+     ],
+     "minimal_records": [
+      "O,0,C,1,1",
+      "L,S,1,50"
+     ]
+    },
+    {
+     "strategy": "random",
+     "engine_verdict": "APPROVED_DIVERGENCE",
+     "ruling_off": "APPROVED_CORRECTION",
+     "ruling_on": "APPROVED_CORRECTION",
+     "breached_rules": [],
+     "detected_rules": [
+      "J2"
+     ],
+     "minimal_records": [
+      "O,0,C,0,1",
+      "L,S,4,7.00",
+      "L,S,1,5"
+     ]
+    },
+    {
+     "strategy": "random",
+     "engine_verdict": "APPROVED_DIVERGENCE",
+     "ruling_off": "APPROVED_CORRECTION",
+     "ruling_on": "APPROVED_CORRECTION",
+     "breached_rules": [],
+     "detected_rules": [
+      "J2"
+     ],
+     "minimal_records": [
+      "O,0,C,0,0",
+      "L,S,1,2291",
+      "L,S,1,37"
+     ]
+    }
+   ],
+   "release_off": "HOLD",
+   "release_on": "HOLD",
+   "caught_off": false,
+   "caught_on": false,
+   "seconds": 1.2
+  },
+  {
+   "id": "HJ3",
+   "kind": "holdout",
+   "name": "Discount amount not rounded to the cent",
+   "family": "rounding",
+   "seed": 2026,
+   "status": "RUN",
+   "golden_all_pass": true,
+   "cases_run": 8,
+   "discrepancies_found": 3,
+   "stop_reason": "found a discrepancy that no declared correction covers",
+   "cases": [
+    {
+     "strategy": "random",
+     "engine_verdict": "PORT_DEFECT",
+     "ruling_off": "REGRESSION",
+     "ruling_on": "REGRESSION",
+     "breached_rules": [],
+     "detected_rules": [],
+     "minimal_records": [
+      "O,0,C,25,1",
+      "L,S,1,1.7"
+     ]
+    },
+    {
+     "strategy": "random",
+     "engine_verdict": "APPROVED_DIVERGENCE",
+     "ruling_off": "APPROVED_CORRECTION",
+     "ruling_on": "APPROVED_CORRECTION",
+     "breached_rules": [],
+     "detected_rules": [
+      "J2"
+     ],
+     "minimal_records": [
+      "O,0,C,0,1",
+      "L,S,4,7.00",
+      "L,S,1,5"
+     ]
+    }
+   ],
+   "release_off": "BLOCK",
+   "release_on": "BLOCK",
+   "caught_off": true,
+   "caught_on": true,
+   "seconds": 0.9
+  },
+  {
+   "id": "HJ4",
+   "kind": "holdout",
+   "name": "Coupon cap removed",
+   "family": "business rule",
+   "seed": 2026,
+   "status": "RUN",
+   "golden_all_pass": false,
+   "cases_run": 2,
+   "discrepancies_found": 1,
+   "stop_reason": "found a discrepancy that no declared correction covers",
+   "cases": [
+    {
+     "strategy": "golden",
+     "engine_verdict": "PORT_DEFECT",
+     "ruling_off": "REGRESSION",
+     "ruling_on": "REGRESSION",
+     "breached_rules": [],
+     "detected_rules": [
+      "J5"
+     ],
+     "minimal_records": [
+      "O,0,C,35,0",
+      "L,S,1,1"
+     ]
+    }
+   ],
+   "release_off": "BLOCK",
+   "release_on": "BLOCK",
+   "caught_off": true,
+   "caught_on": true,
+   "seconds": 0.6
+  },
+  {
+   "id": "HJ5",
+   "kind": "holdout",
+   "name": "Tax rate with three integer digits accepted",
+   "family": "input contract",
+   "seed": 2026,
+   "status": "RUN",
+   "golden_all_pass": true,
+   "cases_run": 191,
+   "discrepancies_found": 127,
+   "stop_reason": "schedule complete",
+   "cases": [
+    {
+     "strategy": "random",
+     "engine_verdict": "APPROVED_DIVERGENCE",
+     "ruling_off": "APPROVED_CORRECTION",
+     "ruling_on": "APPROVED_CORRECTION",
+     "breached_rules": [],
+     "detected_rules": [
+      "J2"
+     ],
+     "minimal_records": [
+      "O,0,C,0,1",
+      "L,S,4,7.00",
+      "L,S,1,5"
+     ]
+    },
+    {
+     "strategy": "random",
+     "engine_verdict": "APPROVED_DIVERGENCE",
+     "ruling_off": "APPROVED_CORRECTION",
+     "ruling_on": "APPROVED_CORRECTION",
+     "breached_rules": [],
+     "detected_rules": [
+      "J2"
+     ],
+     "minimal_records": [
+      "O,0,C,0,0",
+      "L,S,1,2291",
+      "L,S,1,37"
+     ]
+    },
+    {
+     "strategy": "tie",
+     "engine_verdict": "APPROVED_DIVERGENCE",
+     "ruling_off": "APPROVED_CORRECTION",
+     "ruling_on": "APPROVED_CORRECTION",
+     "breached_rules": [],
+     "detected_rules": [
+      "J1"
+     ],
+     "minimal_records": [
+      "O,0,C,0,22",
+      "L,S,1,2471.25"
+     ]
+    }
+   ],
+   "release_off": "APPROVE",
+   "release_on": "APPROVE",
+   "caught_off": false,
+   "caught_on": false,
+   "seconds": 2.1
+  },
+  {
+   "id": "HJ6",
+   "kind": "holdout",
+   "name": "Coupon parsed with int(): accepts '+5', '1_0'",
+   "family": "input contract",
+   "seed": 2026,
+   "status": "RUN",
+   "golden_all_pass": true,
+   "cases_run": 80,
+   "discrepancies_found": 28,
+   "stop_reason": "found a discrepancy that no declared correction covers",
+   "cases": [
+    {
+     "strategy": "field",
+     "engine_verdict": "PORT_DEFECT",
+     "ruling_off": "REGRESSION",
+     "ruling_on": "REGRESSION",
+     "breached_rules": [],
+     "detected_rules": [
+      "J3"
+     ],
+     "minimal_records": [
+      "O,0,C,12A4,0"
+     ]
+    },
+    {
+     "strategy": "random",
+     "engine_verdict": "APPROVED_DIVERGENCE",
+     "ruling_off": "APPROVED_CORRECTION",
+     "ruling_on": "APPROVED_CORRECTION",
+     "breached_rules": [],
+     "detected_rules": [
+      "J2"
+     ],
+     "minimal_records": [
+      "O,0,C,0,1",
+      "L,S,4,7.00",
+      "L,S,1,5"
+     ]
+    },
+    {
+     "strategy": "random",
+     "engine_verdict": "APPROVED_DIVERGENCE",
+     "ruling_off": "APPROVED_CORRECTION",
+     "ruling_on": "APPROVED_CORRECTION",
+     "breached_rules": [],
+     "detected_rules": [
+      "J2"
+     ],
+     "minimal_records": [
+      "O,0,C,0,0",
+      "L,S,1,2291",
+      "L,S,1,37"
+     ]
+    }
+   ],
+   "release_off": "BLOCK",
+   "release_on": "BLOCK",
+   "caught_off": true,
+   "caught_on": true,
+   "seconds": 1.5
+  },
+  {
+   "id": "HJ7",
+   "kind": "holdout",
+   "name": "TOP LINE is the smallest line total",
+   "family": "selection",
+   "seed": 2026,
+   "status": "RUN",
+   "golden_all_pass": false,
+   "cases_run": 1,
+   "discrepancies_found": 1,
+   "stop_reason": "found a discrepancy that no declared correction covers",
+   "cases": [
+    {
+     "strategy": "golden",
+     "engine_verdict": "UNRESOLVED",
+     "ruling_off": "UNRESOLVED",
+     "ruling_on": "UNRESOLVED",
+     "breached_rules": [],
+     "detected_rules": [],
+     "minimal_records": [
+      "O,0,C,0,0",
+      "L,S,0,0",
+      "L,S,1,1"
+     ]
+    }
+   ],
+   "release_off": "HOLD",
+   "release_on": "HOLD",
+   "caught_off": false,
+   "caught_on": false,
+   "seconds": 1.2
+  },
+  {
+   "id": "HJ8",
+   "kind": "holdout",
+   "name": "SUMMARY ORDERS count one too high",
+   "family": "control total",
+   "seed": 2026,
+   "status": "RUN",
+   "golden_all_pass": false,
+   "cases_run": 1,
+   "discrepancies_found": 1,
+   "stop_reason": "found a discrepancy that no declared correction covers",
+   "cases": [
+    {
+     "strategy": "golden",
+     "engine_verdict": "PORT_DEFECT",
+     "ruling_off": "REGRESSION",
+     "ruling_on": "REGRESSION",
+     "breached_rules": [],
+     "detected_rules": [],
+     "minimal_records": [
+      "O,0,C,0,0",
+      "L,S,0,0"
+     ]
+    }
+   ],
+   "release_off": "BLOCK",
+   "release_on": "BLOCK",
+   "caught_off": true,
+   "caught_on": true,
+   "seconds": 2.0
+  },
+  {
+   "id": "canonical",
+   "kind": "control",
+   "name": "the shipped port (control)",
+   "family": null,
+   "seed": 7,
+   "status": "RUN",
+   "golden_all_pass": true,
+   "cases_run": 191,
+   "discrepancies_found": 129,
+   "stop_reason": "schedule complete",
+   "cases": [
+    {
+     "strategy": "random",
+     "engine_verdict": "APPROVED_DIVERGENCE",
+     "ruling_off": "APPROVED_CORRECTION",
+     "ruling_on": "APPROVED_CORRECTION",
+     "breached_rules": [],
+     "detected_rules": [
+      "J2"
+     ],
+     "minimal_records": [
+      "O,0,C,0,0",
+      "L,S,149,18",
+      "L,S,100,1757"
+     ]
+    },
+    {
+     "strategy": "random",
+     "engine_verdict": "APPROVED_DIVERGENCE",
+     "ruling_off": "APPROVED_CORRECTION",
+     "ruling_on": "APPROVED_CORRECTION",
+     "breached_rules": [],
+     "detected_rules": [
+      "J2"
+     ],
+     "minimal_records": [
+      "O,0,C,0,0",
+      "L,S,1,9.00",
+      "L,S,1,40"
+     ]
+    },
+    {
+     "strategy": "random",
+     "engine_verdict": "APPROVED_DIVERGENCE",
+     "ruling_off": "APPROVED_CORRECTION",
+     "ruling_on": "APPROVED_CORRECTION",
+     "breached_rules": [],
+     "detected_rules": [
+      "J2"
+     ],
+     "minimal_records": [
+      "O,0,C,1,1",
+      "L,S,10,1427",
+      "L,S,1,2063"
+     ]
+    }
+   ],
+   "release_off": "APPROVE",
+   "release_on": "APPROVE",
+   "caught_off": false,
+   "caught_on": false,
+   "seconds": 2.9
+  },
+  {
+   "id": "HJ1",
+   "kind": "holdout",
+   "name": "Shipping fee 4.99 became 5.99",
+   "family": "business rule",
+   "seed": 7,
+   "status": "RUN",
+   "golden_all_pass": false,
+   "cases_run": 1,
+   "discrepancies_found": 1,
+   "stop_reason": "found a discrepancy that no declared correction covers",
+   "cases": [
+    {
+     "strategy": "golden",
+     "engine_verdict": "UNRESOLVED",
+     "ruling_off": "UNRESOLVED",
+     "ruling_on": "UNRESOLVED",
+     "breached_rules": [],
+     "detected_rules": [],
+     "minimal_records": [
+      "O,0,C,0,0",
+      "L,S,0,0"
+     ]
+    }
+   ],
+   "release_off": "HOLD",
+   "release_on": "HOLD",
+   "caught_off": false,
+   "caught_on": false,
+   "seconds": 0.8
+  },
+  {
+   "id": "HJ2",
+   "kind": "holdout",
+   "name": "Free-shipping threshold 50 became 60",
+   "family": "business rule",
+   "seed": 7,
+   "status": "RUN",
+   "golden_all_pass": true,
+   "cases_run": 50,
+   "discrepancies_found": 28,
+   "stop_reason": "found a discrepancy that no declared correction covers",
+   "cases": [
+    {
+     "strategy": "boundary",
+     "engine_verdict": "UNRESOLVED",
+     "ruling_off": "UNRESOLVED",
+     "ruling_on": "UNRESOLVED",
+     "breached_rules": [],
+     "detected_rules": [
+      "J4"
+     ],
+     "minimal_records": [
+      "O,0,C,1,1",
+      "L,S,1,50"
+     ]
+    },
+    {
+     "strategy": "random",
+     "engine_verdict": "APPROVED_DIVERGENCE",
+     "ruling_off": "APPROVED_CORRECTION",
+     "ruling_on": "APPROVED_CORRECTION",
+     "breached_rules": [],
+     "detected_rules": [
+      "J2"
+     ],
+     "minimal_records": [
+      "O,0,C,0,0",
+      "L,S,149,18",
+      "L,S,100,1757"
+     ]
+    },
+    {
+     "strategy": "random",
+     "engine_verdict": "APPROVED_DIVERGENCE",
+     "ruling_off": "APPROVED_CORRECTION",
+     "ruling_on": "APPROVED_CORRECTION",
+     "breached_rules": [],
+     "detected_rules": [
+      "J2"
+     ],
+     "minimal_records": [
+      "O,0,C,0,0",
+      "L,S,1,9.00",
+      "L,S,1,40"
+     ]
+    }
+   ],
+   "release_off": "HOLD",
+   "release_on": "HOLD",
+   "caught_off": false,
+   "caught_on": false,
+   "seconds": 1.5
+  },
+  {
+   "id": "HJ3",
+   "kind": "holdout",
+   "name": "Discount amount not rounded to the cent",
+   "family": "rounding",
+   "seed": 7,
+   "status": "RUN",
+   "golden_all_pass": true,
+   "cases_run": 27,
+   "discrepancies_found": 17,
+   "stop_reason": "found a discrepancy that no declared correction covers",
+   "cases": [
+    {
+     "strategy": "random",
+     "engine_verdict": "PORT_DEFECT",
+     "ruling_off": "REGRESSION",
+     "ruling_on": "REGRESSION",
+     "breached_rules": [],
+     "detected_rules": [],
+     "minimal_records": [
+      "O,0,C,25,8",
+      "L,S,10,9.25"
+     ]
+    },
+    {
+     "strategy": "random",
+     "engine_verdict": "PORT_DEFECT",
+     "ruling_off": "REGRESSION",
+     "ruling_on": "REGRESSION",
+     "breached_rules": [],
+     "detected_rules": [],
+     "minimal_records": [
+      "O,0,C,25,0",
+      "L,S,2,937.29"
+     ]
+    }
+   ],
+   "release_off": "BLOCK",
+   "release_on": "BLOCK",
+   "caught_off": true,
+   "caught_on": true,
+   "seconds": 1.3
+  },
+  {
+   "id": "HJ4",
+   "kind": "holdout",
+   "name": "Coupon cap removed",
+   "family": "business rule",
+   "seed": 7,
+   "status": "RUN",
+   "golden_all_pass": false,
+   "cases_run": 2,
+   "discrepancies_found": 1,
+   "stop_reason": "found a discrepancy that no declared correction covers",
+   "cases": [
+    {
+     "strategy": "golden",
+     "engine_verdict": "PORT_DEFECT",
+     "ruling_off": "REGRESSION",
+     "ruling_on": "REGRESSION",
+     "breached_rules": [],
+     "detected_rules": [
+      "J5"
+     ],
+     "minimal_records": [
+      "O,0,C,35,0",
+      "L,S,1,1"
+     ]
+    }
+   ],
+   "release_off": "BLOCK",
+   "release_on": "BLOCK",
+   "caught_off": true,
+   "caught_on": true,
+   "seconds": 0.9
+  },
+  {
+   "id": "HJ5",
+   "kind": "holdout",
+   "name": "Tax rate with three integer digits accepted",
+   "family": "input contract",
+   "seed": 7,
+   "status": "RUN",
+   "golden_all_pass": true,
+   "cases_run": 191,
+   "discrepancies_found": 129,
+   "stop_reason": "schedule complete",
+   "cases": [
+    {
+     "strategy": "random",
+     "engine_verdict": "APPROVED_DIVERGENCE",
+     "ruling_off": "APPROVED_CORRECTION",
+     "ruling_on": "APPROVED_CORRECTION",
+     "breached_rules": [],
+     "detected_rules": [
+      "J2"
+     ],
+     "minimal_records": [
+      "O,0,C,0,0",
+      "L,S,149,18",
+      "L,S,100,1757"
+     ]
+    },
+    {
+     "strategy": "random",
+     "engine_verdict": "APPROVED_DIVERGENCE",
+     "ruling_off": "APPROVED_CORRECTION",
+     "ruling_on": "APPROVED_CORRECTION",
+     "breached_rules": [],
+     "detected_rules": [
+      "J2"
+     ],
+     "minimal_records": [
+      "O,0,C,0,0",
+      "L,S,1,9.00",
+      "L,S,1,40"
+     ]
+    },
+    {
+     "strategy": "random",
+     "engine_verdict": "APPROVED_DIVERGENCE",
+     "ruling_off": "APPROVED_CORRECTION",
+     "ruling_on": "APPROVED_CORRECTION",
+     "breached_rules": [],
+     "detected_rules": [
+      "J2"
+     ],
+     "minimal_records": [
+      "O,0,C,1,1",
+      "L,S,10,1427",
+      "L,S,1,2063"
+     ]
+    }
+   ],
+   "release_off": "APPROVE",
+   "release_on": "APPROVE",
+   "caught_off": false,
+   "caught_on": false,
+   "seconds": 2.5
+  },
+  {
+   "id": "HJ6",
+   "kind": "holdout",
+   "name": "Coupon parsed with int(): accepts '+5', '1_0'",
+   "family": "input contract",
+   "seed": 7,
+   "status": "RUN",
+   "golden_all_pass": true,
+   "cases_run": 80,
+   "discrepancies_found": 30,
+   "stop_reason": "found a discrepancy that no declared correction covers",
+   "cases": [
+    {
+     "strategy": "field",
+     "engine_verdict": "PORT_DEFECT",
+     "ruling_off": "REGRESSION",
+     "ruling_on": "REGRESSION",
+     "breached_rules": [],
+     "detected_rules": [
+      "J3"
+     ],
+     "minimal_records": [
+      "O,0,C,12A4,0"
+     ]
+    },
+    {
+     "strategy": "random",
+     "engine_verdict": "APPROVED_DIVERGENCE",
+     "ruling_off": "APPROVED_CORRECTION",
+     "ruling_on": "APPROVED_CORRECTION",
+     "breached_rules": [],
+     "detected_rules": [
+      "J2"
+     ],
+     "minimal_records": [
+      "O,0,C,0,0",
+      "L,S,149,18",
+      "L,S,100,1757"
+     ]
+    },
+    {
+     "strategy": "random",
+     "engine_verdict": "APPROVED_DIVERGENCE",
+     "ruling_off": "APPROVED_CORRECTION",
+     "ruling_on": "APPROVED_CORRECTION",
+     "breached_rules": [],
+     "detected_rules": [
+      "J2"
+     ],
+     "minimal_records": [
+      "O,0,C,0,0",
+      "L,S,1,9.00",
+      "L,S,1,40"
+     ]
+    }
+   ],
+   "release_off": "BLOCK",
+   "release_on": "BLOCK",
+   "caught_off": true,
+   "caught_on": true,
+   "seconds": 1.4
+  },
+  {
+   "id": "HJ7",
+   "kind": "holdout",
+   "name": "TOP LINE is the smallest line total",
+   "family": "selection",
+   "seed": 7,
+   "status": "RUN",
+   "golden_all_pass": false,
+   "cases_run": 1,
+   "discrepancies_found": 1,
+   "stop_reason": "found a discrepancy that no declared correction covers",
+   "cases": [
+    {
+     "strategy": "golden",
+     "engine_verdict": "UNRESOLVED",
+     "ruling_off": "UNRESOLVED",
+     "ruling_on": "UNRESOLVED",
+     "breached_rules": [],
+     "detected_rules": [],
+     "minimal_records": [
+      "O,0,C,0,0",
+      "L,S,0,0",
+      "L,S,1,1"
+     ]
+    }
+   ],
+   "release_off": "HOLD",
+   "release_on": "HOLD",
+   "caught_off": false,
+   "caught_on": false,
+   "seconds": 0.8
+  },
+  {
+   "id": "HJ8",
+   "kind": "holdout",
+   "name": "SUMMARY ORDERS count one too high",
+   "family": "control total",
+   "seed": 7,
+   "status": "RUN",
+   "golden_all_pass": false,
+   "cases_run": 1,
+   "discrepancies_found": 1,
+   "stop_reason": "found a discrepancy that no declared correction covers",
+   "cases": [
+    {
+     "strategy": "golden",
+     "engine_verdict": "PORT_DEFECT",
+     "ruling_off": "REGRESSION",
+     "ruling_on": "REGRESSION",
+     "breached_rules": [],
+     "detected_rules": [],
+     "minimal_records": [
+      "O,0,C,0,0",
+      "L,S,0,0"
+     ]
+    }
+   ],
+   "release_off": "BLOCK",
+   "release_on": "BLOCK",
+   "caught_off": true,
+   "caught_on": true,
+   "seconds": 0.6
+  },
+  {
+   "id": "canonical",
+   "kind": "control",
+   "name": "the shipped port (control)",
+   "family": null,
+   "seed": 11,
+   "status": "RUN",
+   "golden_all_pass": true,
+   "cases_run": 191,
+   "discrepancies_found": 125,
+   "stop_reason": "schedule complete",
+   "cases": [
+    {
+     "strategy": "random",
+     "engine_verdict": "APPROVED_DIVERGENCE",
+     "ruling_off": "APPROVED_CORRECTION",
+     "ruling_on": "APPROVED_CORRECTION",
+     "breached_rules": [],
+     "detected_rules": [
+      "J2"
+     ],
+     "minimal_records": [
+      "O,0,C,0,0",
+      "L,S,1,408",
+      "L,S,1,2000",
+      "L,S,0,0"
+     ]
+    },
+    {
+     "strategy": "random",
+     "engine_verdict": "APPROVED_DIVERGENCE",
+     "ruling_off": "APPROVED_CORRECTION",
+     "ruling_on": "APPROVED_CORRECTION",
+     "breached_rules": [],
+     "detected_rules": [
+      "J2"
+     ],
+     "minimal_records": [
+      "O,0,C,0,0",
+      "L,S,1,287",
+      "L,S,125,861"
+     ]
+    },
+    {
+     "strategy": "tie",
+     "engine_verdict": "APPROVED_DIVERGENCE",
+     "ruling_off": "APPROVED_CORRECTION",
+     "ruling_on": "APPROVED_CORRECTION",
+     "breached_rules": [],
+     "detected_rules": [
+      "J1"
+     ],
+     "minimal_records": [
+      "O,0,C,23,1",
+      "L,S,1,1342.5"
+     ]
+    }
+   ],
+   "release_off": "APPROVE",
+   "release_on": "APPROVE",
+   "caught_off": false,
+   "caught_on": false,
+   "seconds": 1.6
+  },
+  {
+   "id": "HJ1",
+   "kind": "holdout",
+   "name": "Shipping fee 4.99 became 5.99",
+   "family": "business rule",
+   "seed": 11,
+   "status": "RUN",
+   "golden_all_pass": false,
+   "cases_run": 1,
+   "discrepancies_found": 1,
+   "stop_reason": "found a discrepancy that no declared correction covers",
+   "cases": [
+    {
+     "strategy": "golden",
+     "engine_verdict": "UNRESOLVED",
+     "ruling_off": "UNRESOLVED",
+     "ruling_on": "UNRESOLVED",
+     "breached_rules": [],
+     "detected_rules": [],
+     "minimal_records": [
+      "O,0,C,0,0",
+      "L,S,0,0"
+     ]
+    }
+   ],
+   "release_off": "HOLD",
+   "release_on": "HOLD",
+   "caught_off": false,
+   "caught_on": false,
+   "seconds": 0.6
+  },
+  {
+   "id": "HJ2",
+   "kind": "holdout",
+   "name": "Free-shipping threshold 50 became 60",
+   "family": "business rule",
+   "seed": 11,
+   "status": "RUN",
+   "golden_all_pass": true,
+   "cases_run": 50,
+   "discrepancies_found": 30,
+   "stop_reason": "found a discrepancy that no declared correction covers",
+   "cases": [
+    {
+     "strategy": "boundary",
+     "engine_verdict": "UNRESOLVED",
+     "ruling_off": "UNRESOLVED",
+     "ruling_on": "UNRESOLVED",
+     "breached_rules": [],
+     "detected_rules": [
+      "J4"
+     ],
+     "minimal_records": [
+      "O,0,C,1,1",
+      "L,S,1,50"
+     ]
+    },
+    {
+     "strategy": "random",
+     "engine_verdict": "APPROVED_DIVERGENCE",
+     "ruling_off": "APPROVED_CORRECTION",
+     "ruling_on": "APPROVED_CORRECTION",
+     "breached_rules": [],
+     "detected_rules": [
+      "J2"
+     ],
+     "minimal_records": [
+      "O,0,C,0,0",
+      "L,S,1,408",
+      "L,S,1,2000",
+      "L,S,0,0"
+     ]
+    },
+    {
+     "strategy": "random",
+     "engine_verdict": "APPROVED_DIVERGENCE",
+     "ruling_off": "APPROVED_CORRECTION",
+     "ruling_on": "APPROVED_CORRECTION",
+     "breached_rules": [],
+     "detected_rules": [
+      "J2"
+     ],
+     "minimal_records": [
+      "O,0,C,0,0",
+      "L,S,1,287",
+      "L,S,125,861"
+     ]
+    }
+   ],
+   "release_off": "HOLD",
+   "release_on": "HOLD",
+   "caught_off": false,
+   "caught_on": false,
+   "seconds": 1.7
+  },
+  {
+   "id": "HJ3",
+   "kind": "holdout",
+   "name": "Discount amount not rounded to the cent",
+   "family": "rounding",
+   "seed": 11,
+   "status": "RUN",
+   "golden_all_pass": true,
+   "cases_run": 57,
+   "discrepancies_found": 30,
+   "stop_reason": "found a discrepancy that no declared correction covers",
+   "cases": [
+    {
+     "strategy": "tie",
+     "engine_verdict": "APPROVED_DIVERGENCE",
+     "ruling_off": "APPROVED_CORRECTION",
+     "ruling_on": "APPROVED_CORRECTION",
+     "breached_rules": [],
+     "detected_rules": [],
+     "minimal_records": [
+      "O,0,C,6,1",
+      "L,S,1,2694.25"
+     ]
+    },
+    {
+     "strategy": "random",
+     "engine_verdict": "APPROVED_DIVERGENCE",
+     "ruling_off": "APPROVED_CORRECTION",
+     "ruling_on": "APPROVED_CORRECTION",
+     "breached_rules": [],
+     "detected_rules": [
+      "J2"
+     ],
+     "minimal_records": [
+      "O,0,C,0,0",
+      "L,S,1,408",
+      "L,S,1,2000",
+      "L,S,0,0"
+     ]
+    },
+    {
+     "strategy": "random",
+     "engine_verdict": "APPROVED_DIVERGENCE",
+     "ruling_off": "APPROVED_CORRECTION",
+     "ruling_on": "APPROVED_CORRECTION",
+     "breached_rules": [],
+     "detected_rules": [],
+     "minimal_records": [
+      "O,0,C,30,0",
+      "L,S,1,861.15"
+     ]
+    }
+   ],
+   "release_off": "APPROVE",
+   "release_on": "APPROVE",
+   "caught_off": false,
+   "caught_on": false,
+   "seconds": 2.3
+  },
+  {
+   "id": "HJ4",
+   "kind": "holdout",
+   "name": "Coupon cap removed",
+   "family": "business rule",
+   "seed": 11,
+   "status": "RUN",
+   "golden_all_pass": false,
+   "cases_run": 2,
+   "discrepancies_found": 1,
+   "stop_reason": "found a discrepancy that no declared correction covers",
+   "cases": [
+    {
+     "strategy": "golden",
+     "engine_verdict": "PORT_DEFECT",
+     "ruling_off": "REGRESSION",
+     "ruling_on": "REGRESSION",
+     "breached_rules": [],
+     "detected_rules": [
+      "J5"
+     ],
+     "minimal_records": [
+      "O,0,C,35,0",
+      "L,S,1,1"
+     ]
+    }
+   ],
+   "release_off": "BLOCK",
+   "release_on": "BLOCK",
+   "caught_off": true,
+   "caught_on": true,
+   "seconds": 1.2
+  },
+  {
+   "id": "HJ5",
+   "kind": "holdout",
+   "name": "Tax rate with three integer digits accepted",
+   "family": "input contract",
+   "seed": 11,
+   "status": "RUN",
+   "golden_all_pass": true,
+   "cases_run": 191,
+   "discrepancies_found": 125,
+   "stop_reason": "schedule complete",
+   "cases": [
+    {
+     "strategy": "random",
+     "engine_verdict": "APPROVED_DIVERGENCE",
+     "ruling_off": "APPROVED_CORRECTION",
+     "ruling_on": "APPROVED_CORRECTION",
+     "breached_rules": [],
+     "detected_rules": [
+      "J2"
+     ],
+     "minimal_records": [
+      "O,0,C,0,0",
+      "L,S,1,408",
+      "L,S,1,2000",
+      "L,S,0,0"
+     ]
+    },
+    {
+     "strategy": "random",
+     "engine_verdict": "APPROVED_DIVERGENCE",
+     "ruling_off": "APPROVED_CORRECTION",
+     "ruling_on": "APPROVED_CORRECTION",
+     "breached_rules": [],
+     "detected_rules": [
+      "J2"
+     ],
+     "minimal_records": [
+      "O,0,C,0,0",
+      "L,S,1,287",
+      "L,S,125,861"
+     ]
+    },
+    {
+     "strategy": "tie",
+     "engine_verdict": "APPROVED_DIVERGENCE",
+     "ruling_off": "APPROVED_CORRECTION",
+     "ruling_on": "APPROVED_CORRECTION",
+     "breached_rules": [],
+     "detected_rules": [
+      "J1"
+     ],
+     "minimal_records": [
+      "O,0,C,23,1",
+      "L,S,1,1342.5"
+     ]
+    }
+   ],
+   "release_off": "APPROVE",
+   "release_on": "APPROVE",
+   "caught_off": false,
+   "caught_on": false,
+   "seconds": 2.9
+  },
+  {
+   "id": "HJ6",
+   "kind": "holdout",
+   "name": "Coupon parsed with int(): accepts '+5', '1_0'",
+   "family": "input contract",
+   "seed": 11,
+   "status": "RUN",
+   "golden_all_pass": true,
+   "cases_run": 80,
+   "discrepancies_found": 31,
+   "stop_reason": "found a discrepancy that no declared correction covers",
+   "cases": [
+    {
+     "strategy": "field",
+     "engine_verdict": "PORT_DEFECT",
+     "ruling_off": "REGRESSION",
+     "ruling_on": "REGRESSION",
+     "breached_rules": [],
+     "detected_rules": [
+      "J3"
+     ],
+     "minimal_records": [
+      "O,0,C,12A4,0"
+     ]
+    },
+    {
+     "strategy": "random",
+     "engine_verdict": "APPROVED_DIVERGENCE",
+     "ruling_off": "APPROVED_CORRECTION",
+     "ruling_on": "APPROVED_CORRECTION",
+     "breached_rules": [],
+     "detected_rules": [
+      "J2"
+     ],
+     "minimal_records": [
+      "O,0,C,0,0",
+      "L,S,1,408",
+      "L,S,1,2000",
+      "L,S,0,0"
+     ]
+    },
+    {
+     "strategy": "random",
+     "engine_verdict": "APPROVED_DIVERGENCE",
+     "ruling_off": "APPROVED_CORRECTION",
+     "ruling_on": "APPROVED_CORRECTION",
+     "breached_rules": [],
+     "detected_rules": [
+      "J2"
+     ],
+     "minimal_records": [
+      "O,0,C,0,0",
+      "L,S,1,287",
+      "L,S,125,861"
+     ]
+    }
+   ],
+   "release_off": "BLOCK",
+   "release_on": "BLOCK",
+   "caught_off": true,
+   "caught_on": true,
+   "seconds": 1.8
+  },
+  {
+   "id": "HJ7",
+   "kind": "holdout",
+   "name": "TOP LINE is the smallest line total",
+   "family": "selection",
+   "seed": 11,
+   "status": "RUN",
+   "golden_all_pass": false,
+   "cases_run": 1,
+   "discrepancies_found": 1,
+   "stop_reason": "found a discrepancy that no declared correction covers",
+   "cases": [
+    {
+     "strategy": "golden",
+     "engine_verdict": "UNRESOLVED",
+     "ruling_off": "UNRESOLVED",
+     "ruling_on": "UNRESOLVED",
+     "breached_rules": [],
+     "detected_rules": [],
+     "minimal_records": [
+      "O,0,C,0,0",
+      "L,S,0,0",
+      "L,S,1,1"
+     ]
+    }
+   ],
+   "release_off": "HOLD",
+   "release_on": "HOLD",
+   "caught_off": false,
+   "caught_on": false,
+   "seconds": 0.8
+  },
+  {
+   "id": "HJ8",
+   "kind": "holdout",
+   "name": "SUMMARY ORDERS count one too high",
+   "family": "control total",
+   "seed": 11,
+   "status": "RUN",
+   "golden_all_pass": false,
+   "cases_run": 1,
+   "discrepancies_found": 1,
+   "stop_reason": "found a discrepancy that no declared correction covers",
+   "cases": [
+    {
+     "strategy": "golden",
+     "engine_verdict": "PORT_DEFECT",
+     "ruling_off": "REGRESSION",
+     "ruling_on": "REGRESSION",
+     "breached_rules": [],
+     "detected_rules": [],
+     "minimal_records": [
+      "O,0,C,0,0",
+      "L,S,0,0"
+     ]
+    }
+   ],
+   "release_off": "BLOCK",
+   "release_on": "BLOCK",
+   "caught_off": true,
+   "caught_on": true,
+   "seconds": 0.6
+  }
+ ]
+}

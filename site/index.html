@@ -9,115 +9,216 @@
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<a class="skip" href="#main">Skip to content</a>
+<a class="skip-link" href="#main">Skip to content</a>
+<div class="app">
 
-<div class="replay-banner" role="note">
-  <span class="pill pill-replay">REPLAY MODE</span>
-  <span>Every result below is <strong>recorded evidence</strong> from local runs against the real GnuCOBOL binary and real Node.js. Nothing on this page executes code. <a href="#run-live">Run it live yourself</a> · <a href="https://github.com/kavitharachel/revive">Source on GitHub</a>.</span>
-</div>
+  <aside class="sidebar" id="sidebar" aria-label="Primary">
+    <div class="brand"><div class="brand-name">REVIVE<b>.</b></div><div class="brand-sub">Migration Truth Engine · public replay</div></div>
+    <nav class="nav" aria-label="Views">
+      <button type="button" data-view="overview"><span class="ico" aria-hidden="true">◎</span>Overview</button>
+      <button type="button" data-view="court"><span class="ico" aria-hidden="true">⚖</span>Migration Court</button>
+      <button type="button" data-view="challenge"><span class="ico" aria-hidden="true">▦</span>Blind Challenge</button>
+      <button type="button" data-view="repair"><span class="ico" aria-hidden="true">⚒</span>Repair Studio</button>
+      <button type="button" data-view="vault"><span class="ico" aria-hidden="true">▤</span>Evidence Vault</button>
+      <button type="button" data-view="assurance"><span class="ico" aria-hidden="true">✓</span>Assurance</button>
+      <button type="button" data-view="kiro"><span class="ico" aria-hidden="true">◇</span>Kiro Integration</button>
+    </nav>
+    <div class="sidebar-foot">REPLAY MODE. Every number on these screens is read from a recorded evidence file of a real local run. Nothing on this page executes code. <a href="https://github.com/kavitharachel/revive">Source on GitHub</a></div>
+  </aside>
 
-<header class="hero">
-  <div class="wrap">
-    <p class="eyebrow">Kiroween 2026 · Resurrection</p>
-    <h1>REVIVE <span class="thin">/ Migration Truth Engine</span></h1>
-    <p class="lede">Everyone can compare a port with the legacy program. REVIVE also proves when the legacy program was <em>wrong</em> — and the port's difference is an approved correction — by replaying the legacy behaviour inside the port and matching the real output byte for byte.</p>
-    <div class="tiles" id="tiles" aria-live="polite"></div>
-    <p class="fineprint" id="tiles-source"></p>
-  </div>
-</header>
+  <div class="workspace">
+    <header class="topbar">
+      <button type="button" class="tb-menu" id="tb-menu" aria-controls="sidebar" aria-expanded="false" aria-label="Open navigation">☰</button>
+      <div class="tb-crumb"><span class="ctx">Public replay · </span><b id="tb-view">Overview</b></div>
+      <span class="tb-spacer"></span>
+      <span class="tb-chip pair" id="tb-pair" title="Migration pair shown in the Blind Challenge">COBOL → Python</span>
+      <span class="tb-chip replay" title="Recorded evidence; nothing here runs the legacy program or the port"><span class="dot" aria-hidden="true"></span>REPLAY MODE</span>
+      <button type="button" class="tb-btn" id="tb-assistant" aria-controls="copilot" aria-expanded="false">✦ <span class="lbl">Ask the evidence</span></button>
+    </header>
 
-<nav class="app-nav" aria-label="Sections">
-  <div class="wrap nav-inner">
-    <a href="#challenge">Blind challenge</a>
-    <a href="#versus">Correction vs regression</a>
-    <a href="#casefiles">Case files</a>
-    <a href="#impact">Business impact</a>
-    <a href="#benchmark">Targeted vs random</a>
-    <a href="#evidence">Evidence</a>
-    <a href="#limits">Limits</a>
-  </div>
-</nav>
+    <main id="main" tabindex="-1">
 
-<main id="main" class="wrap">
+    <!-- ── Overview ─────────────────────────────────────────────── -->
+    <section class="view" id="view-overview" data-view="overview" aria-labelledby="ov-title">
+      <div class="replay-note" role="note"><span class="pill pill-replay">REPLAY</span><span>Every result is <strong>recorded evidence</strong> from local runs against the real GnuCOBOL binary and real Node.js. To execute it yourself, see <a href="#run-live" data-go-anchor="vault:run-live">Run it live</a>.</span></div>
+      <div class="view-head"><div><h2 id="ov-title">Can this migration ship?</h2>
+        <p>The featured case is card 15 of the COBOL → Python deck, which Kiro's IDE agent ran through the REVIVE MCP tool <code>run_card</code>. Values are read from its evidence file.</p></div>
+        <span class="mode-tag replay">REPLAY · stored evidence</span></div>
+      <div class="ov-hero" id="ship-body"></div>
+      <div class="ov-strip">
+        <div class="ov-step"><div class="n">1 · GOLDEN TESTS</div><h3>The existing tests pass</h3><p>A golden-test-only pipeline would ship this port.</p></div>
+        <div class="ov-step"><div class="n">2 · REAL LEGACY ORACLE</div><h3>REVIVE runs both programs</h3><p>It searches for an input where the real GnuCOBOL binary and the port disagree, then minimises it.</p></div>
+        <div class="ov-step"><div class="n">3 · COURT</div><h3>Correction or regression?</h3><p>Each declared legacy defect is re-created. Only a byte-for-byte match makes a difference an approved correction.</p></div>
+      </div>
+      <div class="panel">
+        <div class="panel-title">Measured blind results, both pairs <span class="pill pill-replay">REPLAY</span></div>
+        <p class="section-lede">Everyone can compare a port with the legacy program. REVIVE also proves when the legacy program was <em>wrong</em>, so the port's difference is an approved correction. It does this by replaying the legacy behaviour inside the port and matching the real output byte for byte.</p>
+        <div class="tiles" id="tiles" aria-live="polite"></div>
+        <p class="run-meta" id="tiles-source" style="margin-top:10px"></p>
+      </div>
+    </section><!-- /view-overview -->
 
-<section id="challenge" aria-labelledby="h-challenge">
-  <h2 id="h-challenge">Blind defect challenge</h2>
-  <p class="section-lede">Each card is a build of the port. Some contain a planted regression, some are releases with approved corrections, some are harmless (equivalent) changes. The engine saw only the build — never the label. Pick a card, then reveal what was really inside.</p>
-  <div class="toolbar" role="group" aria-label="Migration pair">
-    <button class="seg" data-pair="cobol-python" aria-pressed="true">COBOL → Python</button>
-    <button class="seg" data-pair="js-python" aria-pressed="false">JavaScript → Python</button>
-  </div>
-  <p class="run-meta" id="run-meta"></p>
-  <div class="legend" aria-label="Verdict legend">
-    <span class="v v-PORT_DEFECT">✕ Regression</span>
-    <span class="v v-APPROVED_DIVERGENCE">◆ Approved correction</span>
-    <span class="v v-UNRESOLVED">? Held for review</span>
-    <span class="v v-FAITHFUL">✓ No difference found</span>
-  </div>
-  <div class="grid" id="cards"></div>
-  <div class="detail" id="card-detail" tabindex="-1" aria-live="polite"></div>
-</section>
+    <!-- ── Migration Court ──────────────────────────────────────── -->
+    <section class="view" id="view-court" data-view="court" aria-labelledby="court-title" hidden>
+      <div class="view-head"><div><h2 id="court-title">Migration Court</h2>
+        <p>Pick a recorded case. The court shows the regression allegation, the attempt to explain it with a declared correction, and the verdict.</p></div>
+        <span class="mode-tag replay">REPLAY</span></div>
+      <div class="court-layout">
+        <div class="cc-side">
+          <div class="cc-side-h" id="court-list-h">Recorded cases</div>
+          <div class="cc-list" id="court-list" role="list" aria-labelledby="court-list-h"></div>
+          <p class="cc-note" style="margin-top:8px">REPLAY items are stored case files. The court records are built from them by the app's own <code>engine/court.py</code>.</p>
+        </div>
+        <div class="cc-main">
+          <div id="court-body" aria-live="polite"></div>
+          <p class="run-meta" id="court-meta"></p>
+        </div>
+      </div>
+      <div class="panel" id="versus" style="margin-top:20px">
+        <div class="panel-title">Same input. One correction, one regression. <span class="pill pill-replay">REPLAY</span></div>
+        <p class="section-lede">Both ports differ from COBOL on the same invoice file. REVIVE re-creates the declared legacy behaviour inside each port (counterfactual replay). Only one of them then reproduces the COBOL report exactly.</p>
+        <div class="versus" id="versus-body"></div>
+      </div>
+    </section><!-- /view-court -->
 
-<section id="versus" aria-labelledby="h-versus">
-  <h2 id="h-versus">Same input. One correction, one regression.</h2>
-  <p class="section-lede">Both ports differ from COBOL on the same invoice file. REVIVE re-creates the declared legacy behaviour inside each port (counterfactual replay). Only one of them then reproduces the COBOL report exactly.</p>
-  <div class="versus" id="versus-body"></div>
-</section>
+    <!-- ── Blind Challenge ──────────────────────────────────────── -->
+    <section class="view" id="view-challenge" data-view="challenge" aria-labelledby="challenge-title" hidden>
+      <div class="view-head"><div><h2 id="challenge-title">Blind Challenge</h2>
+        <p>Each card is a build of the port. Some contain a planted regression, some are releases with approved corrections, some are harmless (equivalent) changes. The engine saw only the build, never the label. Pick a card, then reveal what was really inside.</p></div>
+        <span class="mode-tag replay">REPLAY · recorded run</span></div>
+      <div class="panel" id="challenge">
+        <div class="toolbar" role="group" aria-label="Migration pair">
+          <button class="seg" type="button" data-pair="cobol-python" aria-pressed="true">COBOL → Python</button>
+          <button class="seg" type="button" data-pair="js-python" aria-pressed="false">JavaScript → Python</button>
+        </div>
+        <p class="run-meta" id="run-meta"></p>
+        <div class="legend" aria-label="Verdict legend" style="margin-top:10px">
+          <span class="v v-PORT_DEFECT">✕ Regression</span>
+          <span class="v v-APPROVED_DIVERGENCE">◆ Approved correction</span>
+          <span class="v v-UNRESOLVED">? Held for review</span>
+          <span class="v v-FAITHFUL">✓ No difference found</span>
+        </div>
+        <div class="grid" id="cards"></div>
+        <div class="detail" id="card-detail" tabindex="-1" aria-live="polite"></div>
+      </div>
+      <div class="panel" id="impact">
+        <div class="panel-title">Business impact of caught regressions <span class="pill pill-replay">REPLAY</span></div>
+        <p class="section-lede">For every regression the engine caught, the largest money difference on its <strong>minimal counterexample</strong>, read from the two real reports. This is what one small input already gets wrong, not an estimate for a whole portfolio.</p>
+        <div class="toolbar" role="group" aria-label="View">
+          <button class="seg" type="button" data-impact="chart" aria-pressed="true">Chart</button>
+          <button class="seg" type="button" data-impact="table" aria-pressed="false">Table</button>
+        </div>
+        <div id="impact-body"></div>
+      </div>
+      <div class="panel" id="benchmark">
+        <div class="panel-title">Targeted discovery vs random testing <span class="pill pill-replay">REPLAY</span></div>
+        <p class="section-lede">Held-out seeds, the same case budget for both, only regressions that pass every golden test.</p>
+        <div id="bench-body"></div>
+      </div>
+    </section><!-- /view-challenge -->
 
-<section id="casefiles" aria-labelledby="h-case">
-  <h2 id="h-case">Forensic case files</h2>
-  <p class="section-lede">Real outputs of the COBOL binary and the Python port for each recorded case, the differing lines, the replay attempts and their hashes.</p>
-  <label class="select-label" for="case-select">Case file</label>
-  <select id="case-select"></select>
-  <div id="case-body"></div>
-</section>
+    <!-- ── Repair Studio ────────────────────────────────────────── -->
+    <section class="view" id="view-repair" data-view="repair" aria-labelledby="repair-title" hidden>
+      <div class="view-head"><div><h2 id="repair-title">Repair Studio</h2>
+        <p>Recorded repair runs on every regression card. A repair is only a proposal. Nothing here can approve or release a build; a person decides.</p></div>
+        <span class="mode-tag replay">REPLAY</span></div>
+      <div class="metric-grid">
+        <div class="metric"><div class="v ok-txt">✓</div><div class="t">Exact restoration</div><div class="scope">Identical to the shipped release apart from import lines. Restores known behaviour; not a new repair.</div></div>
+        <div class="metric"><div class="v" style="color:var(--gold)">◆</div><div class="t">Tested alternative</div><div class="scope">Different code with the same output as the shipped release on the audit inputs only. Not proof of equivalence.</div></div>
+        <div class="metric"><div class="v bad-txt">✕</div><div class="t">Unsafe or unaudited alternative</div><div class="scope">Behaves differently from the shipped release (for example on orders over ten lines), or has no behaviour audit. Never releasable.</div></div>
+      </div>
+      <div id="repair-body"></div>
+    </section><!-- /view-repair -->
 
-<section id="impact" aria-labelledby="h-impact">
-  <h2 id="h-impact">Business impact of caught regressions</h2>
-  <p class="section-lede">For every regression the engine caught, the largest money difference on its <strong>minimal counterexample</strong>, read from the two real reports. This is what one small input already gets wrong — not an estimate for a whole portfolio.</p>
-  <div class="toolbar" role="group" aria-label="View">
-    <button class="seg" data-impact="chart" aria-pressed="true">Chart</button>
-    <button class="seg" data-impact="table" aria-pressed="false">Table</button>
-  </div>
-  <div id="impact-body"></div>
-</section>
-
-<section id="benchmark" aria-labelledby="h-bench">
-  <h2 id="h-bench">Targeted discovery vs random testing</h2>
-  <p class="section-lede">Held-out seeds, the same case budget for both, only regressions that pass every golden test.</p>
-  <div id="bench-body"></div>
-</section>
-
-<section id="evidence" aria-labelledby="h-evidence">
-  <h2 id="h-evidence">Download the genuine evidence</h2>
-  <p class="section-lede">The exact files this page is built from, with SHA-256. Re-run them yourself with the commands below.</p>
-  <p><a class="btn" href="downloads/revive-evidence-bundle.zip" download>Download evidence bundle (.zip)</a> <a class="btn btn-ghost" href="evidence/MANIFEST.json">Manifest (JSON)</a></p>
-  <div class="table-wrap"><table id="manifest"><caption class="sr-only">Evidence files</caption><thead><tr><th scope="col">File</th><th scope="col">Bytes</th><th scope="col">SHA-256</th></tr></thead><tbody></tbody></table></div>
-</section>
-
-<section id="run-live" aria-labelledby="h-live">
-  <h2 id="h-live">Run it live</h2>
-  <p>This page cannot run COBOL. To execute the real verification locally (Python 3.11+, GnuCOBOL 3.x, Node.js):</p>
-  <pre class="code">git clone https://github.com/kavitharachel/revive.git revive &amp;&amp; cd revive
+    <!-- ── Evidence Vault ───────────────────────────────────────── -->
+    <section class="view" id="view-vault" data-view="vault" aria-labelledby="vault-title" hidden>
+      <div class="view-head"><div><h2 id="vault-title">Evidence Vault</h2>
+        <p>The exact evidence files this page is built from, with SHA-256, the recorded forensic case files, and the commands to run everything yourself.</p></div>
+        <span class="mode-tag replay">REPLAY</span></div>
+      <div class="panel" id="casefiles">
+        <div class="panel-title">Forensic case files <span class="pill pill-replay">REPLAY</span></div>
+        <p class="section-lede">Real outputs of the COBOL binary and the Python port for each recorded case, the differing lines, the replay attempts and their hashes.</p>
+        <label class="select-label" for="case-select">Case file</label>
+        <select id="case-select"></select>
+        <div id="case-body" style="margin-top:12px"></div>
+      </div>
+      <div class="panel" id="evidence">
+        <div class="panel-title">Download the genuine evidence</div>
+        <p class="section-lede">Files marked “redacted copy” are published with user paths removed; the manifest records both hashes.</p>
+        <p class="toolbar"><a class="btn btn-primary" href="downloads/revive-evidence-bundle.zip" download>Download evidence bundle (.zip)</a> <a class="btn btn-ghost" href="evidence/MANIFEST.json">Manifest (JSON)</a></p>
+        <div class="table-wrap"><table id="manifest"><caption class="sr-only">Evidence files</caption><thead><tr><th scope="col">File</th><th scope="col">Bytes</th><th scope="col">SHA-256</th></tr></thead><tbody></tbody></table></div>
+      </div>
+      <div class="panel" id="run-live">
+        <div class="panel-title">Run it live (on your machine)</div>
+        <p class="section-lede">This page cannot run COBOL. To execute the real verification locally (Python 3.11+, GnuCOBOL 3.x, Node.js):</p>
+        <pre class="code">git clone https://github.com/kavitharachel/revive.git revive &amp;&amp; cd revive
 python server.py            # http://127.0.0.1:7878 — LIVE mode, plays sealed cards
 python scripts/challenge_all.py                    # COBOL pair, all 27 cards
 python scripts/challenge_all.py --pair js-python   # JavaScript pair, all 16 cards
 python -m pytest -q</pre>
-</section>
+      </div>
+    </section><!-- /view-vault -->
 
-<section id="limits" aria-labelledby="h-limits">
-  <h2 id="h-limits">Limits (read these)</h2>
-  <ul class="limits">
-    <li>Finite testing: “no difference found” means on the inputs tested, not proof of correctness.</li>
-    <li>Two registered pairs only (COBOL → Python, JavaScript → Python). Both legacy programs were written for this project.</li>
-    <li>No EBCDIC, packed decimal (COMP-3) or copybook data yet.</li>
-    <li>Known blind spots, shown above as they happened: a regression whose effect equals a declared correction is approved (M21, JM12 missed); a change on the exact line a replay patches cannot be replayed (M19, JM3 held).</li>
-    <li>This page is a replay of recorded runs; it never simulates execution.</li>
-  </ul>
-</section>
-</main>
+    <!-- ── Assurance ────────────────────────────────────────────── -->
+    <section class="view" id="view-assurance" data-view="assurance" aria-labelledby="as-title" hidden>
+      <div class="view-head"><div><h2 id="as-title">Assurance</h2>
+        <p>Measured results with their scope, denominator, seed and evidence file, the frozen hold-out experiment, and the limits.</p></div>
+        <span class="mode-tag replay">REPLAY</span></div>
+      <div class="panel">
+        <div class="panel-title">Measured results <span class="pill pill-replay">REPLAY</span></div>
+        <div class="metric-grid" id="as-metrics"></div>
+      </div>
+      <div class="panel" id="holdout">
+        <div class="panel-title">Frozen hold-out experiment (K6) <span class="pill pill-replay">HELD-OUT · REPLAY</span></div>
+        <p class="section-lede">A candidate rule was tested on 15 new mutants written and frozen (SHA-256 recorded) before their run. Counts are recomputed from the per-run rows.</p>
+        <div id="holdout-body"></div>
+      </div>
+      <div class="panel" id="limits">
+        <div class="panel-title">Limits (read these)</div>
+        <ul class="limits">
+          <li>Finite testing: “no difference found” means on the inputs tested, not proof of correctness.</li>
+          <li>Two registered pairs only (COBOL → Python, JavaScript → Python). Both legacy programs were written for this project.</li>
+          <li>No EBCDIC, packed decimal (COMP-3) or copybook data yet.</li>
+          <li>Known blind spots: a regression whose effect equals a declared correction is approved, and a change on the exact line a replay patches cannot be replayed. Shown as they happened: <span id="limits-misses"></span></li>
+          <li>The reverifier is not a proof of correctness: one behaviour-changing repair proposal passed it.</li>
+          <li>Hold-out: 15 mutants of two small synthetic programs, three seeds, one search budget. Nothing is claimed for other programs.</li>
+          <li>The Kiro PreToolUse guard has been seen blocking a write outside the repository, not yet a write to a protected file inside it.</li>
+          <li>This page is a replay of recorded runs; it never simulates execution. To run COBOL or Python, use the commands in “Run it live”.</li>
+        </ul>
+      </div>
+    </section><!-- /view-assurance -->
 
-<footer class="foot"><div class="wrap" id="foot"></div></footer>
+    <!-- ── Kiro Integration ─────────────────────────────────────── -->
+    <section class="view" id="view-kiro" data-view="kiro" aria-labelledby="kiro-title" hidden>
+      <div class="view-head"><div><h2 id="kiro-title">Kiro Integration</h2>
+        <p>What Kiro's own agent and the Kiro IDE did, with the record that shows it. Other AI assistance (Claude Code) is not counted here. Full record: <a href="https://github.com/kavitharachel/revive/blob/main/docs/KIRO_USAGE.md">docs/KIRO_USAGE.md</a>.</p></div>
+        <span class="mode-tag replay">REPLAY</span></div>
+      <div id="kiro-body"></div>
+    </section><!-- /view-kiro -->
+
+    <footer class="foot" id="foot"></footer>
+    </main>
+  </div><!-- /workspace -->
+
+  <!-- ── Evidence assistant drawer ───────────────────────────────── -->
+  <div class="drawer-scrim" id="drawer-scrim" hidden></div>
+  <aside id="copilot" aria-label="Evidence assistant" hidden>
+    <div class="drawer-head"><h2>Evidence assistant</h2>
+      <button type="button" class="drawer-close" id="copilot-close" aria-label="Close the evidence assistant">✕</button></div>
+    <div class="drawer-body">
+      <p class="cc-note"><span class="pill pill-noai">NO AI MODEL</span> <span class="pill pill-replay">REPLAY</span> Five fixed questions answered from one evidence file. The answers were produced by the app's own deterministic answer function (<code>engine/copilot_fallback.py</code>) when this page was built. Typed questions use the same fixed keyword rules; anything else is refused.</p>
+      <label class="select-label" for="qa-run">Evidence run</label>
+      <select id="qa-run"></select>
+      <div class="chat" id="qa-chat" aria-live="polite" aria-label="Evidence answers"></div>
+      <div class="chips" id="qa-chips" role="group" aria-label="Questions"></div>
+    </div>
+    <form class="ask" id="qa-form" autocomplete="off">
+      <label for="qa-text" class="sr-only">Ask the evidence</label>
+      <input id="qa-text" type="text" maxlength="200" placeholder="e.g. why was this blocked?">
+      <button type="submit">Ask</button>
+    </form>
+  </aside>
+</div><!-- /app -->
 
 <script src="data/revive-data.js"></script>
 <script src="app.js"></script>

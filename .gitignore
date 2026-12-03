@@ -14,6 +14,11 @@ backups/
 evidence/report-*.json
 evidence/report-*.html
 
+# Local scratch and raw logs (2026-12-03 release hygiene). Raw logs hold machine paths, host names and full tool
+# inputs; published evidence lives in evidence/ and docs/reviews/K2-native-hook-evidence.md. Files stay on disk.
+.shape_*
+logs/
+
 # OS / editor
 Thumbs.db
 .DS_Store

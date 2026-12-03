@@ -1,5 +1,6 @@
 """
-Real-browser usability check of the REVIVE Command Center.
+Real-browser usability check of the REVIVE app: seven sidebar views (Overview, Migration Court, Blind Challenge, Repair Studio,
+Evidence Vault, Assurance, Kiro Integration) and the evidence-assistant drawer. Old #command-center?... links open the court view.
 
 Drives a real Microsoft Edge (headless) through the Chrome DevTools Protocol with a minimal standard-library WebSocket client:
 real mouse clicks, real key events, a 360 px mobile viewport, offline and slow-network emulation. Nothing is mocked: it talks to
@@ -7,7 +8,7 @@ the running REVIVE server (default http://127.0.0.1:7878). Writes evidence/brows
 
   python scripts\\browser_check.py [--base http://127.0.0.1:7878] [--live]
 
---live also plays one Blind Challenge card (real COBOL run, up to ~2 min) and checks the LIVE result appears in the Command Center.
+--live also plays one Blind Challenge card (real COBOL run, up to ~2 min) and checks the LIVE result appears in the Migration Court.
 """
 from __future__ import annotations
 
@@ -28,6 +29,62 @@ ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..'))
 EDGE = r'C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe'
 SHOTS = os.path.join(ROOT, 'docs', 'screenshots')
 RUN = 'case-mut-M8-s2026-M8-49aadef61c87'
+
+# ── page probes (null-safe: a missing element makes a check FAIL, it never raises) ──────────────────────────────
+BANNER = '(document.querySelector("#release-decision")?.textContent || "")'
+BANNER_DONE = f'{BANNER}.includes("A person decides")'
+PANE = '(document.querySelector("#cc-pane")?.textContent || "")'
+SEL_TAB = '(document.querySelector(".cc-tab[aria-selected=true]")?.dataset.tab || null)'
+ACTIVE = ('(document.activeElement ? (document.activeElement.id || String(document.activeElement.className) '
+          '|| document.activeElement.tagName) : null)')
+DRAWER_OPEN = '(!document.getElementById("copilot").hidden && !!document.querySelector("#cc-chips .cc-chip"))'
+DRAWER_CLOSED = 'document.getElementById("copilot").hidden'
+SIDEBAR_OPEN = ('(document.getElementById("sidebar").classList.contains("open") '
+                '&& Math.abs(document.getElementById("sidebar").getBoundingClientRect().left) < 1)')   # slide-in finished
+# closed AND slid fully off-screen: while it slides out (0.2 s) the sidebar (z-index 30) still covers the ☰ button (z-index 25)
+SIDEBAR_CLOSED = ('(!document.getElementById("sidebar").classList.contains("open") '
+                  '&& document.getElementById("sidebar").getBoundingClientRect().right <= 0)')
+_LAST_ANS = '[...document.querySelectorAll("#cc-chat .cc-msg .ans")].pop()'
+LAST_MSG = f'({_LAST_ANS}?.closest(".cc-msg")?.textContent || "")'
+LAST_HAS_MONEY_TABLE = f'!!{_LAST_ANS}?.querySelector("table.cc-t tr td")'
+COURT_STAGES = ('(() => { const st = [...document.querySelectorAll("#court .journey .stage")]; '
+                'return {n: st.length, titles: st.map(s => (s.querySelector("h3")?.textContent || "").trim()), '
+                'outcomes: st.map(s => (s.querySelector(".out")?.textContent || "").trim()), '
+                'visible: st.length > 0 && st.every(s => s.getBoundingClientRect().width > 0)}; })()')
+# Stage 1 = prosecution (regression allegation), stage 2 = defence (declared correction), stage 3 = bench (verdict)
+STAGE_TITLES = ('Regression allegation', 'Declared correction verification', 'Final verdict')
+FOCUS_RING = ('(() => { const e = document.activeElement; if (!e || e === document.body) return null; const s = getComputedStyle(e); '
+              'return {el: e.id || String(e.className), focusVisible: e.matches(":focus-visible"), style: s.outlineStyle, '
+              'width: parseFloat(s.outlineWidth) || 0}; })()')
+# Elements wider than the 360 px screen, unless they sit inside a box that the user can scroll sideways and that itself fits
+MOBILE_OFFENDERS = '''(() => { const root = document.querySelector("#command-center"); if (!root) return ["#command-center missing"];
+  const W = innerWidth + 2;
+  const contained = e => { for (let p = e.parentElement; p && p !== root.parentElement; p = p.parentElement) {
+      const ox = getComputedStyle(p).overflowX;
+      if ((ox === "auto" || ox === "scroll") && p.getBoundingClientRect().right <= W) return true; } return false; };
+  return [...root.querySelectorAll("*")].filter(e => { const r = e.getBoundingClientRect();
+      return r.width > 0 && r.right > W && getComputedStyle(e).position !== "fixed" && !contained(e); })
+    .slice(0, 5).map(e => (e.id || String(e.className) || e.tagName) + ":" + Math.round(e.getBoundingClientRect().right)); })()'''
+
+
+def view_shown(v: str) -> str:
+    """Exactly one of the seven views is shown, and it is view `v`."""
+    return (f'(!!document.getElementById("view-{v}") && !document.getElementById("view-{v}").hidden '
+            f'&& [...document.querySelectorAll("main > .view")].filter(s => !s.hidden).length === 1)')
+
+
+def last_answer(needle: str) -> str:
+    """The newest Copilot answer has finished (no longer the waiting placeholder) and contains `needle`."""
+    return f'(() => {{ const a = {_LAST_ANS}; return !!a && !a.id && a.textContent.includes({json.dumps(needle)}); }})()'
+
+
+def court_ok(i) -> bool:
+    return (bool(i) and i.get('n', 0) >= 3 and tuple(i['titles'][:3]) == STAGE_TITLES and all(i['outcomes'][:3])
+            and i['visible'] and 'differ' in i['outcomes'][0] and 'PORT DEFECT' in i['outcomes'][2])
+
+
+def ring_ok(r) -> bool:
+    return bool(r) and r['focusVisible'] and r['style'] != 'none' and r['width'] > 0
 
 
 class WS:
@@ -145,7 +202,12 @@ class Browser:
             self.call('Page.navigate', url='about:blank')
             self.wait('location.href === "about:blank"')
         self.call('Page.navigate', url=url)
-        self.wait('document.readyState === "complete"')
+        # about:blank is already "complete", so wait until the new document has replaced it, then until it has loaded
+        self.wait('location.href !== "about:blank" && document.readyState === "complete"')
+
+    def ready(self, timeout: float = 40.0):
+        """Bounded wait until the page's first evidence load has finished (set by ccInit in ui/seance.html)."""
+        return self.wait('document.documentElement.dataset.ccReady === "true"', timeout)
 
     def viewport(self, w: int, h: int, mobile: bool = False) -> None:
         self.call('Emulation.setDeviceMetricsOverride', width=w, height=h, deviceScaleFactor=1, mobile=mobile)
@@ -165,18 +227,25 @@ class Browser:
             extra = {'text': text} if (text and t == 'keyDown') else {}
             self.call('Input.dispatchKeyEvent', type=t, key=key, code=code, windowsVirtualKeyCode=vk, **extra)
 
-    def shot(self, name: str, selector: str | None = None) -> str:
+    def shot(self, name: str, selector: str | None = None, full: bool = True) -> str:
+        """full=True: whole element/page beyond the viewport. full=False: the viewport as seen (used for the drawer)."""
         clip = None
-        # sticky bars would be drawn over the middle of a full-page capture: un-stick them for the picture only
-        self.js('document.querySelectorAll(".app-nav, #bc-session").forEach(e => e.style.position = "static"); 1')
-        if selector:
-            r = self.js(f'(() => {{ const e = document.querySelector({json.dumps(selector)}); const b = e.getBoundingClientRect(); '
-                        f'return [b.left + scrollX, b.top + scrollY, b.width, b.height]; }})()')
-            clip = {'x': r[0], 'y': r[1], 'width': r[2], 'height': r[3], 'scale': 1}
-        args = {'format': 'png', 'captureBeyondViewport': True}
-        if clip:
-            args['clip'] = clip
-        data = self.call('Page.captureScreenshot', **args)['data']
+        if full:   # sticky bars would be drawn over the middle of a full-page capture: un-stick them for the picture only
+            self.js('window.__unstick = [...document.querySelectorAll(".topbar, .cc-decision, .cc-side, #bc-session")]'
+                    '.map(e => [e, e.style.position]); window.__unstick.forEach(([e]) => e.style.position = "static"); 1')
+        try:
+            if selector:
+                r = self.js(f'(() => {{ const e = document.querySelector({json.dumps(selector)}); if (!e) return null; '
+                            f'const b = e.getBoundingClientRect(); return [b.left + scrollX, b.top + scrollY, b.width, b.height]; }})()')
+                if r and r[2] > 0 and r[3] > 0:
+                    clip = {'x': r[0], 'y': r[1], 'width': r[2], 'height': r[3], 'scale': 1}
+            args = {'format': 'png', 'captureBeyondViewport': full}
+            if clip:
+                args['clip'] = clip
+            data = self.call('Page.captureScreenshot', **args)['data']
+        finally:
+            if full:
+                self.js('(window.__unstick || []).forEach(([e, p]) => e.style.position = p); 1')
         path = os.path.join(SHOTS, name)
         with open(path, 'wb') as f:
             f.write(base64.b64decode(data))
@@ -205,101 +274,142 @@ def main(argv=None) -> int:
 
     b = Browser()
     try:
-        # ── desktop ────────────────────────────────────────────────────────────
+        # ── desktop: Migration Court view, opened by the old Command Center deep link ─────────────
         b.viewport(1440, 900)
         b.goto(f'{base}/#command-center?run={RUN}&tab=money')
-        ok = b.wait('document.querySelector("#release-decision .big") && document.querySelector("#release-decision .big").textContent.includes("RELEASE BLOCKED")')
-        check('desktop: decision banner shows RELEASE BLOCKED for the M8 case', ok)
-        check('desktop: money headline is read from the report', '-1156068.82' in (b.js('document.querySelector("#impact") && document.querySelector("#impact").textContent') or ''))
-        check('desktop: human-decision line is visible', 'A person decides' in (b.js('document.querySelector("#release-decision").textContent') or ''))
-        check('desktop: court docket shows prosecution, defence and bench',
-              all(w in (b.js('document.querySelector("#court").textContent') or '') for w in ('PROSECUTION', 'Prosecution', 'Defence', 'Bench')) or
-              all(w.lower() in (b.js('document.querySelector("#court").textContent.toLowerCase()') or '') for w in ('prosecution', 'defence', 'bench')))
+        check('desktop: page finished its first evidence load', b.ready())
+        ok = b.wait(f'{BANNER}.includes("RELEASE BLOCKED") && {BANNER_DONE}')
+        check('desktop: decision banner shows RELEASE BLOCKED for the M8 case', ok, b.js(BANNER)[:120])
+        check('desktop: the old #command-center link opens the Migration Court view', b.js(view_shown('court')))
+        check('desktop: money headline is read from the report', '-1156068.82' in (b.js('document.querySelector("#impact")?.textContent || ""')))
+        check('desktop: human-decision line is visible', 'A person decides' in b.js(BANNER))
+        # The court shows three stages: allegation (prosecution), declared-correction check (defence), verdict (bench)
+        info = b.wait(f'(() => {{ const i = {COURT_STAGES}; return i.n >= 3 ? i : null; }})()', 15) or b.js(COURT_STAGES)
+        check('desktop: court shows the allegation, declared-correction and verdict stages', court_ok(info), info)
         check('desktop: no horizontal overflow', b.js('document.documentElement.scrollWidth <= window.innerWidth + 1'),
               b.js('document.documentElement.scrollWidth + " > " + window.innerWidth'))
         shots.append(b.shot('final-desktop-command-center.png', '#command-center'))
 
         for tab, needle in (('evidence', 'Provenance'), ('assurance', 'Open printable report'), ('repair', 'regression cards'), ('money', 'Read from the two real outputs')):
             clicked = b.click(f'#cc-tab-{tab}')
-            ok = b.wait(f'document.querySelector("#cc-pane").textContent.includes({json.dumps(needle)})')
+            ok = b.wait(f'(document.querySelector("#cc-pane")?.textContent || "").includes({json.dumps(needle)})')
             check(f'desktop: click tab "{tab}" shows its content', clicked and ok, 'not found' if not clicked else '')
             if tab == 'repair':
-                txt = b.js('document.querySelector("#cc-pane").textContent') or ''
+                txt = b.js(PANE) or ''
                 check('repair tab: shows recorded tallies and says a person decides', 'Repair proposed' in txt and 'awaiting human approval' in txt.lower())
                 shots.append(b.shot('final-desktop-repair.png', '#command-center'))
             if tab == 'assurance':
-                link = b.js('document.querySelector("#cc-pane .cc-links a").href')
+                link = b.js('document.querySelector("#cc-pane .cc-links a")?.href || ""')
                 check('assurance tab: report link points at the server', bool(link) and '/api/assurance?run=' in link, link)
                 shots.append(b.shot('final-desktop-assurance.png', '#command-center'))
             if tab == 'evidence':
                 shots.append(b.shot('final-desktop-evidence.png', '#command-center'))
 
-        # Copilot: chip, typed text, unmatched text
+        # Copilot lives in the assistant drawer: open it, then chip, typed text, unmatched text
+        b.click('#tb-assistant')
+        opened = b.wait(DRAWER_OPEN, 10)
+        check('copilot: the assistant button opens the drawer and moves focus into it',
+              opened and b.js('!!document.activeElement?.closest("#copilot")'), b.js(ACTIVE))
         b.click('#cc-chips [data-q="Q3"]')
-        ok = b.wait('document.querySelector("#cc-chat").textContent.includes("Money differences read from")')
-        chat = b.js('document.querySelector("#cc-chat").textContent') or ''
-        check('copilot: chip Q3 answers with money rows, NO AI label and the run id', ok and 'NO AI' in chat and RUN in chat)
+        ok = b.wait(last_answer('Money differences read from'))
+        msg = b.js(LAST_MSG) or ''
+        check('copilot: chip Q3 answers with money rows, NO AI label and the run id',
+              ok and 'NO AI' in msg and RUN in msg and b.js(LAST_HAS_MONEY_TABLE), msg[:200])
         b.js('document.getElementById("cc-text").focus()')
         b.call('Input.insertText', text='why was this blocked?')
         b.key('Enter', 'Enter', 13, '\r')
-        ok = b.wait('document.querySelector("#cc-chat").textContent.includes("ruled PORT_DEFECT")')
-        check('copilot: typed question + Enter key is answered from evidence', ok)
+        ok = b.wait(last_answer('ruled PORT_DEFECT'))
+        check('copilot: typed question + Enter key is answered from evidence', ok and 'why was this blocked?' in (b.js(LAST_MSG) or ''), (b.js(LAST_MSG) or '')[:200])
         b.js('document.getElementById("cc-text").value = ""; document.getElementById("cc-text").focus()')
         b.call('Input.insertText', text='sing me a song')
         b.key('Enter', 'Enter', 13, '\r')
-        ok = b.wait('document.querySelector("#cc-chat").textContent.includes("five fixed questions")')
-        check('copilot: an unmatched question is refused, not guessed', ok)
-        shots.append(b.shot('final-desktop-copilot.png', '#command-center'))
+        ok = b.wait(last_answer('five fixed questions'))
+        check('copilot: an unmatched question is refused, not guessed', ok and 'sing me a song' in (b.js(LAST_MSG) or ''), (b.js(LAST_MSG) or '')[:200])
+        shots.append(b.shot('final-desktop-copilot.png', full=False))
+        b.key('Escape', 'Escape', 27)
+        check('copilot: Escape closes the drawer and returns focus to the assistant button',
+              b.wait(f'{DRAWER_CLOSED} && document.activeElement?.id === "tb-assistant"', 5), b.js(ACTIVE))
 
-        # keyboard navigation
+        # keyboard navigation: case tabs, then the drawer opened from the keyboard
         b.click('#cc-tab-money')
         b.js('document.getElementById("cc-tab-money").focus()')
         b.key('ArrowRight', 'ArrowRight', 39)
-        sel = b.js('document.querySelector(".cc-tab[aria-selected=true]").dataset.tab')
+        sel = b.js(SEL_TAB)
+        tab_ring = b.js(FOCUS_RING)
         check('keyboard: ArrowRight moves to the next tab', sel == 'evidence', sel)
         b.key('ArrowLeft', 'ArrowLeft', 37)
-        check('keyboard: ArrowLeft moves back', b.js('document.querySelector(".cc-tab[aria-selected=true]").dataset.tab') == 'money')
-        b.js('document.getElementById("cc-tab-money").focus()')
-        seen = []
+        check('keyboard: ArrowLeft moves back', b.js(SEL_TAB) == 'money')
+        b.js('document.getElementById("tb-assistant").focus()')
+        b.key('Enter', 'Enter', 13, '\r')
+        check('keyboard: Enter on the assistant button opens the drawer with focus on the first question',
+              b.wait(f'{DRAWER_OPEN} && document.activeElement === document.querySelector("#cc-chips .cc-chip")', 10), b.js(ACTIVE))
+        seen, chip_ring = [], None
         for _ in range(12):
             b.key('Tab', 'Tab', 9)
-            seen.append(b.js('(document.activeElement.id || document.activeElement.className || document.activeElement.tagName)'))
-        check('keyboard: Tab reaches the Copilot question buttons and the input', 'cc-text' in seen or 'cc-chip' in ' '.join(map(str, seen)), seen)
-        check('keyboard: tabs and buttons show a focus outline',
-              b.js('(() => { const s = [...document.styleSheets].map(x => { try { return [...x.cssRules].map(r => r.cssText).join("") } catch (e) { return "" } }).join(""); return /cc-chip:focus-visible/.test(s) && /cc-tab:focus-visible/.test(s); })()'))
+            seen.append(b.js(ACTIVE))
+            if chip_ring is None and b.js('!!document.activeElement?.classList.contains("cc-chip")'):
+                chip_ring = b.js(FOCUS_RING)
+        check('keyboard: Tab reaches the Copilot question buttons and the input', 'cc-text' in seen and 'cc-chip' in ' '.join(map(str, seen)), seen)
+        check('keyboard: tabs and buttons show a focus outline', ring_ok(tab_ring) and ring_ok(chip_ring), {'tab': tab_ring, 'chip': chip_ring})
+        b.key('Escape', 'Escape', 27)
+        check('keyboard: Escape closes the drawer and focus returns to the assistant button',
+              b.wait(f'{DRAWER_CLOSED} && document.activeElement?.id === "tb-assistant"', 5), b.js(ACTIVE))
 
-        # deep links and bad links
+        # deep links and bad links (old Command Center form)
         b.goto(f'{base}/#command-center?run={RUN}&tab=repair&q=Q4')
-        ok = b.wait('document.querySelector(".cc-tab[aria-selected=true]") && document.querySelector(".cc-tab[aria-selected=true]").dataset.tab === "repair" && document.querySelector("#cc-chat").textContent.includes("UNRESOLVED")')
+        b.ready()
+        ok = b.wait(f'{SEL_TAB} === "repair" && {last_answer("UNRESOLVED")} && {view_shown("court")}')
         check('deep link: run + tab + question restores the view and asks', ok)
         b.goto(f'{base}/#command-center?run=../../etc/passwd&tab=nonsense&q=Q9')
-        ok = b.wait('document.querySelector("#release-decision").textContent.includes("A person decides")')
-        txt = b.js('document.querySelector("#release-decision").textContent') or ''
+        b.ready()
+        ok = b.wait(BANNER_DONE)
+        txt = b.js(BANNER) or ''
         check('deep link: a hostile or unknown link falls back to the default candidate', ok and 'Select a release candidate' not in txt and 'Loading' not in txt, txt[:120])
 
         # changing only the hash of the open page (back/forward, pasted into the same tab) updates the view too
-        b.wait('document.querySelector("#release-decision").textContent.includes("A person decides")')
+        b.js('window.__samePage = 1')
         b.js(f'location.hash = "#command-center?run={RUN}&tab=evidence"')
-        check('deep link: changing the hash of the open page switches tab without a reload',
-              bool(b.wait('document.querySelector(".cc-tab[aria-selected=true]").dataset.tab === "evidence"', 15)))
+        ok = b.wait(f'{SEL_TAB} === "evidence" && {view_shown("court")}', 15)
+        check('deep link: changing the hash of the open page switches tab without a reload', ok and b.js('window.__samePage === 1'))
+
+        # new sidebar routes: every view opens from the sidebar without a reload, and Back returns
+        b.goto(f'{base}/#/overview')
+        b.ready()
+        b.js('window.__samePage = 1')
+        for v in ('court', 'challenge', 'repair', 'vault', 'assurance', 'kiro', 'overview'):
+            clicked = b.click(f'.nav button[data-view="{v}"]')
+            ok = b.wait(f'location.hash === "#/{v}" && {view_shown(v)} && '
+                        f'document.querySelector(".nav button[aria-current=page]")?.dataset.view === "{v}"', 10)
+            check(f'route: sidebar "{v}" opens its view without a reload', clicked and ok and b.js('window.__samePage === 1'))
+        b.js('history.back(); 1')
+        check('route: browser Back returns to the previous view', b.wait(f'location.hash === "#/kiro" && {view_shown("kiro")}', 10))
+        for link, v in (('#/assurance', 'assurance'), ('#blind-challenge', 'challenge'), ('#sec-trace', 'vault')):
+            b.goto(f'{base}/{link}')
+            b.ready()
+            check(f'route: pasted link {link} opens the {v} view', b.wait(view_shown(v), 10))
 
         # loading and error states
         b.goto(f'{base}/#command-center?run={RUN}&tab=money')
-        b.wait('document.querySelector("#impact")')
+        b.ready()
+        b.wait(BANNER_DONE)
         b.call('Network.emulateNetworkConditions', offline=False, latency=1800, downloadThroughput=-1, uploadThroughput=-1)
-        b.js('window.__t = ccSelect(cc.items[0].id); 1')
-        time.sleep(0.4)
-        loading = b.js('document.querySelector("#release-decision").textContent') or ''
+        # a candidate whose evidence is not cached yet, so it really is fetched over the slow connection
+        b.js('window.__t = ccSelect((cc.items.find(i => !cc.cache[i.id]) || cc.items[0]).id); 1')
+        loading = b.wait(f'{BANNER}.includes("Loading") && {BANNER}', 1.5) or b.js(BANNER) or ''
         check('loading state: the banner says Loading while evidence is fetched on a slow connection', 'Loading' in loading, loading[:80])
         b.js('window.__t')
         b.call('Network.emulateNetworkConditions', offline=False, latency=0, downloadThroughput=-1, uploadThroughput=-1)
-        b.wait('!document.querySelector("#release-decision").textContent.includes("Loading")')
+        b.wait(f'!{BANNER}.includes("Loading")')
+        b.click('#tb-assistant')
+        b.wait(DRAWER_OPEN, 10)
         b.call('Network.emulateNetworkConditions', offline=True, latency=0, downloadThroughput=0, uploadThroughput=0)
         b.click('#cc-chips [data-q="Q1"]')
-        ok = b.wait('document.querySelector("#cc-chat").textContent.includes("refused")', 30)
-        check('error state: offline question shows a refusal message instead of hanging', ok)
+        ok = b.wait(last_answer('refused'), 30)
+        check('error state: offline question shows a refusal message instead of hanging', ok, (b.js(LAST_MSG) or '')[:160])
         b.call('Network.emulateNetworkConditions', offline=False, latency=0, downloadThroughput=-1, uploadThroughput=-1)
         check('error state: the Ask button is usable again', b.js('!document.getElementById("cc-send").disabled'))
+        b.key('Escape', 'Escape', 27)
+        b.wait(DRAWER_CLOSED, 5)
 
         # assurance report page in the browser (CSP, no script)
         b.goto(f'{base}/api/assurance?run={RUN}&format=html')
@@ -311,35 +421,72 @@ def main(argv=None) -> int:
         # ── mobile 360 px ──────────────────────────────────────────────────────
         b.viewport(360, 800, mobile=True)
         b.goto(f'{base}/#command-center?run={RUN}&tab=money&q=Q1')
-        b.wait('document.querySelector("#impact")')
-        b.wait('document.querySelector("#cc-chat").textContent.includes("Blocked")')
+        b.ready()
+        b.wait(BANNER_DONE)
+        b.wait(last_answer('Blocked'))
         over = b.js('document.documentElement.scrollWidth <= 361')
         check('mobile 360: page has no horizontal scroll', over, b.js('document.documentElement.scrollWidth'))
-        offenders = b.js('''[...document.querySelectorAll("#command-center *")].filter(e => { const r = e.getBoundingClientRect(); return r.width > 0 && r.right > 362 && getComputedStyle(e).position !== "fixed"; }).slice(0, 5).map(e => (e.id || e.className || e.tagName) + ":" + Math.round(e.getBoundingClientRect().right))''')
-        check('mobile 360: nothing inside the Command Center is wider than the screen', not offenders, offenders)
-        check('mobile 360: banner, court and copilot are all present', b.js('!!document.querySelector("#release-decision .big") && !!document.querySelector("#court .cc-card") && !!document.querySelector("#cc-chat")'))
+        offenders = b.js(MOBILE_OFFENDERS)
+        check('mobile 360: nothing inside the Migration Court is wider than the screen (wide tables scroll inside their own box)', not offenders, offenders)
+        # navigate on the phone: menu -> Overview, menu -> Migration Court, then the assistant drawer
+        b.click('#tb-menu')
+        menu1 = b.wait(SIDEBAR_OPEN, 5)
+        b.click('.nav button[data-view="overview"]')
+        nav1 = b.wait(f'{view_shown("overview")} && {SIDEBAR_CLOSED}', 5)
+        b.click('#tb-menu')
+        menu_ok = b.wait(SIDEBAR_OPEN, 5)
+        b.click('.nav button[data-view="court"]')
+        nav_ok = b.wait(f'{view_shown("court")} && {SIDEBAR_CLOSED}', 5)
+        check('mobile 360: the menu opens and navigates to the Migration Court', menu1 and nav1 and menu_ok and nav_ok,
+              {'menu_to_overview': bool(menu1), 'overview_shown_menu_closed': bool(nav1), 'menu_reopened': bool(menu_ok),
+               'court_shown_menu_closed': bool(nav_ok), 'hash': b.js('location.hash')})
+        mi = b.js(f'(() => {{ const vis = e => !!e && e.getBoundingClientRect().width > 0 && e.getBoundingClientRect().right <= 361; '
+                  f'const big = document.querySelector("#release-decision .big"); const st = {COURT_STAGES}; '
+                  f'return {{banner: vis(big) && big.textContent.includes("RELEASE BLOCKED"), stages: st, '
+                  f'stagesFit: [...document.querySelectorAll("#court .journey .stage")].slice(0, 3).every(vis)}}; }})()')
+        check('mobile 360: banner and the three court stages are visible on the Migration Court',
+              bool(mi) and mi['banner'] and court_ok(mi['stages']) and mi['stagesFit'], mi)
         shots.append(b.shot('final-mobile-command-center.png', '#command-center'))
+        b.click('#tb-assistant')
+        b.wait(DRAWER_OPEN, 10)
+        di = b.js('(() => { const d = document.getElementById("copilot").getBoundingClientRect(); const t = document.getElementById("cc-text").getBoundingClientRect(); '
+                  'const c = document.querySelector("#cc-chips .cc-chip")?.getBoundingClientRect(); '
+                  'return {left: Math.round(d.left), right: Math.round(d.right), input: t.width > 0 && t.right <= 361, chip: !!c && c.width > 0 && c.right <= 361, '
+                  'page: document.documentElement.scrollWidth}; })()')
+        msg = b.js(LAST_MSG) or ''
+        check('mobile 360: the Copilot drawer fits the screen and shows the answer, NO AI label and run id',
+              bool(di) and di['left'] >= 0 and di['right'] <= 361 and di['input'] and di['chip'] and di['page'] <= 361
+              and 'Blocked' in msg and 'NO AI' in msg and RUN in msg, {'drawer': di, 'answer': msg[:120]})
+        shots.append(b.shot('final-mobile-copilot.png', full=False))
+        b.key('Escape', 'Escape', 27)
+        check('mobile 360: Escape closes the drawer', b.wait(DRAWER_CLOSED, 5))
         b.click('#cc-tab-repair')
-        b.wait('document.querySelector("#cc-pane").textContent.includes("regression cards")')
+        b.wait(f'{PANE}.includes("regression cards")')
         check('mobile 360: repair tab usable', b.js('document.documentElement.scrollWidth <= 361'), b.js('document.documentElement.scrollWidth'))
         shots.append(b.shot('final-mobile-repair.png', '#command-center'))
 
         # ── live play (optional, real engine) ──────────────────────────────────
         if a.live:
             b.viewport(1440, 900)
-            b.goto(f'{base}/#command-center')
+            b.goto(f'{base}/#/challenge')
+            b.ready()
             b.wait('document.querySelectorAll(".bc-card").length > 0')
             b.click('.bc-card')
             ok = b.wait('[...document.querySelectorAll(".cc-item")].some(e => e.textContent.includes("LIVE"))', 180)
-            check('live: playing one card adds a LIVE result to the Command Center', ok)
+            check('live: playing one card adds a LIVE result to the Migration Court list', ok)
             if ok:
+                b.click('.nav button[data-view="court"]')
+                b.wait(view_shown('court'), 10)
                 b.click('.cc-item')
-                b.wait('document.querySelector("#release-decision").textContent.includes("A person decides")', 60)
-                txt = b.js('document.querySelector("#release-decision").textContent') or ''
+                b.wait(BANNER_DONE, 60)
+                txt = b.js(BANNER) or ''
                 check('live: the banner for the live result shows a ruling and the human-decision line', 'A person decides' in txt, txt[:100])
+                b.click('#tb-assistant')
+                b.wait(DRAWER_OPEN, 10)
                 b.click('#cc-chips [data-q="Q3"]')
-                check('live: the Copilot answers from the live session', bool(b.wait('document.querySelector("#cc-chat").textContent.includes("LIVE")', 20)))
-                shots.append(b.shot('final-desktop-live-result.png', '#command-center'))
+                check('live: the Copilot answers from the live session', bool(b.wait(last_answer('LIVE'), 20)))
+                shots.append(b.shot('final-desktop-live-result.png', full=False))
+                b.key('Escape', 'Escape', 27)
 
         check('no uncaught JavaScript exception in the whole session', not b.errors, b.errors[:3])
     finally:

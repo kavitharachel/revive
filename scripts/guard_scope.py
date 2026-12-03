@@ -27,7 +27,10 @@ PROTECTED = [
 ]
 PATH_KEYS = re.compile(r'(path|file|target|dest|uri)', re.I)
 WRITE_WORDS = re.compile(r'(write|edit|replace|append|create|delete|remove|move|rename|patch|shell|bash|exec|command)', re.I)
-CMD_WRITE = re.compile(r'(>>?|\bSet-Content\b|\bAdd-Content\b|\bOut-File\b|\bRemove-Item\b|\bMove-Item\b|\bCopy-Item\b|'
+# A redirect writes a file, except descriptor duplication such as 2>&1, >&2, *>&1 or 2>&- (no file is written).
+# `>&word` with a non-digit word still counts (bash writes stdout+stderr to that file).
+REDIRECT = r'>>?(?!&\s*[0-9-])'
+CMD_WRITE = re.compile(r'(' + REDIRECT + r'|\bSet-Content\b|\bAdd-Content\b|\bOut-File\b|\bRemove-Item\b|\bMove-Item\b|\bCopy-Item\b|'
                        r'\brm\b|\bdel\b|\bmv\b|\bcp\b|\bsed\b|\btee\b|git\s+(checkout|restore|reset|clean))', re.I)
 
 
@@ -82,20 +85,59 @@ def decide(payload) -> tuple[int, str]:
                 stem = pat.rstrip('*').rstrip('/')
                 if stem and stem in low:
                     return 2, f'blocked: command touches protected path {stem}'
-            if re.search(r'evidence/(?!challenge-results-mcp|hook-runs)', low) and re.search(r'(>|Set-Content|Remove-Item|\brm\b|\bdel\b|\bmv\b)', c):
+            if re.search(r'evidence/(?!challenge-results-mcp|hook-runs)', low) and re.search(r'(' + REDIRECT + r'|Set-Content|Remove-Item|\brm\b|\bdel\b|\bmv\b)', c):
                 return 2, 'blocked: command may rewrite existing evidence'
     if is_write and not targets and not commands:
         return 2, 'blocked: write-type tool call with no readable target (fail closed)'
     return 0, 'allowed'
 
 
-def main() -> int:
+def capture_dir(argv: list[str]) -> str | None:
+    """Payload capture is OFF unless asked for: `--capture` (default folder in the system temp dir) or
+    `--capture-dir DIR`. A folder inside the guarded repository is refused, so running the guard never
+    changes the repository (or a fixture copy of it) that it inspects."""
+    d = None
+    if '--capture-dir' in argv:
+        i = argv.index('--capture-dir')
+        d = argv[i + 1] if i + 1 < len(argv) else None
+    elif '--capture' in argv:
+        import tempfile
+        d = os.path.join(tempfile.gettempdir(), 'revive-hook-payloads')
+    if not d:
+        return None
+    d = os.path.abspath(d)
     try:
-        payload = json.loads(sys.stdin.read())
+        inside = os.path.commonpath([os.path.normcase(d), os.path.normcase(ROOT)]) == os.path.normcase(ROOT)
+    except ValueError:      # different drives: outside the repository
+        inside = False
+    return None if inside else d
+
+
+def _capture(d: str | None, raw: str, code: int, why: str) -> None:
+    """Keep the raw payload the hook really received, so its format can be checked later.
+    Only into a folder outside the repository; a failure to log never changes the decision."""
+    if not d:
+        return
+    try:
+        import datetime
+        os.makedirs(d, exist_ok=True)
+        utc = datetime.datetime.now(datetime.timezone.utc).strftime('%Y%m%dT%H%M%S%fZ')
+        with open(os.path.join(d, f'payload-{utc}.json'), 'w', encoding='utf-8') as f:
+            json.dump({'utc': utc, 'exit_code': code, 'decision': why, 'raw_stdin': raw[:20000]}, f, indent=2)
     except Exception:  # noqa: BLE001
-        print('blocked: unreadable hook payload (fail closed)', file=sys.stderr)
-        return 2
-    code, why = decide(payload)
+        pass
+
+
+def main(argv: list[str] | None = None) -> int:
+    cap = capture_dir(sys.argv[1:] if argv is None else argv)
+    raw = sys.stdin.read()
+    try:
+        payload = json.loads(raw)
+    except Exception:  # noqa: BLE001
+        code, why = 2, 'blocked: unreadable hook payload (fail closed)'
+    else:
+        code, why = decide(payload)
+    _capture(cap, raw, code, why)
     print(why, file=sys.stderr if code else sys.stdout)
     return code
 

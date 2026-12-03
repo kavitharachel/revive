@@ -1,0 +1,10 @@
+{
+  "session_id": "sess_f7cb6dec-6600-4888-a8d8-a98a678f640e",
+  "hook_event_name": "PreToolUse",
+  "cwd": "c:\\Users\\<user>\\.kiro\\crew\\workspace\\revive",
+  "tool_name": "fs_write",
+  "tool_input": {
+    "path": "C:\\Users\\<user>\\AppData\\Local\\Temp\\rv_skips.py",
+    "text": "import xml.etree.ElementTree as ET, collections, sys\np = r'C:\\Users\\<user>\\.kiro\\crew\\workspace\\revive\\logs\\pytest-final-release.xml'\nroot = ET.parse(p).getroot()\nout = []\nfor s in root.iter('testsuite'):\n    out.append(f\"suite tests={s.get('tests')} failures={s.get('failures')} errors={s.get('errors')} skipped={s.get('skipped')} time={s.get('time')} ts={s.get('timestamp')}\")\nby = collections.Counter()\nfor tc in root.iter('testcase'):\n    sk = tc.find('skipped')\n    if sk is not None:\n        out.append(f\"SKIP {tc.get('classname')}::{tc.get('name')} | {sk.get('message')}\")\nopen(r'C:\\Users\\<user>\\AppData\\Local\\Temp\\rv_skips.txt', 'w', encoding='utf-8').write('\\n'.join(out))\n"
+  }
+}

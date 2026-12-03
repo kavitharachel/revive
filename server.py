@@ -845,6 +845,9 @@ def read_only_report(path: str, q: dict) -> tuple[int, Any]:
                                  'scripts/court_all.py re-runs of every card.'}
         if path == '/api/assurance':
             from engine import assurance
+            if one('section'):      # project-level frozen experiment report: stored evidence only, no argument is a path
+                import frozen_experiment_report
+                return 200, {'mode': 'REPLAY', **frozen_experiment_report.section(one('section'))}
             run = one('run')
             rep = (assurance.build(run, session_doc(run[len('session-'):])) if run.startswith('session-')
                    else assurance.build(run))

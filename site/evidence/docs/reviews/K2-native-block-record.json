@@ -1,0 +1,14 @@
+{
+  "schema": "revive.k2-native-block-record/1",
+  "note": "Decision fields transcribed by the Kiro IDE agent from the capture file named below, which stays local because it holds the Windows user path. Not a byte-identical copy. The payload itself is docs/reviews/K2-payload-sample.json (user name replaced by <user>). Verify with the owner command in docs/FINAL-READINESS-2026-12-03.md section 4.",
+  "source_capture": "%TEMP%\\revive-hook-payloads\\payload-20261203T050347050946Z.json",
+  "utc": "20261203T050347050946Z",
+  "session_id": "sess_f7cb6dec-6600-4888-a8d8-a98a678f640e",
+  "hook": ".kiro/hooks/revive-guard.json and .kiro/hooks/revive-guard.kiro.hook (python scripts/guard_scope.py --capture)",
+  "tool_name": "fs_write",
+  "target": "a file outside the repository (system temp folder)",
+  "exit_code": 2,
+  "decision": "blocked: ../../../../<appdata>/Temp/rv_skips.py is protected or outside the repository",
+  "ide_behaviour": "The tool was not executed; the IDE returned the block to the agent as a hook instruction.",
+  "not_shown": "a native block of a write to a protected file inside the repository"
+}

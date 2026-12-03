@@ -1,0 +1,127 @@
+{
+  "port": "M18",
+  "kind": "regression",
+  "equivalent": true,
+  "title": "M18: Discount > 100% validation removed",
+  "expected": "APPROVED_DIVERGENCE",
+  "verdict": "APPROVED_DIVERGENCE",
+  "outcome": "CORRECT (equivalent change: behaves like the shipped release; no regression)",
+  "golden": {
+    "basic": true,
+    "edge": true,
+    "invalid": true,
+    "rounding": true
+  },
+  "golden_all_pass": true,
+  "cases_run": 188,
+  "by_strategy": {
+    "golden": 4,
+    "random": 30,
+    "boundary": 26,
+    "tie": 23,
+    "field": 65,
+    "structure": 40
+  },
+  "cobol_runs": 295,
+  "discrepancies_found": 98,
+  "stop_reason": "schedule complete",
+  "first_found_by": "random",
+  "first_found_at_case": 7,
+  "shrink": {
+    "from_records": 8,
+    "to_records": 2,
+    "oracle_runs": 13
+  },
+  "cases": [
+    {
+      "strategy": "random",
+      "found_at_case": 7,
+      "verdict": "APPROVED_DIVERGENCE",
+      "verdict_reason": "Proven by counterfactual replay: re-creating only D5 inside the port reproduces the COBOL report byte for byte.",
+      "ledger_rules_input": [
+        "D5"
+      ],
+      "shrink": {
+        "from_records": 8,
+        "to_records": 2,
+        "oracle_runs": 13
+      },
+      "money": [],
+      "minimal_records": [
+        "H295125CUSTOMER                      0100000000                                 ",
+        "IITEM                000250000000                                               "
+      ]
+    },
+    {
+      "strategy": "boundary",
+      "found_at_case": 49,
+      "verdict": "APPROVED_DIVERGENCE",
+      "verdict_reason": "Proven by counterfactual replay: re-creating only D5 inside the port reproduces the COBOL report byte for byte.",
+      "ledger_rules_input": [
+        "D4b",
+        "D5"
+      ],
+      "shrink": {
+        "from_records": 2,
+        "to_records": 2,
+        "oracle_runs": 13
+      },
+      "money": [],
+      "minimal_records": [
+        "H000001CUSTOMER                      0100010001                                 ",
+        "IITEM                001060000000                                               "
+      ]
+    },
+    {
+      "strategy": "boundary",
+      "found_at_case": 50,
+      "verdict": "APPROVED_DIVERGENCE",
+      "verdict_reason": "Proven by counterfactual replay: re-creating only D6 inside the port reproduces the COBOL report byte for byte.",
+      "ledger_rules_input": [
+        "D6"
+      ],
+      "shrink": {
+        "from_records": 22,
+        "to_records": 22,
+        "oracle_runs": 81
+      },
+      "money": [
+        {
+          "cobol_line": 127,
+          "port_line": 127,
+          "field": "grand_total",
+          "cobol": "      0.00",
+          "port": "10000000.00",
+          "delta_port_minus_cobol": "10000000.00"
+        }
+      ],
+      "minimal_records": [
+        "H000001BOUNDARY GRAND                0100000000                                 ",
+        "IITEM 1              000199999999                                               ",
+        "H000002BOUNDARY GRAND                0100000000                                 ",
+        "IITEM 1              000199999999                                               ",
+        "H000003BOUNDARY GRAND                0100000000                                 ",
+        "IITEM 1              000199999999                                               ",
+        "H000004BOUNDARY GRAND                0100000000                                 ",
+        "IITEM 1              000199999999                                               ",
+        "H000005BOUNDARY GRAND                0100000000                                 ",
+        "IITEM 1              000199999999                                               ",
+        "H000006BOUNDARY GRAND                0100000000                                 ",
+        "IITEM 1              000199999999                                               ",
+        "H000007BOUNDARY GRAND                0100000000                                 ",
+        "IITEM 1              000199999999                                               ",
+        "H000008BOUNDARY GRAND                0100000000                                 ",
+        "IITEM 1              000199999999                                               ",
+        "H000009BOUNDARY GRAND                0100000000                                 ",
+        "IITEM 1              000199999999                                               ",
+        "H000010BOUNDARY GRAND                0100000000                                 ",
+        "IITEM 1              000199999999                                               ",
+        "H000011BOUNDARY GRAND                0100000000                                 ",
+        "IITEM 1              000100000010                                               "
+      ]
+    }
+  ],
+  "seconds": 18.4,
+  "free_mb_after": 932,
+  "finished_utc": "2026-12-03T05:11:36Z"
+}
