@@ -16,7 +16,7 @@
       else if (k.startsWith('on')) n.addEventListener(k.slice(2), v);
       else n.setAttribute(k, v === true ? '' : v);
     }
-    for (const k of kids.flat()) if (k !== null && k !== undefined && k !== false) n.append(k.nodeType ? k : document.createTextNode(String(k)));
+    for (const k of kids.flat(Infinity)) if (k !== null && k !== undefined && k !== false) n.append(k.nodeType ? k : document.createTextNode(String(k)));
     return n;
   }
   const $ = (s) => document.querySelector(s);
@@ -271,9 +271,9 @@
         : pr.outputs_differ ? ['bad', '✕ No declared correction reproduces the legacy output'] : ['ok', '✓ Nothing to explain'];
       const relm = RELEASE[r.release_ruling] || ['hold', String(r.release_ruling), ''];
       const fin = (dk.money || []).find((m) => /grand/i.test(m.field || '')) || (dk.money || [])[0];
-      body.replaceChildren(
+      body.replaceChildren(...[
         el('div', { class: `decision ${relm[0]}`, role: 'status' }, el('div', { class: 'big', text: relm[1] }),
-          el('div', { class: 'sub' }, relm[2], ' ', replayTag(), el('span', { class: 'muted', text: ` ${(D.casefiles[cur] || {}).label || cur} · ${r.pair}` })),
+          el('div', { class: 'sub' }, relm[2], ' ', replayTag(), el('span', { class: 'muted', text: ` ${(D.casefiles[cur] || {}).label || cur}${r.pair ? ' · ' + r.pair : ''}` })),
           fin ? el('div', { class: 'sub', text: `${fin.field}: port minus legacy ${fin.delta_port_minus_cobol} (legacy ${String(fin.cobol).trim()} · port ${String(fin.port).trim()})` }) : null,
           human()),
         el('div', { class: 'journey' },
@@ -295,7 +295,7 @@
           el('p', { class: 'cc-note', text: `Why: ${bn.reason || ''}` }),
           el('p', { class: 'cc-note', text: `Rule applied: ${df.rule || ''} Proof: ${df.proof}.` }),
           el('p', { class: 'run-meta', text: `Docket ${dk.docket_id} · record hash ${r.record_sha256} · ${r.standard || ''}` })),
-      );
+      ].filter(Boolean));
     }
     courtSelect = (n) => { if (R[n]) { cur = n; drawList(); render(); } };
     drawList(); render();

@@ -17,7 +17,7 @@ and **JavaScript → Python**. Nothing else is claimed.
 
 **Replay demo (recorded evidence, no execution):** https://kavitharachel.github.io/revive/ — built
 from `site/` by GitHub Pages. Labelled REPLAY MODE: it shows recorded runs and never executes code.
-Live execution: run `python server.py` locally (below). Screenshots: `docs/screenshots/`. Demo video: to be added.
+Live execution: run `python server.py` locally (below). Screenshots: `docs/screenshots/`. Demo video: https://youtu.be/KuXEiF30j6I
 
 ## Measured results (from evidence files, not typed)
 
